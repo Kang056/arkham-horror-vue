@@ -37,10 +37,10 @@ function iconWithLabel(key: string, text: string): string {
 
 /**
  * 將所有卡牌文字敘述中的遊戲符號、標記、屬性與陣營名稱一併以實卡向量 SVG 圖示呈現（單次掃描避免破壞 HTML 屬性）
- * 正則分支順序與負向後行斷言嚴格逐字保留自原始基準 index.html
+ * 保留原始基準 index.html 負向後行斷言，並擴充支援線索、毀滅標記、攻擊、生命值與複合詞防重複
  */
 export const GAME_ICON_TOKEN_RE =
-  /\[每位調查員\]|［每位調查員］|\[異教徒\]|\[石板\]|\[古神\]|\[自動失敗\]|\[大失敗\]|\[法典\]|\[聖典\]|\[codex\]|\[線索\]|\[求生者\]|\[傷害\]|\[恐懼\]|\[資源\]|\[弱點\]|⏩|↩|⚡|🔄|☆|💀|✦|（★）|◆|每位調查員|自動失敗|大失敗|舊印|骷髏|異教徒標記|「異教徒」|石板|古神標記|「古神」|法典|米斯卡塔尼克大學|阿卡姆幫派|阿卡姆居民|火舌蔓延|煙與鏡|灰燼女王|灰燼朝聖者|宇宙邪祟|駭人知識|著火！|瘋狂科學|秘術鎖鑰|惡劣天氣|飛行懼物|三聲夜鶯|惡臭腐朽|苦痛折磨|基礎弱點|下水道|阿卡姆|異教徒|旁人|幻覺|死路|無費用|費用|(?:\d+|(?<![A-Za-z])X)\s*費|(?:高|低|零|減|降|付)費|資源|弱點|意志|智力|(?<![術惡母的新得這那有種股])力量|戰鬥|敏捷|躲避|萬能|守衛者|探求者|流浪者|潛修者|求生者|傷害|恐懼|生命|神智/gi;
+  /\[每位調查員\]|［每位調查員］|\[異教徒\]|\[石板\]|\[古神\]|\[自動失敗\]|\[大失敗\]|\[法典\]|\[聖典\]|\[codex\]|\[線索\]|\[毀滅標記\]|\[毀滅\]|\[求生者\]|\[傷害\]|\[恐懼\]|\[資源\]|\[弱點\]|⏩|↩|⚡|🔄|☆|💀|✦|（★）|◆|每位調查員|自動失敗|大失敗|舊印|骷髏|異教徒標記|「異教徒」|石板|古神標記|「古神」|法典|毀滅標記|毀滅閾值|毀滅|線索標記|線索閾值|線索|米斯卡塔尼克大學|阿卡姆幫派|阿卡姆居民|火舌蔓延|煙與鏡|灰燼女王|灰燼朝聖者|宇宙邪祟|駭人知識|著火！|瘋狂科學|秘術鎖鑰|惡劣天氣|飛行懼物|三聲夜鶯|惡臭腐朽|苦痛折磨|基礎弱點|下水道|阿卡姆|異教徒|旁人|幻覺|死路|無費用|資源標記|資源|費用|(?:\d+|(?<![A-Za-z])X)\s*費|(?:高|低|零|減|降|付)費|弱點|意志|智力|戰鬥攻擊|力量攻擊|(?<![術惡母的新得這那有種股])力量|戰鬥|攻擊|敏捷躲避|敏捷|躲避|萬能|守衛者|探求者|流浪者|潛修者|求生者|生命值|傷害|恐懼|生命|神智/gi;
 
 /**
  * 渲染白話敘述、步驟、提示與標籤內的遊戲向量 SVG 圖示
@@ -64,6 +64,7 @@ export function renderGameIcons(text: string | null | undefined): string {
         if (low === '[法典]' || low === '[聖典]' || low === '[codex]')
           return iconStandalone('codex', '[法典]');
         if (match === '[線索]') return iconStandalone('clue', '[線索]');
+        if (match === '[毀滅標記]' || match === '[毀滅]') return iconStandalone('doom', match);
         if (match === '[求生者]') return iconStandalone('survivor', '[求生者]');
         if (match === '[傷害]') return iconStandalone('damage', '[傷害]');
         if (match === '[恐懼]') return iconStandalone('horror', '[恐懼]');
@@ -90,19 +91,33 @@ export function renderGameIcons(text: string | null | undefined): string {
         if (match === '古神標記' || match === '「古神」')
           return iconWithLabel('elderThing', match);
         if (match === '法典') return iconWithLabel('codex', match);
+        if (match === '毀滅標記' || match === '毀滅閾值' || match === '毀滅')
+          return iconWithLabel('doom', match);
+        if (match === '線索標記' || match === '線索閾值' || match === '線索')
+          return iconWithLabel('clue', match);
         if (match === '意志') return iconWithLabel('willpower', match);
         if (match === '智力') return iconWithLabel('intellect', match);
-        if (match === '力量' || match === '戰鬥') return iconWithLabel('combat', match);
-        if (match === '敏捷' || match === '躲避') return iconWithLabel('agility', match);
+        if (
+          match === '戰鬥攻擊' ||
+          match === '力量攻擊' ||
+          match === '力量' ||
+          match === '戰鬥' ||
+          match === '攻擊'
+        )
+          return iconWithLabel('combat', match);
+        if (match === '敏捷躲避' || match === '敏捷' || match === '躲避')
+          return iconWithLabel('agility', match);
         if (match === '萬能') return iconWithLabel('wild', match);
         if (match === '守衛者') return iconWithLabel('guardian', match);
         if (match === '探求者') return iconWithLabel('seeker', match);
         if (match === '流浪者') return iconWithLabel('rogue', match);
         if (match === '潛修者') return iconWithLabel('mystic', match);
         if (match === '求生者') return iconWithLabel('survivor', match);
-        if (match === '傷害' || match === '生命') return iconWithLabel('damage', match);
+        if (match === '生命值' || match === '傷害' || match === '生命')
+          return iconWithLabel('damage', match);
         if (match === '恐懼' || match === '神智') return iconWithLabel('horror', match);
-        if (match === '資源' || match === '費用') return iconWithLabel('resource', match);
+        if (match === '資源標記' || match === '資源' || match === '費用')
+          return iconWithLabel('resource', match);
         if (match === '無費用')
           return `${iconHtml('resource')}無<span class="ah-icon-label">費用</span>`;
         const numCost = match.match(/^(\d+|X)(\s*費)$/i);
@@ -173,6 +188,7 @@ export function renderOriginalIcons(text: string | null | undefined): string {
         if (low === '[法典]' || low === '[聖典]' || low === '[codex]')
           return iconStandalone('codex', '[法典]');
         if (match === '[線索]') return iconStandalone('clue', '[線索]');
+        if (match === '[毀滅標記]' || match === '[毀滅]') return iconStandalone('doom', match);
         if (match === '[守衛者]') return iconStandalone('guardian', '守衛者');
         if (match === '[探求者]') return iconStandalone('seeker', '探求者');
         if (match === '[流浪者]') return iconStandalone('rogue', '流浪者');
