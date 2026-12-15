@@ -1,0 +1,227 @@
+import { AH_ICONS } from '../data/icons';
+import type { Card, CardSide } from '../types/card';
+
+/**
+ * 跳脫 HTML 特殊字元，防止使用者輸入名稱產生 XSS 或破壞 DOM 結構
+ */
+export function escapeHtml(str: string | null | undefined): string {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/**
+ * 產生單一向量 SVG 圖示之 HTML 片段
+ */
+export function iconHtml(key: string): string {
+  const def = AH_ICONS[key];
+  if (!def) return '';
+  return `<span class="ah-icon ${def.cls}" title="${def.label}" aria-label="${def.label}">${def.svg}</span>`;
+}
+
+/**
+ * 產生獨立符號圖示與隱藏 icon 時的純文字備援標籤
+ */
+function iconStandalone(key: string, fallback: string): string {
+  return `${iconHtml(key)}<span class="ah-icon-fallback">${fallback}</span>`;
+}
+
+/**
+ * 產生附帶文字標籤之圖示（支援「隱藏文字」切換）
+ */
+function iconWithLabel(key: string, text: string): string {
+  return `${iconHtml(key)}<span class="ah-icon-label">${text}</span>`;
+}
+
+/**
+ * 將所有卡牌文字敘述中的遊戲符號、標記、屬性與陣營名稱一併以實卡向量 SVG 圖示呈現（單次掃描避免破壞 HTML 屬性）
+ * 正則分支順序與負向後行斷言嚴格逐字保留自原始基準 index.html
+ */
+export const GAME_ICON_TOKEN_RE =
+  /\[每位調查員\]|［每位調查員］|\[異教徒\]|\[石板\]|\[古神\]|\[自動失敗\]|\[大失敗\]|\[法典\]|\[聖典\]|\[codex\]|\[線索\]|\[求生者\]|\[傷害\]|\[恐懼\]|\[資源\]|\[弱點\]|⏩|↩|⚡|🔄|☆|💀|✦|（★）|◆|每位調查員|自動失敗|大失敗|舊印|骷髏|異教徒標記|「異教徒」|石板|古神標記|「古神」|法典|米斯卡塔尼克大學|阿卡姆幫派|阿卡姆居民|火舌蔓延|煙與鏡|灰燼女王|灰燼朝聖者|宇宙邪祟|駭人知識|著火！|瘋狂科學|秘術鎖鑰|惡劣天氣|飛行懼物|三聲夜鶯|惡臭腐朽|苦痛折磨|基礎弱點|下水道|阿卡姆|異教徒|旁人|幻覺|死路|無費用|費用|(?:\d+|(?<![A-Za-z])X)\s*費|(?:高|低|零|減|降|付)費|資源|弱點|意志|智力|(?<![術惡母的新得這那有種股])力量|戰鬥|敏捷|躲避|萬能|守衛者|探求者|流浪者|潛修者|求生者|傷害|恐懼|生命|神智/gi;
+
+/**
+ * 渲染白話敘述、步驟、提示與標籤內的遊戲向量 SVG 圖示
+ */
+export function renderGameIcons(text: string | null | undefined): string {
+  if (!text) return '';
+  return String(text)
+    .split(/(<[^>]+>)/g)
+    .map((part) => {
+      if (part.startsWith('<') && part.endsWith('>')) return part;
+      return part.replace(GAME_ICON_TOKEN_RE, (match) => {
+        const low = match.toLowerCase();
+        // 1. 符號字元與方括號標記（直接轉為實卡圖示；隱藏 icon 時自動顯示純文字備援）
+        if (match === '[每位調查員]' || match === '［每位調查員］')
+          return iconStandalone('perInv', '[每位調查員]');
+        if (match === '[異教徒]') return iconStandalone('cultist', '[異教徒]');
+        if (match === '[石板]') return iconStandalone('tablet', '[石板]');
+        if (match === '[古神]') return iconStandalone('elderThing', '[古神]');
+        if (match === '[自動失敗]' || match === '[大失敗]')
+          return iconStandalone('autofail', match);
+        if (low === '[法典]' || low === '[聖典]' || low === '[codex]')
+          return iconStandalone('codex', '[法典]');
+        if (match === '[線索]') return iconStandalone('clue', '[線索]');
+        if (match === '[求生者]') return iconStandalone('survivor', '[求生者]');
+        if (match === '[傷害]') return iconStandalone('damage', '[傷害]');
+        if (match === '[恐懼]') return iconStandalone('horror', '[恐懼]');
+        if (match === '[資源]') return iconStandalone('resource', '[資源]');
+        if (match === '[弱點]') return iconStandalone('weakness', '[弱點]');
+        if (match === '⏩') return iconStandalone('action', '⏩');
+        if (match === '↩') return iconStandalone('reaction', '↩');
+        if (match === '⚡') return iconStandalone('free', '⚡');
+        if (match === '🔄') return iconStandalone('exhaust', '🔄');
+        if (match === '☆') return iconStandalone('elderSign', '☆');
+        if (match === '💀') return iconStandalone('skull', '💀');
+        if (match === '✦') return iconStandalone('unique', '✦');
+        if (match === '（★）') return `（${iconStandalone('unique', '★')}）`;
+        if (match === '◆') return iconStandalone('bullet', '◆');
+        // 2. 文字敘述中提及的遊戲圖示（於詞彙前方加上實卡圖示，並以 .ah-icon-label 包裹對應文字以支援「隱藏文字」切換）
+        if (match === '每位調查員')
+          return `<span class="ah-icon-label">每位</span>${iconHtml('perInv')}<span class="ah-icon-label">調查員</span>`;
+        if (match === '自動失敗' || match === '大失敗') return iconWithLabel('autofail', match);
+        if (match === '舊印') return iconWithLabel('elderSign', match);
+        if (match === '骷髏') return iconWithLabel('skull', match);
+        if (match === '異教徒標記' || match === '「異教徒」')
+          return iconWithLabel('cultist', match);
+        if (match === '石板') return iconWithLabel('tablet', match);
+        if (match === '古神標記' || match === '「古神」')
+          return iconWithLabel('elderThing', match);
+        if (match === '法典') return iconWithLabel('codex', match);
+        if (match === '意志') return iconWithLabel('willpower', match);
+        if (match === '智力') return iconWithLabel('intellect', match);
+        if (match === '力量' || match === '戰鬥') return iconWithLabel('combat', match);
+        if (match === '敏捷' || match === '躲避') return iconWithLabel('agility', match);
+        if (match === '萬能') return iconWithLabel('wild', match);
+        if (match === '守衛者') return iconWithLabel('guardian', match);
+        if (match === '探求者') return iconWithLabel('seeker', match);
+        if (match === '流浪者') return iconWithLabel('rogue', match);
+        if (match === '潛修者') return iconWithLabel('mystic', match);
+        if (match === '求生者') return iconWithLabel('survivor', match);
+        if (match === '傷害' || match === '生命') return iconWithLabel('damage', match);
+        if (match === '恐懼' || match === '神智') return iconWithLabel('horror', match);
+        if (match === '資源' || match === '費用') return iconWithLabel('resource', match);
+        if (match === '無費用')
+          return `${iconHtml('resource')}無<span class="ah-icon-label">費用</span>`;
+        const numCost = match.match(/^(\d+|X)(\s*費)$/i);
+        if (numCost)
+          return `${iconHtml('resource')}${numCost[1]}<span class="ah-icon-label">${numCost[2]}</span>`;
+        const prefCost = match.match(/^([高低零減降付])(費)$/);
+        if (prefCost)
+          return `${iconHtml('resource')}${prefCost[1]}<span class="ah-icon-label">${prefCost[2]}</span>`;
+        if (match === '基礎弱點' || match === '弱點') return iconWithLabel('weakness', match);
+        if (match === '火舌蔓延') return iconWithLabel('spreadingFlames', match);
+        if (match === '煙與鏡') return iconWithLabel('smokeAndMirrors', match);
+        if (match === '灰燼女王') return iconWithLabel('queenOfAsh', match);
+        if (match === '宇宙邪祟') return iconWithLabel('cosmicEvil', match);
+        if (match === '駭人知識') return iconWithLabel('horrificKnowledge', match);
+        if (match === '著火！') return iconWithLabel('onFire', match);
+        if (match === '幻覺') return iconWithLabel('hallucinations', match);
+        if (match === '瘋狂科學') return iconWithLabel('madScience', match);
+        if (match === '秘術鎖鑰') return iconWithLabel('lockedDoors', match);
+        if (match === '惡劣天氣') return iconWithLabel('badWeather', match);
+        if (match === '死路') return iconWithLabel('deadEnds', match);
+        if (match === '惡臭腐朽') return iconWithLabel('foulDecay', match);
+        if (match === '苦痛折磨') return iconWithLabel('torment', match);
+        if (match === '灰燼朝聖者') return iconWithLabel('ashenPilgrims', match);
+        if (match === '旁人') return iconWithLabel('bystanders', match);
+        if (match === '飛行懼物') return iconWithLabel('wingedTerrors', match);
+        if (match === '阿卡姆幫派') return iconWithLabel('arkhamGangs', match);
+        if (match === '阿卡姆居民') return iconWithLabel('arkhamCitizens', match);
+        if (match === '三聲夜鶯') return iconWithLabel('whippoorwills', match);
+        if (match === '異教徒') return iconWithLabel('cultistsSet', match);
+        if (match === '米斯卡塔尼克大學') return iconWithLabel('miskatonicUniversity', match);
+        if (match === '阿卡姆') return iconWithLabel('arkham', match);
+        if (match === '下水道') return iconWithLabel('sewers', match);
+        return match;
+      });
+    })
+    .join('');
+}
+
+/**
+ * 原始卡牌文字專屬圖示渲染：嚴格與實體卡面一致，僅將卡面實際印有圖示的標記轉為 SVG icon，純文字絕不硬加多餘圖示
+ */
+export const ORIGINAL_ICON_TOKEN_RE =
+  /\[每位調查員\]|［每位調查員］|\[意志\]|\[智力\]|\[力量\]|\[敏捷\]|\[萬能\]|\[異教徒\]|\[石板\]|\[古神\]|\[自動失敗\]|\[大失敗\]|\[法典\]|\[聖典\]|\[codex\]|\[線索\]|\[守衛者\]|\[探求者\]|\[流浪者\]|\[潛修者\]|\[求生者\]|⏩|↩|⚡|☆|💀|✦|（★）|◆/gi;
+
+/**
+ * 渲染原始卡牌文字與背景引言內的實體卡面符號
+ */
+export function renderOriginalIcons(text: string | null | undefined): string {
+  if (!text) return '';
+  return String(text)
+    .split(/(<[^>]+>)/g)
+    .map((part) => {
+      if (part.startsWith('<') && part.endsWith('>')) return part;
+      return part.replace(ORIGINAL_ICON_TOKEN_RE, (match) => {
+        const low = match.toLowerCase();
+        if (match === '[每位調查員]' || match === '［每位調查員］')
+          return iconStandalone('perInv', '[每位調查員]');
+        if (match === '[意志]') return iconStandalone('willpower', '意志');
+        if (match === '[智力]') return iconStandalone('intellect', '智力');
+        if (match === '[力量]') return iconStandalone('combat', '力量');
+        if (match === '[敏捷]') return iconStandalone('agility', '敏捷');
+        if (match === '[萬能]') return iconStandalone('wild', '萬能');
+        if (match === '[異教徒]') return iconStandalone('cultist', '[異教徒]');
+        if (match === '[石板]') return iconStandalone('tablet', '[石板]');
+        if (match === '[古神]') return iconStandalone('elderThing', '[古神]');
+        if (match === '[自動失敗]' || match === '[大失敗]')
+          return iconStandalone('autofail', match);
+        if (low === '[法典]' || low === '[聖典]' || low === '[codex]')
+          return iconStandalone('codex', '[法典]');
+        if (match === '[線索]') return iconStandalone('clue', '[線索]');
+        if (match === '[守衛者]') return iconStandalone('guardian', '守衛者');
+        if (match === '[探求者]') return iconStandalone('seeker', '探求者');
+        if (match === '[流浪者]') return iconStandalone('rogue', '流浪者');
+        if (match === '[潛修者]') return iconStandalone('mystic', '潛修者');
+        if (match === '[求生者]') return iconStandalone('survivor', '求生者');
+        if (match === '⏩') return iconStandalone('action', '⏩');
+        if (match === '↩') return iconStandalone('reaction', '↩');
+        if (match === '⚡') return iconStandalone('free', '⚡');
+        if (match === '☆') return iconStandalone('elderSign', '☆');
+        if (match === '💀') return iconStandalone('skull', '💀');
+        if (match === '✦') return iconStandalone('unique', '✦');
+        if (match === '（★）') return `（${iconStandalone('unique', '★')}）`;
+        if (match === '◆') return iconStandalone('bullet', '◆');
+        return match;
+      });
+    })
+    .join('');
+}
+
+/**
+ * 基礎屬性與投入圖示統一複用 renderGameIcons
+ */
+export function renderStatIcons(text: string | null | undefined): string {
+  if (!text || text === '—') return text || '—';
+  return renderGameIcons(text);
+}
+
+/**
+ * 計算卡牌費用顯示字串（例：「2 費」、「X 費」、「無費用」或特殊卡類型名稱）
+ */
+export function costLabel(card: Pick<Card, 'type' | 'cost'>): string {
+  if (['調查員', '地點', '密謀', '場景', '劇本參考', '規則參考'].includes(card.type)) {
+    return card.type;
+  }
+  if (card.cost === 'X') return 'X 費';
+  if (card.type === '技能' || card.cost === null) return '無費用';
+  return `${card.cost} 費`;
+}
+
+/**
+ * 取得卡圖方向 CSS class（已轉正抽離之 cards/*.jpg 比照原版 Base64 無額外旋轉，保留 img/ 相容邏輯）
+ */
+export function getImageOrientClass(
+  card: Pick<Card, 'landscape' | 'backUpsideDown'>,
+  side: CardSide,
+  src: string,
+): string {
+  if (!src || !src.startsWith('img/')) return '';
+  if (side === 'back' && card.backUpsideDown) return 'img-rotate-180';
+  if (card.landscape) return 'img-no-exif';
+  return '';
+}
