@@ -440,9 +440,11 @@ test.describe('Gate 2 邊界與實證挑戰套件', () => {
       }
 
       await s.vuePage.locator('#symbolGuideBtn').click();
-      await expect(s.vuePage.locator('#symbolGrid .symbol-card')).toHaveCount(17);
+      await expect(s.vuePage.locator('#symbolGrid .symbol-card')).toHaveCount(19);
       await expect(s.vuePage.locator('#symbolGrid .ah-icon-clue svg').first()).toBeVisible();
       await expect(s.vuePage.locator('#symbolGrid .ah-icon-doom svg').first()).toBeVisible();
+      await expect(s.vuePage.locator('#symbolGrid .ah-icon-chaos-bag svg').first()).toBeVisible();
+      await expect(s.vuePage.locator('#symbolGrid .ah-icon-slot-hand svg').first()).toBeVisible();
       const emptySvgs = await s.vuePage.locator('#symbolGrid svg').evaluateAll((svgs) =>
         svgs.filter((svg) => svg.querySelectorAll('path, circle, rect, polygon, line').length === 0).length,
       );

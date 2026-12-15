@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ref } from 'vue';
 import { useCardCatalog } from '../src/composables/useCardCatalog';
 import { CARDS } from '../src/data/cards';
-import { FACTION_ORDER, INVESTIGATOR_RULES } from '../src/data/constants';
+import { FACTION_ORDER, INVESTIGATOR_RULES, SLOTS } from '../src/data/constants';
 import type { Card, DeckItem } from '../src/types/card';
 import { resolveCardImageUrl } from '../src/utils/assets';
 import {
@@ -23,6 +23,7 @@ import {
   ORIGINAL_ICON_TOKEN_RE,
   renderGameIcons,
   renderOriginalIcons,
+  renderSlotFilterLabel,
   renderStatIcons,
 } from '../src/utils/iconRenderer';
 
@@ -244,6 +245,100 @@ describe('iconRenderer.ts Round 2 圖示強化與全量卡表契約', () => {
         renderedIconCount,
         `卡牌 ${card.id} originalText 渲染圖示數應與卡面符號數一致`,
       ).toBe(origTokens.length);
+    }
+  });
+
+  it('混亂袋、全套 16 個圓形實體混亂標記（+1..0..-8 與 6 符號）與 8 個裝備槽位皆正確渲染且無誤傷', () => {
+    // 1. 混亂袋與通用混亂標記文字
+    expect(countIconClass(renderGameIcons('從混亂袋抽出混亂標記'), 'ah-icon-chaos-bag')).toBe(1);
+    expect(countIconClass(renderGameIcons('從混亂袋抽出混亂標記'), 'ah-icon-chaos-token')).toBe(1);
+
+    // 2. 全套 16 個圓形實體混亂標記方括號語法（供符號速查與未來混亂袋模擬器使用）
+    const physicalTokens: ReadonlyArray<[string, string]> = [
+      ['[混亂+1]', 'ah-icon-chaos-token-plus1'],
+      ['[混亂0]', 'ah-icon-chaos-token-0'],
+      ['[混亂-1]', 'ah-icon-chaos-token-minus1'],
+      ['[混亂-2]', 'ah-icon-chaos-token-minus2'],
+      ['[混亂-3]', 'ah-icon-chaos-token-minus3'],
+      ['[混亂-4]', 'ah-icon-chaos-token-minus4'],
+      ['[混亂-5]', 'ah-icon-chaos-token-minus5'],
+      ['[混亂-6]', 'ah-icon-chaos-token-minus6'],
+      ['[混亂-7]', 'ah-icon-chaos-token-minus7'],
+      ['[混亂-8]', 'ah-icon-chaos-token-minus8'],
+      ['[混亂遠古印記]', 'ah-icon-chaos-token-elder-sign'],
+      ['[混亂大失敗]', 'ah-icon-chaos-token-autofail'],
+      ['[混亂骷髏]', 'ah-icon-chaos-token-skull'],
+      ['[混亂異教徒]', 'ah-icon-chaos-token-cultist'],
+      ['[混亂碑匾]', 'ah-icon-chaos-token-tablet'],
+      ['[混亂古老者]', 'ah-icon-chaos-token-elder-thing'],
+    ];
+    for (const [token, expectedCls] of physicalTokens) {
+      const rendered = renderGameIcons(token);
+      expect(countIconClass(rendered, expectedCls), `${token} 應渲染 ${expectedCls}`).toBe(1);
+      expect(rendered).toContain('ah-icon-fallback');
+    }
+
+    // 3. 8 個裝備槽位 icon（含 card.slot 格式、白話敘述與否定修飾詞保留）
+    const slotCases: ReadonlyArray<[string, string]> = [
+      ['飾品槽×1', 'ah-icon-slot-accessory'],
+      ['1 個飾品槽位', 'ah-icon-slot-accessory'],
+      ['頭部槽×1', 'ah-icon-slot-head'],
+      ['1 個頭部槽', 'ah-icon-slot-head'],
+      ['身體槽×1', 'ah-icon-slot-body'],
+      ['1 個身體槽', 'ah-icon-slot-body'],
+      ['盟友槽×1', 'ah-icon-slot-ally'],
+      ['1 個盟友槽位', 'ah-icon-slot-ally'],
+      ['手部槽×1', 'ah-icon-slot-hand'],
+      ['1 個手部槽', 'ah-icon-slot-hand'],
+      ['單手槽', 'ah-icon-slot-hand'],
+      ['手部槽×2', 'ah-icon-slot-two-hands'],
+      ['2 個手部槽位', 'ah-icon-slot-two-hands'],
+      ['雙手槽位', 'ah-icon-slot-two-hands'],
+      ['法術槽×1', 'ah-icon-slot-arcane'],
+      ['1 個法術槽位', 'ah-icon-slot-arcane'],
+      ['法術槽×2', 'ah-icon-slot-two-arcane'],
+      ['2 個法術槽位', 'ah-icon-slot-two-arcane'],
+    ];
+    for (const [phrase, expectedCls] of slotCases) {
+      const rendered = renderGameIcons(phrase);
+      expect(countIconClass(rendered, expectedCls), `「${phrase}」應渲染 1 個 ${expectedCls}`).toBe(
+        1,
+      );
+      expect(rendered).toContain(`<span class="ah-icon-label">${phrase}</span>`);
+    }
+
+    // 4. FilterPanel 支援槽位篩選選項：7 個具槽位選項皆渲染對應 slot icon，全部/無槽位不加圖示
+    const expectedSlotFilterMap: Record<string, string | null> = {
+      全部: null,
+      '手部（單手）': 'ah-icon-slot-hand',
+      '手部（雙手）': 'ah-icon-slot-two-hands',
+      盟友: 'ah-icon-slot-ally',
+      法術: 'ah-icon-slot-arcane',
+      飾品: 'ah-icon-slot-accessory',
+      身體: 'ah-icon-slot-body',
+      頭部: 'ah-icon-slot-head',
+      無槽位: null,
+    };
+    for (const sl of SLOTS) {
+      const rendered = renderSlotFilterLabel(sl);
+      const expected = expectedSlotFilterMap[sl];
+      if (expected) {
+        expect(countIconClass(rendered, expected), `槽位篩選「${sl}」應渲染 ${expected}`).toBe(1);
+      } else {
+        expect(rendered).not.toContain('ah-icon-slot');
+      }
+    }
+
+    // 5. 一般敘述中的「盟友」「法術」屬性詞不誤判為裝備槽位圖示
+    expect(renderGameIcons('帶有「法術」屬性的支援卡，分配給盟友')).not.toContain('ah-icon-slot');
+
+    // 6. 全量 89 張具裝備槽位卡牌：slot 與 steps 皆成功渲染裝備槽位圖示，且無相鄰重複槽位圖示
+    const slottedCards = CARDS.filter((c) => !['無', '無槽位', '調查員'].includes(c.slot));
+    expect(slottedCards).toHaveLength(89);
+    for (const card of slottedCards) {
+      expect(renderGameIcons(card.slot), `${card.id}.slot 應含槽位圖示`).toContain('ah-icon-slot');
+      const stepsJoined = card.steps.map((s) => renderGameIcons(s)).join(' ');
+      expect(stepsJoined, `${card.id}.steps 應含槽位圖示`).toContain('ah-icon-slot');
     }
   });
 });

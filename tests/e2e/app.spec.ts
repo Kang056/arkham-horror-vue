@@ -514,7 +514,7 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
     }
   });
 
-  test('7. 常用符號速查彈窗（新版 17 張說明卡含線索/毀滅與攻擊說明 vs 基準 16 張）', async ({ browser }) => {
+  test('7. 常用符號速查彈窗（新版 19 張說明卡含線索/毀滅、混亂袋實體標記與裝備槽位 vs 基準 16 張）', async ({ browser }) => {
     const session = await openDualSession(browser);
     try {
       const { vuePage, basePage } = session;
@@ -526,8 +526,15 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
       await expect(vuePage.locator('#symbolModal')).toHaveClass(/\bopen\b/);
       await expect(basePage.locator('#symbolModal')).toHaveClass(/\bopen\b/);
 
-      await expect(vuePage.locator('#symbolGrid .symbol-card')).toHaveCount(17);
+      await expect(vuePage.locator('#symbolGrid .symbol-card')).toHaveCount(19);
       await expect(basePage.locator('#symbolGrid .symbol-card')).toHaveCount(16);
+
+      // 驗證原 6 種混亂符號仍完整保留於符號速查第 7、8 張說明卡
+      await expect(vuePage.locator('#symbolGrid .symbol-card').nth(6).locator('.ah-icon-elder-sign svg').first()).toBeVisible();
+      const origChaosCard = vuePage.locator('#symbolGrid .symbol-card').nth(7);
+      for (const cls of ['ah-icon-skull', 'ah-icon-cultist', 'ah-icon-tablet', 'ah-icon-elder-thing', 'ah-icon-autofail']) {
+        await expect(origChaosCard.locator(`.${cls} svg`).first()).toBeVisible();
+      }
 
       // 驗證第 12 張（combat-agility）納入「攻擊」與對應圖示
       const combatCard = vuePage.locator('#symbolGrid .symbol-card').nth(11);
@@ -541,12 +548,35 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
       await expect(clueDoomCard).toContainText('毀滅標記');
       await expect(clueDoomCard.locator('.ah-icon-clue svg').first()).toBeVisible();
       await expect(clueDoomCard.locator('.ah-icon-doom svg').first()).toBeVisible();
-      await clueDoomCard.scrollIntoViewIfNeeded();
-      await vuePage.screenshot({ path: 'test-results/screenshots/02-symbol-guide-17-items.png' });
+
+      // 驗證第 18 張（chaos-bag-tokens）呈現混亂袋與全套 16 個實體混亂標記
+      const chaosBagCard = vuePage.locator('#symbolGrid .symbol-card').nth(17);
+      await expect(chaosBagCard.locator('.ah-icon-chaos-bag svg').first()).toBeVisible();
+      await expect(chaosBagCard.locator('.ah-icon-chaos-token-plus1 svg').first()).toBeVisible();
+      await expect(chaosBagCard.locator('.ah-icon-chaos-token-minus8 svg').first()).toBeVisible();
+      await expect(chaosBagCard.locator('.ah-icon-chaos-token-elder-sign svg').first()).toBeVisible();
+      await expect(chaosBagCard.locator('.ah-icon-chaos-token-elder-thing svg').first()).toBeVisible();
+
+      // 驗證第 19 張（equipment-slots）呈現全部 8 個裝備槽位圖示
+      const slotGuideCard = vuePage.locator('#symbolGrid .symbol-card').nth(18);
+      for (const cls of [
+        'ah-icon-slot-accessory',
+        'ah-icon-slot-head',
+        'ah-icon-slot-body',
+        'ah-icon-slot-ally',
+        'ah-icon-slot-hand',
+        'ah-icon-slot-two-hands',
+        'ah-icon-slot-arcane',
+        'ah-icon-slot-two-arcane',
+      ]) {
+        await expect(slotGuideCard.locator(`.${cls} svg`).first()).toBeVisible();
+      }
+      await slotGuideCard.scrollIntoViewIfNeeded();
+      await vuePage.screenshot({ path: 'test-results/screenshots/02-symbol-guide-19-items.png' });
 
       // 驗證 SVG 圖示已正確渲染
       const svgCount = await vuePage.locator('#symbolGrid svg').count();
-      expect(svgCount).toBeGreaterThan(24);
+      expect(svgCount).toBeGreaterThan(50);
 
       await vuePage.locator('#closeSymbolBtn').click();
       await expect(vuePage.locator('#symbolModal')).not.toHaveClass(/\bopen\b/);
@@ -902,6 +932,35 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
       expect(visibleText).toContain('趁亂');
       expect(visibleText).not.toContain('趁亂攻擊');
       await vuePage.locator('#closeSymbolBtn').click();
+
+      // 9e. 裝備槽位與混亂袋／混亂標記圖示驗證（篩選膠囊、卡片徽章、詳情規格格與步驟）
+      await vuePage.locator('#hideIconTextBtn').click();
+      await expect(vuePage.locator('body')).not.toHaveClass(/\bhide-icon-text\b/);
+
+      // 驗證 #slotPills 呈現 7 個具槽位之裝備槽位圖示
+      await expect(vuePage.locator('#slotPills .ah-icon-slot')).toHaveCount(7);
+
+      // 防彈背心（player-55）：身體槽徽章 + 額外手部槽步驟圖示，羊皮紙原文不硬加槽位圖示
+      const vestCard = vuePage.locator('.card-item[data-card-id="player-55"]');
+      await vestCard.scrollIntoViewIfNeeded();
+      await expect(vestCard.locator('.badge-row .ah-icon-slot-body')).toHaveCount(1);
+      await vestCard.click();
+      const vestSlotBox = vuePage.locator('#cardModal .spec-box', { hasText: '槽位 / 血腦' });
+      await expect(vestSlotBox.locator('.ah-icon-slot-body')).toHaveCount(1);
+      await expect(vuePage.locator('#cardModal .step-list .ah-icon-slot-hand').first()).toBeVisible();
+      await expect(vuePage.locator('#cardModal .original-text .ah-icon-slot')).toHaveCount(0);
+      await vuePage.screenshot({ path: 'test-results/screenshots/08-player-55-slot-icons.png' });
+      await vuePage.keyboard.press('Escape');
+
+      // 危險預感（foreboding）：白話摘要與步驟呈現混亂袋與混亂標記圖示
+      const forebodingCard = vuePage.locator('.card-item[data-card-id="foreboding"]');
+      await forebodingCard.scrollIntoViewIfNeeded();
+      await forebodingCard.click();
+      await expect(vuePage.locator('#cardModal .core-summary .ah-icon-chaos-token')).toHaveCount(1);
+      await expect(vuePage.locator('#cardModal .step-list .ah-icon-chaos-bag').first()).toBeVisible();
+      await expect(vuePage.locator('#cardModal .original-text .ah-icon-chaos-bag')).toHaveCount(0);
+      await vuePage.screenshot({ path: 'test-results/screenshots/09-foreboding-chaos-bag-icons.png' });
+      await vuePage.keyboard.press('Escape');
 
       assertNoRuntimeErrors(session);
     } finally {

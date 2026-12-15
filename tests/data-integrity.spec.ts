@@ -393,19 +393,47 @@ describe('客觀資料完整性比對（對照 baseline-v1:index.html）', () =>
     expect(Array.from(referencedFiles).sort()).toEqual(filesOnDisk);
   });
 
-  it('AH_ICONS 擴充為 53 個向量圖示（含 doom），除 clue 與 doom 外其餘 51 個與基準一致且與 icons/*.svg 同步', () => {
+  it('AH_ICONS 擴充為 79 個向量圖示（含 doom、18 個混亂袋／圓形實體混亂標記與 8 個裝備槽位），其餘 51 個與基準一致且與 icons/*.svg 同步', () => {
     const baseKeys = Object.keys(baseline.icons);
     const curKeys = Object.keys(AH_ICONS);
+    const addedKeys = [
+      'doom',
+      'chaosBag',
+      'chaosToken',
+      'chaosTokenPlus1',
+      'chaosToken0',
+      'chaosTokenMinus1',
+      'chaosTokenMinus2',
+      'chaosTokenMinus3',
+      'chaosTokenMinus4',
+      'chaosTokenMinus5',
+      'chaosTokenMinus6',
+      'chaosTokenMinus7',
+      'chaosTokenMinus8',
+      'chaosTokenElderSign',
+      'chaosTokenAutofail',
+      'chaosTokenSkull',
+      'chaosTokenCultist',
+      'chaosTokenTablet',
+      'chaosTokenElderThing',
+      'slotAccessory',
+      'slotHead',
+      'slotBody',
+      'slotAlly',
+      'slotHand',
+      'slotTwoHands',
+      'slotArcane',
+      'slotTwoArcane',
+    ] as const;
 
     expect(baseKeys).toHaveLength(52);
-    expect(curKeys).toHaveLength(53);
-    expect(curKeys).toContain('doom');
-    for (const key of baseKeys) {
+    expect(curKeys).toHaveLength(79);
+    for (const key of [...baseKeys, ...addedKeys]) {
       expect(curKeys).toContain(key);
     }
-    expect(new Set(curKeys)).toEqual(new Set([...baseKeys, 'doom']));
+    expect(new Set(curKeys)).toEqual(new Set([...baseKeys, ...addedKeys]));
 
-    // 除 clue（升級）與 doom（新增）外，其餘 51 個與基準 100% 一致
+    // 除 clue（升級）與新增 27 個圖示外，其餘 51 個（含原 6 個混亂符號）與基準 100% 一致
     let unchangedCount = 0;
     for (const key of baseKeys) {
       if (key === 'clue') continue;
@@ -414,13 +442,20 @@ describe('客觀資料完整性比對（對照 baseline-v1:index.html）', () =>
     }
     expect(unchangedCount).toBe(51);
 
-    // 驗證 clue 與 doom 之 cls / label 與 icons/*.svg 檔案同步且含有效 SVG 幾何元素
+    // 驗證 clue、doom、混亂袋／混亂標記與裝備槽位之 cls / label 與 icons/*.svg 檔案同步且含有效 SVG 幾何元素
     expect(AH_ICONS.clue.cls).toBe('ah-icon-clue');
     expect(AH_ICONS.clue.label).toBe('線索');
     expect(AH_ICONS.doom.cls).toBe('ah-icon-doom');
     expect(AH_ICONS.doom.label).toBe('毀滅標記');
+    expect(AH_ICONS.chaosBag.cls).toBe('ah-icon-chaos-bag');
+    expect(AH_ICONS.chaosBag.label).toBe('混亂袋');
+    expect(AH_ICONS.chaosToken.cls).toBe('ah-icon-chaos-token');
+    expect(AH_ICONS.slotHand.cls).toBe('ah-icon-slot ah-icon-slot-hand');
+    expect(AH_ICONS.slotTwoHands.cls).toBe('ah-icon-slot ah-icon-slot-two-hands');
+    expect(AH_ICONS.slotArcane.cls).toBe('ah-icon-slot ah-icon-slot-arcane');
+    expect(AH_ICONS.slotTwoArcane.cls).toBe('ah-icon-slot ah-icon-slot-two-arcane');
 
-    for (const key of ['clue', 'doom'] as const) {
+    for (const key of ['clue', ...addedKeys] as const) {
       const svgFilePath = resolve(process.cwd(), 'icons', `${key}.svg`);
       expect(existsSync(svgFilePath), `缺少 icons/${key}.svg`).toBe(true);
       const fileSvg = normalizeSvgForCompare(readFileSync(svgFilePath, 'utf8'));
@@ -445,9 +480,9 @@ describe('客觀資料完整性比對（對照 baseline-v1:index.html）', () =>
     }
   });
 
-  it('SYMBOL_GUIDE_ITEMS 擴充為 17 張（前 16 張除 combat-agility 外與基準一致，第 17 張含線索與毀滅標記）', () => {
+  it('SYMBOL_GUIDE_ITEMS 擴充為 19 張（前 16 張除 combat-agility 外與基準一致，後 3 張涵蓋線索/毀滅、混亂袋實體標記與裝備槽位）', () => {
     expect(baseline.symbolCards).toHaveLength(16);
-    expect(SYMBOL_GUIDE_ITEMS).toHaveLength(17);
+    expect(SYMBOL_GUIDE_ITEMS).toHaveLength(19);
 
     for (let i = 0; i < 16; i += 1) {
       const item = SYMBOL_GUIDE_ITEMS[i];
@@ -467,7 +502,20 @@ describe('客觀資料完整性比對（對照 baseline-v1:index.html）', () =>
     expect(clueDoom.id).toBe('clue-doom');
     expect(clueDoom.titleHtml).toContain('線索');
     expect(clueDoom.titleHtml).toContain('毀滅標記');
-    expect(clueDoom.descriptionHtml).toContain('線索');
-    expect(clueDoom.descriptionHtml).toContain('毀滅標記');
+
+    const chaosBagCard = SYMBOL_GUIDE_ITEMS[17];
+    expect(chaosBagCard.id).toBe('chaos-bag-tokens');
+    expect(chaosBagCard.titleHtml).toContain('混亂袋');
+    expect(chaosBagCard.descriptionHtml).toContain('[混亂+1]');
+    expect(chaosBagCard.descriptionHtml).toContain('[混亂-8]');
+    expect(chaosBagCard.descriptionHtml).toContain('[混亂遠古印記]');
+    expect(chaosBagCard.descriptionHtml).toContain('[混亂古老者]');
+
+    const slotCard = SYMBOL_GUIDE_ITEMS[18];
+    expect(slotCard.id).toBe('equipment-slots');
+    expect(slotCard.titleHtml).toContain('裝備槽位');
+    expect(slotCard.descriptionHtml).toContain('1 個飾品槽位');
+    expect(slotCard.descriptionHtml).toContain('2 個手部槽位');
+    expect(slotCard.descriptionHtml).toContain('2 個法術槽位');
   });
 });
