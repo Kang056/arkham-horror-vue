@@ -3,13 +3,13 @@
 《詭鎮奇談：卡牌版》（*Arkham Horror: The Card Game*）2026 繁體中文版玩家速查與牌組建構單頁應用（SPA）。
 
 - **線上網址（GitHub Pages）**：[https://kang056.github.io/arkham-horror-vue/](https://kang056.github.io/arkham-horror-vue/)
-- **收錄範圍（共 359 張不重複卡牌）**：完整收錄 `AHC100` 核心盒、`AHC101`～`AHC105` 2026 調查員起始牌組、升級卡 Lv.1–5、基礎弱點、三大劇本與規則速查卡（含 **359 張正面 + 56 張背面 = 415 張卡圖**與 **52 個向量 SVG 圖示**）。
+- **收錄範圍（共 359 張不重複卡牌）**：完整收錄 `AHC100` 核心盒、`AHC101`～`AHC105` 2026 調查員起始牌組、升級卡 Lv.1–5、基礎弱點、三大劇本與規則速查卡（含 **359 張正面 + 56 張背面 = 415 張卡圖**與 **53 個向量 SVG 圖示**）。
 - **核心功能**：
   - **即時全文搜尋**：跨卡名、副標、陣營、類型、屬性、槽位、原文、白話摘要、步驟、提醒、遭遇組、產品與卡號、經驗等級、功能標籤共 16 個欄位即時檢索。
   - **六維交集篩選與 5 種排序**：支援產品編號（`AHC100`～`AHC105`）、角色／歸屬、職業（陣營）、卡牌類型、支援槽位、功能標籤篩選，以及依卡號、費用（升／降冪）、陣營、卡名排序與卡片／精簡雙檢視切換。
-  - **詳情檢視與全螢幕燈箱**：保留羊皮紙風格原文（搭配內嵌向量符號渲染）、白話核心功能、實際執行步驟、實戰小提醒、正背面切換與全螢幕放大燈箱。
-  - **顯示偏好與收藏持久化**：支援隱藏 Icon／隱藏文字互斥切換、收藏篩選與 `localStorage` 跨重整保存（完全沿用原版儲存鍵值）。
-  - **調查員牌組建構器與常用符號速查**：支援多牌組管理、10 位調查員組牌規則自動過濾、專屬卡一鍵加入、張數上限鎖定及 16 張常用符號說明卡。
+  - **詳情檢視與全螢幕燈箱**：保留羊皮紙風格原文（嚴守實體卡面符號，純文字不硬加圖示）、白話核心功能、實際執行步驟、實戰小提醒（非原文欄位完整支援「線索、毀滅標記、攻擊、生命、躲避、資源」向量圖示，並已校正 43 張卡牌之「資源」用語）、正背面切換與全螢幕放大燈箱。
+  - **顯示偏好與收藏持久化**：支援隱藏 Icon／隱藏文字互斥切換（含複合詞防重複與 `趁亂攻擊` 修飾詞保留）、收藏篩選與 `localStorage` 跨重整保存（完全沿用原版儲存鍵值）。
+  - **調查員牌組建構器與常用符號速查**：支援多牌組管理、10 位調查員組牌規則自動過濾、專屬卡一鍵加入、張數上限鎖定及 **17 張常用符號說明卡**（含「戰鬥 / 攻擊 / 躲避」與「線索 / 毀滅標記」）。
 - **歷史基準說明（`baseline-v1`）**：本專案最初為單檔離線版 `index.html`（內嵌 415 張 Base64 卡圖與完整互動邏輯）。重構為模組化 Vue 專案時，已將原始單檔與基準資產完整保存於 Git 標籤 **`baseline-v1`**，並將 415 張已轉正卡圖依原有產品目錄分類（`AHC100/`～`AHC105/` 及 `reference/`）與原始檔名規則（`<cardCode>.jpg`／`<cardCode>a.jpg`／`<cardCode>b.jpg`）抽離至 `public/img/`，作為自動化測試驗證「資料零遺漏、行為 100% 一致」的客觀基準來源。
 
 ---
@@ -38,7 +38,7 @@ arkham-horror-vue/
 │   ├── SA.md                      # 系統分析文件（需求、功能對照、資料盤點）
 │   ├── UI_UX.md                   # UI/UX 設計與評估文件（設計系統、RWD、無障礙）
 │   └── SD.md                      # 系統設計文件（分層架構、型別合約、狀態與部署）
-├── icons/                         # 原始 52 個向量 SVG 圖示檔案
+├── icons/                         # 原始 53 個向量 SVG 圖示檔案（含實物風格 clue.svg 與 doom.svg）
 ├── public/img/                    # 保留原有目錄分類與命名的 415 張已轉正卡圖（由 baseline-v1 抽離）
 │   ├── AHC100/                    # 核心盒（<cardCode>.jpg / <cardCode>a.jpg / <cardCode>b.jpg）
 │   ├── AHC101/                    # 托米・馬爾登起始牌組
@@ -57,11 +57,11 @@ arkham-horror-vue/
 │   ├── composables/               # 顯示偏好、收藏、目錄篩選排序、彈窗、牌組建構器狀態
 │   └── components/                # 9 個模組化 UI 元件
 ├── tests/
-│   ├── data-integrity.spec.ts     # Vitest：比對 baseline-v1 359 卡牌、415 圖檔與 52 圖示
-│   ├── unit-logic.spec.ts         # Vitest：篩選、排序、圖示渲染與牌組規則單元測試（合計 21 項）
+│   ├── data-integrity.spec.ts     # Vitest：比對 baseline-v1 359 卡牌、43 卡資源用語、415 圖檔與 53 圖示（7 項）
+│   ├── unit-logic.spec.ts         # Vitest：篩選、排序、圖示渲染（含線索/毀滅/攻擊）與牌組規則單元測試（18 項，合計 25 項）
 │   └── e2e/
-│       ├── app.spec.ts            # Playwright：E2E 互動與新舊版本雙邊行為一致性驗證
-│       └── challenger-edge.spec.ts # Playwright：邊界情境與壓力測試（E2E 合計 12 項）
+│       ├── app.spec.ts            # Playwright：E2E 互動、Round 2 圖示／顯示模式與新舊版本雙邊驗證（9 項）
+│       └── challenger-edge.spec.ts # Playwright：邊界情境與壓力測試（5 項，E2E 合計 14 項）
 ├── index.html                     # Vite SPA 進入點（含內嵌 SVG favicon）
 ├── vite.config.ts                 # Vite 設定（預設 base: '/arkham-horror-vue/'）
 ├── vitest.config.ts               # Vitest 測試設定
@@ -115,16 +115,17 @@ npm run preview
 
 ### 3. 自動化資料比對與測試
 
-本專案建立雙層客觀驗證機制，共包含 **33 項自動化測試**：
+本專案建立雙層客觀驗證機制，共包含 **39 項自動化測試**：
 
-- **單元與資料完整性測試（21 項）**：涵蓋 `tests/data-integrity.spec.ts` 與 `tests/unit-logic.spec.ts`，比對 `baseline-v1` 的 359 筆卡牌欄位、415 張卡圖 SHA-256 雜湊、52 個向量 SVG 圖示與核心邏輯（篩選、排序、圖示渲染、牌組規則）。
-- **Playwright 瀏覽器雙版本 E2E 與邊界壓力測試（12 項）**：涵蓋 `tests/e2e/app.spec.ts` 與 `tests/e2e/challenger-edge.spec.ts`，自動啟動 `vite preview` 並對照 `baseline-v1` 驗證完整互動流程、RWD 行為、持久化和邊界壓力情境。
+- **單元與資料完整性測試（25 項）**：涵蓋 `tests/data-integrity.spec.ts`（7 項）與 `tests/unit-logic.spec.ts`（18 項），比對 `baseline-v1` 的 359 筆卡牌不變欄位、43 張白名單卡牌「資源」用語校正、415 張卡圖 SHA-256 雜湊、53 個向量 SVG 圖示（含 `clue.svg`/`doom.svg` 同步）、17 張符號說明卡與核心邏輯（篩選、排序、圖示渲染、牌組規則）。
+- **Playwright 瀏覽器雙版本 E2E 與邊界壓力測試（14 項）**：涵蓋 `tests/e2e/app.spec.ts`（9 項）與 `tests/e2e/challenger-edge.spec.ts`（5 項），自動啟動 `vite preview` 並對照 `baseline-v1` 驗證完整互動流程、RWD 行為、持久化、Round 2 圖示渲染與邊界壓力情境。
+- **Playwright 驗證截圖留存**：`playwright.config.ts` 已啟用 `screenshot: 'on'`（`outputDir: './test-results'`），執行 `npm run test:e2e` 會自動於 `test-results/` 留存每項測試截圖，並於 `test-results/screenshots/` 輸出 8 張關鍵驗證場景截圖（`01-catalog-home.png`、`02-symbol-guide-17-items.png`、`03-logan-hastings-resource-fix.png`、`04-cipher-bureau-agent-stats-icons.png`、`05-scenario-178-doom-clue-icons.png`、`05b-cosmic-will-doom-clue-icons.png`、`06-toggle-hide-icon-text.png`、`07-resource-search-results.png`），該目錄由 `.gitignore` 排除。
 
 ```bash
-# 執行 Vitest 單元與資料完整性比對測試（共 21 項）
+# 執行 Vitest 單元與資料完整性比對測試（共 25 項）
 npm run test:unit
 
-# 執行 Playwright 瀏覽器雙版本 E2E 與邊界壓力測試（共 12 項）
+# 執行 Playwright 瀏覽器雙版本 E2E 與邊界壓力測試（共 14 項）
 npm run test:e2e
 ```
 
@@ -137,9 +138,9 @@ npm run test:e2e
 - **穩定基準**：當前穩定發布基準為 `main` 分支（遠端 `origin`：`https://github.com/Kang056/arkham-horror-vue.git`），並永久保留原始單檔系統基準標籤 `baseline-v1`。
 - **分支開發規範**：後續所有新功能開發、缺陷修復或維護作業，皆須從 `main` 先開立獨立開發分支（例如 `feat/<name>` 或 `fix/<name>`）進行開發與驗證，完成以下全套檢驗並全數通過後，再合併（merge）回 `main` 分支並推送至 `origin/main`：
   1. `npm run typecheck`
-  2. `npm run test:unit`（21 項全數通過）
+  2. `npm run test:unit`（25 項全數通過）
   3. `npm run build`
-  4. `npm run test:e2e`（12 項全數通過）
+  4. `npm run test:e2e`（14 項全數通過）
 
 ```bash
 # 從最新 main 開立獨立開發分支
