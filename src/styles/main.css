@@ -1188,6 +1188,9 @@ button, input, select {
 .ah-icon-codex { color: #fcd34d; }
 .ah-icon-clue { width: 1.18em; height: 1.18em; vertical-align: -0.21em; margin-right: 0.1em; }
 .ah-icon-doom { width: 1.18em; height: 1.18em; vertical-align: -0.21em; margin-right: 0.1em; }
+.ah-icon-chaos-bag { width: 1.22em; height: 1.22em; vertical-align: -0.22em; margin-right: 0.12em; }
+.ah-icon-chaos-token { width: 1.22em; height: 1.22em; vertical-align: -0.22em; margin-right: 0.1em; }
+.ah-icon-slot { width: 1.22em; height: 1.22em; vertical-align: -0.22em; margin-right: 0.1em; }
 .ah-icon-guardian { color: #60a5fa; }
 .ah-icon-seeker { color: #fbbf24; }
 .ah-icon-rogue { color: #34d399; }

@@ -117,7 +117,11 @@ function onKeydown(e: KeyboardEvent): void {
           class="badge badge-meta"
           v-html="renderGameIcons(costLabel(props.card))"
         />
-        <span v-if="showSlotMeta" class="badge badge-meta">{{ props.card.slot }}</span>
+        <span
+          v-if="showSlotMeta"
+          class="badge badge-meta"
+          v-html="renderGameIcons(props.card.slot)"
+        />
         <span
           v-if="showHealthSanity"
           class="badge badge-meta"

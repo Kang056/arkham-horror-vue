@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { FACTIONS, FUNCTIONS, PRODUCTS, ROLES, SLOTS, TYPES } from '../data/constants';
-import { renderGameIcons } from '../utils/iconRenderer';
+import { renderGameIcons, renderSlotFilterLabel } from '../utils/iconRenderer';
 
 const props = defineProps<{
   filtersOpen: boolean;
@@ -106,9 +106,8 @@ const emit = defineEmits<{
           data-group="slot"
           :data-val="sl"
           @click="emit('selectFilter', 'slot', sl)"
-        >
-          {{ sl }}
-        </button>
+          v-html="renderSlotFilterLabel(sl)"
+        />
       </div>
     </div>
 

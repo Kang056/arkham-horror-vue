@@ -36,11 +36,11 @@ function iconWithLabel(key: string, text: string): string {
 }
 
 /**
- * 將所有卡牌文字敘述中的遊戲符號、標記、屬性與陣營名稱一併以實卡向量 SVG 圖示呈現（單次掃描避免破壞 HTML 屬性）
- * 保留原始基準 index.html 負向後行斷言，並擴充支援線索、毀滅標記、攻擊、生命值與複合詞防重複
+ * 將所有卡牌文字敘述中的遊戲符號、標記、屬性、裝備槽位與陣營名稱一併以實卡向量 SVG 圖示呈現（單次掃描避免破壞 HTML 屬性）
+ * 保留原始基準 index.html 負向後行斷言，並擴充支援線索、毀滅標記、攻擊、生命值、混亂袋／混亂標記與 8 種裝備槽位
  */
 export const GAME_ICON_TOKEN_RE =
-  /\[每位調查員\]|［每位調查員］|\[異教徒\]|\[石板\]|\[古神\]|\[自動失敗\]|\[大失敗\]|\[法典\]|\[聖典\]|\[codex\]|\[線索\]|\[毀滅標記\]|\[毀滅\]|\[求生者\]|\[傷害\]|\[恐懼\]|\[資源\]|\[弱點\]|⏩|↩|⚡|🔄|☆|💀|✦|（★）|◆|每位調查員|自動失敗|大失敗|舊印|骷髏|異教徒標記|「異教徒」|石板|古神標記|「古神」|法典|毀滅標記|毀滅閾值|毀滅|線索標記|線索閾值|線索|米斯卡塔尼克大學|阿卡姆幫派|阿卡姆居民|火舌蔓延|煙與鏡|灰燼女王|灰燼朝聖者|宇宙邪祟|駭人知識|著火！|瘋狂科學|秘術鎖鑰|惡劣天氣|飛行懼物|三聲夜鶯|惡臭腐朽|苦痛折磨|基礎弱點|下水道|阿卡姆|異教徒|旁人|幻覺|死路|無費用|資源標記|資源|費用|(?:\d+|(?<![A-Za-z])X)\s*費|(?:高|低|零|減|降|付)費|弱點|意志|智力|戰鬥攻擊|力量攻擊|(?<![術惡母的新得這那有種股])力量|戰鬥|攻擊|敏捷躲避|敏捷|躲避|萬能|守衛者|探求者|流浪者|潛修者|求生者|生命值|傷害|恐懼|生命|神智/gi;
+  /\[每位調查員\]|［每位調查員］|\[異教徒\]|\[石板\]|\[古神\]|\[自動失敗\]|\[大失敗\]|\[法典\]|\[聖典\]|\[codex\]|\[線索\]|\[毀滅標記\]|\[毀滅\]|\[求生者\]|\[傷害\]|\[恐懼\]|\[資源\]|\[弱點\]|\[混亂袋\]|\[混亂標記\]|\[混亂\+1\]|\[混亂0\]|\[混亂-[1-8]\]|\[混亂遠古印記\]|\[混亂大失敗\]|\[混亂骷髏\]|\[混亂異教徒\]|\[混亂碑匾\]|\[混亂古老者\]|\[飾品槽位?\]|\[頭部槽位?\]|\[身體槽位?\]|\[盟友槽位?\]|\[雙手槽位?\]|\[手部槽位?\]|\[雙法術槽位?\]|\[法術槽位?\]|⏩|↩|⚡|🔄|☆|💀|✦|（★）|◆|每位調查員|自動失敗|大失敗|舊印|骷髏|異教徒標記|「異教徒」|石板|古神標記|「古神」|法典|毀滅標記|毀滅閾值|毀滅|線索標記|線索閾值|線索|混亂袋|混亂標記|手部槽×2|手部槽×1|法術槽×2|法術槽×1|盟友槽×1|飾品槽×1|身體槽×1|頭部槽×1|手部（雙手）|手部（單手）|2\s*個手部槽位?|1\s*個手部槽位?|雙手槽位?|單手槽位?|手部槽位?|2\s*個法術槽位?|1\s*個法術槽位?|雙法術槽位?|法術槽位?|1\s*個盟友槽位?|盟友槽位?|1\s*個飾品槽位?|飾品槽位?|1\s*個身體槽位?|身體槽位?|1\s*個頭部槽位?|頭部槽位?|雙手|單手|手部|飾品|身體|頭部|米斯卡塔尼克大學|阿卡姆幫派|阿卡姆居民|火舌蔓延|煙與鏡|灰燼女王|灰燼朝聖者|宇宙邪祟|駭人知識|著火！|瘋狂科學|秘術鎖鑰|惡劣天氣|飛行懼物|三聲夜鶯|惡臭腐朽|苦痛折磨|基礎弱點|下水道|阿卡姆|異教徒|旁人|幻覺|死路|無費用|資源標記|資源|費用|(?:\d+|(?<![A-Za-z])X)\s*費|(?:高|低|零|減|降|付)費|弱點|意志|智力|戰鬥攻擊|力量攻擊|(?<![術惡母的新得這那有種股])力量|戰鬥|攻擊|敏捷躲避|敏捷|躲避|萬能|守衛者|探求者|流浪者|潛修者|求生者|生命值|傷害|恐懼|生命|神智/gi;
 
 /**
  * 渲染白話敘述、步驟、提示與標籤內的遊戲向量 SVG 圖示
@@ -70,6 +70,35 @@ export function renderGameIcons(text: string | null | undefined): string {
         if (match === '[恐懼]') return iconStandalone('horror', '[恐懼]');
         if (match === '[資源]') return iconStandalone('resource', '[資源]');
         if (match === '[弱點]') return iconStandalone('weakness', '[弱點]');
+        if (match === '[混亂袋]') return iconStandalone('chaosBag', '[混亂袋]');
+        if (match === '[混亂標記]') return iconStandalone('chaosToken', '[混亂標記]');
+        if (match === '[混亂+1]') return iconStandalone('chaosTokenPlus1', '[+1]');
+        if (match === '[混亂0]') return iconStandalone('chaosToken0', '[0]');
+        const chaosMinus = match.match(/^\[混亂-([1-8])\]$/);
+        if (chaosMinus)
+          return iconStandalone(`chaosTokenMinus${chaosMinus[1]}`, `[-${chaosMinus[1]}]`);
+        if (match === '[混亂遠古印記]') return iconStandalone('chaosTokenElderSign', '[遠古印記]');
+        if (match === '[混亂大失敗]') return iconStandalone('chaosTokenAutofail', '[大失敗]');
+        if (match === '[混亂骷髏]') return iconStandalone('chaosTokenSkull', '[骷髏]');
+        if (match === '[混亂異教徒]') return iconStandalone('chaosTokenCultist', '[異教徒]');
+        if (match === '[混亂碑匾]') return iconStandalone('chaosTokenTablet', '[碑匾]');
+        if (match === '[混亂古老者]') return iconStandalone('chaosTokenElderThing', '[古老者]');
+        if (match === '[飾品槽]' || match === '[飾品槽位]')
+          return iconStandalone('slotAccessory', match);
+        if (match === '[頭部槽]' || match === '[頭部槽位]')
+          return iconStandalone('slotHead', match);
+        if (match === '[身體槽]' || match === '[身體槽位]')
+          return iconStandalone('slotBody', match);
+        if (match === '[盟友槽]' || match === '[盟友槽位]')
+          return iconStandalone('slotAlly', match);
+        if (match === '[雙手槽]' || match === '[雙手槽位]')
+          return iconStandalone('slotTwoHands', match);
+        if (match === '[手部槽]' || match === '[手部槽位]')
+          return iconStandalone('slotHand', match);
+        if (match === '[雙法術槽]' || match === '[雙法術槽位]')
+          return iconStandalone('slotTwoArcane', match);
+        if (match === '[法術槽]' || match === '[法術槽位]')
+          return iconStandalone('slotArcane', match);
         if (match === '⏩') return iconStandalone('action', '⏩');
         if (match === '↩') return iconStandalone('reaction', '↩');
         if (match === '⚡') return iconStandalone('free', '⚡');
@@ -95,6 +124,65 @@ export function renderGameIcons(text: string | null | undefined): string {
           return iconWithLabel('doom', match);
         if (match === '線索標記' || match === '線索閾值' || match === '線索')
           return iconWithLabel('clue', match);
+        if (match === '混亂袋') return iconWithLabel('chaosBag', match);
+        if (match === '混亂標記') return iconWithLabel('chaosToken', match);
+        if (
+          match === '手部槽×2' ||
+          match === '手部（雙手）' ||
+          /^2\s*個手部槽位?$/.test(match) ||
+          /^雙手槽位?$/.test(match) ||
+          match === '雙手'
+        )
+          return iconWithLabel('slotTwoHands', match);
+        if (
+          match === '手部槽×1' ||
+          match === '手部（單手）' ||
+          /^1\s*個手部槽位?$/.test(match) ||
+          /^單手槽位?$/.test(match) ||
+          /^手部槽位?$/.test(match) ||
+          match === '單手' ||
+          match === '手部'
+        )
+          return iconWithLabel('slotHand', match);
+        if (
+          match === '法術槽×2' ||
+          /^2\s*個法術槽位?$/.test(match) ||
+          /^雙法術槽位?$/.test(match)
+        )
+          return iconWithLabel('slotTwoArcane', match);
+        if (
+          match === '法術槽×1' ||
+          /^1\s*個法術槽位?$/.test(match) ||
+          /^法術槽位?$/.test(match)
+        )
+          return iconWithLabel('slotArcane', match);
+        if (
+          match === '盟友槽×1' ||
+          /^1\s*個盟友槽位?$/.test(match) ||
+          /^盟友槽位?$/.test(match)
+        )
+          return iconWithLabel('slotAlly', match);
+        if (
+          match === '飾品槽×1' ||
+          /^1\s*個飾品槽位?$/.test(match) ||
+          /^飾品槽位?$/.test(match) ||
+          match === '飾品'
+        )
+          return iconWithLabel('slotAccessory', match);
+        if (
+          match === '身體槽×1' ||
+          /^1\s*個身體槽位?$/.test(match) ||
+          /^身體槽位?$/.test(match) ||
+          match === '身體'
+        )
+          return iconWithLabel('slotBody', match);
+        if (
+          match === '頭部槽×1' ||
+          /^1\s*個頭部槽位?$/.test(match) ||
+          /^頭部槽位?$/.test(match) ||
+          match === '頭部'
+        )
+          return iconWithLabel('slotHead', match);
         if (match === '意志') return iconWithLabel('willpower', match);
         if (match === '智力') return iconWithLabel('intellect', match);
         if (
@@ -214,6 +302,15 @@ export function renderOriginalIcons(text: string | null | undefined): string {
 export function renderStatIcons(text: string | null | undefined): string {
   if (!text || text === '—') return text || '—';
   return renderGameIcons(text);
+}
+
+/**
+ * 支援槽位篩選選項專屬圖示渲染（補齊「盟友」「法術」於槽位篩選列顯示對應槽位圖示，避免在一般敘述中誤傷屬性詞彙）
+ */
+export function renderSlotFilterLabel(slotOption: string): string {
+  if (slotOption === '盟友') return iconWithLabel('slotAlly', '盟友');
+  if (slotOption === '法術') return iconWithLabel('slotArcane', '法術');
+  return renderGameIcons(slotOption);
 }
 
 /**

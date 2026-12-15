@@ -220,7 +220,7 @@ function onImageClick(): void {
               <div class="spec-box">
                 <span class="spec-key">槽位 / 血腦</span>
                 <span class="spec-val">
-                  {{ props.card.slot }}<template v-if="props.card.healthSanity !== '—'">（<span v-html="renderGameIcons(props.card.healthSanity)" />）</template>
+                  <span v-html="renderGameIcons(props.card.slot)" /><template v-if="props.card.healthSanity !== '—'">（<span v-html="renderGameIcons(props.card.healthSanity)" />）</template>
                 </span>
               </div>
 

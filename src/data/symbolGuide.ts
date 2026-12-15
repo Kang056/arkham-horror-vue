@@ -1,7 +1,7 @@
 import type { SymbolGuideItem } from '../types/card';
 
 /**
- * 常用符號與遭遇組說明清單（共 17 張說明卡）
+ * 常用符號與遭遇組說明清單（共 19 張說明卡）
  * 顯示時需透過 renderGameIcons 進行向量 SVG 圖示替換。
  */
 export const SYMBOL_GUIDE_ITEMS: SymbolGuideItem[] = [
@@ -103,5 +103,17 @@ export const SYMBOL_GUIDE_ITEMS: SymbolGuideItem[] = [
     titleHtml: '線索 / 毀滅標記',
     descriptionHtml:
       '「線索」為推進場景所需的綠色放大鏡標記；「毀滅標記」為累積於密謀或部分卡牌上的暗紅邪眼標記，達到毀滅閾值時將推進密謀並清空場上所有毀滅標記。',
+  },
+  {
+    id: 'chaos-bag-tokens',
+    titleHtml: '混亂袋與實體混亂標記',
+    descriptionHtml:
+      '從混亂袋隨機抽取的圓形實體混亂標記，包含數值修正 [混亂+1] [混亂0] [混亂-1] [混亂-2] [混亂-3] [混亂-4] [混亂-5] [混亂-6] [混亂-7] [混亂-8] 與符號標記 [混亂遠古印記] [混亂大失敗] [混亂骷髏] [混亂異教徒] [混亂碑匾] [混亂古老者]（對應卡面符號 ☆ 💀 [異教徒] [石板] [古神] [自動失敗]）。',
+  },
+  {
+    id: 'equipment-slots',
+    titleHtml: '[手部槽] [雙手槽] [法術槽] 裝備槽位',
+    descriptionHtml:
+      '限制調查員同時在場的支援卡牌數量。預設可用：1 個飾品槽位、1 個頭部槽位、1 個身體槽位、1 個盟友槽位、2 個手部槽位（含 1 個手部槽位與 2 個手部槽位支援）及 2 個法術槽位（含 1 個法術槽位與 2 個法術槽位支援）；未標示槽位者不佔用任何槽位。',
   },
 ];
