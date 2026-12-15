@@ -213,15 +213,14 @@ export function costLabel(card: Pick<Card, 'type' | 'cost'>): string {
 }
 
 /**
- * 取得卡圖方向 CSS class（已轉正抽離之 cards/*.jpg 比照原版 Base64 無額外旋轉，保留 img/ 相容邏輯）
+ * 取得卡圖方向 CSS class
+ * 由於 public/img/ 內所有卡圖皆已自基準 index.html 轉正抽離完畢，
+ * 必須比照原始 Base64 渲染維持零額外旋轉，不可僅因路徑以 img/ 開頭就套用 .img-no-exif 或 .img-rotate-180。
  */
 export function getImageOrientClass(
-  card: Pick<Card, 'landscape' | 'backUpsideDown'>,
-  side: CardSide,
-  src: string,
+  _card: Pick<Card, 'landscape' | 'backUpsideDown'>,
+  _side: CardSide,
+  _src: string,
 ): string {
-  if (!src || !src.startsWith('img/')) return '';
-  if (side === 'back' && card.backUpsideDown) return 'img-rotate-180';
-  if (card.landscape) return 'img-no-exif';
   return '';
 }

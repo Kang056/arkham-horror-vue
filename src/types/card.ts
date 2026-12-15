@@ -73,9 +73,9 @@ export interface Card {
   traits: string;
   /** 功能標籤列表 */
   functions: string[];
-  /** 正面圖片相對於 public/ 的路徑，例如 "cards/daniela-reyes-front.jpg" */
+  /** 正面圖片相對於 public/ 的路徑，例如 "img/AHC100/AHC100_1a.jpg" 或 "img/AHC100/AHC100_2.jpg" */
   image: string;
-  /** 背面圖片相對於 public/ 的路徑（雙面卡選填） */
+  /** 背面圖片相對於 public/ 的路徑（雙面卡選填），例如 "img/AHC100/AHC100_1b.jpg" 或 "img/reference/reference-1b.jpg" */
   imageBack?: string;
   /** 是否為橫向卡圖 */
   landscape?: boolean;

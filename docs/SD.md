@@ -15,9 +15,10 @@
 | `vue` | `^3.5.47` | 核心 UI 框架 | 全面採用 SFC `<script setup lang="ts">` 與響應式 `ref` / `computed` / `watch` |
 | `vite` | `^8.4.3` | 開發伺服器與靜態打包器 | 支援 `base` 子路徑注入與高效 ES Module HMR |
 | `@vitejs/plugin-vue` | `^6.1.1` | Vite 官方 Vue 外掛 | 編譯 `.vue` 單檔元件 |
-| `typescript` | `^7.0.2`（或 `^5.9.3`） | 靜態型別系統 | **相容性鎖定準則**：`typescript@7.0.2` 僅匯出版本號未含傳統 JS Compiler API；若 Milestone 2 安裝依賴後實測 `npx vue-tsc --noEmit` 與 `vue-tsc@^3.4.1` 不相容，則**立即將 `typescript` 鎖定為 `^5.9.3`** 以確保 `vue-tsc` 靜態檢查穩定通過 |
-| `vue-tsc` | `^3.4.1` | SFC 模板與 TS 型別檢查器 | 執行 `npm run typecheck` |
+| `typescript` | `^5.9.3` | 靜態型別系統 | **相容性實測鎖定**：經實測 `typescript@7.0.2` 未匯出 `./lib/tsc` 導致 `vue-tsc@3.4.1` 執行失敗，故依規格準則鎖定為 `^5.9.3`，實測 `npm run typecheck`（`vue-tsc --noEmit`）完全通過 |
+| `vue-tsc` | `^3.4.1` | SFC 模板與 TS 型別檢查器 | 執行 `npm run typecheck`（搭配 `typescript@^5.9.3` 穩定運行） |
 | `@vue/tsconfig` | `^0.9.1` | 官方 TypeScript 組態基底 | 提供標準 Vue 3 + Vite 編譯選項 |
+| `@types/node` | `devDependencies` 最新穩定版 | Node.js 原生模組型別定義 | 提供 `vite.config.ts`、`node:child_process`、`node:crypto` 等測試與建置組態所需型別 |
 | `vitest` | `^5.1.2` | 單元測試與資料完整性比對 | 結合 Node.js 原生 `node:child_process` 與 `node:crypto` 比對基準資料 |
 | `@playwright/test` | `^1.66.0` | 瀏覽器 E2E 與雙版本一致性驗證 | 驅動 Chromium 同時驗證重構版 SPA 與 `baseline-v1` 基準行為 |
 
@@ -46,14 +47,14 @@
 ```
 
 ### 2.1 目錄與檔案職責對照
-- `src/types/card.ts`：系統核心型別合約（Card、DeckItem、FilterState、InvestigatorRule 等）。
-- `src/data/cards.ts`：359 張卡牌純結構化資料陣列（`image` / `imageBack` 改為 `"cards/<id>-front.jpg"` 與 `"cards/<id>-back.jpg"`）。
+- `src/types/card.ts`：系統核心型別合約（`Card`、`DeckItem`、`FilterState`、`InvestigatorRule`、`DeckStats`、`FilterOption`、`IconDef`、`SymbolGuideItem` 等）。
+- `src/data/cards.ts`：359 張卡牌純結構化資料陣列（`image` / `imageBack` 採 `img/<productCode>/<cardCode>(a|b)?.jpg` 與 `img/reference/reference-1(a|b).jpg` 相對路徑）。
 - `src/data/constants.ts`：`PRODUCTS`、`ROLES`、`FACTIONS`、`TYPES`、`SLOTS`、`FUNCTIONS`、`FACTION_ORDER`、`INVESTIGATOR_RULES`、`STORAGE_KEY`、`STORAGE_DISPLAY_KEY`、`STORAGE_DECKS_KEY`。
 - `src/data/icons.ts`：52 個 `AH_ICONS` 圖示鍵值、CSS class、無障礙標籤與無損 SVG 字串。
 - `src/data/symbolGuide.ts`：16 張符號與遭遇組說明資料。
 - `src/utils/assets.ts`：跨環境靜態圖片 URL 解析函式 `resolveCardImageUrl`。
 - `src/utils/iconRenderer.ts`：`iconHtml`、`renderGameIcons`、`renderOriginalIcons`、`renderStatIcons`、`costLabel`、`getImageOrientClass`、`escapeHtml`。
-- `src/utils/deckRules.ts`：`getInvestigatorRule`、`isDeckSignatureOrWeakness`、`isCardLegalForInvestigator`、`getMaxCopiesForCard`、`getDeckStats`、`createEmptyDeck`。
+- `src/utils/deckRules.ts`：`DeckValidationInfo`、`createEmptyDeck`、`getInvestigatorRule`、`isDeckSignatureOrWeakness`、`isCardLegalForInvestigator`、`getMaxCopiesForCard`、`getDeckStats`、`getDeckValidationInfo`。
 - `src/composables/`：5 個單一職責狀態模組（詳見第 4 節）。
 - `src/components/`：9 個模組化 UI 元件與 `App.vue` 根元件組合。
 
@@ -108,8 +109,8 @@ export interface Card {
   icons: string;
   traits: string;
   functions: string[];
-  image: string;          // 相對於 public/ 的路徑，如 "cards/daniela-reyes-front.jpg"
-  imageBack?: string;     // 相對於 public/ 的路徑，如 "cards/daniela-reyes-back.jpg"
+  image: string;          // 相對於 public/ 的路徑，如 "img/AHC100/AHC100_1a.jpg" 或 "img/AHC100/AHC100_2.jpg"
+  imageBack?: string;     // 相對於 public/ 的路徑，如 "img/AHC100/AHC100_1b.jpg" 或 "img/reference/reference-1b.jpg"
   landscape?: boolean;
   backUpsideDown?: boolean;
   sideLabels?: [string, string];
@@ -161,12 +162,52 @@ export interface InvestigatorRule {
   allowed: InvestigatorRuleOption[];
 }
 
+export interface DeckStats {
+  inv: Card | null;
+  mainCount: number;
+  extraCount: number;
+  totalCount: number;
+  totalXp: number;
+}
+
+export interface FilterOption {
+  label: string;
+  value: string;
+  cls: string;
+}
+
 export interface IconDef {
   cls: string;
   label: string;
   svg: string;
 }
+
+export interface SymbolGuideItem {
+  id: string;
+  titleHtml: string;
+  descriptionHtml: string;
+}
 ```
+
+### 3.1 工具層牌組介面摘要（`src/utils/deckRules.ts`）
+`deckRules.ts` 直接採用上述 `Card`、`DeckItem`、`DeckStats` 與 `InvestigatorRule` 型別，並額外定義牌組狀態橫幅用介面 `DeckValidationInfo`：
+```ts
+export interface DeckValidationInfo {
+  stats: DeckStats;
+  rule: InvestigatorRule | null;
+  deckSize: number;
+  countClass: '' | 'complete' | 'over';
+  isComplete: boolean;
+}
+```
+主要純函式簽章：
+- `createEmptyDeck(): DeckItem`
+- `getInvestigatorRule(inv: Card | null | undefined): InvestigatorRule | null`
+- `isDeckSignatureOrWeakness(card: Card | null | undefined, inv: Card | null | undefined): boolean`
+- `isCardLegalForInvestigator(card: Card | null | undefined, inv: Card | null | undefined): boolean`
+- `getMaxCopiesForCard(card: Card, inv: Card | null | undefined): number`
+- `getDeckStats(deck: DeckItem, allCards?: Card[]): DeckStats`
+- `getDeckValidationInfo(deck: DeckItem, allCards?: Card[]): DeckValidationInfo`
 
 ---
 
@@ -204,6 +245,9 @@ export interface IconDef {
 3. **雙切換 CSS 標記**：
    - `iconStandalone(key, fallback)` 產出 `<span class="ah-icon ...">...</span><span class="ah-icon-fallback">...</span>`（供符號與方括號使用）。
    - `iconWithLabel(key, text)` 產出 `<span class="ah-icon ...">...</span><span class="ah-icon-label">...</span>`（供文字敘述與費用詞彙使用）。
+4. **卡圖方向類別不變量（`getImageOrientClass`）**：
+   - `public/img/` 內所有 415 張卡圖皆已於抽離前完成正向轉正與編碼最佳化，渲染時必須比照原版 `index.html` Base64 維持零額外旋轉。
+   - `getImageOrientClass(card, side, src)` 對 `public/img/` 已轉正圖檔**不得僅因路徑以 `img/` 開頭就套用 `.img-rotate-180` 或 `.img-no-exif` 旋轉樣式**，一律回傳空字串 `''`（僅當 `backUpsideDown` 為真且為背面時才套用 `.img-rotate-180`；目前全體 359 筆卡牌皆未設定 `backUpsideDown`），並保留 `.card-thumb.landscape` 橫向長寬比樣式。
 
 ### 4.3 調查員牌組建構器狀態機（`useDeckBuilder.ts` & `deckRules.ts`）
 1. **10 位調查員精確規則（`INVESTIGATOR_RULES`）**：
@@ -243,9 +287,12 @@ export interface IconDef {
 
 ### 6.1 零冗餘資產抽離機制（Milestone 2 實作準則）
 - 於 Milestone 2 確認 `git rev-parse baseline-v1` 存在後，由實作代理以內建 Node.js FS / Buffer 程式從 `baseline-v1:index.html` 解析 `CARDS` 陣列：
-  - 將 415 筆 `data:image/jpeg;base64,...` 逐一解碼寫入 `public/cards/${card.id}-front.jpg` 與 `public/cards/${card.id}-back.jpg`。
-  - 生成 `src/data/cards.ts`，將 `image` / `imageBack` 替換為 `"cards/..."` 相對路徑，**原樣保留所有 27 個非圖片欄位（含 13 筆 `landscape: false`，且不補入不存在之 `backUpsideDown` 鍵）**。
-  - **禁止在工作目錄保留任何抽離腳本**，亦不將 `rule/`、`img/`、`.agents/` 納入版控。
+  - 將 415 筆 `data:image/jpeg;base64,...` 逐一解碼寫入 `public/img/`，完整維持原本目錄分類與命名規則：
+    - **單面卡（`AHC100`～`AHC105`）**：`public/img/<productCode>/<cardCode>.jpg`（例如 `public/img/AHC100/AHC100_2.jpg`）。
+    - **雙面卡（`AHC100`～`AHC105`）**：正面 `public/img/<productCode>/<cardCode>a.jpg`、背面 `public/img/<productCode>/<cardCode>b.jpg`（例如 `public/img/AHC100/AHC100_1a.jpg`、`public/img/AHC100/AHC100_1b.jpg`）。
+    - **規則參考卡（`reference-1`）**：正面 `public/img/reference/reference-1a.jpg`、背面 `public/img/reference/reference-1b.jpg`。
+  - 生成 `src/data/cards.ts`，將 `image` / `imageBack` 替換為 `"img/<productCode>/<cardCode>(a|b)?.jpg"`（含 `"img/reference/reference-1(a|b).jpg"`）相對路徑，**原樣保留所有 27 個非圖片欄位（含 13 筆 `landscape: false`，且不補入不存在之 `backUpsideDown` 鍵）**。
+  - **`.gitignore` 排除準則**：使用帶前導斜線的 `/img/` 僅排除工作目錄根目錄未轉正原始 `img/`，確保 `public/img/` 內的 415 張已轉正卡圖正常納入 Git 版控；**禁止在工作目錄保留任何抽離腳本**，亦不將 `rule/`、`/img/`、`.agents/` 納入版控。
 
 ### 6.2 GitHub Pages 子路徑解析與 CI 部署（`.github/workflows/deploy.yml`）
 1. **Vite 設定（`vite.config.ts`）**：
@@ -273,7 +320,7 @@ export interface IconDef {
 
 1. **客觀資料完整性測試（`tests/data-integrity.spec.ts`）**：
    - 透過 Node.js `node:child_process` (`execFileSync('git', ['show', 'baseline-v1:index.html'], { maxBuffer: 64 * 1024 * 1024 })`) 讀取永久保留的 `baseline-v1` 單檔基準。
-   - 驗證 359 張卡牌筆數、各 `productCode` 分布、27 個非圖片欄位深層相等、`public/cards/*.jpg` 415 個檔案 SHA-256 雜湊值 100% 相等、`AH_ICONS` 52 個圖示及 `INVESTIGATOR_RULES` 10 位調查員規則完全相等。
+   - 驗證 359 張卡牌筆數、各 `productCode` 分布、27 個非圖片欄位深層相等、`public/img/` 目錄（`AHC100/`～`AHC105/` 與 `reference/`）下 415 個 `.jpg` 檔案 SHA-256 雜湊值 100% 相等、`AH_ICONS` 52 個圖示及 `INVESTIGATOR_RULES` 10 位調查員規則完全相等。
 2. **核心演算法單元測試（`tests/unit-logic.spec.ts`）**：
    - 獨立驗證 `renderGameIcons` / `renderOriginalIcons` 正則邊界、槽位篩選映射、費用排序邊界、`deckRules` 合法性與單雙張上限邏輯。
 3. **Playwright 雙版本行為一致性 E2E 測試（`tests/e2e/app.spec.ts`）**：

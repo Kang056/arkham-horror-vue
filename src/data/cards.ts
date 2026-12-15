@@ -2,7 +2,7 @@ import type { Card } from "../types/card";
 
 /**
  * 詭鎮奇談：卡牌速查手冊完整卡牌資料（共 359 筆，含 AHC100–AHC105 與規則速查）
- * 自基準單檔 index.html 抽離，保留原始 27 個非圖片欄位與選填鍵狀態。
+ * 自基準單檔 index.html 抽離，保留原始 27 個非圖片欄位與選填鍵狀態，圖片路徑維持原始目錄分類與命名規則。
  */
 export const CARDS: Card[] = [
   {
@@ -25,8 +25,8 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "扛傷治療"
     ],
-    "image": "cards/daniela-reyes-front.jpg",
-    "imageBack": "cards/daniela-reyes-back.jpg",
+    "image": "img/AHC100/AHC100_1a.jpg",
+    "imageBack": "img/AHC100/AHC100_1b.jpg",
     "landscape": true,
     "originalText": "【正面】\n↩在一個敵人攻擊你所在地點的一位調查員後：攻擊該敵人（使用一個基礎攻擊行動或一張卡牌上的一個攻擊能力）。（每輪僅限一次。）\n☆效果：+1。對你所在地點的一個敵人造成1點傷害。\n\n【背面・牌庫構建】\n牌庫卡牌張數：30。\n牌庫構建選項：守衛者卡牌（[守衛者]）等級0—5，求生者卡牌（[求生者]）等級0—2，中立卡牌等級0—5。\n牌庫建構需求（不計入卡牌張數）：丹妮拉的扳手，身陷險境，1張隨機基礎弱點。\n\n【背面・背景故事】\n丹妮拉辛辛苦苦打拼出了自己的一片天。她的新修車廠才剛付完款，阿卡姆就遭受了大洪水的摧殘，她的生意幾乎全泡湯了。她沒有沮喪，而是像往常一樣捲起袖子繼續工作。現在她在新的肉類包裝工廠加班調節引擎。但她開始聽到關於臨水區發生怪事的傳言：當地人失蹤、屍體被吸乾血、傳說有個陰暗的身影晚上在小巷裡遊蕩。丹妮拉知道最好不要把這些怪事當作偶然事件。無論是什麼，她都要做好準備。",
     "flavor": "「那些怪物肯定會知道他們被什麼打到。」",
@@ -60,7 +60,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "數值強化"
     ],
-    "image": "cards/danielas-wrench-front.jpg",
+    "image": "img/AHC100/AHC100_2.jpg",
     "originalText": "丹妮拉·雷耶絲牌庫專用。\n⚡橫置丹妮拉的扳手：選擇你所在地點的一個敵人。該敵人與你交戰並立即進行一次攻擊。\n⏩：攻擊（[力量]）。你本次攻擊得到+2[力量]。如果本敵人在本輪中曾攻擊你，本次攻擊造成+1傷害。",
     "flavor": "",
     "summary": "丹妮拉專屬的單手近戰武器，可免費主動拉怪並誘發敵人攻擊，讓後續反擊獲得 +2 力量與共 2 點傷害。",
@@ -93,7 +93,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "扛傷治療"
     ],
-    "image": "cards/in-harms-way-front.jpg",
+    "image": "img/AHC100/AHC100_3.jpg",
     "originalText": "顯現－將身陷險境放置入場，放到你的威脅區域。\n強制－在你對一個敵人造成傷害後：受到1點傷害並將1點傷害放到身陷險境上。如果在本卡牌上有至少3點傷害，將其棄掉。\n強制－當遊戲結束時：承受1點肉體創傷。",
     "flavor": "",
     "summary": "進場後待在威脅區域的專屬弱點，每次打傷敵人自己也會反傷 1 點，累計觸發 3 次才解除，否則結局吃肉體創傷。",
@@ -128,8 +128,8 @@ export const CARDS: Card[] = [
       "補牌濾牌",
       "資源經濟"
     ],
-    "image": "cards/joe-diamond-front.jpg",
-    "imageBack": "cards/joe-diamond-back.jpg",
+    "image": "img/AHC100/AHC100_4a.jpg",
+    "imageBack": "img/AHC100/AHC100_4b.jpg",
     "landscape": true,
     "originalText": "【正面】\n↩在你調查成功後：抽取1張卡牌。（每輪僅限一次。）\n☆效果：+1。如果你檢定成功，抽取1張卡牌並獲得1資源。\n\n【背面・牌庫構建】\n牌庫卡牌張數：30。\n牌庫構建選項：探求者卡牌（[探求者]）等級0—5，守衛者卡牌（[守衛者]）等級0—2，中立卡牌等級0—5。\n牌庫建構需求（不計入卡牌張數）：偵探的直覺，死胡同，1張隨機基礎弱點。\n\n【背面・背景故事】\n喬·戴蒙德比大多數人對超自然的無稽之談有更多的經驗。他培養了敏銳的直覺和洞察力，能夠揭開即使是最離奇事件的真相，而這在很大程度上得益於他願意親自動手調查。但在最近幾週，即使是喬也很難專注在他的工作上。他的辦公桌上充斥著兇殺案的照片和失蹤案的報告：各行各業的人都消失得無影無蹤。喬不確定這些事件之間有何關聯，但他不打算讓案件不了了之。",
     "flavor": "「在我如此靠近真相的現在，我不能停止。」",
@@ -165,7 +165,7 @@ export const CARDS: Card[] = [
       "補牌濾牌",
       "數值強化"
     ],
-    "image": "cards/detectives-intuition-front.jpg",
+    "image": "img/AHC100/AHC100_5.jpg",
     "originalText": "喬·戴蒙德牌庫專用。\n獲得2資源並治癒1點傷害或1點恐懼。\n↩在你的回合期間，抽出偵探的直覺後：將其揭示並額外抽取2張卡牌。",
     "flavor": "「我真不知道你是怎麼做到的，戴蒙德先生，你的洞察力總是讓人印象深刻。」",
     "summary": "0 費回血回腦又拿錢的超值專屬卡；在自己回合內抽到還能免費再多抽 2 張牌。",
@@ -197,7 +197,7 @@ export const CARDS: Card[] = [
     "functions": [
       "牌庫檢索"
     ],
-    "image": "cards/dead-end-front.jpg",
+    "image": "img/AHC100/AHC100_6.jpg",
     "originalText": "強制－當你查找你的牌庫且查找的卡牌中包含死胡同時：將其抽取、取消查找的效果並混洗你的牌庫。\n強制－當遊戲結束或你退場時，如果本卡牌在你的手牌中：你少取得2點經驗。",
     "flavor": "",
     "summary": "會打斷「查找牌庫」效果的專屬弱點；結局時若還卡在手上會少拿 2 點經驗值。",
@@ -231,8 +231,8 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "調查線索"
     ],
-    "image": "cards/trish-scarborough-front.jpg",
-    "imageBack": "cards/trish-scarborough-back.jpg",
+    "image": "img/AHC100/AHC100_7a.jpg",
+    "imageBack": "img/AHC100/AHC100_7b.jpg",
     "landscape": true,
     "originalText": "【正面】\n在你的回合期間，你可以額外執行一個行動，該行動只能用來躲避。\n☆效果：+0。在本次檢定結算後，你可以與每個敵人解除交戰並移動到一個連接地點。\n\n【背面・牌庫構建】\n牌庫卡牌張數：30。\n牌庫構建選項：流浪者卡牌（[流浪者]）等級0—5，探求者卡牌（[探求者]）等級0—2，中立卡牌等級0—5。\n牌庫建構需求（不計入卡牌張數）：秘密行動，密碼局特工，1張隨機基礎弱點。\n\n【背面・背景故事】\n特里希·斯卡波羅曾在密碼局擔任間諜，享受既刺激又危險的職業生涯。她對詭計多端並不陌生，但當新任主管接管組織時，從未料到自己會成為陰謀的核心。經歷了一連串越來越瑣碎的任務後，她想「給自己留點時間」的想法越加強烈。對主管的動機心存疑慮，她開始調查密碼局的檔案，發現了貫穿高層的腐敗證據——傳聞中有一個名為紅社的組織在幕後操控。被誣陷洩漏機密資訊後，她現在成了逃亡者，決心洗刷自己的冤屈，恢復清白。",
     "flavor": "「你是真的不錯，但沒人能抓住我。」",
@@ -266,7 +266,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "補牌濾牌"
     ],
-    "image": "cards/covert-ops-front.jpg",
+    "image": "img/AHC100/AHC100_8.jpg",
     "originalText": "特里希·斯卡波羅牌庫專用。\n↩在你躲避一個敵人後，橫置秘密行動：抽取1張卡牌，或移動到一個連接地點。",
     "flavor": "連巷子裡的野貓都比你更引人注目。",
     "summary": "特里希專屬的不佔槽位靈活支援，每輪只要躲避敵人就能免費抽 1 張牌，或直接順勢移動到相鄰地點脫身。",
@@ -299,7 +299,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "戰鬥攻擊"
     ],
-    "image": "cards/cipher-bureau-agent-front.jpg",
+    "image": "img/AHC100/AHC100_9.jpg",
     "originalText": "獵手。獵物（僅限特里希·斯卡波羅）。\n強制－在你躲避密碼局特工後：在你所在的地點上放置1個你的線索。如果你不能這麼做，本敵人重整、與你交戰並立即進行一次攻擊。",
     "flavor": "「這裡無處可逃，斯卡波羅小姐。」",
     "summary": "死盯著特里希追擊的 4 攻 / 2 血 / 4 避獵手敵人；躲避他時必須交出 1 個線索，否則會立刻重整並反咬一口！",
@@ -333,8 +333,8 @@ export const CARDS: Card[] = [
       "資源經濟",
       "補牌濾牌"
     ],
-    "image": "cards/dexter-drake-front.jpg",
-    "imageBack": "cards/dexter-drake-back.jpg",
+    "image": "img/AHC100/AHC100_10a.jpg",
+    "imageBack": "img/AHC100/AHC100_10b.jpg",
     "landscape": true,
     "originalText": "【正面】\n↩在你打出一張支援後：將另一張你控制的非劇情支援返回你的手牌，或從你的手牌中打出一張不同的支援（支付其費用）。（每輪僅限一次。）\n☆效果：+1。你可以將一張你所在地點的非劇情支援返回其控制者的手牌。\n\n【背面・牌庫構建】\n牌庫卡牌張數：30。\n牌庫構建選項：潛修者卡牌（[潛修者]）等級0—5，流浪者卡牌（[流浪者]）等級0—2，中立卡牌等級0—5。\n牌庫建構需求（不計入卡牌張數）：「接下來的魔術是……」，《死靈之書》（德雷克譯本），1張隨機基礎弱點。\n\n【背面・背景故事】\n在大戰中發現危險且神秘的《死靈之書》殘頁後，戴克斯特·德雷克不遺餘力地追尋並翻譯更多頁面。起初，他的目標是將其邪惡力量封印。然而，戴克斯特的好奇心驅使他深入研究這部褻瀆的文本，受到「真正的」魔法之承諾的誘惑。戴克斯特相信自己有能力破解這段文字：他在戰爭中證明了自己的勇氣，在舞台上展現了機智。但真正的魔法是有代價的。戴克斯特能否掌控奧術力量，還是會被奧術所吞噬？",
     "flavor": "「我會讓你見識真正的魔法。」",
@@ -368,7 +368,7 @@ export const CARDS: Card[] = [
       "牌庫檢索",
       "資源經濟"
     ],
-    "image": "cards/for-my-next-trick-front.jpg",
+    "image": "img/AHC100/AHC100_11.jpg",
     "originalText": "戴克斯特·德雷克牌庫專用。\n查找你的牌庫，找出一張法術或道具支援並將其打出，其減少2點費用（混洗你的牌庫）。本行動不會觸發趁亂攻擊。",
     "flavor": "",
     "summary": "0 費全牌庫精準檢索並減免 2 費直接打出任意「法術」或「道具」支援的超強專屬卡，且完全不觸發趁亂攻擊！",
@@ -399,7 +399,7 @@ export const CARDS: Card[] = [
     "functions": [
       "扛傷治療"
     ],
-    "image": "cards/necronomicon-drake-front.jpg",
+    "image": "img/AHC100/AHC100_12.jpg",
     "originalText": "顯現－將《死靈之書》放置入場，放到你的威脅區域。除了透過以下⏩能力以外，其不能離場。\n你不能打出支援或觸發你控制的其他支援上的能力。\n⏩：檢定[意志]（5）。如果你檢定成功，棄掉《死靈之書》。如果你檢定失敗，將其洗入你的牌庫並受到1點恐懼。",
     "flavor": "",
     "summary": "進場佔用 1 個法術槽並全面封鎖你所有支援卡的致命專屬弱點，必須花行動過意志（5）才能棄掉，失敗則吃 1 恐懼並洗回牌庫。",
@@ -434,8 +434,8 @@ export const CARDS: Card[] = [
       "牌庫檢索",
       "扛傷治療"
     ],
-    "image": "cards/izabela-barnes-front.jpg",
-    "imageBack": "cards/izabela-barnes-back.jpg",
+    "image": "img/AHC100/AHC100_13a.jpg",
+    "imageBack": "img/AHC100/AHC100_13b.jpg",
     "landscape": true,
     "originalText": "【正面】\n⚡在你進行技能檢定的期間，受到1點直接恐懼：本次檢定從你的棄牌堆投入一張符合條件的技能。在本次檢定結算後，將該卡牌洗入你的牌庫。（每輪僅限一次。）\n☆效果：+1。如果你檢定成功，治癒1點恐懼。\n\n【背面・牌庫構建】\n牌庫卡牌張數：30。\n牌庫構建選項：求生者卡牌（[求生者]）等級0—5，潛修者卡牌（[潛修者]）等級0—2，中立卡牌等級0—5。\n牌庫建構需求（不計入卡牌張數）：伊莎貝拉的.45雙槍，臨界點，1張隨機基礎弱點。\n\n【背面・背景故事】\n伊莎貝拉·巴恩斯從有記憶以來就一直在逃亡。她終於逃出奧姆斯特德家族的魔掌，這個家族邪教將她視為某些黑暗扭曲儀式的「最後一塊拼圖」。她不知道是什麼讓她對邪教如此特別。但現在，感謝她的姊姊珍妮，伊莎貝拉終於自由了。但自由是有代價的。她的姊姊為了救回伊莎貝拉付出了一切。為此，伊莎貝拉打算讓奧姆斯特德以及所有掠奪弱者和無辜的人付出血的代價。有了失散姊妹的.45雙槍，伊莎貝拉終於可以正面對付追捕她的人。",
     "flavor": "「我姊姊的犧牲絕不會白費。」",
@@ -469,7 +469,7 @@ export const CARDS: Card[] = [
     "functions": [
       "戰鬥攻擊"
     ],
-    "image": "cards/izabelas-dual-45s-front.jpg",
+    "image": "img/AHC100/AHC100_14.jpg",
     "originalText": "伊莎貝拉·巴恩斯牌庫專用。使用（6子彈）。\n⏩花費1子彈：攻擊（[力量]）。你本次攻擊得到+1[力量]並造成+1傷害。\n↩在你結算上述能力後，花費1子彈並橫置伊莎貝拉的.45雙槍：攻擊（[敏捷]）。你本次攻擊得到+1[敏捷]並造成+1傷害。",
     "flavor": "",
     "summary": "伊莎貝拉專屬的雙手 6 發雙槍！先用力量開第一槍（2 傷），結算後能不花行動立刻再花 1 發子彈橫置補射第二槍（敏捷，再打 2 傷），單行動最高轟出 4 點傷害。",
@@ -501,7 +501,7 @@ export const CARDS: Card[] = [
     "functions": [
       "扛傷治療"
     ],
-    "image": "cards/breaking-point-front.jpg",
+    "image": "img/AHC100/AHC100_15.jpg",
     "originalText": "顯現－受到1點直接傷害。然後，如果你剩餘的神智值不超過6點，受到1點直接傷害。然後，如果你剩餘的神智值不超過3點，受到1點直接傷害。",
     "flavor": "",
     "summary": "依你「剩餘神智值」分段追加的瞬間型專屬弱點，全數皆為無法交給支援卡吸收的直接傷害，最低吃 1 點、神智 ≤ 3 時會一口氣吃滿 3 點直接傷害！",
@@ -534,7 +534,7 @@ export const CARDS: Card[] = [
       "扛傷治療",
       "戰鬥攻擊"
     ],
-    "image": "cards/bodyguard-front.jpg",
+    "image": "img/AHC100/AHC100_16.jpg",
     "originalText": "對你所在地點的其他調查員造成的傷害，可以分配到貼身保鑣上。\n↩當貼身保鑣被擊敗時：對你所在地點的一個敵人造成1點傷害。",
     "flavor": "「我不是來這裡幫你血拚；我是來這裡幫你活命。」",
     "summary": "幫同地點隊友扛傷害的肉盾盟友，陣亡退場時還能免檢定反擊敵人 1 點傷害。",
@@ -568,7 +568,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "躲避脫逃"
     ],
-    "image": "cards/grit-your-teeth-front.jpg",
+    "image": "img/AHC100/AHC100_17.jpg",
     "originalText": "⚡花費1資源：本次技能檢定你得到+1[力量]（如果本次檢定為攻擊或躲避，改為+2[力量]）。\n⚡花費1資源：本次技能檢定你得到+1[敏捷]（如果本次檢定為攻擊或躲避，改為+2[敏捷]）。",
     "flavor": "",
     "summary": "不佔槽位的花錢買數值才能卡，攻擊或躲避時 1 塊錢直接買 +2 力量／敏捷，效率極高。",
@@ -601,7 +601,7 @@ export const CARDS: Card[] = [
       "資源經濟",
       "扛傷治療"
     ],
-    "image": "cards/logan-hastings-front.jpg",
+    "image": "img/AHC100/AHC100_18.jpg",
     "originalText": "你得到+1[力量]。\n↩在你擊敗一個敵人後，橫置羅根·海斯汀斯：獲得1資源。",
     "flavor": "「直到世界末日實際來臨之前，為其做出準備看似瘋狂！」",
     "summary": "常駐 +1 力量的戰鬥型盟友，每輪只要你打死敵人就能橫置他領 1 塊錢賞金。",
@@ -632,7 +632,7 @@ export const CARDS: Card[] = [
     "functions": [
       "戰鬥攻擊"
     ],
-    "image": "cards/m1911-pistol-front.jpg",
+    "image": "img/AHC100/AHC100_19.jpg",
     "originalText": "使用（4子彈）。\n⏩花費1子彈：攻擊（[力量]）。你本次攻擊得到+1[力量]並造成+1傷害。",
     "flavor": "",
     "summary": "穩定可靠的單手 4 發槍械，每次開槍都自帶 +1 力量與共 2 點傷害，不受交戰人數限制。",
@@ -664,7 +664,7 @@ export const CARDS: Card[] = [
     "functions": [
       "戰鬥攻擊"
     ],
-    "image": "cards/machete-front.jpg",
+    "image": "img/AHC100/AHC100_20.jpg",
     "originalText": "⏩：攻擊（[力量]）。你本次攻擊得到+1[力量]。如果你檢定成功，且受到攻擊的敵人為唯一一個與你交戰的敵人，你可以橫置大砍刀，本次攻擊造成+1傷害。",
     "flavor": "快速切開藤蔓、樹叢、觸手，省時省力。",
     "summary": "沒有彈藥限制的單手近戰武器；1 對 1 單挑且攻擊檢定成功時可選擇橫置打出 2 點傷害，失敗不浪費橫置，橫置後仍可繼續砍 1 傷。",
@@ -696,7 +696,7 @@ export const CARDS: Card[] = [
     "functions": [
       "扛傷治療"
     ],
-    "image": "cards/recovery-front.jpg",
+    "image": "img/AHC100/AHC100_21.jpg",
     "originalText": "（無規則文字，純血腦護盾支援卡）",
     "flavor": "沒有什麼能夠阻擋你。",
     "summary": "不佔任何槽位的純肉盾卡，幫你額外吸收 2 點傷害與 2 點恐懼，大幅提高續航力。",
@@ -727,7 +727,7 @@ export const CARDS: Card[] = [
     "functions": [
       "調查線索"
     ],
-    "image": "cards/lesson-learned-front.jpg",
+    "image": "img/AHC100/AHC100_22.jpg",
     "originalText": "快速。在一個敵人攻擊你後打出。\n發現你所在地點的1個線索。",
     "flavor": "",
     "summary": "被敵人攻擊後立刻反手拿 1 個線索的快速事件，不花行動也不必做智力檢定。",
@@ -758,7 +758,7 @@ export const CARDS: Card[] = [
     "functions": [
       "牌庫檢索"
     ],
-    "image": "cards/prepared-for-the-worst-front.jpg",
+    "image": "img/AHC100/AHC100_23.jpg",
     "originalText": "查找你牌庫頂的9張卡牌，找出一張工具或武器支援，並將其加入你的手牌。混洗你的牌庫。",
     "flavor": "「繼續翻找，你會在這裡找到你需要的某樣東西。」",
     "summary": "1 費深挖牌庫頂 9 張，精準找出關鍵武器或調查工具（手槍、大砍刀、指紋工具、放大鏡、手電筒）。",
@@ -790,7 +790,7 @@ export const CARDS: Card[] = [
     "functions": [
       "調查線索"
     ],
-    "image": "cards/scene-of-the-crime-front.jpg",
+    "image": "img/AHC100/AHC100_24.jpg",
     "originalText": "只能作為你的第一個行動打出。\n發現你所在地點的1個線索（如果該地點有一個敵人，改為2個線索）。本行動不會觸發趁亂攻擊。",
     "flavor": "",
     "summary": "回合第一動專屬的免檢定掃線索卡，只要該地點有怪就能一次拿 2 個線索，且免疫趁亂攻擊。",
@@ -822,7 +822,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "數值強化"
     ],
-    "image": "cards/vicious-blow-front.jpg",
+    "image": "img/AHC100/AHC100_25.jpg",
     "originalText": "如果本次技能檢定是在攻擊期間成功，該次攻擊造成+1傷害。",
     "flavor": "球棒破裂的聲響和……巨型蝙蝠的咆哮聲？",
     "summary": "免費投入攻擊檢定的爆發技能卡，提供 +1 力量並在命中時額外追加 1 點傷害。",
@@ -856,7 +856,7 @@ export const CARDS: Card[] = [
       "扛傷治療",
       "戰鬥攻擊"
     ],
-    "image": "cards/player-27-front.jpg",
+    "image": "img/AHC100/AHC100_26.jpg",
     "originalText": "快速。當一個敵人攻擊你所在地點的一位調查員（在結算該攻擊前）時打出。\n取消該攻擊。對該敵人造成1點傷害。",
     "flavor": "",
     "summary": "花費 1 資源就能在敵人出手前直接取消整次攻擊，並順手反打該敵人 1 點傷害的強力護衛事件。",
@@ -888,7 +888,7 @@ export const CARDS: Card[] = [
       "扛傷治療",
       "戰鬥攻擊"
     ],
-    "image": "cards/player-28-front.jpg",
+    "image": "img/AHC100/AHC100_27.jpg",
     "originalText": "對你所在地點的其他調查員造成的傷害，可以分配到貼身保鑣上。\n↩當貼身保鑣被擊敗時：對你所在地點的一個敵人造成2點傷害。",
     "flavor": "「我不是來這裡幫你血拚；我是來這裡幫你活命。」",
     "summary": "擁有 3 生命 2 神智的高耐久護衛盟友，能替同地點隊友分擔傷害，退場被擊敗時還能反炸同地點敵人 2 點傷害。",
@@ -921,7 +921,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "數值強化"
     ],
-    "image": "cards/player-29-front.jpg",
+    "image": "img/AHC100/AHC100_28.jpg",
     "originalText": "⏩：攻擊（[力量]）。本次攻擊造成+1傷害。\n⏩⏩：攻擊（[力量]）。你本次攻擊得到+3[力量]。如果你檢定成功，你可以橫置長柄大錘來讓本次攻擊造成+2傷害。",
     "flavor": "二十二磅半的鋼鐵復仇。",
     "summary": "免彈藥的雙手近戰武器，平時可花 1 行動穩定打 2 傷，也能花 2 行動蓄力 +3 力量重擊，成功後橫置可打出 3 點傷害。",
@@ -954,7 +954,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "數值強化"
     ],
-    "image": "cards/player-30-front.jpg",
+    "image": "img/AHC100/AHC100_29.jpg",
     "originalText": "使用（3子彈）。\n⏩花費1子彈：攻擊（[力量]）。你本次攻擊得到+3[力量]。如果你檢定成功，你每超過難度一點，本次攻擊造成+1傷害（最多+4）。如果你檢定失敗且將對其他調查員造成傷害，你每低於難度一點，本次攻擊造成1點傷害（最多5點傷害）。",
     "flavor": "",
     "summary": "附帶 3 發子彈的高爆發雙手霰彈槍，開火提供 +3 力量並依超過難度幅度最高打出 5 點傷害，但幫隊友解圍若射偏也會依失敗幅度誤傷隊友。",
@@ -987,7 +987,7 @@ export const CARDS: Card[] = [
       "數值強化",
       "資源經濟"
     ],
-    "image": "cards/dorothy-simmons-front.jpg",
+    "image": "img/AHC100/AHC100_30.jpg",
     "originalText": "你得到+1[智力]。\n↩在你調查成功且正好超過難度1點或3點後，橫置桃樂絲·西蒙斯：獲得1資源。",
     "flavor": "「我上過克里斯托弗博士開的每一堂課！」",
     "summary": "常駐 +1 智力的探求者盟友，調查成功且「正好超出難度 1 或 3 點」時可橫置領錢。",
@@ -1018,7 +1018,7 @@ export const CARDS: Card[] = [
     "functions": [
       "調查線索"
     ],
-    "image": "cards/fingerprint-kit-front.jpg",
+    "image": "img/AHC100/AHC100_31.jpg",
     "originalText": "使用（3補給）。\n⏩橫置指紋採集工具並花費1補給：調查（[智力]）。你本次調查得到+1[智力]。如果你檢定成功，額外發現你所在地點的1個線索。",
     "flavor": "",
     "summary": "每輪一次、總共可用 3 次的高效調查工具，單次成功就能直接拿 2 個線索。",
@@ -1051,7 +1051,7 @@ export const CARDS: Card[] = [
       "補牌濾牌",
       "扛傷治療"
     ],
-    "image": "cards/laboratory-assistant-front.jpg",
+    "image": "img/AHC100/AHC100_32.jpg",
     "originalText": "你的手牌上限增加2。\n↩在你打出實驗室助理後：抽取2張卡牌。",
     "flavor": "他們在這裡只是為了額外的學分。",
     "summary": "便宜好用的 2 費抽牌盟友，進場立刻抽 2 張牌、手牌上限變 10 張，還能幫忙扛 2 點恐懼。",
@@ -1083,7 +1083,7 @@ export const CARDS: Card[] = [
     "functions": [
       "調查線索"
     ],
-    "image": "cards/local-map-front.jpg",
+    "image": "img/AHC100/AHC100_33.jpg",
     "originalText": "使用（4秘密）。\n⏩花費1秘密：調查（[智力]）。調查一個已揭示的連接地點。你本次調查得到+1[智力]。如果你檢定成功，你可以橫置當地地圖來移動到該地點。",
     "flavor": "「我發誓我們以前來過這裡……」",
     "summary": "可隔空調查相鄰已翻開地點的神器，成功還能選擇橫置直接免費走過去，省下移動行動。",
@@ -1116,7 +1116,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "數值強化"
     ],
-    "image": "cards/magnifying-glass-front.jpg",
+    "image": "img/AHC100/AHC100_34.jpg",
     "originalText": "快速。\n在調查時你得到+1[智力]。",
     "flavor": "「透過一顆通往未知世界的鏡片，可能會揭露出你寧願不曾見到的事物。」",
     "summary": "探求者必備 1 費快速裝備，不耗行動進場，之後所有調查永久 +1 智力。",
@@ -1148,7 +1148,7 @@ export const CARDS: Card[] = [
       "數值強化",
       "調查線索"
     ],
-    "image": "cards/sharp-rhetoric-front.jpg",
+    "image": "img/AHC100/AHC100_35.jpg",
     "originalText": "⚡花費1資源：本次技能檢定你得到+1[智力]（如果本次檢定為調查或談判，改為+2[智力]）。\n⚡花費1資源：本次技能檢定你得到+1[意志]（如果本次檢定為調查或談判，改為+2[意志]）。",
     "flavor": "",
     "summary": "探求者版的《咬牙忍耐》，不佔槽位，花錢墊高智力或意志，調查與談判時 1 費直接 +2。",
@@ -1179,7 +1179,7 @@ export const CARDS: Card[] = [
     "functions": [
       "補牌濾牌"
     ],
-    "image": "cards/gather-intel-front.jpg",
+    "image": "img/AHC100/AHC100_36.jpg",
     "originalText": "快速。當一個敵人進入你所在的地點時打出。\n抽取2張卡牌。",
     "flavor": "只有親身接觸，才能學到更多。",
     "summary": "有怪進來你這格時順手 1 費快速抽 2 張牌，節奏極佳的補牌事件。",
@@ -1210,7 +1210,7 @@ export const CARDS: Card[] = [
     "functions": [
       "躲避脫逃"
     ],
-    "image": "cards/slip-through-the-cracks-front.jpg",
+    "image": "img/AHC100/AHC100_37.jpg",
     "originalText": "躲避（[敏捷]）。你每控制一個線索，你本次躲避得到+1[敏捷]（最多+3）。如果你檢定成功，你可以與每個與你交戰的敵人解除交戰並移動到一個已揭示的連接地點。",
     "flavor": "",
     "summary": "探求者專用的脫困神卡，靠身上的線索補強敏捷，躲避成功直接甩開所有敵人並溜到隔壁格。",
@@ -1241,7 +1241,7 @@ export const CARDS: Card[] = [
     "functions": [
       "調查線索"
     ],
-    "image": "cards/working-a-hunch-front.jpg",
+    "image": "img/AHC100/AHC100_38.jpg",
     "originalText": "快速。只能在你回合期間打出。\n發現你所在地點的1個線索。",
     "flavor": "",
     "summary": "不花行動、免檢定直接拿 1 個線索的經典神卡，高隱藏值地點的剋星。",
@@ -1273,7 +1273,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "數值強化"
     ],
-    "image": "cards/deduction-front.jpg",
+    "image": "img/AHC100/AHC100_39.jpg",
     "originalText": "如果在調查一個地點時本次技能檢定成功，額外發現該地點的1個線索。",
     "flavor": "一個更大謎團中的一小部分。",
     "summary": "調查檢定必備技能卡，免費投入加 1 智力，成功直接多拿 1 個線索。",
@@ -1307,7 +1307,7 @@ export const CARDS: Card[] = [
       "牌庫檢索",
       "補牌濾牌"
     ],
-    "image": "cards/player-57-front.jpg",
+    "image": "img/AHC100/AHC100_40.jpg",
     "originalText": "使用（4秘密）。\n⚡在你的回合期間，花費1或2秘密並橫置奧秘魔法書：查找你牌庫頂的3張卡牌（如果你花費2秘密，改為6張卡牌），找出一張卡牌並將其抽取。如果查找的卡牌中包含至少1張弱點，也將其抽取。混洗你的牌庫。",
     "flavor": "",
     "summary": "不耗行動就能從牌庫頂精準撈牌的探求者書籍，可依需求花 1 或 2 個秘密看 3 或 6 張牌，但翻到弱點也得一起抽起。",
@@ -1339,7 +1339,7 @@ export const CARDS: Card[] = [
     "functions": [
       "躲避脫逃"
     ],
-    "image": "cards/player-58-front.jpg",
+    "image": "img/AHC100/AHC100_41.jpg",
     "originalText": "躲避（[敏捷]）。你每控制一個線索，你本次躲避得到+2[敏捷]（最多+6）。如果你檢定成功，你可以與每個與你交戰的敵人解除交戰並移動到一個已揭示的連接地點。",
     "flavor": "",
     "summary": "靠手中線索疊高敏捷的強力脫身事件，只要躲避成功就能一口氣甩開身上所有交戰敵人並溜到相鄰的已揭示地點。",
@@ -1370,7 +1370,7 @@ export const CARDS: Card[] = [
     "functions": [
       "補牌濾牌"
     ],
-    "image": "cards/player-59-front.jpg",
+    "image": "img/AHC100/AHC100_42.jpg",
     "originalText": "永久。\n每場遊戲開始時，你擁有額外1張起始手牌。",
     "flavor": "「我們在那間燈火通明的書房裡度過了餘下的夜晚，緊張地討論著接下來該怎麼辦。」\n——H.P. 洛夫克拉夫特，《牆裡的老鼠》",
     "summary": "不佔牌庫張數的永久天賦支援，讓你每場遊戲開局都多抽 1 張起始手牌，大幅提升起手穩定度。",
@@ -1402,7 +1402,7 @@ export const CARDS: Card[] = [
       "補牌濾牌",
       "牌庫檢索"
     ],
-    "image": "cards/player-60-front.jpg",
+    "image": "img/AHC100/AHC100_43.jpg",
     "originalText": "揭示你牌庫頂的5張卡牌（如果你控制至少2個線索，改為8張卡牌）。抽取其中3張卡牌，並將剩餘的卡牌以任意順序放到你的牌庫頂和/或你的牌庫底。",
     "flavor": "",
     "summary": "只要 1 資源就能一次大濾牌庫並補滿 3 張手牌的高階事件，控有 2 個線索時更能從牌庫頂 8 張挑 3 張並重排剩餘牌序。",
@@ -1432,7 +1432,7 @@ export const CARDS: Card[] = [
     "functions": [
       "補牌濾牌"
     ],
-    "image": "cards/lucky-cigarette-case-front.jpg",
+    "image": "img/AHC100/AHC100_44.jpg",
     "originalText": "↩在你技能檢定成功且超過難度至少2點後，橫置幸運煙盒：抽取1張卡牌。",
     "flavor": "「這其實並不算幸運，只是讓那些驚訝的人保持新鮮感罷了。」",
     "summary": "流浪者最經典的飾品過牌引擎！每輪只要任何檢定成功超過難度 2 點以上，就能橫置免費抽 1 張牌。",
@@ -1463,7 +1463,7 @@ export const CARDS: Card[] = [
     "functions": [
       "戰鬥攻擊"
     ],
-    "image": "cards/m1903-hammerless-front.jpg",
+    "image": "img/AHC100/AHC100_45.jpg",
     "originalText": "使用（4子彈）。\n⏩花費1子彈：攻擊（[敏捷]）。如果目標敵人為橫置狀態，本次攻擊造成+1傷害。",
     "flavor": "",
     "summary": "改用「敏捷」來開槍的單手 4 發手槍！先躲避讓敵人橫置再補槍，就能打出共 2 點傷害，讓高敏捷角色也能輸出。",
@@ -1497,7 +1497,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "扛傷治療"
     ],
-    "image": "cards/olivier-bishop-front.jpg",
+    "image": "img/AHC100/AHC100_46.jpg",
     "originalText": "你得到+1[敏捷]。\n⚡在你的回合期間，橫置奧利維耶·畢曉普：移動到一個連接地點。",
     "flavor": "「我想我會幫你一下……但只有現在。」",
     "summary": "常駐 +1 敏捷的跑圖神級盟友，每輪還能在自己回合免費橫置他移動 1 格，直接省下 1 個移動行動！",
@@ -1531,7 +1531,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "調查線索"
     ],
-    "image": "cards/silver-tongued-front.jpg",
+    "image": "img/AHC100/AHC100_47.jpg",
     "originalText": "⚡花費1資源：本次技能檢定你得到+1[智力]（如果本次檢定為躲避或談判，改為+2[智力]）。\n⚡花費1資源：本次技能檢定你得到+1[敏捷]（如果本次檢定為躲避或談判，改為+2[敏捷]）。",
     "flavor": "",
     "summary": "不佔槽位的流浪者買數值才能卡，平時花 1 資源買 +1 智力／敏捷，躲避或談判時更能直接 1 資源買 +2！",
@@ -1564,7 +1564,7 @@ export const CARDS: Card[] = [
       "資源經濟",
       "躲避脫逃"
     ],
-    "image": "cards/pickpocketing-front.jpg",
+    "image": "img/AHC100/AHC100_48.jpg",
     "originalText": "每位調查員僅限1張。\n↩在你成功躲避一個敵人後，橫置順手牽羊：獲得1資源。",
     "flavor": "比糖果店裡的小孩還要糟。",
     "summary": "只要 1 費且不佔槽位的躲避生財卡，每輪只要成功躲避敵人就能橫置拿 1 資源，兩次就回本。",
@@ -1596,7 +1596,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "資源經濟"
     ],
-    "image": "cards/thieves-kit-front.jpg",
+    "image": "img/AHC100/AHC100_49.jpg",
     "originalText": "使用（6補給）。\n⏩花費1補給：調查（[智力]或[敏捷]）。如果你檢定成功，獲得1資源。",
     "flavor": "「我為什麼要留著這些？我為什麼不留著呢？」",
     "summary": "高續航 6 次使用的單手撬鎖調查工具，可自由改用敏捷或智力調查，每次查成功還能順手賺 1 資源。",
@@ -1629,7 +1629,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "躲避脫逃"
     ],
-    "image": "cards/breaking-and-entering-front.jpg",
+    "image": "img/AHC100/AHC100_50.jpg",
     "originalText": "調查（[智力]）。本次調查將你的[敏捷]值加入你的[智力]值。如果你檢定成功且超過難度至少2點，你可以自動躲避位於本地點的一個敵人。本行動不會觸發趁亂攻擊。",
     "flavor": "「這比先進入再破壞要高明。」",
     "summary": "把智力＋敏捷相加的超強調查事件，不會觸發趁亂攻擊，只要超額成功 2 點以上還能免費自動躲避同地點 1 個敵人！",
@@ -1661,7 +1661,7 @@ export const CARDS: Card[] = [
     "functions": [
       "資源經濟"
     ],
-    "image": "cards/live-it-up-front.jpg",
+    "image": "img/AHC100/AHC100_51.jpg",
     "originalText": "談判。查找遭遇牌庫頂的9張卡牌，找出一個非精英敵人、將其抽取，並獲得等於該敵人印刷生命值的資源。混洗遭遇牌庫。",
     "flavor": "名聲是無價的。\n或者說，真的無法用金錢衡量嗎？",
     "summary": "0 費高風險高報酬的談判暴富卡！主動從遭遇牌庫拉出 1 隻非精英敵人，直接拿取等於其生命值的資源，且不會觸發趁亂攻擊。",
@@ -1693,7 +1693,7 @@ export const CARDS: Card[] = [
       "資源經濟",
       "補牌濾牌"
     ],
-    "image": "cards/sleight-of-hand-front.jpg",
+    "image": "img/AHC100/AHC100_52.jpg",
     "originalText": "快速。只能在你回合期間打出。\n從你的手牌中打出一張道具支援，其減少2點費用。當你的回合結束時，將一張你控制的道具支援返回你的手牌。",
     "flavor": "現在你看得到，現在你看不到。",
     "summary": "不花行動且幫道具減免 2 費的快速事件，回合結束時可把場上任一張「道具」收回手牌，適合重填子彈／補給或臨時掏槍。",
@@ -1724,7 +1724,7 @@ export const CARDS: Card[] = [
     "functions": [
       "躲避脫逃"
     ],
-    "image": "cards/out-of-sight-front.jpg",
+    "image": "img/AHC100/AHC100_53.jpg",
     "originalText": "每次技能檢定最多投入1張。\n如果本次檢定成功且超過難度至少2點，進行檢定的調查員可以與每個敵人解除交戰並移動到一個已揭示的連接地點。",
     "flavor": "",
     "summary": "投入敏捷檢定只要超額成功 2 點以上，就能立刻甩開所有纏身敵人並免費移動到相鄰的已揭示地點！",
@@ -1758,7 +1758,7 @@ export const CARDS: Card[] = [
       "資源經濟",
       "躲避脫逃"
     ],
-    "image": "cards/player-88-front.jpg",
+    "image": "img/AHC100/AHC100_54.jpg",
     "originalText": "快速。每位調查員僅限1張。\n↩在你成功躲避一個敵人後，橫置順手牽羊：獲得1資源。",
     "flavor": "比糖果店裡的小孩還要糟。",
     "summary": "1 費快速進場且不佔槽位的才能支援，每次成功躲避敵人後都能橫置它順手賺進 1 個資源。",
@@ -1791,7 +1791,7 @@ export const CARDS: Card[] = [
       "資源經濟",
       "數值強化"
     ],
-    "image": "cards/player-89-front.jpg",
+    "image": "img/AHC100/AHC100_55.jpg",
     "originalText": "攻擊（[力量]）。你本次攻擊得到+2[力量]並造成+1傷害。如果本次攻擊擊敗一個敵人，獲得5資源。",
     "flavor": "別忘了檢查口袋。",
     "summary": "兼具補刀與暴富能力的攻擊事件，提供 +2 力量並造成 2 點傷害，只要用這次攻擊擊敗敵人就能直接大賺 5 資源。",
@@ -1823,7 +1823,7 @@ export const CARDS: Card[] = [
     "functions": [
       "資源經濟"
     ],
-    "image": "cards/player-90-front.jpg",
+    "image": "img/AHC100/AHC100_56.jpg",
     "originalText": "永久。\n每場遊戲開始時，你擁有額外2資源。",
     "flavor": "你早已迷失了真正重要的東西。",
     "summary": "不佔牌庫張數與槽位的《永久》才能卡，讓你在每場劇本開局時固定多出 2 個起始資源。",
@@ -1854,7 +1854,7 @@ export const CARDS: Card[] = [
     "functions": [
       "躲避脫逃"
     ],
-    "image": "cards/player-91-front.jpg",
+    "image": "img/AHC100/AHC100_57.jpg",
     "originalText": "每次技能檢定最多投入1張。\n如果本次檢定成功且超過難度至少1點，進行檢定的調查員可以與每個敵人解除交戰並移動到一個連接次數不超過2的已揭示地點。",
     "flavor": "",
     "summary": "提供 3 個敏捷圖示的強力脫身技能卡，只要檢定成功且超過難度至少 1 點，就能直接甩開所有交戰敵人並一口氣閃現移動最多 2 個地點遠！",
@@ -1886,7 +1886,7 @@ export const CARDS: Card[] = [
       "扛傷治療",
       "戰鬥攻擊"
     ],
-    "image": "cards/resonant-cloak-front.jpg",
+    "image": "img/AHC100/AHC100_58.jpg",
     "originalText": "↩當恐懼被放到共振披風上時，將其橫置：對你所在地點的一個敵人造成1點傷害。",
     "flavor": "「由三份以太、兩份辰砂，以及至少三磅從天界山脈採集的奧菲石榴石組成。」\n——煉金術配方第八號，約1660年",
     "summary": "能扛 3 點恐懼的護身身體防具，每當把恐懼分配到它上面時，就能橫置對同地點敵人反擊 1 點免檢定傷害！",
@@ -1917,7 +1917,7 @@ export const CARDS: Card[] = [
     "functions": [
       "戰鬥攻擊"
     ],
-    "image": "cards/cosmic-flame-front.jpg",
+    "image": "img/AHC100/AHC100_59.jpg",
     "originalText": "使用（3充能）。\n⏩：攻擊（[意志]）。如果你檢定成功，你可以花費1充能來讓本次攻擊造成+1傷害。如果你在本次檢定期間揭示一個💀標記，移除宇宙焰火上的1充能（如果你不能這麼做，受到1點傷害並將本卡牌棄掉）。",
     "flavor": "",
     "summary": "用「意志」攻擊的 3 充能戰鬥法術，只有在確定打中時才需花 1 充能打出 2 點傷害，打歪不浪費充能！",
@@ -1952,7 +1952,7 @@ export const CARDS: Card[] = [
       "補牌濾牌",
       "扛傷治療"
     ],
-    "image": "cards/jim-culver-front.jpg",
+    "image": "img/AHC100/AHC100_60.jpg",
     "originalText": "你得到+1[意志]。\n↩在你受到傷害和/或恐懼後，橫置吉姆·卡爾弗：抽取1張卡牌。",
     "flavor": "「你也看到這些人了嗎？你永遠無法真正習慣他們。」",
     "summary": "常駐 +1 意志的優質潛修者盟友，每輪只要你受到任何傷害或恐懼就能橫置他抽 1 張牌，兼具強化、扛傷與過牌。",
@@ -1984,7 +1984,7 @@ export const CARDS: Card[] = [
     "functions": [
       "扛傷治療"
     ],
-    "image": "cards/lucky-amulet-front.jpg",
+    "image": "img/AHC100/AHC100_61.jpg",
     "originalText": "使用（4充能）。\n⚡花費1充能並橫置幸運護身符：將一張你所在地點的卡牌上的1點傷害或1點恐懼移動到一張你控制的（帶有生命值或神智值的）卡牌上。",
     "flavor": "",
     "summary": "不耗行動的傷恐轉移護符，可把同地點隊友或自己快爆掉的盟友身上的傷／恐，免費搬到有餘裕的護盾卡上（共 4 次）。",
@@ -2015,7 +2015,7 @@ export const CARDS: Card[] = [
     "functions": [
       "調查線索"
     ],
-    "image": "cards/otherworldly-sight-front.jpg",
+    "image": "img/AHC100/AHC100_62.jpg",
     "originalText": "使用（3充能）。\n⏩：調查（[意志]）。如果你檢定成功，你可以花費1充能來額外發現你所在地點的1個線索。如果你在本次檢定期間揭示一個異教徒標記，移除異視界上的1充能（如果你不能這麼做，受到1點恐懼並將本卡牌棄掉）。",
     "flavor": "",
     "summary": "用「意志」調查的 3 充能探索法術，只有查成功時才花 1 充能一次帶走 2 個線索，失敗完全不耗充能。",
@@ -2049,7 +2049,7 @@ export const CARDS: Card[] = [
       "數值強化",
       "戰鬥攻擊"
     ],
-    "image": "cards/spiritual-intuition-front.jpg",
+    "image": "img/AHC100/AHC100_63.jpg",
     "originalText": "⚡花費1資源：本次技能檢定你得到+1[意志]（如果本次檢定標示在法術或儀式卡牌上，改為+2[意志]）。\n⚡花費1資源：本次技能檢定你得到+1[力量]（如果本次檢定標示在法術或儀式卡牌上，改為+2[力量]）。",
     "flavor": "",
     "summary": "不佔槽位的潛修者買數值才能卡，施放法術或儀式牌上的檢定時，花 1 資源就能直接買 +2 意志或力量！",
@@ -2081,7 +2081,7 @@ export const CARDS: Card[] = [
     "functions": [
       "數值強化"
     ],
-    "image": "cards/foreboding-front.jpg",
+    "image": "img/AHC100/AHC100_64.jpg",
     "originalText": "快速。在任意⚡執行期間打出。\n將危險預感放置入場，並從混亂袋隨機封印一個標記在危險預感上。\n強制－當將要從混亂袋揭示一個標記時：改為結算被封印在此的標記，如同剛揭示此標記。然後，釋放該標記並棄掉危險預感。",
     "flavor": "",
     "summary": "0 費快速預知下一個混亂標記的特殊事件！先偷看並封印 1 個標記在場上，讓你提前決定要用哪個重要或無關緊要的檢定來消耗它。",
@@ -2112,7 +2112,7 @@ export const CARDS: Card[] = [
     "functions": [
       "扛傷治療"
     ],
-    "image": "cards/ward-of-protection-front.jpg",
+    "image": "img/AHC100/AHC100_65.jpg",
     "originalText": "快速。當你抽出一張非弱點詭計卡牌時打出。\n取消該卡牌的顯現效果並受到1點恐懼。",
     "flavor": "",
     "summary": "神話階段最強救命神卡！只需 1 費與 1 點恐懼，就能直接把抽到的致命非弱點詭計卡完全取消無效化。",
@@ -2143,7 +2143,7 @@ export const CARDS: Card[] = [
     "functions": [
       "調查線索"
     ],
-    "image": "cards/cosmic-will-front.jpg",
+    "image": "img/AHC100/AHC100_66.jpg",
     "originalText": "將1個毀滅標記放到一張你控制的玩家卡牌上。然後，發現你所在地點的1個線索和另一個已揭示的地點的1個線索。",
     "flavor": "在宇宙中，萬物合一；在虛無中，萬物皆無。",
     "summary": "0 費免檢定一次拿走「本地點＋另一個已揭示地點」共 2 個線索的超高效事件，代價是在自己的玩家卡上放 1 個毀滅標記。",
@@ -2174,7 +2174,7 @@ export const CARDS: Card[] = [
     "functions": [
       "數值強化"
     ],
-    "image": "cards/soul-link-front.jpg",
+    "image": "img/AHC100/AHC100_67.jpg",
     "originalText": "作為投入靈魂連結的額外費用，受到1點恐懼。",
     "flavor": "藉由古人的力量，我重獲新生。",
     "summary": "只要承受 1 點恐懼作為代價，就能在任何技能檢定一口氣提供 +3 任意技能值（萬能×3）的爆發技能卡！",
@@ -2207,7 +2207,7 @@ export const CARDS: Card[] = [
     "functions": [
       "數值強化"
     ],
-    "image": "cards/player-112-front.jpg",
+    "image": "img/AHC100/AHC100_68.jpg",
     "originalText": "使用（3充能）。\n↩當你將要揭示一個混亂標記時，花費1充能：額外揭示1個標記。選擇其中1個標記來結算並忽略另一個標記。如果你結算了一個帶有符號的標記，受到1點恐懼。",
     "flavor": "",
     "summary": "占用頭部槽的混亂標記篩選遺物，花 1 充能即可在揭示時二選一挑好的結算（共 3 次），但選擇符號標記時要承受 1 點恐懼。",
@@ -2240,7 +2240,7 @@ export const CARDS: Card[] = [
       "扛傷治療",
       "數值強化"
     ],
-    "image": "cards/player-113-front.jpg",
+    "image": "img/AHC100/AHC100_69.jpg",
     "originalText": "如果本次技能檢定成功，治癒1點恐懼（如果超過難度至少2點，改為2點恐懼）。",
     "flavor": "只有堅定地抵抗黑暗，我們才能活著迎來新的一天的曙光。",
     "summary": "提供 +2 意志的治癒系技能卡，檢定成功時可恢復 1 點恐懼（超過難度至少 2 點則恢復 2 點）。",
@@ -2273,7 +2273,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "數值強化"
     ],
-    "image": "cards/player-114-front.jpg",
+    "image": "img/AHC100/AHC100_70.jpg",
     "originalText": "調查（[智力]）。本次調查將你的（[意志]）值加入你的（[智力]）值。如果你檢定成功，額外發現你所在地點的1個線索。如果你檢定成功且在本次檢定期間揭示了一個帶有符號的標記，你可以從任意調查員的威脅區域中棄掉一張恐怖或巫術詭計。",
     "flavor": "",
     "summary": "結合意志與智力的高效調查法術，一次行動直接掃走 2 個線索，且抽到符號標記還成功時能順手幫隊友解掉恐怖或巫術詭計。",
@@ -2306,7 +2306,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "數值強化"
     ],
-    "image": "cards/player-115-front.jpg",
+    "image": "img/AHC100/AHC100_71.jpg",
     "originalText": "使用（4充能）。\n⏩：攻擊（[意志]）。你本次攻擊得到+2[意志]並造成+1傷害。如果你檢定成功，你可以花費1充能來對你所在地點的一個敵人造成1點傷害。如果你在本次檢定期間揭示一個💀標記，移除宇宙焰火上的1充能（如果你不能這麼做，受到1點傷害並將本卡牌棄掉）。",
     "flavor": "",
     "summary": "潛修者 4 經驗高級戰鬥法術，每次攻擊不須先花充能就自帶 +2 意志與 2 點傷害，打中時還可選擇花 1 充能對同地點敵人追加 1 點直傷（最高 3 傷）。",
@@ -2338,7 +2338,7 @@ export const CARDS: Card[] = [
     "functions": [
       "扛傷治療"
     ],
-    "image": "cards/aleksey-saburov-front.jpg",
+    "image": "img/AHC100/AHC100_72.jpg",
     "originalText": "↩當你的回合開始時：治癒阿列克謝·薩布羅夫的1點傷害或1點恐懼。",
     "flavor": "「我遇過更糟糕的，朋友。」",
     "summary": "每回合開始都能自我回血或回腦的耐打型盟友，只要不讓他一次陣亡，就能持續幫你分擔大量傷害與恐懼。",
@@ -2370,7 +2370,7 @@ export const CARDS: Card[] = [
     "functions": [
       "扛傷治療"
     ],
-    "image": "cards/bandages-front.jpg",
+    "image": "img/AHC100/AHC100_73.jpg",
     "originalText": "使用（3補給）。如果繃帶上沒有補給，將其棄掉。\n↩在你所在地點的一位調查員或一張盟友支援受到至少1點傷害後，花費1補給：治癒該卡牌的1點傷害。",
     "flavor": "",
     "summary": "不佔槽位的即時止血道具，自己、隊友或盟友一受傷就能立刻反應治癒 1 點傷害，共可用 3 次。",
@@ -2403,7 +2403,7 @@ export const CARDS: Card[] = [
       "補牌濾牌",
       "戰鬥攻擊"
     ],
-    "image": "cards/hunters-instinct-front.jpg",
+    "image": "img/AHC100/AHC100_74.jpg",
     "originalText": "每位調查員僅限1張。使用（3補給）。如果獵手本能上沒有補給，將其棄掉。\n↩在你與一個敵人交戰後，花費1補給並橫置獵手本能：將你的棄牌堆中的一張等級0事件加入到你的手牌。",
     "flavor": "",
     "summary": "不佔槽位的事件回收引擎，每次與敵人交戰就能從棄牌堆撿回 1 張 0 級事件卡重複利用，共可回收 3 次。",
@@ -2436,7 +2436,7 @@ export const CARDS: Card[] = [
       "扛傷治療",
       "補牌濾牌"
     ],
-    "image": "cards/coveralls-front.jpg",
+    "image": "img/AHC100/AHC100_75.jpg",
     "originalText": "⚡在你的回合期間，棄掉連身褲：選擇你的棄牌堆中的一張工具或武器支援並將其加入到你的手牌。",
     "flavor": "你總是在口袋深處找到那些你以為已經不見了的東西。",
     "summary": "只要 1 費就能幫扛 2 點傷害的身體護甲，還能隨時在回合內免費棄掉，從棄牌堆把工具或武器撿回手牌。",
@@ -2468,7 +2468,7 @@ export const CARDS: Card[] = [
       "數值強化",
       "躲避脫逃"
     ],
-    "image": "cards/levelheaded-front.jpg",
+    "image": "img/AHC100/AHC100_76.jpg",
     "originalText": "⚡花費1資源：本次技能檢定你得到+1[意志]（如果本次檢定標示在冒險卡牌上，改為+2[意志]）。\n⚡花費1資源：本次技能檢定你得到+1[敏捷]（如果本次檢定標示在冒險卡牌上，改為+2[敏捷]）。",
     "flavor": "",
     "summary": "不佔槽位的花錢買數值才能卡，面對神話階段詭計或地點等「冒險卡牌」的意志／敏捷檢定時，1 資源直接買 +2。",
@@ -2501,7 +2501,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "扛傷治療"
     ],
-    "image": "cards/meat-cleaver-front.jpg",
+    "image": "img/AHC100/AHC100_77.jpg",
     "originalText": "⏩：攻擊（[力量]）。你本次攻擊得到+1[力量]。（如果你剩餘的神智值不超過3點，改為+2[力量]）。如果本次攻擊擊敗一個敵人，你可以治癒1點恐懼。\n↩當你觸發上述⏩能力時，受到1點恐懼：本次攻擊造成+1傷害。",
     "flavor": "",
     "summary": "沒有彈藥限制的單手近戰武器，可自吃 1 點恐懼換取 +1 傷害（共 2 傷），打死敵人又能順手回 1 點恐懼。",
@@ -2534,7 +2534,7 @@ export const CARDS: Card[] = [
     "functions": [
       "調查線索"
     ],
-    "image": "cards/look-what-i-found-front.jpg",
+    "image": "img/AHC100/AHC100_78.jpg",
     "originalText": "快速。你在調查時技能檢定失敗且低於難度2點以內後打出。\n發現你所在地點的2個線索。",
     "flavor": "「好吧，你看那個……」",
     "summary": "求生者招牌翻盤神卡！調查失敗只要差在 2 點以內，花 2 資源直接反手拿走 2 個線索，不耗額外行動。",
@@ -2566,7 +2566,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "戰鬥攻擊"
     ],
-    "image": "cards/get-off-me-front.jpg",
+    "image": "img/AHC100/AHC100_79.jpg",
     "originalText": "躲避（[敏捷]）。如果你檢定成功，對躲避的敵人造成1點傷害。如果你檢定失敗，在你的回合結束時將「滾開！」返回你的手牌。",
     "flavor": "",
     "summary": "1 費兼具躲避與補 1 點傷害的求生者事件；萬一躲避失敗也不會浪費，回合結束時會自動回到你手上。",
@@ -2598,7 +2598,7 @@ export const CARDS: Card[] = [
     "functions": [
       "躲避脫逃"
     ],
-    "image": "cards/clever-escape-front.jpg",
+    "image": "img/AHC100/AHC100_80.jpg",
     "originalText": "如果在躲避非精英敵人時本次技能檢定成功，該敵人在下一個補給階段期間不會重整。",
     "flavor": "",
     "summary": "投入躲避檢定即可讓非精英敵人直接多癱瘓一整輪，下個補給階段不會站起來追擊。",
@@ -2630,7 +2630,7 @@ export const CARDS: Card[] = [
     "functions": [
       "數值強化"
     ],
-    "image": "cards/timely-intervention-front.jpg",
+    "image": "img/AHC100/AHC100_81.jpg",
     "originalText": "每次技能檢定最多投入1張。\n在你進行的技能檢定期間揭示混亂標記後，你可以從你的手牌中投入及時出手。",
     "flavor": "",
     "summary": "能在「看到混亂標記結果之後」才決定要不要補投入的救命技能卡，絕不浪費手牌，意志／敏捷檢定更能一次補 +2！",
@@ -2663,7 +2663,7 @@ export const CARDS: Card[] = [
     "functions": [
       "數值強化"
     ],
-    "image": "cards/player-143-front.jpg",
+    "image": "img/AHC100/AHC100_82.jpg",
     "originalText": "快速。當你將要技能檢定失敗且揭示了一個非[大失敗]標記時打出。\n改為你該次技能檢定以超過難度0點成功。如果在該次技能檢定期間揭示了一個帶有符號的標記，受到1點恐懼。",
     "flavor": "",
     "summary": "求生者的 2 級「必過救場」事件，只要沒抽到大失敗，花 1 資源就能直接把失敗的檢定硬改成剛好過關。",
@@ -2696,7 +2696,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "數值強化"
     ],
-    "image": "cards/player-144-front.jpg",
+    "image": "img/AHC100/AHC100_83.jpg",
     "originalText": "⏩：調查（[智力]）。本次調查你所在的地點得到-1隱藏值。如果你檢定失敗，你可以橫置舊羅盤來再次嘗試本次技能檢定。如果你這麼做，改為本次調查你所在的地點得到-2隱藏值。",
     "flavor": "",
     "summary": "求生者 3 級強效調查工具，平常就自帶 -1 隱藏值，失敗後橫置重抽還能變成更易過關的 -2 隱藏值。",
@@ -2729,7 +2729,7 @@ export const CARDS: Card[] = [
       "補牌濾牌",
       "數值強化"
     ],
-    "image": "cards/player-145-front.jpg",
+    "image": "img/AHC100/AHC100_84.jpg",
     "originalText": "每次技能檢定最多投入1張。\n如果本次檢定失敗，將投入本次檢定的每張其他卡牌返回其所有者的手牌，並抽取1張手牌。",
     "flavor": "沒有人知道當你被逼到極限時會做出什麼事。",
     "summary": "帶有 2 個萬能圖標的進階救援技能卡，沒過關時能把同一檢定投入的其他手牌全部保住退回，還讓你額外抽 1 張牌。",
@@ -2762,7 +2762,7 @@ export const CARDS: Card[] = [
       "數值強化",
       "扛傷治療"
     ],
-    "image": "cards/player-146-front.jpg",
+    "image": "img/AHC100/AHC100_85.jpg",
     "originalText": "⏩：攻擊（[力量]）。你本次攻擊得到+2[力量]。（如果你剩餘的神智值不超過3點，改為+3[力量]）。如果本次攻擊擊敗一個敵人，你可以治癒1點恐懼。\n↩當你觸發上述⏩能力時，受到1點恐懼：本次攻擊造成+1傷害。",
     "flavor": "",
     "summary": "3 級進階求生者近戰武器，常駐 +2 至 +3 力量，可主動吃 1 點恐懼換取 2 點傷害，且成功擊殺敵人就能把恐懼治回來。",
@@ -2794,7 +2794,7 @@ export const CARDS: Card[] = [
     "functions": [
       "戰鬥攻擊"
     ],
-    "image": "cards/broken-bottle-front.jpg",
+    "image": "img/AHC100/AHC100_86.jpg",
     "originalText": "⏩：攻擊（[力量]）。你本次攻擊得到+1[力量]。如果你檢定成功，你可以棄掉破酒瓶來讓本次攻擊造成+1傷害。",
     "flavor": "反正，這只是便宜的威士忌。",
     "summary": "只要 1 資源的平價單手中立武器，平時可穩定 +1 力量砍 1 傷，關鍵時刻還能自爆棄掉打出 2 點傷害。",
@@ -2826,7 +2826,7 @@ export const CARDS: Card[] = [
     "functions": [
       "扛傷治療"
     ],
-    "image": "cards/fedora-front.jpg",
+    "image": "img/AHC100/AHC100_87.jpg",
     "originalText": "（無規則文字，頭部護盾支援卡）",
     "flavor": "簡單的風格，恆久的流行。",
     "summary": "2 費中立頭部裝備，平時不需操作，單純幫你分擔 1 點傷害與 1 點恐懼。",
@@ -2857,7 +2857,7 @@ export const CARDS: Card[] = [
     "functions": [
       "調查線索"
     ],
-    "image": "cards/hand-crank-flashlight-front.jpg",
+    "image": "img/AHC100/AHC100_88.jpg",
     "originalText": "⏩：調查（[智力]）。你本次檢定得到+1[智力]。如果你檢定成功，你可以棄掉手搖手電筒來讓你所在地點在本輪結束前得到-1隱藏值。",
     "flavor": "在任何情況下都能使用，而且電池永遠不會沒電！—沙夫納1927年春季目錄",
     "summary": "只要 1 費且無次數限制的調查工具，成功時還能選擇自爆棄掉幫全場降難度。",
@@ -2889,7 +2889,7 @@ export const CARDS: Card[] = [
     "functions": [
       "資源經濟"
     ],
-    "image": "cards/emergency-cache-front.jpg",
+    "image": "img/AHC100/AHC100_89.jpg",
     "originalText": "獲得3資源。",
     "flavor": "俗話說多多益善。",
     "summary": "最單純的 0 費經濟卡，花 1 個行動立刻換取 3 個資源。",
@@ -2919,7 +2919,7 @@ export const CARDS: Card[] = [
       "數值強化",
       "補牌濾牌"
     ],
-    "image": "cards/guts-front.jpg",
+    "image": "img/AHC100/AHC100_90.jpg",
     "originalText": "每次技能檢定最多投入1張。\n如果本次檢定成功，進行檢定的調查員抽取1張卡牌。",
     "flavor": "「孤身一人，我們必定會失敗……但只要團結起來，我們就能阻止這一切。」",
     "summary": "免費提供 +2 意志、檢定成功還能抽 1 張牌補回手牌的經典中立技能卡。",
@@ -2952,7 +2952,7 @@ export const CARDS: Card[] = [
       "補牌濾牌",
       "躲避脫逃"
     ],
-    "image": "cards/manual-dexterity-front.jpg",
+    "image": "img/AHC100/AHC100_91.jpg",
     "originalText": "每次技能檢定最多投入1張。\n如果本次檢定成功，進行檢定的調查員抽取1張卡牌。",
     "flavor": "你只需要讓它看起來輕而易舉就行了。",
     "summary": "免費提供 +2 敏捷、檢定成功還能順手抽 1 張牌補回手牌的經典中立技能卡。",
@@ -2985,7 +2985,7 @@ export const CARDS: Card[] = [
       "補牌濾牌",
       "戰鬥攻擊"
     ],
-    "image": "cards/overpower-front.jpg",
+    "image": "img/AHC100/AHC100_92.jpg",
     "originalText": "每次技能檢定最多投入1張。\n如果本次檢定成功，進行檢定的調查員抽取1張卡牌。",
     "flavor": "毫不留情！",
     "summary": "力量檢定專用的高加值過牌技能，提供 +2 力量，成功還能補 1 張牌。",
@@ -3018,7 +3018,7 @@ export const CARDS: Card[] = [
       "補牌濾牌",
       "調查線索"
     ],
-    "image": "cards/perception-front.jpg",
+    "image": "img/AHC100/AHC100_93.jpg",
     "originalText": "每次技能檢定最多投入1張。\n如果本次檢定成功，進行檢定的調查員抽取1張卡牌。",
     "flavor": "總算找到了！",
     "summary": "智力檢定專用的高加值過牌技能，提供 +2 智力，成功還能補 1 張牌。",
@@ -3049,7 +3049,7 @@ export const CARDS: Card[] = [
     "functions": [
       "數值強化"
     ],
-    "image": "cards/unexpected-courage-front.jpg",
+    "image": "img/AHC100/AHC100_94.jpg",
     "originalText": "每次技能檢定最多投入1張。",
     "flavor": "不再逃避。",
     "summary": "最泛用的中立技能卡，任何類型的技能檢定都能免費投入並直接提供 +2 數值。",
@@ -3082,7 +3082,7 @@ export const CARDS: Card[] = [
     "functions": [
       "數值強化"
     ],
-    "image": "cards/player-175-front.jpg",
+    "image": "img/AHC100/AHC100_95.jpg",
     "originalText": "永久。\n你擁有額外1個盟友槽位。",
     "flavor": "個人魅力光芒萬丈，城中燈火黯淡無光。",
     "summary": "開局自動在場的永久中立天賦，為你提供額外 1 個盟友槽位，讓你同時帶兩位盟友上場。",
@@ -3113,7 +3113,7 @@ export const CARDS: Card[] = [
     "functions": [
       "數值強化"
     ],
-    "image": "cards/player-176-front.jpg",
+    "image": "img/AHC100/AHC100_96.jpg",
     "originalText": "永久。\n你擁有額外1個飾品槽位。",
     "flavor": "搜遍一磚一石，不留一金一銀。",
     "summary": "開局自動在場的永久中立天賦，為你提供額外 1 個飾品槽位，能同時配戴複數飾品支援。",
@@ -3144,7 +3144,7 @@ export const CARDS: Card[] = [
     "functions": [
       "補牌濾牌"
     ],
-    "image": "cards/basic_weakness-24-front.jpg",
+    "image": "img/AHC100/AHC100_97.jpg",
     "originalText": "顯現－選擇1張手牌保留，將其餘手牌丟棄。",
     "flavor": "等等……我在哪裡？我剛剛在做什麼？",
     "summary": "抽到時必須立即棄掉幾乎全部手牌，只留下 1 張的基礎弱點，手牌越多時衝擊越大。",
@@ -3175,7 +3175,7 @@ export const CARDS: Card[] = [
     "functions": [
       "扛傷治療"
     ],
-    "image": "cards/basic_weakness-25-front.jpg",
+    "image": "img/AHC100/AHC100_98.jpg",
     "originalText": "顯現－將黃金甲蟲放置入場，放到你的威脅區域。除了透過以下⏩能力以外，其不能離場。\n你得到-1生命值和-1神智值。\n⏩：將黃金甲蟲洗入你的牌庫。",
     "flavor": "",
     "summary": "進場佔據威脅區域與飾品槽的基礎弱點，會讓你同時減少 1 點生命與 1 點神智上限，花 1 個行動洗回牌庫才能暫時擺脫。",
@@ -3208,7 +3208,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "劇本推進"
     ],
-    "image": "cards/basic_weakness-26-front.jpg",
+    "image": "img/AHC100/AHC100_99.jpg",
     "originalText": "冷漠。\n生成－最遠的無人地點。\n強制－當調查階段結束時，如果無名潛伏者為重整狀態且其上沒有毀滅標記：將1個毀滅標記放到無名潛伏者上。",
     "flavor": "",
     "summary": "生成在最遠無人地點的冷漠敵人弱點，雖只有 1 點生命卻能造成 2 點恐懼，放著不管還會在調查階段結束時疊加毀滅標記。",
@@ -3240,7 +3240,7 @@ export const CARDS: Card[] = [
     "functions": [
       "牌庫檢索"
     ],
-    "image": "cards/overzealous-front.jpg",
+    "image": "img/AHC100/AHC100_100.jpg",
     "originalText": "顯現－從遭遇牌庫頂抽取1張遭遇卡牌。該卡牌獲得湧動。",
     "flavor": "「是時候成為一位英雄了！」",
     "summary": "抽到時會立刻讓你從遭遇牌庫連抽兩張遭遇卡的瞬間型基礎弱點，容易讓神話階段或回合中突然爆出大量危機。",
@@ -3272,7 +3272,7 @@ export const CARDS: Card[] = [
     "functions": [
       "資源經濟"
     ],
-    "image": "cards/paranoia-front.jpg",
+    "image": "img/AHC100/AHC100_101.jpg",
     "originalText": "顯現－失去你所有的資源。",
     "flavor": "那是什麼聲音？",
     "summary": "抽到立刻把身上所有資源歸零的瞬間型基礎弱點，結算完直接棄掉，不會留在場上。",
@@ -3303,7 +3303,7 @@ export const CARDS: Card[] = [
     "functions": [
       "扛傷治療"
     ],
-    "image": "cards/hunted-down-front.jpg",
+    "image": "img/AHC100/AHC100_102.jpg",
     "originalText": "顯現－將遭到追捕放置入場，放到你的威脅區域。\n強制－在一個敵人進入（移動到或生成到）你所在的地點後：受到1點恐懼。\n⏩⏩：棄掉遭到追捕。",
     "flavor": "",
     "summary": "留在威脅區域的基礎弱點，每當有敵人移動或生成到你所在位置就會吃 1 點恐懼，必須花費 2 個行動才能直接移除。",
@@ -3336,7 +3336,7 @@ export const CARDS: Card[] = [
       "資源經濟",
       "扛傷治療"
     ],
-    "image": "cards/organizational-liability-front.jpg",
+    "image": "img/AHC100/AHC100_103.jpg",
     "originalText": "顯現－將組織責任放置入場，放到你的威脅區域。\n強制－在你花費至少1個資源後：受到1點傷害。\n⏩⏩：棄掉組織責任。",
     "flavor": "",
     "summary": "留在威脅區域的基礎弱點，每次花費任何資源就會吃 1 點傷害，必須花費 2 個行動才能直接移除。",
@@ -3368,7 +3368,7 @@ export const CARDS: Card[] = [
     "functions": [
       "扛傷治療"
     ],
-    "image": "cards/wounded-front.jpg",
+    "image": "img/AHC100/AHC100_104.jpg",
     "originalText": "顯現－將負傷放置入場，放到你的威脅區域。\n強制－在你的回合期間，你第一次移動時：受到1點傷害。\n⏩⏩：棄掉負傷。",
     "flavor": "",
     "summary": "留在威脅區域的基礎弱點，每回合第一次移動就會受 1 點傷害，必須花費 2 個行動才能直接移除。",
@@ -3401,7 +3401,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-177-front.jpg",
+    "image": "img/AHC100/AHC100_105a.jpg",
     "originalText": "【簡單／普通】\n💀 -X。X等於當前場景編號。\n[石板] -1。再揭示一個混亂標記。如果你檢定失敗，受到1點傷害。\n[古神] -3。如果你檢定失敗且低於難度至少2點，如果可能，抽取遭遇棄牌堆中最上方的著火！。\n\n【困難／專家】\n💀 -X。X等於當前場景編號+1。\n[石板] -2。再揭示一個混亂標記。如果你檢定失敗，受到1點傷害。\n[古神] -4。如果你檢定失敗，如果可能，抽取遭遇棄牌堆中最上方的著火！。",
     "flavor": "",
     "summary": "《火舌蔓延》劇本的混亂標記參考卡，隨著場景推進 💀 懲罰會越來越高，且古神與石板標記都可能帶來傷害或引出《著火！》。",
@@ -3410,7 +3410,7 @@ export const CARDS: Card[] = [
       "<strong>困難／專家難度</strong>：抽到 <strong>💀（骷髏）</strong>修正為 <strong>-X</strong>（X＝當前場景編號+1）；<strong>[石板]</strong> 修正為 <strong>-2</strong> 並再抽一個標記，失敗時受到 1 點傷害；<strong>[古神]</strong> 修正為 <strong>-4</strong>，只要檢定失敗即抽取遭遇棄牌堆最上方的《著火！》。"
     ],
     "tip": "進入後期場景 3、4 時骷髏扣值會大幅攀升；每次抽取遭遇棄牌堆的《著火！》前都會受古神影響，留意棄牌堆裡是否存有該卡並適時留高數值檢定。",
-    "imageBack": "cards/scenario-177-back.jpg",
+    "imageBack": "img/AHC100/AHC100_105b.jpg",
     "sideLabels": [
       "簡單／普通",
       "困難／專家"
@@ -3438,7 +3438,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-178-front.jpg",
+    "image": "img/AHC100/AHC100_106a.jpg",
     "originalText": "【正面（密謀1a）】\n⏩：談判。檢定[智力]（2）。如果你檢定成功，棄掉你所在地點的一個旁觀者敵人。\n\n【背面（密謀1b）】\n依玩家順序，每位調查員檢定[意志]（3）。每位檢定失敗的調查員受到1點恐懼。",
     "flavor": "校園異常地寂靜，找不到你朋友的蹤跡。戴著兜帽的人影穿過廣場，緊張的學生們在刺眼的路燈下匆匆躲避。",
     "summary": "《火舌蔓延》第 1 個密謀，正面允許透過談判疏散旁觀者，累積 3 點毀滅翻面後會逼迫全體調查員進行意志檢定並承受恐懼。",
@@ -3448,7 +3448,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "初期的毀滅閾值僅有 3 點，推進得很快；全隊應提前留好意志圖示手牌應對翻面檢定，以免還沒進後段就先損耗過多精神值。",
     "stats": "毀滅閾值 3",
-    "imageBack": "cards/scenario-178-back.jpg",
+    "imageBack": "img/AHC100/AHC100_106b.jpg",
     "landscape": true,
     "sideLabels": [
       "正面（a面）",
@@ -3477,7 +3477,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-179-front.jpg",
+    "image": "img/AHC100/AHC100_107a.jpg",
     "originalText": "【正面（密謀2a）】\n⏩：談判。檢定[智力]（2）。如果你檢定成功，棄掉你所在地點的一個旁觀者敵人。\n\n【背面（密謀2b）】\n如果著火！仍放在一邊，將4張放在一邊的著火！放到遭遇棄牌堆中。\n依玩家順序，每位調查員檢定[敏捷]（3）。每位檢定失敗的調查員受到1點傷害。",
     "flavor": "隨著火焰蔓延，天空泛起淡淡的橘色光芒。",
     "summary": "第 2 個密謀持續提供疏散旁觀者的談判行動，5 點毀滅翻面後會將剩餘火勢卡送進遭遇棄牌堆並使全員面對敏捷閃避傷害檢定。",
@@ -3487,7 +3487,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "一旦進入密謀 2b，遭遇棄牌堆裡通常會有大量《著火！》等待古神標記或密謀 3a 觸發，請務必更加謹慎應對後續檢定。",
     "stats": "毀滅閾值 5",
-    "imageBack": "cards/scenario-179-back.jpg",
+    "imageBack": "img/AHC100/AHC100_107b.jpg",
     "landscape": true,
     "sideLabels": [
       "正面（a面）",
@@ -3516,7 +3516,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-180-front.jpg",
+    "image": "img/AHC100/AHC100_108a.jpg",
     "originalText": "【正面（密謀3a）】\n⏩：談判。檢定[智力]（2）。如果你檢定成功，棄掉你所在地點的一個旁觀者敵人。\n強制—在毀滅標記被放到密謀後：調查員隊長抽取遭遇棄牌堆中最上方的著火！。\n\n【背面（密謀3b）】\n每位存活且未撤退的調查員被擊敗並承受1點肉體創傷。",
     "flavor": "校園陷入火海！",
     "summary": "最終倒數密謀，閾值雖有 10 點但每次放毀滅都會迫使隊長抽取《著火！》，若耗盡時間未解決或撤退將直接全員敗北並吃下肉體創傷。",
@@ -3526,7 +3526,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "進入密謀 3a 後每輪都會越燒越旺，若自認無法在 10 輪內擊敗頭目，務必善用場景 4a 提供的撤退行動保全調查員以免吃下肉體創傷。",
     "stats": "毀滅閾值 10",
-    "imageBack": "cards/scenario-180-back.jpg",
+    "imageBack": "img/AHC100/AHC100_108b.jpg",
     "landscape": true,
     "sideLabels": [
       "正面（a面）",
@@ -3556,7 +3556,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "調查線索"
     ],
-    "image": "cards/scenario-181-front.jpg",
+    "image": "img/AHC100/AHC100_109a.jpg",
     "originalText": "【正面（場景1a）】\n目標—在一輪結束時，調查員可以作為團隊共同花費所需數量的線索以推進。\n\n【背面（場景1b）】\n棄掉場上的每個敵人。\n將放在一邊的宿舍和米斯卡塔尼克廣場地點放置入場。將放在一邊的火焰僕從敵人生成到宿舍。\n將1張放在一邊的著火！附屬到友人房間上。將其他每張放在一邊的著火！放到遭遇棄牌堆中。",
     "flavor": "你正在宿舍裡搜尋任何有關你朋友的蹤跡。",
     "summary": "開場調查階段，湊齊每人 2 個線索於輪末花費推進後，宿舍會起火並生成頭目「火焰僕從」阻擋去路。",
@@ -3566,7 +3566,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "由於翻面推進會自動「棄掉場上的每個敵人」，如果場上有棘手的非精英怪且正好收集完線索，直接撐到輪末推進即可免費清場。",
     "stats": "線索閾值 2[每位調查員]",
-    "imageBack": "cards/scenario-181-back.jpg",
+    "imageBack": "img/AHC100/AHC100_109b.jpg",
     "landscape": true,
     "sideLabels": [
       "正面（a面）",
@@ -3596,7 +3596,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "躲避脫逃"
     ],
-    "image": "cards/scenario-182-front.jpg",
+    "image": "img/AHC100/AHC100_110a.jpg",
     "originalText": "【正面（場景2a）】\n目標—如果每位未被擊敗的調查員位於米斯卡塔尼克廣場，推進。（提示：有時候逃跑勝於戰鬥！）\n\n【背面（場景2b）】\n查找所有場上和場外區域，找出火焰僕從。治癒其所有傷害，將其放在一邊，置於場外。\n棄掉場上的每個敵人。\n棄掉友人房間上的所有標記和附屬並將其從遊戲中移除。將每張剩餘放在一邊的地點（奧恩圖書館、科學大樓、沃倫天文台）放置入場。",
     "flavor": "一個燃燒的鬼影擋在你和出口之間。你必須逃離宿舍！",
     "summary": "逃離宿舍的過渡場景，不需要線索也不必擊倒火焰僕從，只要全隊安全抵達「米斯卡塔尼克廣場」即可推進並展開校園地圖。",
@@ -3606,7 +3606,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "千萬別浪費彈藥和行動在宿舍跟火焰僕從死戰，先躲避或硬吃一次機會攻擊衝出大門抵達廣場就會直接清場並展開下一個場景。",
     "stats": "線索閾值 —",
-    "imageBack": "cards/scenario-182-back.jpg",
+    "imageBack": "img/AHC100/AHC100_110b.jpg",
     "landscape": true,
     "sideLabels": [
       "正面（a面）",
@@ -3636,7 +3636,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "調查線索"
     ],
-    "image": "cards/scenario-183-front.jpg",
+    "image": "img/AHC100/AHC100_111a.jpg",
     "originalText": "【正面（場景3a）】\n目標－在一輪結束時，位於奧恩圖書館的調查員可以作為團隊共同花費所需數量的線索以推進。\n\n【背面（場景3b）】\n將放在一邊的亨利·阿米蒂奇博士劇情支援放置入場，置於任意調查員的控制下。本場冒險期間，他不佔用盟友槽位。\n將放在一邊的火焰僕從敵人放置入場，放到米斯卡塔尼克廣場上。在米斯卡塔尼克廣場上放置3[每位調查員]個線索。\n調查員隊長必須查找遭遇牌庫和棄牌堆，找出1[每位調查員]張著火！並將抽取它。（如果遭遇牌庫被查找，混洗遭遇牌庫。）",
     "flavor": "你的朋友曾提到要拜訪圖書館館長亨利·阿米蒂奇博士。隨著越來越多奇怪的身影出現，你必須在校園裡四處搜尋他的蹤跡。",
     "summary": "在校園收集每人 3 個線索並前往「奧恩圖書館」會合推進後，可救出強力劇情盟友阿米蒂奇博士並進入最終決戰。",
@@ -3646,7 +3646,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "務必記得只有「站在奧恩圖書館」的調查員身上的線索才能拿來推進；翻面前也可先把狀態調整好，迎接隊長抽《著火！》與廣場決戰的壓力。",
     "stats": "線索閾值 3[每位調查員]",
-    "imageBack": "cards/scenario-183-back.jpg",
+    "imageBack": "img/AHC100/AHC100_111b.jpg",
     "landscape": true,
     "sideLabels": [
       "正面（a面）",
@@ -3676,7 +3676,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "戰鬥攻擊"
     ],
-    "image": "cards/scenario-184-front.jpg",
+    "image": "img/AHC100/AHC100_112a.jpg",
     "originalText": "【正面（場景4a）】\n⚡作為團隊共同花費1[每位調查員]個線索：對你所在地點的一個敵人造成1[每位調查員]點傷害。\n⏩：撤退。你逃離了燃燒中的校園。（不會觸發趁亂攻擊。）\n目標－如果火焰僕從被擊敗，推進。\n\n【背面（場景4b）】\n（→結局1）（第4頁）。",
     "flavor": "絕不能讓你那暴躁的宿敵傷害更多無辜的人！在阿米蒂奇博士的幫助下，也許你能阻止他。",
     "summary": "最終決戰場景，除正常戰鬥外也能收集廣場線索換取免費高傷打擊，擊敗火焰僕從即可贏得結局 1，或選擇行動撤退保全自身。",
@@ -3687,7 +3687,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "場景 3b 會在米斯卡塔尼克廣場自動放上 3［每位調查員］個線索，專職調查員只要在廣場持續挖掘並花費線索，就能免費幫隊友打出總計 3 次高額傷害迅速收掉頭目。",
     "stats": "線索閾值 -",
-    "imageBack": "cards/scenario-184-back.jpg",
+    "imageBack": "img/AHC100/AHC100_112b.jpg",
     "landscape": true,
     "sideLabels": [
       "正面（a面）",
@@ -3718,7 +3718,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "戰鬥攻擊"
     ],
-    "image": "cards/scenario-185-front.jpg",
+    "image": "img/AHC100/AHC100_113a.jpg",
     "originalText": "【未揭示】\n（無規則文字）\n\n【已揭示】\n⏩：交戰。選擇一個連接地點的一個敵人。該敵人移動到本地點並與你交戰。本行動不會觸發趁亂攻擊。",
     "flavor": "宿舍迅速充滿濃煙。",
     "summary": "隱藏值僅 2 但蘊含每位調查員 2 個線索的關鍵地點，並可用行動把連接地點的敵人拉來交戰而不觸發趁亂攻擊。",
@@ -3729,7 +3729,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "當隊友被敵人纏住或你想把遠處的難纏敵人拉進來集火處理時，使用這個交戰行動不會吃到當前交戰敵人的趁亂攻擊！",
     "stats": "隱藏值 2 / 線索 2[每位調查員]",
-    "imageBack": "cards/scenario-185-back.jpg",
+    "imageBack": "img/AHC100/AHC100_113b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -3759,7 +3759,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "劇本推進"
     ],
-    "image": "cards/scenario-186-front.jpg",
+    "image": "img/AHC100/AHC100_114.jpg",
     "originalText": "獵手。獵物（[敏捷]最低）。反擊。\n勝利2。",
     "flavor": "",
     "summary": "高攻高血且具備「反擊」的精英獵手敵人，專追敏捷最低的調查員，打不中會反挨 2 點傷害與 2 點恐懼，擊敗可獲得勝利 2。",
@@ -3795,7 +3795,7 @@ export const CARDS: Card[] = [
       "扛傷治療",
       "調查線索"
     ],
-    "image": "cards/scenario-187-front.jpg",
+    "image": "img/AHC100/AHC100_115.jpg",
     "originalText": "你得到+1[意志]和+1[智力]。\n每輪你執行的第一個行動不會觸發趁亂攻擊。",
     "flavor": "「我見過的怪異事件可不止這些。」",
     "summary": "劇本專屬的強大獨有盟友，提供 +1 意志、+1 智力與 3/3 坦度，並讓你每輪執行的第一個行動免疫趁亂攻擊。",
@@ -3829,7 +3829,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-188-front.jpg",
+    "image": "img/AHC100/AHC100_116a.jpg",
     "originalText": "【未揭示】\n（無規則文字）\n\n【已揭示】\n⚡在你的回合期間，如果正好有1或2位調查員在遊戲中：移動到一個連接地點。（團隊每輪僅限一次。）",
     "flavor": "廣場是米斯卡塔尼克大學的中心交匯處。",
     "summary": "連接校園各處的中心地點（隱藏值 1、無線索），在單人或雙人局時，每輪可由團隊使用一次免費移動到連接地點的能力。",
@@ -3839,7 +3839,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "在 1～2 人局中經過廣場就能白嫖一步移動，但要記得它是團隊每輪共用一次，且移動時若身旁有交戰敵人仍會觸發趁亂攻擊！",
     "stats": "隱藏值 1 / 線索 0",
-    "imageBack": "cards/scenario-188-back.jpg",
+    "imageBack": "img/AHC100/AHC100_116b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -3869,7 +3869,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "扛傷治療"
     ],
-    "image": "cards/scenario-189-front.jpg",
+    "image": "img/AHC100/AHC100_117a.jpg",
     "originalText": "【未揭示】\n（無規則文字）\n\n【已揭示】\n⏩：治癒1點傷害和1點恐懼。（每場遊戲僅限一次。）",
     "flavor": "大學宿舍裡從不會有無聊的時刻。",
     "summary": "隱藏值 3、每名調查員 1 個線索的地點，整場遊戲可花 1 個行動同時治癒 1 點傷害和 1 點恐懼一次。",
@@ -3879,7 +3879,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "因為整場遊戲團隊只能使用一次治療效果，盡量留給同時累積了傷害與恐懼的調查員再啟動，收益最高。",
     "stats": "隱藏值 3 / 線索 1[每位調查員]",
-    "imageBack": "cards/scenario-189-back.jpg",
+    "imageBack": "img/AHC100/AHC100_117b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -3908,7 +3908,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "調查線索"
     ],
-    "image": "cards/scenario-190-front.jpg",
+    "image": "img/AHC100/AHC100_118a.jpg",
     "originalText": "【未揭示】\n（無規則文字）\n\n【已揭示】\n強制—在你從科學大樓發現至少1個線索後：從你手牌選擇並棄掉1張卡牌。\n勝利1。",
     "flavor": "學生們每天都無法確定顯微鏡下會看到什麼。",
     "summary": "隱藏值僅 2 的勝利 1 地點，但每次在此發現線索後都必須自選棄掉 1 張手牌。",
@@ -3919,7 +3919,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "因為一次發現多個線索也只會觸發一次棄牌，善用能一次多拿線索的卡牌（如《演繹推理》）就能只棄 1 張牌直接掃光線索拿勝利 1！",
     "stats": "隱藏值 2 / 線索 1[每位調查員]",
-    "imageBack": "cards/scenario-190-back.jpg",
+    "imageBack": "img/AHC100/AHC100_118b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -3949,7 +3949,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "補牌濾牌"
     ],
-    "image": "cards/scenario-191-front.jpg",
+    "image": "img/AHC100/AHC100_119a.jpg",
     "originalText": "【未揭示】\n（無規則文字）\n\n【已揭示】\n↩在你從本地點發現至少1個線索後：抽取1張卡牌。（每輪僅限一次。）",
     "flavor": "迄今為止，米斯卡塔尼克的天文學家已經發現北半球至少有15顆恆星似乎消失了。",
     "summary": "隱藏值 3、每名調查員 1 個線索的地點，每次在此成功發現線索後可透過反應能力抽 1 張牌（每輪限一次）。",
@@ -3959,7 +3959,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "這個反應補牌是每輪限一次，調查成功拿完線索順手抽牌，能幫調查員補充不少手牌資源。",
     "stats": "隱藏值 3 / 線索 1[每位調查員]",
-    "imageBack": "cards/scenario-191-back.jpg",
+    "imageBack": "img/AHC100/AHC100_119b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -3989,7 +3989,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "補牌濾牌"
     ],
-    "image": "cards/scenario-192-front.jpg",
+    "image": "img/AHC100/AHC100_120a.jpg",
     "originalText": "【未揭示】\n（無規則文字）\n\n【已揭示】\n⏩⏩：抽取3張卡牌。（每場遊戲僅限一次。）\n勝利1。",
     "flavor": "學生們報告說，夜晚時分空蕩蕩的檔案室裡傳來奇怪的聲音……",
     "summary": "隱藏值高達 4 的勝利 1 地點，可花費 2 個行動在整場遊戲中抽 3 張牌一次。",
@@ -4000,7 +4000,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "隱藏值 4 較難直接硬查，建議帶上加智力手段或直接拿取線索的效果再來清空它賺取勝利 1；缺牌時也別忘了這裡能 2 動抽 3 張。",
     "stats": "隱藏值 4 / 線索 1[每位調查員]",
-    "imageBack": "cards/scenario-192-back.jpg",
+    "imageBack": "img/AHC100/AHC100_120b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -4029,7 +4029,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "躲避脫逃"
     ],
-    "image": "cards/scenario-193-front.jpg",
+    "image": "img/AHC100/AHC100_121.jpg",
     "originalText": "反擊。",
     "flavor": "「以火焰與利刃，陰影與鮮血，洪水之後，\n我們的女王重生。」\n——《灰燼法令》第十九卷",
     "summary": "體質僅 2/2/2 的低階敵人，但具備「反擊」能力，攻擊失手時會立刻遭到 1 點傷害的反擊。",
@@ -4063,7 +4063,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "躲避脫逃"
     ],
-    "image": "cards/scenario-194-front.jpg",
+    "image": "img/AHC100/AHC100_122.jpg",
     "originalText": "獵手。\n強制—在敵軍階段期間地獄獵犬攻擊你後：選擇並棄掉1張你控制的支援。",
     "flavor": "",
     "summary": "高躲避但低戰鬥的獵手怪物，若讓牠在敵軍階段攻擊到你，會強制拆掉你場上控制的 1 張支援卡。",
@@ -4098,7 +4098,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "劇本推進"
     ],
-    "image": "cards/scenario-195-front.jpg",
+    "image": "img/AHC100/AHC100_123.jpg",
     "originalText": "毀滅。（當本敵人被擊敗時，在當前密謀上放置1個毀滅標記。本效果能導致當前密謀推進。）",
     "flavor": "他們總是在完全錯誤的時間出現在完全錯誤的地點。",
     "summary": "數值全為 1 的平民敵人，若不小心將牠擊敗，當前密謀會立刻增加 1 個毀滅標記並可能直接推進。",
@@ -4132,7 +4132,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-196-front.jpg",
+    "image": "img/AHC100/AHC100_124.jpg",
     "originalText": "險境。\n顯現—你必須決定（選擇一項）：\n◆ 在當前密謀上放置1個毀滅標記。本效果能導致當前密謀推進。\n◆ 受到1點直接傷害和1點直接恐懼。宇宙邪惡獲得湧動。",
     "flavor": "",
     "summary": "無法與隊友商量的「險境」詭計，強迫在「當前密謀放 1 個毀滅（可能直接推進）」與「吃 1 直傷＋1 直恐＋湧動」之間二選一。",
@@ -4166,7 +4166,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "劇本推進"
     ],
-    "image": "cards/scenario-197-front.jpg",
+    "image": "img/AHC100/AHC100_125.jpg",
     "originalText": "顯現—將難以啟齒的真相放置入場，放到你的威脅區域。每位調查員僅限1張。\n強制—在你發現至少1個線索後：受到1點恐懼。\n⏩⏩：棄掉難以啟齒的真相。",
     "flavor": "",
     "summary": "留在威脅區域的持續詭計，每次你發現線索後就會強制受到 1 點恐懼，必須花費 2 個行動才能棄除。",
@@ -4200,7 +4200,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "劇本推進"
     ],
-    "image": "cards/scenario-198-front.jpg",
+    "image": "img/AHC100/AHC100_126.jpg",
     "originalText": "顯現—如果你沒有線索，禁忌秘密獲得湧動。否則，檢定[智力]（3）。你每低於難度一點，你必須在你所在的地點上放置1個你的線索，或受到1點恐懼。",
     "flavor": "俗話說，好奇害死貓。但它也會害死你嗎？",
     "summary": "針對持有線索者的智力(3)檢定詭計，若沒線索則直接湧動；檢定失敗時每差 1 點就得放回 1 個線索或吃 1 點恐懼。",
@@ -4233,7 +4233,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-199-front.jpg",
+    "image": "img/AHC100/AHC100_127.jpg",
     "originalText": "顯現—檢定[意志]或（[智力]）（X），X等於你手牌中的卡牌數量。如果你檢定失敗，受到1點傷害並隨機從你手牌棄掉1張卡牌。",
     "flavor": "",
     "summary": "難度等於你手牌數量的意志／智力檢定詭計，檢定失敗時會受到 1 點傷害並隨機棄掉 1 張手牌。",
@@ -4265,7 +4265,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-200-front.jpg",
+    "image": "img/AHC100/AHC100_128.jpg",
     "originalText": "顯現—檢定[意志]（3）。你每低於難度一點，你必須隨機從你手牌棄掉1張卡牌，或失去1資源。",
     "flavor": "「願神保佑那夢中瘋狂異象的夢者，那些死寂的雙眼，凝視著晶瑩深淵！」\n——H.P. 洛夫克拉夫特，《猶格斯星的真菌》",
     "summary": "考驗意志(3)的懲罰詭計，檢定結果每差難度 1 點，就必須隨機棄 1 張手牌或失去 1 點資源。",
@@ -4297,7 +4297,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-201-front.jpg",
+    "image": "img/AHC100/AHC100_129.jpg",
     "originalText": "顯現—將著火！附屬到沒有附屬著火！的最近的地點上。\n強制—當調查階段結束時：位於本地點且有生命值的每張非精英卡牌受到1點直接傷害。\n⏩：檢定[敏捷]（3）。如果你檢定成功，棄掉著火！。",
     "flavor": "",
     "summary": "會附屬到最近未著火地點的環境危害，每輪調查階段結束時對該地點所有有生命值的非精英卡牌造成 1 點直接傷害，可檢定敏捷(3)撲滅。",
@@ -4330,7 +4330,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-202-front.jpg",
+    "image": "img/AHC100/AHC100_130.jpg",
     "originalText": "顯現—檢定[意志]或（[敏捷]）（3）。你每低於難度一點，受到1點傷害。",
     "flavor": "有煙必有火，幾乎是必然的。",
     "summary": "考驗意志(3)或敏捷(3)的傷害型詭計，檢定每低於難度 1 點就會受到 1 點傷害。",
@@ -4362,7 +4362,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-203-front.jpg",
+    "image": "img/AHC100/AHC100_131.jpg",
     "originalText": "顯現—檢定[意志]（2）。如果有一個敵人位於你所在的地點，本次檢定難度獲得+2。如果你檢定失敗，你必須受到2點傷害，或位於你所在地點的每位調查員受到1點恐懼。",
     "flavor": "",
     "summary": "基礎難度為意志(2)的詭計，但同地點只要有敵人難度就加倍成 4，失敗時須自己吃 2 點傷害或讓同地點所有調查員各受 1 點恐懼。",
@@ -4395,7 +4395,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "躲避脫逃"
     ],
-    "image": "cards/scenario-204-front.jpg",
+    "image": "img/AHC100/AHC100_132.jpg",
     "originalText": "強制—當本敵人被擊敗時：位於其所在地點的每位調查員受到1點恐懼。",
     "flavor": "",
     "summary": "攻防血量全為 3 的突變怪物，被擊敗時會對所在地點的每位調查員造成 1 點恐懼。",
@@ -4428,7 +4428,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-205-front.jpg",
+    "image": "img/AHC100/AHC100_133a.jpg",
     "originalText": "【簡單／普通】\n💀 -X。X等於勝利區中和場景下方的精英敵人總數。\n[異教徒] -1。如果這是一個精英敵人為目標的檢定，再揭示一個混亂標記。\n[石板] -3。如果你檢定失敗，在你所在的地點上放置1個你的線索。\n[古神] 你每控制一個線索，-1。\n\n【困難／專家】\n💀 -X。X等於勝利區中和場景下方的精英敵人總數+2。\n[異教徒] -3。如果這是一個精英敵人為目標的檢定，再揭示一個混亂標記。\n[石板] -4。如果你檢定失敗，在你所在的地點上放置1個你的線索。\n[古神] 你每控制一個線索，-2。",
     "flavor": "",
     "summary": "《煙與鏡》劇本的混亂標記參考卡，標記扣值主要隨著勝利區及場景下方的「精英」敵人數量與調查員持有的線索數量而惡化。",
@@ -4437,7 +4437,7 @@ export const CARDS: Card[] = [
       "<strong>【困難／專家】混亂標記修正</strong>：💀 為 <strong>-X</strong>（勝利區與場景下方的精英敵人總數 <strong>+2</strong>）；[異教徒] 為 <strong>-3</strong>（若目標為精英敵人則再揭示 1 個標記）；[石板] 為 <strong>-4</strong>（失敗時在所在地點放回 1 個線索）；[古神] 為你每控制 1 個線索 <strong>-2</strong>。"
     ],
     "tip": "身上累積太多線索抽到 [古神] 會變成超大負數，能花線索推進場景時別囤著；打精英敵人時也要多留緩衝空間以防 [異教徒] 連抽標記。",
-    "imageBack": "cards/scenario-205-back.jpg",
+    "imageBack": "img/AHC100/AHC100_133b.jpg",
     "sideLabels": [
       "簡單／普通",
       "困難／專家"
@@ -4465,7 +4465,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-206-front.jpg",
+    "image": "img/AHC100/AHC100_134a.jpg",
     "originalText": "【正面】\n⏩：撤退。你回去與阿米蒂奇博士交換情報，討論你朋友的下落。\n\n【背面】\n每次一位，每位調查員抽取1張放在一邊的伊洛庫斯的印記弱點。每位調查員現在為該弱點的承受者。（將該卡牌加入該調查員的牌庫，並忽略牌庫建構需求。其不計入該調查員的牌庫卡牌張數。）",
     "flavor": "一股不自然的迷霧籠罩著阿卡姆的街道。一些當地人說阿卡姆西邊的山丘正在燃燒。儘管秋季天氣涼爽，夜幕降臨時，城市街道卻感覺異常溫暖。",
     "summary": "《煙與鏡》的第一張密謀卡（毀滅閾值 10），提供主動撤退的行動選項；一旦毀滅滿 10 推進至 1b，每位調查員都會強制抽取並加入《伊洛庫斯的印記》弱點。",
@@ -4475,7 +4475,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "正面允許隨時花 1 行動主動撤退止損；但只要拖到密謀 1b 翻面，全體調查員都會被迫在牌庫中永久領一張專屬弱點！",
     "stats": "毀滅閾值 10",
-    "imageBack": "cards/scenario-206-back.jpg",
+    "imageBack": "img/AHC100/AHC100_134b.jpg",
     "landscape": true,
     "sideLabels": [
       "正面（a面）",
@@ -4504,7 +4504,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-207-front.jpg",
+    "image": "img/AHC100/AHC100_135a.jpg",
     "originalText": "【正面】\n⏩：撤退。你回去與阿米蒂奇博士交換情報，討論你朋友的下落。\n\n【背面】\n每位調查員立即撤退。",
     "flavor": "濕潤的路面上蒸騰起熱氣，彷彿地面下正燃燒著火焰。",
     "summary": "《煙與鏡》的第二張密謀卡（毀滅閾值 8），同樣可花行動主動撤退；當 8 個毀滅標記放滿翻至 2b 時，所有剩餘調查員立即撤退結束遊戲。",
@@ -4514,7 +4514,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "閾值只有 8 回合相當緊迫，最後幾輪要看準時間把線索地點清空賺取勝利點數，或視情況在被打敗前主動撤退。",
     "stats": "毀滅閾值 8",
-    "imageBack": "cards/scenario-207-back.jpg",
+    "imageBack": "img/AHC100/AHC100_135b.jpg",
     "landscape": true,
     "sideLabels": [
       "正面（a面）",
@@ -4544,7 +4544,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "調查線索"
     ],
-    "image": "cards/scenario-208-front.jpg",
+    "image": "img/AHC100/AHC100_136a.jpg",
     "originalText": "【正面】\n⏩作為團隊共同花費2[每位調查員]線索：抽取你所在地點底下的面朝下卡牌。\n目標—如果在勝利區中和/或場景下方總和至少有6個精英敵人，推進。（提示：你可以選擇以武力擊敗嫌疑人，或是解鎖他們的聖典條目，以獲得調查進展！）\n【背面】\n（→結局1）（第10頁）。",
     "flavor": "你必須找出你朋友名單上嫌犯的下落。",
     "summary": "《煙與鏡》的場景卡，花費線索把地點底下的面朝下卡牌抽出來，透過擊敗或解鎖條目湊齊 6 個精英敵人即可推進至結局。",
@@ -4555,7 +4555,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "不同嫌疑人各有對應的快速解鎖條件（如調查、躲避、花費資源或談判），先看清該精英的觸發方式再決定要硬打還是智取，能省下大量行動與血量！",
     "stats": "線索閾值 —",
-    "imageBack": "cards/scenario-208-back.jpg",
+    "imageBack": "img/AHC100/AHC100_136b.jpg",
     "landscape": true,
     "sideLabels": [
       "正面（a面）",
@@ -4585,7 +4585,7 @@ export const CARDS: Card[] = [
       "扛傷治療",
       "劇本推進"
     ],
-    "image": "cards/scenario-209-front.jpg",
+    "image": "img/AHC100/AHC100_137.jpg",
     "originalText": "顯現—將伊洛庫斯的印記放置入場，放到你的威脅區域。\n強制—當你的回合結束時：受到1點傷害。如果可能，分配該傷害到一張你控制的支援上。\n⏩⏩：棄掉伊洛庫斯的印記。",
     "flavor": "",
     "summary": "抽到後留在威脅區域的劇本弱點，每個自己的回合結束都會造成 1 點傷害且優先分配到支援上，需花 2 個行動才能棄掉。",
@@ -4620,7 +4620,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "劇本推進"
     ],
-    "image": "cards/scenario-210-front.jpg",
+    "image": "img/AHC100/AHC100_138.jpg",
     "originalText": "避戰。獵手。反擊。\n強制—當火焰僕從被擊敗時：（[聖典]Φ）。\n勝利1。",
     "flavor": "",
     "summary": "高戰高血且會主動追擊的精英敵人，在重整狀態下攻擊或被攻擊後會逃往無人的連接地點，擊敗後可觸發聖典條目與勝利 1。",
@@ -4655,7 +4655,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "戰鬥攻擊"
     ],
-    "image": "cards/scenario-211-front.jpg",
+    "image": "img/AHC100/AHC100_139.jpg",
     "originalText": "冷漠。（本敵人不會自動與其所在地點的調查員交戰。）\n↩在你成功調查大衛·倫費爾德所在的地點後：（[聖典]1）。\n勝利1。",
     "flavor": "",
     "summary": "具備冷漠特性、不會主動交戰的精英嫌疑人，只要在他所在的地點成功調查一次，就能觸發反應執行聖典條目 1。",
@@ -4691,7 +4691,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "戰鬥攻擊"
     ],
-    "image": "cards/scenario-212-front.jpg",
+    "image": "img/AHC100/AHC100_140.jpg",
     "originalText": "警戒。（在你躲避本敵人時技能檢定失敗後，其攻擊你。）\n↩在你成功躲避柯尼娜·阿卡利後：重整她。（[聖典]2）。\n勝利1。",
     "flavor": "",
     "summary": "帶有警戒的精英嫌疑人，成功躲避她後可立即重整她並執行聖典條目 2，但躲避失敗會吃她一次攻擊。",
@@ -4727,7 +4727,7 @@ export const CARDS: Card[] = [
       "資源經濟",
       "戰鬥攻擊"
     ],
-    "image": "cards/scenario-213-front.jpg",
+    "image": "img/AHC100/AHC100_141.jpg",
     "originalText": "反擊。（在你攻擊本敵人時技能檢定失敗後，其攻擊你。）\n⏩花費1[每位調查員]資源：談判。（[法典]3）。\n勝利1。",
     "flavor": "",
     "summary": "戰鬥 4 且會反擊的精英嫌疑人，但無須進行任何技能檢定，只要花 1 個行動與 1[每位調查員] 資源即可談判執行法典條目 3。",
@@ -4762,7 +4762,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "劇本推進"
     ],
-    "image": "cards/scenario-214-front.jpg",
+    "image": "img/AHC100/AHC100_142.jpg",
     "originalText": "避戰。（在本敵人為重整狀態時其攻擊或被攻擊後，其移動到一個沒有調查員的連接地點並橫置。）\n⏩：談判。檢定[力量]（4）。厄爾·門羅警佐上每有一點傷害，本次檢定難度獲得-1。如果你檢定成功，（[法典]4）。\n勝利1。",
     "flavor": "",
     "summary": "會避戰逃往無人地點的精英嫌疑人，可花 1 個行動進行力量（4）談判，且他身上的傷害每點可使談判難度 -1。",
@@ -4797,7 +4797,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "劇本推進"
     ],
-    "image": "cards/scenario-215-front.jpg",
+    "image": "img/AHC100/AHC100_143.jpg",
     "originalText": "冷漠。（本敵人不會自動與其所在地點的調查員交戰。）\n⏩：談判。檢定[智力]（X），X等於阿比蓋爾·福爾曼所在地點上的線索數量。如果你檢定成功，將1個線索（從供應堆拿取）放到阿比蓋爾·福爾曼所在的地點上。（[法典]5）。\n勝利1。",
     "flavor": "",
     "summary": "冷漠的精英嫌疑人，可用行動進行難度等於「當地剩餘線索數」的智力談判，成功時會在當地放 1 個線索並執行法典條目 5。",
@@ -4833,7 +4833,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "戰鬥攻擊"
     ],
-    "image": "cards/scenario-216-front.jpg",
+    "image": "img/AHC100/AHC100_144.jpg",
     "originalText": "冷漠。（本敵人不會自動與其所在地點的調查員交戰。）\n↩在你位於瑪格麗特·劉所在地點的技能檢定成功且超過難度2點後：（[法典]6）。\n勝利1。",
     "flavor": "",
     "summary": "冷漠的精英嫌疑人，只要在她所在的地點任何技能檢定成功並超過難度 2 點以上，即可觸發反應執行法典條目 6。",
@@ -4869,7 +4869,7 @@ export const CARDS: Card[] = [
       "資源經濟",
       "調查線索"
     ],
-    "image": "cards/scenario-217-front.jpg",
+    "image": "img/AHC100/AHC100_145a.jpg",
     "originalText": "【未揭示】\n（無規則文字）\n【已揭示】\n↩在你從本地點發現至少1個線索後：獲得1資源。\n勝利1。",
     "flavor": "從阿卡姆第一銀行貸款相當容易，但別忘了仔細閱讀細則……",
     "summary": "隱藏值 4 且具備勝利 1 的地點，每次從本地點成功發現線索時都能順便觸發反應獲得 1 資源。",
@@ -4880,7 +4880,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "隱藏值偏高，建議搭配降難度道具（如手電筒）或高智力角色多次採集線索，順便穩定補貼經濟。",
     "stats": "隱藏值 4 / 線索 2[每位調查員]",
-    "imageBack": "cards/scenario-217-back.jpg",
+    "imageBack": "img/AHC100/AHC100_145b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -4910,7 +4910,7 @@ export const CARDS: Card[] = [
       "扛傷治療",
       "調查線索"
     ],
-    "image": "cards/scenario-218-front.jpg",
+    "image": "img/AHC100/AHC100_146a.jpg",
     "originalText": "【未揭示】\n（無規則文字）\n【已揭示】\n↩在你從本地點發現至少1個線索後：治癒位於本地點的一位調查員或一張盟友支援的1點恐懼。\n勝利1。",
     "flavor": "當然，沒有人會提起這座療養院。",
     "summary": "隱藏值 4 且具勝利 1 的地點，每次從本地點發現線索後可順便治癒當地調查員或盟友支援 1 點恐懼。",
@@ -4921,7 +4921,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "也能治癒同地點的隊友或快撐不住的盟友支援，調查線索的同時還能幫低神智角色回穩理智！",
     "stats": "隱藏值 4 / 線索 2[每位調查員]",
-    "imageBack": "cards/scenario-218-back.jpg",
+    "imageBack": "img/AHC100/AHC100_146b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -4950,7 +4950,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "扛傷治療"
     ],
-    "image": "cards/scenario-219-front.jpg",
+    "image": "img/AHC100/AHC100_147a.jpg",
     "originalText": "【未揭示】\n（無規則文字）\n【已揭示】\n⏩：治癒位於本地點的調查員和/或盟友支援總計最多2點傷害。（每場遊戲僅限一次。）",
     "flavor": "阿卡姆唯一的醫院擠滿了病患和疲憊不堪的護士。",
     "summary": "隱藏值僅 2 的地點，全場遊戲限一次可花 1 個行動治癒當地調查員與盟友總計最多 2 點傷害。",
@@ -4960,7 +4960,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "因為整場遊戲只能用一次，建議等受傷角色或殘血盟友都累積至少 2 點傷害且同在本地點時再發動，把治療效益最大化。",
     "stats": "隱藏值 2 / 線索 2[每位調查員]",
-    "imageBack": "cards/scenario-219-back.jpg",
+    "imageBack": "img/AHC100/AHC100_147b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -4990,7 +4990,7 @@ export const CARDS: Card[] = [
       "牌庫檢索",
       "補牌濾牌"
     ],
-    "image": "cards/scenario-220-front.jpg",
+    "image": "img/AHC100/AHC100_148a.jpg",
     "originalText": "【未揭示】\n（無規則文字）\n【已揭示】\n⏩：查找你牌庫頂的9張卡牌，找出一張法術或儀式支援並將其加入到你的手牌。如果沒有以此方式加入卡牌，抽取1張卡牌。",
     "flavor": "「來到古老魔法商店，發現真正魔法的奇蹟。舞台魔術師恕不接待。」\n——當地廣告",
     "summary": "可花 1 個行動從牌庫頂 9 張中檢索法術或儀式支援入手的地點，就算沒找到也能保底抽 1 張牌。",
@@ -5001,7 +5001,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "沒有每輪或每場次數限制，也沒有限制調查員派系；帶了《法術》或《儀式》支援的角色來這裡抓核心卡相當划算，沒抓到也不虧牌！",
     "stats": "隱藏值 3 / 線索 2[每位調查員]",
-    "imageBack": "cards/scenario-220-back.jpg",
+    "imageBack": "img/AHC100/AHC100_148b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -5030,7 +5030,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "調查線索"
     ],
-    "image": "cards/scenario-221-front.jpg",
+    "image": "img/AHC100/AHC100_149a.jpg",
     "originalText": "【未揭示】\n（無規則文字）\n【已揭示】\n⏩花費5資源：發現任意已揭示的阿卡姆地點的1個線索。（每輪僅限一次。）",
     "flavor": "北區是個工業中心，擁有現代化工廠、為移工提供的廉價住宅，以及最近修復的《阿卡姆廣告報》。",
     "summary": "每輪一次可花費 1 個行動與 5 資源、直接遠程拿取任意已揭示阿卡姆地點 1 個線索的地點。",
@@ -5040,7 +5040,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "資源充裕時（例如有資源經濟手段的角色），可以用這招直接買光高隱藏值地點或需額外行動地點的最後幾個線索，省去趕路與高難度檢定！",
     "stats": "隱藏值 3 / 線索 2[每位調查員]",
-    "imageBack": "cards/scenario-221-back.jpg",
+    "imageBack": "img/AHC100/AHC100_149b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -5070,7 +5070,7 @@ export const CARDS: Card[] = [
       "牌庫檢索",
       "調查線索"
     ],
-    "image": "cards/scenario-222-front.jpg",
+    "image": "img/AHC100/AHC100_150a.jpg",
     "originalText": "【未揭示】\n（無規則文字）\n【已揭示】\n↩在你發現東城區的最後一個線索後：查找你的牌庫，找出一張盟友支援並將其打出（支付其費用）。混洗你的牌庫。（每場遊戲僅限一次。）",
     "flavor": "阿卡姆最古老的區域，東城區風貌日漸衰敗。雖然希伯公路餐廳和維爾瑪小餐館生意興隆，但新來者幾乎找不到其他吸引人的地方。",
     "summary": "低隱藏值地點，清光當地最後一個線索時可觸發反應，免行動直接從牌庫找一張盟友支援並付費打出。",
@@ -5080,7 +5080,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "這個反應能幫你省下 1 個打出盟友的行動，但仍需支付資源費用；建議拿最後一個線索前先預留足夠資源，直接拉出關鍵核心盟友！",
     "stats": "隱藏值 2 / 線索 1[每位調查員]",
-    "imageBack": "cards/scenario-222-back.jpg",
+    "imageBack": "img/AHC100/AHC100_150b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -5108,7 +5108,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-223-front.jpg",
+    "image": "img/AHC100/AHC100_151a.jpg",
     "originalText": "【未揭示】\n（無規則文字）\n【已揭示】\n⚡在你的回合期間，如果正好有1或2位調查員在遊戲中：移動到一個連接地點。（每輪僅限一次。）",
     "flavor": "自從洪水以來，商業區已成為阿卡姆商業與發展的重心。每天似乎都有越來越多的建築工地、工人和產業進駐。",
     "summary": "具有《中心》特徵的交通樞紐地點，在 1～2 人局中每輪可免費從此處移動到一個連接地點一次。",
@@ -5118,7 +5118,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "單人或雙人局時把這裡當作中繼站，每輪都能白賺 1 次免費移動行動快速支援各區，大幅減輕跑圖壓力！",
     "stats": "隱藏值 3 / 線索 1[每位調查員]",
-    "imageBack": "cards/scenario-223-back.jpg",
+    "imageBack": "img/AHC100/AHC100_151b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -5147,7 +5147,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "調查線索"
     ],
-    "image": "cards/scenario-224-front.jpg",
+    "image": "img/AHC100/AHC100_152a.jpg",
     "originalText": "【未揭示】\n（無規則文字）\n【已揭示】\n作為調查臨水區的額外費用，你必須花費1個行動。\n勝利1。",
     "flavor": "不想涉水過腰的人，得搭當地人的便車。",
     "summary": "隱藏值僅 1 但每次調查都必須多付 1 個行動的淹水地點，清光線索後提供勝利 1。",
@@ -5158,7 +5158,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "既然調查一次要花 2 個行動，最好配合能「一次多拿線索」的卡牌（如《演繹推理》），或改用不靠調查行動就能拿線索的方式（如事件卡或《北區》買線索）來繞過行動稅！",
     "stats": "隱藏值 1 / 線索 1[每位調查員]",
-    "imageBack": "cards/scenario-224-back.jpg",
+    "imageBack": "img/AHC100/AHC100_152b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -5187,7 +5187,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "補牌濾牌"
     ],
-    "image": "cards/scenario-225-front.jpg",
+    "image": "img/AHC100/AHC100_153a.jpg",
     "originalText": "【未揭示】\n（無規則文字）\n【已揭示】\n⏩⏩：位於本地點的調查員以任意分配抽取總計3張卡牌。（團隊每輪僅限一次。）",
     "flavor": "南區位於法蘭西山的南坡，或許是阿卡姆最熱情且寧靜的區域。",
     "summary": "低隱藏值地點，團隊每輪一次可花費 2 個行動讓當地調查員任意分配抽取總計 3 張卡牌。",
@@ -5197,7 +5197,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "2 個行動換 3 張牌淨賺 1 張效率，還能集中把牌分配給同地點最缺手牌或關鍵卡的隊友！",
     "stats": "隱藏值 2 / 線索 2[每位調查員]",
-    "imageBack": "cards/scenario-225-back.jpg",
+    "imageBack": "img/AHC100/AHC100_153b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -5226,7 +5226,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "資源經濟"
     ],
-    "image": "cards/scenario-226-front.jpg",
+    "image": "img/AHC100/AHC100_154a.jpg",
     "originalText": "【未揭示】\n（無規則文字）\n【已揭示】\n⏩從你手牌選擇並棄掉1張卡牌：將1充能或秘密放到一張你控制的支援上。（每輪僅限一次。）\n勝利1。",
     "flavor": "法蘭西山的鄉村莊園隨著老家族逐漸凋零而日益破敗。",
     "summary": "高隱藏值且具勝利 1 的地點，每輪一次可花 1 個行動並棄掉 1 張手牌，為自己的支援補充 1 個充能或秘密。",
@@ -5237,7 +5237,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "可把手上暫時用不到的卡牌轉化為法術充能或探尋者支援的秘密，大幅延長強大支援卡的續戰力！",
     "stats": "隱藏值 4 / 線索 2[每位調查員]",
-    "imageBack": "cards/scenario-226-back.jpg",
+    "imageBack": "img/AHC100/AHC100_154b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -5266,7 +5266,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "扛傷治療"
     ],
-    "image": "cards/scenario-227-front.jpg",
+    "image": "img/AHC100/AHC100_155a.jpg",
     "originalText": "【未揭示】\n（無規則文字）\n【已揭示】\n強制—當調查階段結束時：位於米斯卡塔尼克大學且有生命值的每張玩家卡牌受到1點直接傷害。\n勝利1。",
     "flavor": "阿卡姆的米斯卡塔尼克大學常是謠言與八卦的來源。大學的限制檔案室備受關注，校園裡經常充斥著對好奇教職員奇異發現的議論。",
     "summary": "高隱藏值的危險燃燒地點，每個調查階段結束時都會對當地所有有生命值的玩家卡牌造成 1 點直接傷害，清光線索有勝利 1。",
@@ -5277,7 +5277,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "這效果會同時燒傷你帶進來的每位盟友，而且「直接傷害」不能由其他人或支援代扛！算好行動一次收完線索就離開，千萬別留在火場裡結束調查階段。",
     "stats": "隱藏值 4 / 線索 1[每位調查員]",
-    "imageBack": "cards/scenario-227-back.jpg",
+    "imageBack": "img/AHC100/AHC100_155b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -5306,7 +5306,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "資源經濟"
     ],
-    "image": "cards/scenario-228-front.jpg",
+    "image": "img/AHC100/AHC100_156a.jpg",
     "originalText": "【未揭示】\n（無規則文字）\n【已揭示】\n⏩：從你的棄牌堆打出一張書籍或法術支援，其減少2點費用。（每場遊戲僅限一次。）\n勝利1。",
     "flavor": "阿卡姆的米斯卡塔尼克大學常是謠言與八卦的來源。大學的限制檔案室備受關注，校園裡經常充斥著對好奇教職員奇異發現的議論。",
     "summary": "低隱藏值且具勝利 1 的地點，每場遊戲一次可花 1 個行動從棄牌堆打出一張書籍或法術支援並減費 2 點。",
@@ -5317,7 +5317,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "不論是因為耗盡充能棄掉的法術，還是拿去投入技能檢定棄掉的書籍支援，都能在這裡以 -2 費重新召喚進場，性價比極高！",
     "stats": "隱藏值 2 / 線索 1[每位調查員]",
-    "imageBack": "cards/scenario-228-back.jpg",
+    "imageBack": "img/AHC100/AHC100_156b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -5345,7 +5345,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-229-front.jpg",
+    "image": "img/AHC100/AHC100_157.jpg",
     "originalText": "顯現—將秘術鎖鑰附屬到你所在的地點上。每個地點僅限1張。\n作為進入或離開附屬地點的額外費用，你必須花費1個行動。\n⏩：檢定[意志]或（[智力]）（4）。如果你檢定成功，棄掉秘術鎖鑰。",
     "flavor": "",
     "summary": "附屬在所在地點上的障礙詭計，會讓所有進出該地點的移動都多花 1 個行動，需通過難度 4 的意志或智力檢定來解除。",
@@ -5379,7 +5379,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "調查線索"
     ],
-    "image": "cards/scenario-230-front.jpg",
+    "image": "img/AHC100/AHC100_158.jpg",
     "originalText": "顯現—檢定[敏捷]（3）。你每低於難度一點，你必須失去1個行動或在你所在的地點上放置1個你的線索。",
     "flavor": "「……傾盆大雨如同一道刺眼的布幕傾瀉而下，讓尋找庇護成為當務之急。」——H.P. 洛夫克拉夫特，《潛伏的恐懼》",
     "summary": "抽到時需進行敏捷（3）檢定的危險詭計，每低於難度 1 點就要選擇失去 1 個行動或放回 1 個線索到當地。",
@@ -5412,7 +5412,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "調查線索"
     ],
-    "image": "cards/scenario-231-front.jpg",
+    "image": "img/AHC100/AHC100_159.jpg",
     "originalText": "顯現—將洪水暴漲附屬到你所在的地點上。\n附屬地點得到+4隱藏值。\n強制—在一輪結束時：棄掉洪水暴漲。",
     "flavor": "",
     "summary": "附屬到所在地點的危險詭計，會讓該地點在本輪內暫時提高 4 點隱藏值，直到一輪結束才棄掉。",
@@ -5445,7 +5445,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-232-front.jpg",
+    "image": "img/AHC100/AHC100_160.jpg",
     "originalText": "顯現—在沒有毀滅標記的最近的敵人上放置1個毀滅標記。如果沒有毀滅標記因本效果而放置，引起懷疑獲得湧動。",
     "flavor": "至少你試著保持低調。",
     "summary": "會在最近的無毀滅標記敵人身上放 1 個毀滅標記的詭計；若場上找不到合法敵人可放，則改為觸發湧動再抽一張遭遇卡。",
@@ -5478,7 +5478,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "劇本推進"
     ],
-    "image": "cards/scenario-233-front.jpg",
+    "image": "img/AHC100/AHC100_161.jpg",
     "originalText": "顯現—檢定[智力]（2）。如果你控制至少2個線索，本次檢定難度獲得+2。如果你檢定失敗，受到1點恐懼並在你所在的地點上放置1個你的線索。",
     "flavor": "",
     "summary": "要求進行智力檢定的陰謀詭計，身上線索越多難度越高；失敗不僅會吃 1 點恐懼，還會把 1 個已取得的線索掉回原地。",
@@ -5511,7 +5511,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "躲避脫逃"
     ],
-    "image": "cards/scenario-234-front.jpg",
+    "image": "img/AHC100/AHC100_162.jpg",
     "originalText": "避戰。獵手。",
     "flavor": "「……一群溫馴、受訓的混種翼獸有節奏地拍打著翅膀，任何敏銳的眼睛都無法完全捕捉，任何健全的頭腦也無法完全記憶。」——H.P. 洛夫克拉夫特，《魔宴》",
     "summary": "具有避戰與獵手能力的飛行怪物敵人，不會主動交戰但會每輪追擊，且 4 點生命與 4 點躲避需要花費相當心力處理。",
@@ -5545,7 +5545,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "劇本推進"
     ],
-    "image": "cards/scenario-235-front.jpg",
+    "image": "img/AHC100/AHC100_163.jpg",
     "originalText": "湧動。\n顯現—最近的非精英敵人朝你所在的地點移動一次。如果其與一位調查員交戰，其立即進行一次攻擊。",
     "flavor": "",
     "summary": "自帶湧動的追擊詭計，會讓最近的非精英敵人往你移動一步，只要它移動後處於與調查員交戰狀態就會立刻白打一次。",
@@ -5579,7 +5579,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "資源經濟"
     ],
-    "image": "cards/scenario-236-front.jpg",
+    "image": "img/AHC100/AHC100_164.jpg",
     "originalText": "獵手。獵物（最多資源）。反擊。\n強制—在黑幫叛徒與你交戰後：失去1資源。如果你不能這麼做，本敵人攻擊你。",
     "flavor": "",
     "summary": "專盯有錢調查員的獵手敵人，具備反擊能力且每次與你交戰都會勒索 1 資源，沒錢付就會直接挨打。",
@@ -5614,7 +5614,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "扛傷治療"
     ],
-    "image": "cards/scenario-237-front.jpg",
+    "image": "img/AHC100/AHC100_165.jpg",
     "originalText": "顯現—檢定[敏捷]（3）。如果你檢定失敗，位於你所在地點的每位調查員受到1點傷害。",
     "flavor": "「趴下！」",
     "summary": "會波及同地點隊友的敏捷檢定詭計，一旦閃避失敗，所在地點的所有調查員都會各吃 1 點傷害。",
@@ -5647,7 +5647,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "劇本推進"
     ],
-    "image": "cards/scenario-238-front.jpg",
+    "image": "img/AHC100/AHC100_166.jpg",
     "originalText": "冷漠。獵手。\n位於夜鷹所在地點的每位調查員得到-1（[意志]）、-1（[智力]）、-1（[力量]）和-1（[敏捷]）。",
     "flavor": "「據說這些鳥是引魂使者，潛伏等待垂死之人的靈魂……」\n——H. P. 洛夫克拉夫特，《敦威治恐怖事件》",
     "summary": "只有 1 點生命卻會散發全面減益靈氣的冷漠獵手，只要停在調查員同地點就會讓全體四項基礎技能全部 -1。",
@@ -5682,7 +5682,7 @@ export const CARDS: Card[] = [
       "扛傷治療",
       "劇本推進"
     ],
-    "image": "cards/scenario-239-front.jpg",
+    "image": "img/AHC100/AHC100_167.jpg",
     "originalText": "顯現—檢定[意志]（2）。你每有一點傷害，本次檢定難度獲得+1。如果你檢定失敗，受到2點恐懼。",
     "flavor": "「如果他們能在靈魂離開身體時抓住它，便會立刻振翅飛去，發出惡魔般的嘰喳笑聲……」\n——H. P. 洛夫克拉夫特，《敦威治恐怖事件》",
     "summary": "依調查員當前傷勢決定難度的意志檢定詭計，本體累積的傷害越多越難通過，失敗會一口氣承受 2 點恐懼。",
@@ -5714,7 +5714,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-240-front.jpg",
+    "image": "img/AHC100/AHC100_168a.jpg",
     "originalText": "【簡單／普通】\n💀：-X。X等於場上的著火！詭計的數量。\n[異教徒]：-2。如果這是一個異教徒敵人為目標的攻擊或躲避，再揭示一個混亂標記。\n[石板]：-2（如果你位於一個儀式地點，改為-4）。\n[古神]：-3。如果你檢定失敗，抽取遭遇棄牌堆中最上方的著火！。\n\n【困難／專家】\n💀：-X。X等於場上的著火！詭計的兩倍數量。\n[異教徒]：-3。如果這是一個異教徒敵人為目標的攻擊或躲避，再揭示一個混亂標記。\n[石板]：-4。如果你位於一個儀式地點，改為你自動失敗。\n[古神]：-5。如果你檢定失敗，抽取遭遇棄牌堆中最上方的著火！。",
     "flavor": "",
     "summary": "《灰燼女王》劇本的混亂標記修正對照卡，標記懲罰與場上的《著火！》詭計數量、異教徒交戰及儀式地點高度連動。",
@@ -5723,7 +5723,7 @@ export const CARDS: Card[] = [
       "<strong>【困難／專家】背面</strong>：💀 強化為 <strong>-X</strong>（X 為場上《著火！》數量的<strong>兩倍</strong>）；<strong>[異教徒]</strong> 改為 <strong>-3</strong> 且同樣對異教徒攻防時再抽 1 個標記；<strong>[石板]</strong> 改為 <strong>-4</strong>（位於儀式地點改為<strong>自動失敗</strong>）；<strong>[古神]</strong> 改為 <strong>-5</strong>（失敗時同樣抽取棄牌堆最上方的《著火！》）。"
     ],
     "tip": "場上《著火！》越多 💀 標記就越致命（困難模式更是兩倍），同時古神標記失敗還會繼續從棄牌堆把火引出來，務必適時滅火。",
-    "imageBack": "cards/scenario-240-back.jpg",
+    "imageBack": "img/AHC100/AHC100_168b.jpg",
     "sideLabels": [
       "簡單／普通",
       "困難／專家"
@@ -5752,7 +5752,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "戰鬥攻擊"
     ],
-    "image": "cards/scenario-241-front.jpg",
+    "image": "img/AHC100/AHC100_169a.jpg",
     "originalText": "【正面（密謀1a：集會）】\n位於附屬著火！地點的每個敵人不能受到傷害。\n\n【背面（密謀1b：黑暗中的火焰）】\n如果火焰僕從敵人放在一邊，將其生成到地下蓄水池。\n每位調查員必須檢定[意志]（4）。每位檢定失敗的調查員受到1點直接恐懼。",
     "flavor": "吟唱聲在污穢的隧道中回響。教團的重生即將來臨！",
     "summary": "第一階段密謀，只要敵人所在地點附屬著《著火！》就處於無敵狀態；毀滅滿 6 推進時會召喚《火焰僕從》並引發全體意志考驗。",
@@ -5762,7 +5762,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "在推進至密謀 1b 前要留意調查員自身的理智餘裕，因為懲罰為「直接恐懼」，無法交給盟友或防具支援卡吸收。",
     "stats": "毀滅閾值 6",
-    "imageBack": "cards/scenario-241-back.jpg",
+    "imageBack": "img/AHC100/AHC100_169b.jpg",
     "landscape": true,
     "sideLabels": [
       "正面（a面）",
@@ -5791,7 +5791,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-242-front.jpg",
+    "image": "img/AHC100/AHC100_170a.jpg",
     "originalText": "【正面（密謀2a：儀式）】\n位於附屬著火！地點的每個敵人不能受到傷害。\n\n【背面（密謀2b：母親降臨）】\n如果當前為場景1：\n揭示地下蓄水池並將伊洛庫斯生成到該地點，（火焰之母）面朝上。將當前場景和密謀替換成特殊密謀3a：灰燼兄弟會。將其作為當前場景和當前密謀。\n否則：\n將伊洛庫斯翻到（火焰之母）面，保留她的所有傷害和附屬。\n將當前場景和密謀替換成特殊密謀3a：灰燼兄弟會。將其作為當前場景和當前密謀。",
     "flavor": "空氣中充斥著有毒的煙霧，吟唱聲越來越響亮。",
     "summary": "第二階段密謀（閾值 10），同樣保有《著火！》地點敵人免傷規則；一旦毀滅滿點推進，伊洛庫斯將直接覺醒為《火焰之母》並合併進入最終決戰密謀 3a。",
@@ -5802,7 +5802,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "密謀 2a 推進後不僅頭目會變成極具威脅的「火焰之母」，還會立刻切換到高壓的《灰燼兄弟會》死戰階段，盡量在推進前做好決戰準備。",
     "stats": "毀滅閾值 10",
-    "imageBack": "cards/scenario-242-back.jpg",
+    "imageBack": "img/AHC100/AHC100_170b.jpg",
     "landscape": true,
     "sideLabels": [
       "正面（a面）",
@@ -5832,7 +5832,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "扛傷治療"
     ],
-    "image": "cards/scenario-243-front.jpg",
+    "image": "img/AHC100/AHC100_171a.jpg",
     "originalText": "【正面（灰燼兄弟會）】\n強制－當要在一張卡牌上放置毀滅標記時：改為每位調查員受到1點直接傷害。\n強制－如果剩餘的每位調查員被擊敗：推進。\n目標－如果伊洛庫斯被擊敗，（→結局1）（第13頁）。\n\n【背面（密謀3b：瞬間昏迷）】\n每位調查員陣亡。",
     "flavor": "",
     "summary": "由密謀 2b 觸發的特殊最終密謀，同時充當場景與密謀；所有本該放置的毀滅標記都會轉為全體 1 點直接傷害，必須趕在全滅前擊敗伊洛庫斯。",
@@ -5843,7 +5843,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "進入此階段後，每回合神話階段與遭遇卡放的毀滅都會直接扣調查員本體血量，務必全速集火伊洛庫斯或尋求其他結局退路。",
     "stats": "毀滅閾值 —",
-    "imageBack": "cards/scenario-243-back.jpg",
+    "imageBack": "img/AHC100/AHC100_171b.jpg",
     "landscape": true,
     "sideLabels": [
       "正面（a面）",
@@ -5873,7 +5873,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "調查線索"
     ],
-    "image": "cards/scenario-244-front.jpg",
+    "image": "img/AHC100/AHC100_172a.jpg",
     "originalText": "【正面（場景1a：搜尋下水道）】\n目標－當一位調查員進入地下蓄水池時，推進。\n\n【背面（場景1b：儀式地）】\n將放在一邊的伊洛庫斯敵人生成到地下蓄水池，（微弱餘燼）面朝上。\n位於地下蓄水池的調查員抽取一張放在一邊的著火！詭計。\n將每張其他著火！，以及放在一邊的女王騎士和火焰使者敵人洗入遭遇牌庫。\n將放在一邊的水閘控制器地點放置入場。",
     "flavor": "灰燼兄弟會可能藏身於任何地方。若想拯救你的朋友，你必須在下水道中搜尋教團的儀式地。",
     "summary": "第一階段場景，只要有調查員進入「地下蓄水池」即推進，隨即生成伊洛庫斯、將強敵與《著火！》洗入遭遇牌庫並開啟水閘控制器地點。",
@@ -5884,7 +5884,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "由狀態較佳或能快速滅火的角色領先進入地下蓄水池，因為一推進該角色就會立刻先抽一張《著火！》。",
     "stats": "線索閾值 —",
-    "imageBack": "cards/scenario-244-back.jpg",
+    "imageBack": "img/AHC100/AHC100_172b.jpg",
     "landscape": true,
     "sideLabels": [
       "正面（a面）",
@@ -5915,7 +5915,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "戰鬥攻擊"
     ],
-    "image": "cards/scenario-245-front.jpg",
+    "image": "img/AHC100/AHC100_173a.jpg",
     "originalText": "【正面（場景2a：阻止儀式）】\n⚡作為團隊共同花費1[線索]線索：棄掉一張你所在地點的著火！。\n強制－在一輪結束時：每個異教徒敵人朝地下蓄水池移動一次。\n目標－如果伊洛庫斯被擊敗，推進。\n\n【背面（場景2b：危機解除）】\n（→結局1）（第13頁）。",
     "flavor": "你必須不惜一切代價阻止這場儀式。你可以在蓄水池中仔細搜尋阻止教團的方法，或者嘗試將他們褻瀆的偶像砍成柴火！",
     "summary": "第二階段場景，提供全隊花 1 線索免費滅火的手段，但每輪結束所有異教徒都會往蓄水池聚集；目標是擊敗伊洛庫斯達成結局 1。",
@@ -5926,7 +5926,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "千萬別放任異教徒走進地下蓄水池，否則會在調查階段結束時轉化成密謀毀滅標記；記得善用免費能力花 1 線索替頭目地點滅火，才能正常打出傷害！",
     "stats": "線索閾值 —",
-    "imageBack": "cards/scenario-245-back.jpg",
+    "imageBack": "img/AHC100/AHC100_173b.jpg",
     "landscape": true,
     "sideLabels": [
       "正面（a面）",
@@ -5956,7 +5956,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "調查線索"
     ],
-    "image": "cards/scenario-246-front.jpg",
+    "image": "img/AHC100/AHC100_174a.jpg",
     "originalText": "【未揭示】\n作為進入地下蓄水池的額外費用，調查員必須作為團隊共同花費3[每位調查員]線索。\n\n【已揭示】\n強制 — 如果地下蓄水池上沒有線索：在其上放置線索（從供應堆拿取），直到等於其線索值。\n強制 — 當調查階段結束時：棄掉位於本地點的每個重整非精英異教徒敵人。每有一張以此方式棄掉的敵人，在密謀上放置1個毀滅標記。",
     "flavor": "奇異的吟唱聲在隧道中迴盪，暗示著教團巢穴的位置。",
     "summary": "需要團隊共同支付每人 3 個線索才能進入的核心儀式地點；揭示後不僅會無限補滿線索，還會把走進來且重整的非精英異教徒轉化為密謀毀滅標記。",
@@ -5967,7 +5967,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "只要在調查階段結束前讓蓄水池裡的非精英異教徒處於「橫置」狀態（例如成功閃避），就能避免被獻祭換成毀滅標記。",
     "stats": "隱藏值 4 / 線索 2[每位調查員]",
-    "imageBack": "cards/scenario-246-back.jpg",
+    "imageBack": "img/AHC100/AHC100_174b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -5995,7 +5995,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-247-front.jpg",
+    "image": "img/AHC100/AHC100_175a.jpg",
     "originalText": "【未揭示】\n作為進入水閘控制器的額外費用，調查員必須作為團隊共同花費1[每位調查員]線索。\n\n【已揭示】\n⏩：「不惜一切也要阻止他們！」你嘗試打開水閘的閥門。檢定[敏捷]或（[力量]）（5）。如果你檢定成功，每個敵人被擊敗且每位未撤退的調查員陣亡（→結局3）（第14頁）。",
     "flavor": "沒有比現在更適合成為英雄的時刻了。",
     "summary": "需要團隊花費每人 1 線索進入的特殊地點，揭示後提供高難度但能一舉與敵人同歸於盡的撤離保底路線（結局 3）。",
@@ -6006,7 +6006,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "在正面打不贏伊洛庫斯時的終極手段；若打算拉下水閘，其他隊友務必先撤退避免無謂陣亡，只留一位高敏或高力角色留守開閘。",
     "stats": "隱藏值 4 / 線索 2[每位調查員]",
-    "imageBack": "cards/scenario-247-back.jpg",
+    "imageBack": "img/AHC100/AHC100_175b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -6035,7 +6035,7 @@ export const CARDS: Card[] = [
       "扛傷治療",
       "劇本推進"
     ],
-    "image": "cards/scenario-248-front.jpg",
+    "image": "img/AHC100/AHC100_176.jpg",
     "originalText": "顯現 — 檢定[意志]（4）。如果你檢定失敗，你必須受到2點直接傷害或2點直接恐懼（剩餘值較多的）。",
     "flavor": "「你們將被重塑：成為她榮耀的燃燒獻祭，象徵著等待我們所有人的狂喜。」\n——《灰燼法令》第三卷",
     "summary": "難度高達 4 的意志檢定詭計，失敗時強制重創調查員自身剩餘值較高的那一項（2 點直接傷害或 2 點直接恐懼）。",
@@ -6068,7 +6068,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "劇本推進"
     ],
-    "image": "cards/scenario-249-front.jpg",
+    "image": "img/AHC100/AHC100_177.jpg",
     "originalText": "獵手。\n強制 — 當女王騎士受到至少1點傷害時：對伊洛庫斯造成1點傷害。\n勝利1。",
     "flavor": "",
     "summary": "血量較厚但攻防都偏低的異教徒獵手，每次對他造成傷害都能順帶對頭目伊洛庫斯造成 1 點傷害，擊敗還可獲 1 點勝利點數。",
@@ -6103,7 +6103,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "躲避脫逃"
     ],
-    "image": "cards/scenario-250-front.jpg",
+    "image": "img/AHC100/AHC100_178.jpg",
     "originalText": "獵手。\n強制 — 在本敵人攻擊後：治癒位於其所在地點的每個敵人的1點傷害。\n勝利1。",
     "flavor": "",
     "summary": "高戰鬥但極易躲避的怪物獵手，攻擊會造成 2 點恐懼並替同地點所有敵人回血，建議優先躲避或迅速集火擊殺。",
@@ -6139,7 +6139,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "劇本推進"
     ],
-    "image": "cards/scenario-251-front.jpg",
+    "image": "img/AHC100/AHC100_179a.jpg",
     "originalText": "【正面（微弱餘燼）】\n龐大。反擊。\n伊洛庫斯得到+5[每位調查員]生命值、不能移動，且不能造成趁亂攻擊。\n⚡ 花費1[每位調查員]線索：將1個線索放到伊洛庫斯上。如果伊洛庫斯上有5個線索，（→結局2）（第14頁）。\n勝利5。\n\n【背面（火焰之母）】\n獵手。龐大。反擊。\n伊洛庫斯得到+5[每位調查員]生命值。\n強制 — 在你躲避伊洛庫斯後：重整她。在本輪剩餘的時間內，她不能攻擊你。\n勝利5。",
     "flavor": "",
     "summary": "《灰燼女王》劇本的雙面頭目，全三圍高達 5 且隨人數大幅加血；正面「微弱餘燼」可透過餵線索走結局 2，背面「火焰之母」則變成會四處追擊的死鬥魔王。",
@@ -6150,7 +6150,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "趁她還在正面「微弱餘燼」且不會趁亂攻擊時，在地下蓄水池搭配線索再生能力直接餵滿 5 個線索是最安穩的通關法之一；一旦進入「火焰之母」，躲避她並不會讓她保持橫置，小心反擊！",
     "stats": "戰鬥 5 / 生命 5 / 躲避 5",
-    "imageBack": "cards/scenario-251-back.jpg",
+    "imageBack": "img/AHC100/AHC100_179b.jpg",
     "sideLabels": [
       "正面（微弱餘燼）",
       "背面（火焰之母）"
@@ -6179,7 +6179,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "劇本推進"
     ],
-    "image": "cards/scenario-252-front.jpg",
+    "image": "img/AHC100/AHC100_180.jpg",
     "originalText": "獵手。反擊。\n強制 — 當火焰僕從被擊敗時：（[codex] Φ）。\n勝利2。",
     "flavor": "",
     "summary": "密謀 1b 登場的精英異教徒獵手，三圍全 4 且生命隨人數倍增，擊敗後會觸發秘典條目 Φ 並提供 2 點勝利點數。",
@@ -6214,7 +6214,7 @@ export const CARDS: Card[] = [
       "數值強化",
       "劇本推進"
     ],
-    "image": "cards/scenario-253-front.jpg",
+    "image": "img/AHC100/AHC100_181.jpg",
     "originalText": "永久。獎勵。每個牌庫僅限1張。只能在牌庫建構時購買。\n你得到+5牌庫卡牌張數。\n你調查員的牌庫構建選項獲得：「任意角色職階（守衛者、探求者、流浪者、潛修者、求生者）的一張其他遺物或護符支援等級0-3。」",
     "flavor": "",
     "summary": "劇本獎勵的永久才能卡，只能在牌庫建構時購買；雖然牌庫張數上限會增加 5 張，但能跨職階任選 1 張等級 0–3 的遺物或護符支援卡。",
@@ -6247,7 +6247,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-254-front.jpg",
+    "image": "img/AHC100/AHC100_182a.jpg",
     "originalText": "【未揭示】\n下水道涵洞與每個下水道隧道地點互相連接。\n【已揭示】\n下水道涵洞與每個下水道隧道地點互相連接。\n⏩：撤退。「我受不了了！」你逃離了下水道。",
     "flavor": "如果你進去，可能永遠無法出來。",
     "summary": "「灰燼女王」劇本的中心地點，與場上所有下水道隧道雙向連通，揭示後提供隨時花費 1 行動安全撤退的出口。",
@@ -6258,7 +6258,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "因為涵洞直連所有下水道隧道，只要線索搜集完畢或情況危急，從任何一條隧道退回涵洞就能立刻撤退保命。",
     "stats": "隱藏值 1 / 線索 0",
-    "imageBack": "cards/scenario-254-back.jpg",
+    "imageBack": "img/AHC100/AHC100_182b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -6287,7 +6287,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "調查線索"
     ],
-    "image": "cards/scenario-255-front.jpg",
+    "image": "img/AHC100/AHC100_183a.jpg",
     "originalText": "【未揭示】\n（無能力文字）\n【已揭示】\n強制—在你進入本地點後：從遭遇牌庫頂棄牌，直到棄掉一個敵人並抽取它。",
     "flavor": "這裡的東西比老鼠還可怕。",
     "summary": "隱藏值僅 1 且帶有 1[每位調查員] 線索的地點，但每次踏入都會強制從遭遇牌庫翻出一隻敵人並抽取它。",
@@ -6298,7 +6298,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "注意「在你進入本地點後」沒有寫「首次」，每次重複走進來都會再拉一隻敵人！建議讓擅長戰鬥的隊友進來一次拿完線索再離開。",
     "stats": "隱藏值 1 / 線索 1[每位調查員]",
-    "imageBack": "cards/scenario-255-back.jpg",
+    "imageBack": "img/AHC100/AHC100_183b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -6327,7 +6327,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "調查線索"
     ],
-    "image": "cards/scenario-256-front.jpg",
+    "image": "img/AHC100/AHC100_184a.jpg",
     "originalText": "【未揭示】\n（無能力文字）\n【已揭示】\n強制—在你進入本地點後：失去1個行動。",
     "flavor": "扭曲的樹根已佔據整個隧道網絡，使通行變得困難。",
     "summary": "隱藏值 2、線索 1[每位調查員] 的調查地點，但每次進入後都會強制讓你損失 1 個行動，使移動成本實質倍增。",
@@ -6338,7 +6338,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "刻意用回合的「最後 1 個行動」走進這裡，因為你已沒有剩餘行動可扣，強制效果就會直接落空，相當於免費省下 1 個行動！",
     "stats": "隱藏值 2 / 線索 1[每位調查員]",
-    "imageBack": "cards/scenario-256-back.jpg",
+    "imageBack": "img/AHC100/AHC100_184b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -6367,7 +6367,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "調查線索"
     ],
-    "image": "cards/scenario-257-front.jpg",
+    "image": "img/AHC100/AHC100_185a.jpg",
     "originalText": "【未揭示】\n（無能力文字）\n【已揭示】\n強制—當你位於本地點結束你的回合時：受到1點恐懼。\n勝利1。",
     "flavor": "無論是什麼撕裂了牆壁，顯然不是想進入地下墓穴。",
     "summary": "高隱藏值（4）且帶有「勝利 1」的地點，但在這裡結束回合會強制吃 1 點恐懼，必須盡快搜空線索並離開。",
@@ -6378,7 +6378,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "別在這裡過夜！湊足行動一回合內「進來→拿光線索→退回下水道涵洞」，就能賺到勝利 1 又完全避開恐懼懲罰。",
     "stats": "隱藏值 4 / 線索 1[每位調查員]",
-    "imageBack": "cards/scenario-257-back.jpg",
+    "imageBack": "img/AHC100/AHC100_185b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -6407,7 +6407,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "資源經濟"
     ],
-    "image": "cards/scenario-258-front.jpg",
+    "image": "img/AHC100/AHC100_186a.jpg",
     "originalText": "【未揭示】\n（無能力文字）\n【已揭示】\n↩當你位於本地點結束你的回合時：獲得1資源。",
     "flavor": "從酒水和走私品的品質判斷，這批藏貨是謝爾頓幫派放在這裡的。只要他們沒有發現，你可以隨意取用。",
     "summary": "沒有線索也沒有負面懲罰的安全下水道地點，回合結束時位於此處可透過反應能力白賺 1 資源。",
@@ -6417,7 +6417,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "因為沒有線索也沒有勝利點，當資源吃緊或需要原地整頓裝備與手牌時，把最後 1 個行動走進這裡過回合就能穩定多拿 1 資源。",
     "stats": "隱藏值 3 / 線索 0",
-    "imageBack": "cards/scenario-258-back.jpg",
+    "imageBack": "img/AHC100/AHC100_186b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -6446,7 +6446,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "調查線索"
     ],
-    "image": "cards/scenario-259-front.jpg",
+    "image": "img/AHC100/AHC100_187a.jpg",
     "originalText": "【未揭示】\n（無能力文字）\n【已揭示】\n強制—當你位於本地點結束你的回合時：從你手牌選擇並棄掉1張卡牌。\n勝利1。",
     "flavor": "那漂浮在水面下的是什麼？",
     "summary": "隱藏值 3、線索 1[每位調查員] 且帶有「勝利 1」的下水道地點，在這裡結束回合會被強制棄掉 1 張手牌。",
@@ -6457,7 +6457,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "若想拿取勝利 1 必須把線索清光；盡量在同一回合內拿完線索並移動離開，或確保手上留有可捨棄的多餘卡牌當墊背。",
     "stats": "隱藏值 3 / 線索 1[每位調查員]",
-    "imageBack": "cards/scenario-259-back.jpg",
+    "imageBack": "img/AHC100/AHC100_187b.jpg",
     "sideLabels": [
       "已揭示（正面）",
       "未揭示（背面）"
@@ -6486,7 +6486,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "戰鬥攻擊"
     ],
-    "image": "cards/scenario-260-front.jpg",
+    "image": "img/AHC100/AHC100_188.jpg",
     "originalText": "冷漠。\n強制—在本敵人入場後：在其上放置1個毀滅標記。",
     "flavor": "",
     "summary": "數值極低（戰鬥 2、生命 1）的異教徒敵人，雖帶冷漠不會主動打人，但入場就會在自己身上放 1 個毀滅標記加速密謀推進。",
@@ -6522,7 +6522,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "躲避脫逃"
     ],
-    "image": "cards/scenario-261-front.jpg",
+    "image": "img/AHC100/AHC100_189.jpg",
     "originalText": "獵手。反擊。\n強制—在一輪結束時：在沒有毀滅標記且距離黑暗魔法師最近的敵人上放置1個毀滅標記。\n勝利1。",
     "flavor": "",
     "summary": "高血高攻（4 戰鬥／4 生命）且具獵手與反擊的異教徒強敵，每輪結束會替場上最近的無毀滅敵人加上毀滅標記，擊敗可得勝利 1。",
@@ -6556,7 +6556,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-262-front.jpg",
+    "image": "img/AHC100/AHC100_190.jpg",
     "originalText": "顯現—檢定[意志]（3）。你每低於難度一點，在沒有毀滅標記的異教徒敵人上放置1個毀滅標記。如果你檢定失敗且沒有放置毀滅標記，查找遭遇牌庫和棄牌堆，找出1個異教徒敵人並抽取它。（如果遭遇牌庫被查找，混洗遭遇牌庫。）",
     "flavor": "",
     "summary": "意志（3）檢定的巫術詭計，失敗會依差值在場上無毀滅的異教徒身上放置毀滅標記，若無目標更會直接從牌庫或棄牌堆拉出新異教徒。",
@@ -6589,7 +6589,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-263-front.jpg",
+    "image": "img/AHC100/AHC100_191.jpg",
     "originalText": "顯現—檢定[意志]（4）。如果你檢定失敗，你必須在一張你控制的支援上放置1個毀滅標記，或受到2點傷害。",
     "flavor": "你從未見過東西生鏽得如此迅速。",
     "summary": "高難度意志（4）檢定的詛咒詭計，失敗必須二選一：讓自己控制的支援卡背上 1 個毀滅標記，或直接承受 2 點傷害。",
@@ -6621,7 +6621,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-264-front.jpg",
+    "image": "img/AHC100/AHC100_192.jpg",
     "originalText": "顯現—檢定[敏捷]（3）。如果你檢定失敗，受到1點恐懼並棄掉一張你控制的非劇情支援。",
     "flavor": "「移開石板後，露出一個黑色的洞口，從中湧出令人作嘔的瘴氣，我們驚恐地退了回去。」\n——H.P. 洛夫克拉夫特，《倫道夫·卡特的供述》",
     "summary": "考驗敏捷（3）的危險詭計，失敗不僅要承受 1 點恐懼，還必須棄掉一張自己場上的非劇情支援卡。",
@@ -6653,7 +6653,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-265-front.jpg",
+    "image": "img/AHC100/AHC100_193.jpg",
     "originalText": "顯現—將無力感放置入場，放到你的威脅區域。每位調查員僅限1張。\n強制—在你的回合開始後：棄掉你牌庫頂的卡牌。如果其為弱點，抽取它。否則，本輪你不能打出或投入該類型（支援、事件或技能）的卡牌。\n⏩⏩：棄掉無力感。",
     "flavor": "",
     "summary": "會留在威脅區域的禍根詭計，每回合開始棄掉牌庫頂 1 張牌並封鎖該卡牌類型整輪，需花費 2 個行動才能拆掉。",
@@ -6686,7 +6686,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-266-front.jpg",
+    "image": "img/AHC100/AHC100_194.jpg",
     "originalText": "顯現—檢定[意志]（3）。如果你檢定失敗，失去1個行動並選擇一種卡牌類型（支援、事件或技能）。從你手牌棄掉所有所選類型的非弱點卡牌。",
     "flavor": "",
     "summary": "意志（3）檢定的禍根詭計，失敗會讓你本輪少 1 個行動，還必須指定一種卡牌類型並棄光手牌中該類型的所有非弱點卡。",
@@ -6718,7 +6718,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/scenario-267-front.jpg",
+    "image": "img/AHC100/AHC100_195.jpg",
     "originalText": "險境。\n顯現—檢定[意志]（3）。如果你檢定失敗，宣告一種卡牌類型（支援、事件或技能）。每位調查員從其手牌棄掉1張所選類型的卡牌。",
     "flavor": "",
     "summary": "帶有「險境」的團隊懲罰詭計，無法與隊友溝通，意志（3）失敗時需單獨宣告一種卡牌類型，讓全體調查員各棄 1 張該類型手牌。",
@@ -6752,7 +6752,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "資源經濟"
     ],
-    "image": "cards/starter_investigator-2-front.jpg",
+    "image": "img/AHC101/AHC101_1a.jpg",
     "originalText": "【正面】\n⏩花費1資源，或從場上棄掉1張你控制的槍械支援：從你的手牌打出1張槍械支援，並支付其費用。它帶著2額外子彈進入場上。\n☆效果：+1。將1子彈放置於1張你控制且具有使用（子彈）的支援上。\n\n【背面・牌庫構建】\n牌庫卡牌張數：30。\n牌庫構建選項：守衛者卡牌（[守衛者]）等級0—5，中立卡牌等級0—5。\n牌庫建構需求（不計入卡牌張數）：貝基、脫韁野馬、1張隨機基礎弱點。\n\n【背面・背景故事】\n在波士頓警局任職時，托米以為世上根本不存在真正的怪物。當他被借調到阿卡姆這座寧靜的河畔小鎮後，才發現自己大錯特錯。那已經是將近一年前的事了，儘管他仍是「菜鳥」，但他確信自己在巡邏時見過的東西，比局裡任何人都還要多。如今他努力向部門同僚證明自己不是笑柄，同時還得對抗阿卡姆半數的怪物。而他也明白了並非所有的怪物都長著獠牙和觸手。",
     "flavor": "「這身制服意義非凡。每次穿上它，我都會想起這一點。」",
     "summary": "體質 9 血 6 神智、力量 4 的守衛者警官，能透過行動能力花 1 資源或棄掉舊槍來打出新槍械支援，並讓新槍額外多帶 2 發子彈進場。",
@@ -6765,7 +6765,7 @@ export const CARDS: Card[] = [
     "tip": "把子彈快打空的舊槍棄掉來觸發能力，不但能省下 1 資源、清出手部槽位，還能讓新槍直接多拿 2 發子彈，配合《貝基》進場就能直接擁有 4 發子彈！",
     "cardCode": "AHC101_1",
     "stats": "意志 3 / 智力 3 / 力量 4 / 敏捷 2",
-    "imageBack": "cards/starter_investigator-2-back.jpg",
+    "imageBack": "img/AHC101/AHC101_1b.jpg",
     "landscape": true,
     "sideLabels": [
       "正面（能力）",
@@ -6793,7 +6793,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "數值強化"
     ],
-    "image": "cards/starter_signature-3-front.jpg",
+    "image": "img/AHC101/AHC101_2.jpg",
     "originalText": "托米・馬爾登牌庫專用。使用（2子彈）。\n⏩花費1子彈：攻擊（[力量]）。你本次攻擊得到+2[力量]並造成+1傷害。\n↩當你觸發上述⏩能力時，橫置貝基：本次攻擊無視冷漠與反擊關鍵字。",
     "flavor": "",
     "summary": "托米專屬的雙手槍械支援，基礎附帶 2 發子彈，每發可打 +2 力量與 2 點傷害，並能每輪橫置一次無視冷漠與反擊。",
@@ -6826,7 +6826,7 @@ export const CARDS: Card[] = [
       "資源經濟",
       "戰鬥攻擊"
     ],
-    "image": "cards/starter_signature-4-front.jpg",
+    "image": "img/AHC101/AHC101_3.jpg",
     "originalText": "顯現—你必須棄掉你控制的每張槍械支援，或是失去 5 個資源。",
     "flavor": "「你越界了，馬爾登！」",
     "summary": "托米專屬弱點，抽到時必須在「棄掉所有場上的槍械支援」與「失去 5 個資源」之間二選一。",
@@ -6857,7 +6857,7 @@ export const CARDS: Card[] = [
     "functions": [
       "扛傷治療"
     ],
-    "image": "cards/basic_weakness-23-front.jpg",
+    "image": "img/AHC101/AHC101_4.jpg",
     "originalText": "顯現－將過度自信放置入場，放到你的威脅區域。\n強制－在你在技能檢定中失敗後：受到1點傷害。\n⏩⏩：棄掉過度自信。",
     "flavor": "",
     "summary": "基礎弱點，待在威脅區域期間只要你在任何技能檢定失敗就會吃 1 點傷害，必須花費 2 個行動才能棄掉。",
@@ -6891,7 +6891,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "數值強化"
     ],
-    "image": "cards/ahc101-5-m1911-pistol-front.jpg",
+    "image": "img/AHC101/AHC101_5.jpg",
     "landscape": false,
     "originalText": "使用（4子彈）。\n⏩花費1子彈：攻擊（[力量]）。你本次攻擊得到+1[力量]並造成+1傷害。",
     "flavor": "",
@@ -6924,7 +6924,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "調查線索"
     ],
-    "image": "cards/player-31-front.jpg",
+    "image": "img/AHC101/AHC101_6.jpg",
     "originalText": "⚡在你所在的地點進行攻擊或調查期間，橫置警犬：執行該行動的調查員在本次檢定得到+1技能值。",
     "flavor": "「好孩子，薩克森。」",
     "summary": "能幫同地點任何調查員支援檢定的 0 級警察盟友，每輪可免費橫置一次，替攻擊或調查行動提供 +1 技能值。",
@@ -6956,7 +6956,7 @@ export const CARDS: Card[] = [
       "扛傷治療",
       "調查線索"
     ],
-    "image": "cards/player-32-front.jpg",
+    "image": "img/AHC101/AHC101_7.jpg",
     "originalText": "對你所在地點的其他調查員造成傷害和/或恐懼時，可以分配到新手警察上。\n↩當新手警察被擊敗時：在你所在的地點發現1個線索。",
     "flavor": "「急於求成而不知謹慎，太過天真而不明事理。」",
     "summary": "擁有 2 生命 2 神智、能同時幫同地點隊友擋傷害與恐懼的守護型盟友，退場被擊敗時還能幫你免費發現 1 個線索。",
@@ -6989,7 +6989,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "數值強化"
     ],
-    "image": "cards/player-33-front.jpg",
+    "image": "img/AHC101/AHC101_8.jpg",
     "originalText": "使用（3子彈）。\n↩在一個敵人攻擊你之後，花費1子彈：攻擊（[力量]）。本次攻擊以該敵人為目標。你本次攻擊得到+1[力量]並造成+1傷害。",
     "flavor": "「多半只是擺設，但在緊要關頭還是能派上用場。」",
     "summary": "低費單手 3 發左輪手槍，專門在敵人打你之後立刻免費反應開槍反擊，+1 力量並造成 2 點傷害。",
@@ -7021,7 +7021,7 @@ export const CARDS: Card[] = [
       "牌庫檢索",
       "扛傷治療"
     ],
-    "image": "cards/player-34-front.jpg",
+    "image": "img/AHC101/AHC101_9.jpg",
     "originalText": "↩ 在你打出防彈背心之後：查找你牌庫頂的6張卡牌，找出1張槍械或升級卡牌並將其加入你的手牌。混洗你的牌庫。",
     "flavor": "",
     "summary": "提供 2 點生命吸收的身體槽護甲，剛打出進場時還能順便從牌庫頂 6 張翻找 1 張槍械或升級卡入手。",
@@ -7053,7 +7053,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "調查線索"
     ],
-    "image": "cards/player-35-front.jpg",
+    "image": "img/AHC101/AHC101_10.jpg",
     "originalText": "談判。選擇你所在的地點的一名敵人，並進行（[力量]）（X）檢定，X為該敵人剩餘的生命值。如果你成功，自動躲避該敵人，並在你所在的地點發現1個線索。",
     "flavor": "",
     "summary": "以力量逼問敵人的談判事件，難度等於敵人剩餘生命值；成功就能直接自動躲避該敵人並免費在當地發現 1 個線索。",
@@ -7084,7 +7084,7 @@ export const CARDS: Card[] = [
     "functions": [
       "資源經濟"
     ],
-    "image": "cards/player-36-front.jpg",
+    "image": "img/AHC101/AHC101_11.jpg",
     "originalText": "快速。在一個你所在的地點的敵人被擊敗後打出。在你所在的地點的調查員獲得總共X個資源，由你自由分配。X為該敵人印製的生命值（最多為6）。",
     "flavor": "",
     "summary": "0 費快速賺錢事件，只要同地點有敵人被擊敗就能立刻發放等於該敵人印製生命值（上限 6）的資源給現場隊友自由分配。",
@@ -7116,7 +7116,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "資源經濟"
     ],
-    "image": "cards/player-37-front.jpg",
+    "image": "img/AHC101/AHC101_12.jpg",
     "originalText": "快速。只能在你的回合中打出。\n附屬到一個你控制的槍械支援上。\n⚡ 在你的回合中，除了在執行行動期間以外，棄掉改裝握把：將疊加的支援移回你的手牌。你可以從手牌打出一張槍械支援（須支付其費用）。",
     "flavor": "",
     "summary": "快速貼在槍械支援上的 1 費升級卡，可讓你免費退回該槍械並立刻從手牌不花行動打出另一把（或同一把）槍械來換槍或補滿子彈。",
@@ -7149,7 +7149,7 @@ export const CARDS: Card[] = [
       "數值強化",
       "戰鬥攻擊"
     ],
-    "image": "cards/player-38-front.jpg",
+    "image": "img/AHC101/AHC101_13.jpg",
     "originalText": "快速。只能在你的回合中打出。\n附屬到一個你控制的槍械支援上。\n⏩ 橫置機械瞄具：本回合你下一次使用疊加的支援進行戰鬥時，你獲得+3技能值。此行動不會觸發趁亂攻擊。",
     "flavor": "",
     "summary": "快速附屬在槍械上的 1 費升級卡，只要花 1 個行動橫置瞄準，本回合下一發就能獲得 +3 技能值，且瞄準動作不會觸發趁亂攻擊。",
@@ -7181,7 +7181,7 @@ export const CARDS: Card[] = [
     "functions": [
       "扛傷治療"
     ],
-    "image": "cards/player-39-front.jpg",
+    "image": "img/AHC101/AHC101_14.jpg",
     "originalText": "移動。在本次移動之後，治癒2點傷害。",
     "flavor": "「處於巔峰。」",
     "summary": "將移動與治療合而為一的 2 費事件，花 1 個行動移動到相鄰地點後，順便為自己治癒 2 點傷害。",
@@ -7212,7 +7212,7 @@ export const CARDS: Card[] = [
     "functions": [
       "躲避脫逃"
     ],
-    "image": "cards/player-40-front.jpg",
+    "image": "img/AHC101/AHC101_15.jpg",
     "originalText": "快速。在一個非精英敵人攻擊你之後打出。\n自動躲避該敵人，並將制伏附屬到其上。疊加的敵人無法重整。\n強制—在一輪結束時，如果疊加的敵人不是類人：棄掉制伏。",
     "flavor": "",
     "summary": "在非精英敵人打你之後快速打出的控場事件，能直接自動躲避並徹底鎖死對手讓他無法重整；若是「類人」敵人更可永久封鎖。",
@@ -7246,7 +7246,7 @@ export const CARDS: Card[] = [
       "扛傷治療",
       "數值強化"
     ],
-    "image": "cards/player-41-front.jpg",
+    "image": "img/AHC101/AHC101_16.jpg",
     "originalText": "調查（[智力]）。本次調查你獲得+2[智力]。如果你成功，治癒1點恐懼。",
     "flavor": "「哎呀，看看這是誰。我們在這裡遇到誰啦？」",
     "summary": "附帶 +2 智力加成的調查事件，成功取得線索的同時還能順便治癒 1 點恐懼，幫低智力的守衛者兼顧搜查與穩住神智。",
@@ -7279,7 +7279,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "數值強化"
     ],
-    "image": "cards/player-42-front.jpg",
+    "image": "img/AHC101/AHC101_17.jpg",
     "originalText": "只能在攻擊或躲避的技能檢定中投入。\n執行該行動的調查員本次檢定無視警戒與反擊關鍵字。",
     "flavor": "",
     "summary": "提供雙圖示加成的專精技能卡，投入攻擊或躲避檢定時，能讓本次檢定完全無視敵人的「警戒」與「反擊」關鍵字。",
@@ -7310,7 +7310,7 @@ export const CARDS: Card[] = [
     "functions": [
       "數值強化"
     ],
-    "image": "cards/player-43-front.jpg",
+    "image": "img/AHC101/AHC101_18.jpg",
     "originalText": "當它被投入於一個你控制的道具支援上的技能檢定時，武裝到牙齒獲得[萬能][萬能]。",
     "flavor": "",
     "summary": "平時只加 1 點的汎用技能卡，但只要投入到你自己控制的「道具」支援卡發起的技能檢定中，就會一口氣額外獲得 2 個萬能圖示（總計 +3）。",
@@ -7343,7 +7343,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "數值強化"
     ],
-    "image": "cards/ahc101-19-vicious-blow-front.jpg",
+    "image": "img/AHC101/AHC101_19.jpg",
     "landscape": false,
     "originalText": "如果攻擊期間的這次技能檢定成功，則該次攻擊造成+1傷害。",
     "flavor": "「球棒的清脆擊球聲，以及……巨大蝙蝠的咆哮聲？」",
@@ -7376,7 +7376,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "調查線索"
     ],
-    "image": "cards/player-44-front.jpg",
+    "image": "img/AHC101/AHC101_20.jpg",
     "originalText": "⚡ 在你所在的地點進行攻擊或調查期間，橫置警犬：執行該行動的調查員在本次檢定得到+2技能值。",
     "flavor": "「好孩子，薩克森。」",
     "summary": "僅需 1 點經驗值就能從 0 級升級的高性價比警察盟友，每輪可免費橫置一次，幫同地點任何調查員的攻擊或調查檢定提供 +2 技能值。",
@@ -7408,7 +7408,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "數值強化"
     ],
-    "image": "cards/player-45-front.jpg",
+    "image": "img/AHC101/AHC101_21.jpg",
     "originalText": "使用（4子彈）。\n⏩花費1子彈：攻擊（[力量]）。你本次攻擊得到+2[力量]並造成+1傷害。本次攻擊無視反擊關鍵字。",
     "flavor": "",
     "summary": "附帶 4 發子彈的 2 級單手手槍，每次開火穩定 +2 力量打 2 點傷害，而且攻擊時完全無視敵人的「反擊」關鍵字。",
@@ -7441,7 +7441,7 @@ export const CARDS: Card[] = [
       "數值強化",
       "戰鬥攻擊"
     ],
-    "image": "cards/player-46-front.jpg",
+    "image": "img/AHC101/AHC101_22.jpg",
     "originalText": "快速。只能在你的回合中打出。\n附屬到一個你控制的槍械支援上。\n當你使用疊加的支援進行攻擊時，你獲得+1技能值。",
     "flavor": "",
     "summary": "只花 1 經驗與 1 資源就能快速裝在槍械上的永久升級卡，讓該把槍每次開火都常駐獲得 +1 技能值，不需橫置也無次數限制。",
@@ -7473,7 +7473,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "數值強化"
     ],
-    "image": "cards/player-47-front.jpg",
+    "image": "img/AHC101/AHC101_23.jpg",
     "originalText": "快速。在你的回合開始時打出。\n直到你的回合結束，當你在進行調查或談判時，你獲得+3技能值。",
     "flavor": "「警察的工作不只是抓人，而是保護你的社區。」",
     "summary": "守衛者專屬的高效回合強化事件，不花行動在回合開始打出，讓整回合的調查與談判都穩定獲得 +3 技能值。",
@@ -7504,7 +7504,7 @@ export const CARDS: Card[] = [
     "functions": [
       "扛傷治療"
     ],
-    "image": "cards/player-48-front.jpg",
+    "image": "img/AHC101/AHC101_24.jpg",
     "originalText": "移動。在本次移動之後，治癒3點傷害。",
     "flavor": "「處於巔峰。」",
     "summary": "兼顧趕路與續戰的移動事件，只需 1 個行動與 1 資源就能移動一次並順便治癒 3 點傷害。",
@@ -7536,7 +7536,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "資源經濟"
     ],
-    "image": "cards/player-49-front.jpg",
+    "image": "img/AHC101/AHC101_25.jpg",
     "originalText": "將5子彈，由你自由分配，放置於你控制的槍械支援上。",
     "flavor": "「子彈多到你不知道該怎麼用。」",
     "summary": "為你場上的槍械武器一次性補充共 5 顆子彈的補給事件，讓主力火砲能持續輸出。",
@@ -7568,7 +7568,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "數值強化"
     ],
-    "image": "cards/player-50-front.jpg",
+    "image": "img/AHC101/AHC101_26.jpg",
     "originalText": "如果這次技能檢定在攻擊期間成功，該次攻擊造成+1傷害（如果超過難度至少2點，改為造成+2傷害）。",
     "flavor": "「球棒的清脆擊球聲，以及……巨大蝙蝠的咆哮聲？」",
     "summary": "守衛者經典增傷技能卡的升級版，投入提供 +2 力量，攻擊成功直接 +1 傷害，超過難度 2 點以上更可額外 +2 傷害。",
@@ -7601,7 +7601,7 @@ export const CARDS: Card[] = [
       "扛傷治療",
       "調查線索"
     ],
-    "image": "cards/player-51-front.jpg",
+    "image": "img/AHC101/AHC101_27.jpg",
     "originalText": "你獲得+1[力量]。\n對你所在地點的其他調查員造成傷害和/或恐懼時，可以分配到謝爾曼警探上。\n↩在傷害被放置於謝爾曼警探上之後，橫置他：在你所在的地點發現1個線索。",
     "flavor": "",
     "summary": "集加力量、幫隊友擋傷恐與挨打撿線索於一身的獨有警探盟友，讓守衛者在護衛隊友的同時也能順便拿線索。",
@@ -7635,7 +7635,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "躲避脫逃"
     ],
-    "image": "cards/player-52-front.jpg",
+    "image": "img/AHC101/AHC101_28.jpg",
     "originalText": "起始。（在遊戲開始時，你的起始手牌中可以有1張起始卡牌。）\n⚡花費1資源：你在本次技能檢定中獲得+1[力量]（如果這是一次攻擊或躲避，改為獲得+2[力量]）。\n⚡花費1資源：你在本次技能檢定中獲得+1[敏捷]（如果這是一次攻擊或躲避，改為獲得+2[敏捷]）。",
     "flavor": "",
     "summary": "附帶「起始」關鍵字的永久花錢強化才能卡，可在起始手牌直接起手，進行攻擊或躲避檢定時每花 1 資源就能爆發性 +2 力量或 +2 敏捷。",
@@ -7669,7 +7669,7 @@ export const CARDS: Card[] = [
       "扛傷治療",
       "數值強化"
     ],
-    "image": "cards/player-53-front.jpg",
+    "image": "img/AHC101/AHC101_29.jpg",
     "originalText": "調查（[智力]）。本次調查你獲得+3[智力]。如果你成功，在你所在的地點額外發現1個線索，並治癒2點恐懼。",
     "flavor": "「哎呀，看看這是誰。我們在這裡遇到誰啦？」",
     "summary": "守衛者難得的強力調查事件，自帶 +3 智力加成，成功後能一次拿 2 個線索並治癒 2 點恐懼。",
@@ -7700,7 +7700,7 @@ export const CARDS: Card[] = [
     "functions": [
       "數值強化"
     ],
-    "image": "cards/player-54-front.jpg",
+    "image": "img/AHC101/AHC101_30.jpg",
     "originalText": "如果本輪中有一個敵人攻擊過你所在的地點的調查員，不屈不撓獲得[萬能][萬能][萬能]。",
     "flavor": "",
     "summary": "守衛者反打專用技能卡，只要本輪有敵人在你所在地點發動過攻擊，投入檢定就能額外獲得 3 個萬能圖示。",
@@ -7732,7 +7732,7 @@ export const CARDS: Card[] = [
       "扛傷治療",
       "牌庫檢索"
     ],
-    "image": "cards/player-55-front.jpg",
+    "image": "img/AHC101/AHC101_31.jpg",
     "originalText": "你獲得1個額外的手部槽位，該槽位只能用來裝備槍械支援。\n↩在你打出防彈背心之後：查找你牌庫頂的9張卡牌，找出1張槍械或升級卡牌並將其加入你的手牌。混洗你的牌庫。",
     "flavor": "",
     "summary": "兼具坦克吸收、槍械專用額外手部槽與找槍檢索的多功能護甲，進場還能從牌庫頂 9 張撈出槍械或升級卡。",
@@ -7764,7 +7764,7 @@ export const CARDS: Card[] = [
     "functions": [
       "戰鬥攻擊"
     ],
-    "image": "cards/player-56-front.jpg",
+    "image": "img/AHC101/AHC101_32.jpg",
     "originalText": "使用（6子彈）。\n⏩花費1子彈：攻擊（[力量]）。你本次攻擊得到+3[力量]並造成+1傷害。\n↩在你結算上述⏩能力之後，花費1子彈：攻擊（[力量]）。本次攻擊造成+1傷害。",
     "flavor": "",
     "summary": "高爆發雙手重火力槍械，開火一次可花 1 顆子彈附加反應追擊，等於單一行動打出兩發共 4 點傷害。",
@@ -7797,7 +7797,7 @@ export const CARDS: Card[] = [
       "扛傷治療",
       "調查線索"
     ],
-    "image": "cards/starter_investigator-5-front.jpg",
+    "image": "img/AHC102/AHC102_1a.jpg",
     "originalText": "【正面】\n↩在你治癒一名調查員或盟友支援上的1點或更多恐懼之後：在你所在的地點發現1個線索。（每輪僅限一次。）\n☆效果：+1。治癒一名在你所在的地點的調查員的1點恐懼。\n\n【背面・牌庫構建】\n牌庫卡牌張數：30。\n牌庫構建選項：探求者卡牌（[探求者]）等級0—5，中立卡牌等級0—5。\n牌庫建構需求（不計入卡牌張數）：實驗心理學、未毀之網、1張隨機基礎弱點。\n\n【背面・背景故事】\n卡洛琳·弗恩多年來傾聽著病患分享他們的夢境，許多夢境栩栩如生，彷彿真實的記憶。但她從未想過自己也會經歷這樣的事。她看見了地表深處幽暗的洞穴，看見了在陰影中爬行的異星生物，以及成千上萬閃爍著光芒的蜘蛛網絲線。難道她的大腦正試圖提醒她過去曾目睹的某些事？一個她去過的地方？還是它正試圖警告她某些危險、某些超脫世俗的存在，甚至是某種即將降臨的災難？",
     "flavor": "「我們的夢境是一扇窗，不僅能讓我們看見內心隱藏的真相，更能洞悉宇宙的奧秘。」",
     "summary": "智力 5、神智 9 的探求者心理學家，每輪只要治癒調查員或盟友支援的恐懼，就能免檢定直接發現所在地點的 1 個線索。",
@@ -7809,7 +7809,7 @@ export const CARDS: Card[] = [
     "tip": "不只治癒自己，幫隊友或《米蘭·克里斯托弗》等盟友回神智也能觸發免費拿線索；遇到高隱藏值地點時，先打一發治癒恐懼往往比硬查更穩！",
     "cardCode": "AHC102_1",
     "stats": "意志 3 / 智力 5 / 力量 1 / 敏捷 3",
-    "imageBack": "cards/starter_investigator-5-back.jpg",
+    "imageBack": "img/AHC102/AHC102_1b.jpg",
     "landscape": true,
     "sideLabels": [
       "正面（能力）",
@@ -7837,7 +7837,7 @@ export const CARDS: Card[] = [
       "扛傷治療",
       "數值強化"
     ],
-    "image": "cards/starter_signature-6-front.jpg",
+    "image": "img/AHC102/AHC102_2.jpg",
     "originalText": "卡洛琳・弗恩牌庫專用。\n⏩：檢定[智力]（2）。如果你成功，治癒1名在你所在的地點的調查員或盟友支援上的1點恐懼。\n↩在你治癒1名調查員的恐懼之後，橫置實驗心理學：該調查員在本輪中的下一次技能檢定獲得+2技能值。",
     "flavor": "",
     "summary": "卡洛琳專屬的單手書籍支援，能進行難度 2 的智力檢定來治癒同地點調查員或盟友的恐懼，並在治癒調查員時橫置幫他下一次檢定 +2。",
@@ -7869,7 +7869,7 @@ export const CARDS: Card[] = [
     "functions": [
       "調查線索"
     ],
-    "image": "cards/starter_signature-7-front.jpg",
+    "image": "img/AHC102/AHC102_3.jpg",
     "originalText": "顯現—將未毀之網放置入場，放到你的威脅區域。\n↩當你將要發現任意數量的線索時：改為將等量的恐懼放置於未毀之網上。然後，如果其上有4點或更多恐懼，棄掉此卡牌。\n強制—當遊戲結束或你被擊敗時：你少獲得2點經驗值。",
     "flavor": "",
     "summary": "卡洛琳專屬弱點，待在威脅區域期間會把你本該拿到的線索轉成卡上的恐懼，累積 4 點才解除，沒解掉的話結局會少拿 2 點經驗值。",
@@ -7902,7 +7902,7 @@ export const CARDS: Card[] = [
       "扛傷治療",
       "調查線索"
     ],
-    "image": "cards/basic_weakness-22-front.jpg",
+    "image": "img/AHC102/AHC102_4.jpg",
     "originalText": "顯現－檢定[意志]（4）。你每失敗1點，就必須受到1點傷害，或者將你的1個線索放置於你所在的地點。",
     "flavor": "要是你能再靠近一點看就好了。",
     "summary": "即時結算的基礎弱點，抽到時必須通過意志(4) 檢定，每差 1 點就要掉 1 血或吐 1 個線索回地點上。",
@@ -7935,7 +7935,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "數值強化"
     ],
-    "image": "cards/player-61-front.jpg",
+    "image": "img/AHC102/AHC102_5.jpg",
     "originalText": "使用（4秘密）。\n⏩花費1秘密：調查（[智力]）。本次調查你投入的第一張卡牌獲得[萬能]。如果你成功，你可以受到1點恐懼，在你所在的地點額外發現1個線索。",
     "flavor": "",
     "summary": "附帶 4 次秘密充能的手部書籍，每次調查可讓投入的第一張牌多 1 個萬能圖示，成功還能自願吃 1 點恐懼多拿 1 個線索。",
@@ -7967,7 +7967,7 @@ export const CARDS: Card[] = [
     "functions": [
       "扛傷治療"
     ],
-    "image": "cards/player-62-front.jpg",
+    "image": "img/AHC102/AHC102_6.jpg",
     "originalText": "使用（3秘密）。\n⚡在你的回合中，花費1秘密並橫置密教檔案：治癒一名在你所在的地點的調查員的2點恐懼。然後，檢定[意志]（2）。如果你失敗，從你的手牌中隨機棄掉1張卡牌。",
     "flavor": "",
     "summary": "能不耗行動就為自己或同地點隊友回復 2 點恐懼的治療書籍，但每次使用後都要通過意志(2)檢定，否則會隨機棄 1 張手牌。",
@@ -7999,7 +7999,7 @@ export const CARDS: Card[] = [
     "functions": [
       "資源經濟"
     ],
-    "image": "cards/player-63-front.jpg",
+    "image": "img/AHC102/AHC102_7.jpg",
     "originalText": "每位調查員僅限1張。\n↩在你治癒1點或更多恐懼之後，橫置私人診療：獲得1個資源。",
     "flavor": "「你想和我談談這件事嗎？」",
     "summary": "將治癒恐懼轉化為經濟來源的低費職業卡，每次成功治癒恐懼後就能橫置免費賺取 1 資源。",
@@ -8030,7 +8030,7 @@ export const CARDS: Card[] = [
     "functions": [
       "扛傷治療"
     ],
-    "image": "cards/player-64-front.jpg",
+    "image": "img/AHC102/AHC102_8.jpg",
     "originalText": "↩在你打出心理學學生之後：治癒一名在你所在的地點的調查員或盟友支援上的2點恐懼。",
     "flavor": "",
     "summary": "進場就能立刻為同地點調查員或盟友治療 2 點恐懼的低費小盟友，兼作一次性擋傷墊腳石。",
@@ -8062,7 +8062,7 @@ export const CARDS: Card[] = [
       "補牌濾牌",
       "劇本推進"
     ],
-    "image": "cards/player-65-front.jpg",
+    "image": "img/AHC102/AHC102_9.jpg",
     "originalText": "使用（4秘密）。\n⏩花費1秘密並橫置法老卷軸：對一名在你所在的地點的調查員或盟友支援造成1點恐懼。然後，如果法老卷軸上沒有秘密，將其棄掉，抽3張卡牌，並在你的劇本日誌中記錄「你已發掘法老的秘密」。",
     "flavor": "",
     "summary": "需要耗費 4 個回合逐步解讀的未翻譯遺物書籍，每次啟動會造成 1 點恐懼，用盡 4 個秘密後可抽 3 張牌並解鎖劇本關鍵記錄。",
@@ -8094,7 +8094,7 @@ export const CARDS: Card[] = [
     "functions": [
       "牌庫檢索"
     ],
-    "image": "cards/player-66-front.jpg",
+    "image": "img/AHC102/AHC102_10.jpg",
     "originalText": "你擁有1個額外的手部槽位，該槽位只能用來容納1張書籍支援。\n↩在大學檔案管理員入場後：查找你牌庫頂的6張卡牌，找出1張書籍支援並將其加入你的手牌。混洗你的牌庫。",
     "flavor": "",
     "summary": "便宜實用的書籍流核心盟友，入場即可從牌庫頂 6 張找 1 張書籍支援上手，並額外提供 1 個書籍專用 手部槽。",
@@ -8127,7 +8127,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "數值強化"
     ],
-    "image": "cards/player-67-front.jpg",
+    "image": "img/AHC102/AHC102_11.jpg",
     "originalText": "攻擊（[智力]）。本次攻擊你得到+1[智力]。如果你控制2個或更多線索，本次攻擊造成+1傷害。",
     "flavor": "",
     "summary": "讓探求者改用智力進行攻擊的戰鬥事件，自帶 +1 智力，只要身上握有至少 2 個線索就能打出 2 點傷害。",
@@ -8159,7 +8159,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "扛傷治療"
     ],
-    "image": "cards/player-68-front.jpg",
+    "image": "img/AHC102/AHC102_12.jpg",
     "originalText": "躲避（[敏捷]）。本次躲避你得到+2[敏捷]。如果你成功，並且你控制2個或更多線索，治癒1點恐懼。",
     "flavor": "「保持冷靜！我們還是能脫困的。」",
     "summary": "為躲避檢定提供 +2 敏捷的解圍事件，只要身上帶著至少 2 個線索且躲避成功，還能順便治癒 1 點恐懼。",
@@ -8190,7 +8190,7 @@ export const CARDS: Card[] = [
     "functions": [
       "補牌濾牌"
     ],
-    "image": "cards/player-69-front.jpg",
+    "image": "img/AHC102/AHC102_13.jpg",
     "originalText": "只能在你所在的地點有線索時打出。\n抽3張卡牌。",
     "flavor": "",
     "summary": "簡單粗暴的探求者純過牌事件，只要當前所在地點還有線索，花 2 資源就能一次補 3 張牌。",
@@ -8222,7 +8222,7 @@ export const CARDS: Card[] = [
       "補牌濾牌",
       "扛傷治療"
     ],
-    "image": "cards/player-70-front.jpg",
+    "image": "img/AHC102/AHC102_14.jpg",
     "originalText": "選擇一名在你所在的地點的調查員，並展示其牌庫頂的3張卡牌。該調查員可以選擇：抽1張被展示的卡牌並將其餘卡牌洗入其牌庫；或者治癒2點恐懼，並將被展示的卡牌以任意順序放回其擁有者牌庫的頂部。",
     "flavor": "",
     "summary": "讓同地點一名調查員看牌庫頂 3 張牌並二選一：挑 1 張抽進手牌並洗牌，或治癒 2 點恐懼並將這 3 張牌重新排序放回牌庫頂。",
@@ -8254,7 +8254,7 @@ export const CARDS: Card[] = [
     "functions": [
       "扛傷治療"
     ],
-    "image": "cards/player-71-front.jpg",
+    "image": "img/AHC102/AHC102_15.jpg",
     "originalText": "談判。選擇一名在你所在的地點的敵人。治癒等同於該敵人恐懼值的恐懼。",
     "flavor": "「等等。我們停下來好好想一想。」",
     "summary": "不需進行任何技能檢定的談判事件，選擇同地點的一名敵人，直接治癒等同該敵人恐懼值的恐懼。",
@@ -8286,7 +8286,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "數值強化"
     ],
-    "image": "cards/player-72-front.jpg",
+    "image": "img/AHC102/AHC102_16.jpg",
     "originalText": "作為打出險惡真相的額外費用，你可以從手牌中棄掉最多2張卡牌。\n攻擊（[力量]）。每有1張作為此卡牌費用而棄掉的卡牌，本次攻擊你得到+2[力量]，並且本次攻擊造成+1傷害。",
     "flavor": "",
     "summary": "探求者罕見的高爆發力量攻擊事件，打出時可額外棄掉最多 2 張手牌，最高讓本次攻擊 +4 力量並打出 3 點傷害。",
@@ -8320,7 +8320,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "數值強化"
     ],
-    "image": "cards/ahc102-17-deduction-front.jpg",
+    "image": "img/AHC102/AHC102_17.jpg",
     "landscape": false,
     "originalText": "如果調查一個地點時本技能檢定成功，額外發現該地點的1個線索。",
     "flavor": "大謎團中的一小塊拼圖。",
@@ -8352,7 +8352,7 @@ export const CARDS: Card[] = [
       "牌庫檢索",
       "補牌濾牌"
     ],
-    "image": "cards/player-73-front.jpg",
+    "image": "img/AHC102/AHC102_18.jpg",
     "originalText": "如果此技能檢定成功，執行檢定的調查員查找其牌庫頂的6張卡牌，找出1張洞察事件並將其抽出，然後混洗其牌庫。",
     "flavor": "",
     "summary": "萬能 1 圖示的技能卡，只要投入的技能檢定成功，就能讓執行檢定的調查員從牌庫頂 6 張中檢索 1 張「洞察」事件卡。",
@@ -8385,7 +8385,7 @@ export const CARDS: Card[] = [
       "資源經濟",
       "數值強化"
     ],
-    "image": "cards/player-74-front.jpg",
+    "image": "img/AHC102/AHC102_19.jpg",
     "originalText": "如果此技能檢定成功，為你所在的地點的1張書籍支援補充1個秘密。",
     "flavor": "",
     "summary": "提供雙智力圖示的技能卡，檢定成功時可為同地點（自己或隊友）的 1 張《書籍》支援補充 1 個秘密。",
@@ -8417,7 +8417,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "數值強化"
     ],
-    "image": "cards/player-75-front.jpg",
+    "image": "img/AHC102/AHC102_20.jpg",
     "originalText": "快速。\n你在調查時獲得+1[智力]。\n⚡如果你所在的地點沒有線索：將放大鏡收回你的手牌。",
     "flavor": "一個窺探未知世界的鏡頭，可能會揭示你希望不曾看見的事物。",
     "summary": "0 費快速進場的單手調查工具，調查時常駐 +1 智力，且所在地點沒線索時可免費收回手牌以騰出手部槽位。",
@@ -8450,7 +8450,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "扛傷治療"
     ],
-    "image": "cards/player-76-front.jpg",
+    "image": "img/AHC102/AHC102_21.jpg",
     "originalText": "躲避（[敏捷]）。本次躲避你得到+3[敏捷]。如果你成功，從你控制的卡牌中治癒2點恐懼。",
     "flavor": "「保持冷靜！我們還是能脫困的。」",
     "summary": "給予 +3 敏捷的高成功率躲避事件，成功躲開敵人後還能順便從自己控制的卡牌上治癒 2 點恐懼。",
@@ -8482,7 +8482,7 @@ export const CARDS: Card[] = [
     "functions": [
       "資源經濟"
     ],
-    "image": "cards/player-77-front.jpg",
+    "image": "img/AHC102/AHC102_22.jpg",
     "originalText": "使用（3秘密）。如果打字機上沒有秘密，將其棄掉。\n打字機上的秘密可以如同在你控制的書籍支援上一樣被花費。",
     "flavor": "你必須記錄下你的發現，即使沒有人相信你。",
     "summary": "不佔槽位的秘密儲備支援，進場帶 3 個秘密，可供你控制的任意《書籍》支援直接當成自身的秘密花費。",
@@ -8515,7 +8515,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "數值強化"
     ],
-    "image": "cards/player-78-front.jpg",
+    "image": "img/AHC102/AHC102_23.jpg",
     "originalText": "攻擊（[智力]）。本次攻擊你得到+2[智力]並造成+1傷害。如果你成功，並且你控制2個或更多線索，本次攻擊改為造成+2傷害。",
     "flavor": "",
     "summary": "用智力進行戰鬥的探求者專屬攻擊事件，+2 智力並造成至少 2 點傷害；若身上持有 2 個以上線索，更能打出共 3 點傷害。",
@@ -8548,7 +8548,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "數值強化"
     ],
-    "image": "cards/player-79-front.jpg",
+    "image": "img/AHC102/AHC102_24.jpg",
     "originalText": "談判（[智力]）。本次談判你得到+2[智力]。選擇一名在你所在地點的非精英敵人。本次檢定的難度等同於該敵人的剩餘生命值。如果你成功，將該敵人混洗入遭遇牌庫。",
     "flavor": "",
     "summary": "以智力進行談判的事件卡，獲得 +2 智力並以目標非精英敵人的剩餘生命值為難度，成功時直接將該敵人洗回遭遇牌庫。",
@@ -8581,7 +8581,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "數值強化"
     ],
-    "image": "cards/player-80-front.jpg",
+    "image": "img/AHC102/AHC102_25.jpg",
     "originalText": "如果調查一個地點時本技能檢定成功，額外發現該地點的1個線索（如果超過難度至少2點，改為額外發現2個線索）。",
     "flavor": "你知道你以前見過這個形狀。\n大謎團中的一小塊拼圖。",
     "summary": "提供雙智力圖示的高階調查技能卡，調查成功至少額外多拿 1 個線索；若超過難度 2 點以上，一次共可多拿 2 個線索（合計 3 個）。",
@@ -8613,7 +8613,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "數值強化"
     ],
-    "image": "cards/player-81-front.jpg",
+    "image": "img/AHC102/AHC102_26.jpg",
     "originalText": "↩在一名位於你所在地點的敵人被擊敗後，橫置驗屍報告：調查（[智力]）。本次調查你得到+X[智力]，X為該被擊敗敵人的印製生命值（最多為+5）。",
     "flavor": "",
     "summary": "當同地點有敵人被擊敗時，可橫置本支援免費發動一次超高智力加值的調查（加值等於該敵人印製血量，上限 +5）。",
@@ -8646,7 +8646,7 @@ export const CARDS: Card[] = [
       "數值強化",
       "調查線索"
     ],
-    "image": "cards/player-82-front.jpg",
+    "image": "img/AHC102/AHC102_27.jpg",
     "originalText": "起始。（在遊戲開始時，你的起始手牌中可以有1張起始卡牌。）\n⚡花費1資源：本次技能檢定你得到+1[智力]（如果這是一次調查或談判，改為+2[智力]）。\n⚡花費1資源：本次技能檢定你得到+1[意志]（如果這是一次調查或談判，改為+2[意志]）。",
     "flavor": "",
     "summary": "具《起始》關鍵字的永久型加值支援，不佔槽位，可隨時花 1 資源為智力或意志 +1；在調查或談判時更直接加碼為 +2。",
@@ -8679,7 +8679,7 @@ export const CARDS: Card[] = [
       "補牌濾牌",
       "扛傷治療"
     ],
-    "image": "cards/player-83-front.jpg",
+    "image": "img/AHC102/AHC102_28.jpg",
     "originalText": "逐一地，在你所在的地點的每位調查員展示其牌庫頂的3張卡牌，抽出其中1張卡牌，將剩餘的卡牌混洗入其牌庫，並治癒2點恐懼。",
     "flavor": "",
     "summary": "Lv.0 的全面升級群體版，不再需要二選一，而是讓同地點「每位」調查員同時看牌庫頂 3 挑 1 抽進手牌、洗牌並一律治癒 2 點恐懼。",
@@ -8711,7 +8711,7 @@ export const CARDS: Card[] = [
       "補牌濾牌",
       "躲避脫逃"
     ],
-    "image": "cards/player-84-front.jpg",
+    "image": "img/AHC102/AHC102_29.jpg",
     "originalText": "已研究。使用（4秘密）。\n⏩受到1點恐懼並花費1或2秘密：你每作為此能力費用的一部分花費1個秘密，便從遭遇牌庫頂展示3張卡牌。從中選擇並棄掉1張非危機、非精英卡牌，然後將剩餘卡牌以任意順序放回遭遇牌庫頂。",
     "flavor": "",
     "summary": "需研究解鎖的獨有單手遺物書籍，進場帶 4 個秘密；花行動自傷 1 恐懼並花費 1～2 秘密，即可提前窺看遭遇牌庫頂並精準棄掉棘手的非危機、非精英遭遇卡。",
@@ -8744,7 +8744,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "數值強化"
     ],
-    "image": "cards/player-85-front.jpg",
+    "image": "img/AHC102/AHC102_30.jpg",
     "originalText": "已研究。使用（4秘密）。\n⏩受到1點恐懼並花費1或2秘密：攻擊（[智力]）。本次攻擊你得到+3[智力]。如果你成功，你每作為此能力費用的一部分花費1個秘密，本次攻擊便造成+1傷害。",
     "flavor": "",
     "summary": "需研究解鎖的獨有單手遺物書籍，進場帶 4 個秘密；花行動自傷 1 恐懼並花費 1～2 秘密，就能用 +3 智力打出 2～3 點傷害的遠程級重擊。",
@@ -8777,7 +8777,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "數值強化"
     ],
-    "image": "cards/player-86-front.jpg",
+    "image": "img/AHC102/AHC102_31.jpg",
     "originalText": "已研究。使用（4秘密）。\n⏩受到1點恐懼並花費1或2秘密：調查（[智力]）。本次調查你得到+3[智力]。如果你成功，你每作為此能力費用的一部分花費1個秘密，便在你所在的地點額外發現1個線索。",
     "flavor": "",
     "summary": "需研究解鎖的獨有單手遺物書籍，進場帶 4 個秘密；花行動自傷 1 恐懼並花費 1～2 秘密，就能以 +3 智力進行一次最多拿 3 個線索的超強調查。",
@@ -8810,7 +8810,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "數值強化"
     ],
-    "image": "cards/player-87-front.jpg",
+    "image": "img/AHC102/AHC102_32.jpg",
     "originalText": "當你打出宇宙交感時，你可以受到最多3點恐懼。\n調查（[智力]）。本次調查你得到+2[智力]。如果你成功，在你所在的地點額外發現X個線索，X為你身上的恐懼數量（最多額外發現4個線索）。",
     "flavor": "",
     "summary": "5 XP 的高爆發法術事件，打出時可自願承受最多 3 點恐懼來墊高身上的恐懼總數，以 +2 智力調查成功後最多一次狂拿 5 個線索！",
@@ -8843,7 +8843,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "資源經濟"
     ],
-    "image": "cards/starter_investigator-8-front.jpg",
+    "image": "img/AHC103/AHC103_1a.jpg",
     "originalText": "【正面】\n↩在你的回合中，於你的技能檢定成功達 2 或以上之後：本回合你可以執行 1 個額外的行動。（每輪僅限一次。）\n☆效果：+2。獲得 1 個資源。\n\n【背面・牌庫構建】\n牌庫卡牌張數：30。\n牌庫構建選項：流浪者卡牌（[流浪者]）等級0—5，中立卡牌等級0—5。\n牌庫建構需求（不計入卡牌張數）：熟知退路、熟知台詞、熟知場景、舉世重壓、1張隨機基礎弱點。\n\n【背面・背景故事】\n當安德烈 13 歲時，他的父母東拼西湊，好不容易才買到一張巴黎中央劇院的門票。安德烈深深著迷於這種藝術形式，很快便對大銀幕無法自拔，不知疲倦地努力演戲，一路闖蕩好萊塢。然而，在拍攝《宇宙之旅》期間，他經歷了無法解釋且足以改變世界的奇異事件。當現實與幻想的界線在他腦海中開始模糊時，他的同行兼好友貝西·巴克斯特建議他換個環境。在她的推薦下，安德烈收拾行囊，搬到了麻薩諸塞州的阿卡姆小鎮，希望能獲得亟需的喘息機會。",
     "flavor": "「整個世界都是我的舞台。」",
     "summary": "敏捷高達 5 的流浪者電影明星，只要自己回合內有一次檢定大成功（成功達 2 以上），該回合就能多獲得 1 個額外行動。",
@@ -8855,7 +8855,7 @@ export const CARDS: Card[] = [
     "tip": "先用敏捷 5 躲避敵人或用他的 3 張「熟知系列」專屬技能把檢定拉高到 +2 以上成功，就能穩穩觸發第 4 個行動，大幅拉高每回合節奏！",
     "cardCode": "AHC103_1",
     "stats": "意志 2 / 智力 3 / 力量 2 / 敏捷 5",
-    "imageBack": "cards/starter_investigator-8-back.jpg",
+    "imageBack": "img/AHC103/AHC103_1b.jpg",
     "landscape": true,
     "sideLabels": [
       "正面（能力）",
@@ -8884,7 +8884,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "躲避脫逃"
     ],
-    "image": "cards/starter_signature-9-front.jpg",
+    "image": "img/AHC103/AHC103_2.jpg",
     "originalText": "安德烈·皮特爾牌庫專用。\n當此卡牌被投入於一次攻擊或躲避時，它獲得[萬能][萬能]。",
     "flavor": "",
     "summary": "安德烈專屬技能卡，平常可當 1 個萬能圖標使用，投入在攻擊或躲避檢定時會變成 +3 萬能圖標。",
@@ -8916,7 +8916,7 @@ export const CARDS: Card[] = [
       "數值強化",
       "劇本推進"
     ],
-    "image": "cards/starter_signature-10-front.jpg",
+    "image": "img/AHC103/AHC103_3.jpg",
     "originalText": "安德烈·皮特爾牌庫專用。\n當此卡牌被投入於一次劇情卡牌上的技能檢定時，它獲得[萬能][萬能]。",
     "flavor": "",
     "summary": "安德烈專屬技能卡，平常提供 +1 萬能圖標，投入在遭遇卡、地點或場景等劇情卡牌的檢定時會變成 +3 萬能圖標。",
@@ -8948,7 +8948,7 @@ export const CARDS: Card[] = [
       "數值強化",
       "調查線索"
     ],
-    "image": "cards/starter_signature-11-front.jpg",
+    "image": "img/AHC103/AHC103_4.jpg",
     "originalText": "僅限安德烈·皮特爾牌庫。\n當此卡牌被投入於一次調查或談判時，它獲得[萬能][萬能]。",
     "flavor": "",
     "summary": "安德烈專屬技能卡，平常提供 +1 萬能圖標，投入在調查或談判檢定時會變成 +3 萬能圖標。",
@@ -8979,7 +8979,7 @@ export const CARDS: Card[] = [
     "functions": [
       "扛傷治療"
     ],
-    "image": "cards/starter_signature-12-front.jpg",
+    "image": "img/AHC103/AHC103_5.jpg",
     "originalText": "顯現—將舉世重壓放置於你的威脅區入場。\n強制—當舉世重壓在場時，如果你未通過一次技能檢定，受到1點恐懼並將其混洗回你的牌庫。",
     "flavor": "所有人的目光都在你身上。",
     "summary": "安德烈專屬弱點，待在威脅區域直到你下次任何技能檢定失敗，觸發後讓你吃 1 點恐懼並洗回牌庫循環再來。",
@@ -9010,7 +9010,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/basic_weakness-21-front.jpg",
+    "image": "img/AHC103/AHC103_6.jpg",
     "originalText": "顯現－將毫不知情放置於你的威脅區入場。\n強制－在你的回合中，你第一次未通過技能檢定時：抽出遭遇牌庫頂的卡牌。如果該卡牌是一名敵人，棄掉毫不知情。",
     "flavor": "",
     "summary": "基礎弱點，留在威脅區域直到你在自己回合檢定失敗時多抽 1 張遭遇卡，且只有抽到「敵人」才會把本弱點解除。",
@@ -9043,7 +9043,7 @@ export const CARDS: Card[] = [
     "functions": [
       "數值強化"
     ],
-    "image": "cards/ahc103-7-center-stage-front.jpg",
+    "image": "img/AHC103/AHC103_7.jpg",
     "landscape": false,
     "originalText": "每位調查員限1張。使用（3聲望）。如果舞台中央上沒有聲望，將其棄掉。\n⚡在一次技能檢定期間，花費1聲望並橫置舞台中央：你在本回合中每花費1個行動，便獲得+1技能值（如果這是在你的其中一個行動期間觸發的，包含該行動本身）。",
     "flavor": "",
@@ -9075,7 +9075,7 @@ export const CARDS: Card[] = [
     "functions": [
       "資源經濟"
     ],
-    "image": "cards/ahc103-8-fame-front.jpg",
+    "image": "img/AHC103/AHC103_8.jpg",
     "landscape": false,
     "originalText": "使用（4聲望）。如果名望上沒有聲望，將其丟棄。\n⏩如果你所在的地點有一名敵人，花費1聲望：談判。獲得2項資源。",
     "flavor": "",
@@ -9108,7 +9108,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "劇本推進"
     ],
-    "image": "cards/ahc103-9-grapevine-front.jpg",
+    "image": "img/AHC103/AHC103_9.jpg",
     "landscape": false,
     "originalText": "使用（3謠言）。如果小道消息上沒有謠言，將其棄掉。\n⏩花費1謠言並橫置小道消息：談判。選擇一名位於最多2步連接距離內的已揭示地點上的敵人。沿著通往該敵人地點的最短路徑移動（每次移動一個地點）並與其交戰。",
     "flavor": "",
@@ -9140,7 +9140,7 @@ export const CARDS: Card[] = [
     "functions": [
       "數值強化"
     ],
-    "image": "cards/ahc103-10-ostentatious-ring-front.jpg",
+    "image": "img/AHC103/AHC103_10.jpg",
     "landscape": false,
     "originalText": "使用（3聲望）。\n↩當你即將在一次技能檢定中成功時，花費1聲望並橫置奢華戒指：你在本次檢定中獲得+2技能值。",
     "flavor": "莉娜總是渴望成為焦點。",
@@ -9173,7 +9173,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "數值強化"
     ],
-    "image": "cards/ahc103-11-lockpicks-front.jpg",
+    "image": "img/AHC103/AHC103_11.jpg",
     "landscape": false,
     "originalText": "⏩橫置撬鎖工具：調查（[智力]）。本次調查中將你的[敏捷]數值加入你的[智力]。如果你沒有成功並超過難度至少2點，棄掉撬鎖工具。",
     "flavor": "",
@@ -9207,7 +9207,7 @@ export const CARDS: Card[] = [
       "資源經濟",
       "扛傷治療"
     ],
-    "image": "cards/ahc103-12-marcus-sengstacke-front.jpg",
+    "image": "img/AHC103/AHC103_12.jpg",
     "landscape": false,
     "originalText": "你在維持階段額外獲得1項資源。\n強制—在你未通過一次技能檢定後：對馬庫斯·森斯塔克造成1點恐懼。",
     "flavor": "「我確信這座城市將會知道你的成就。」",
@@ -9242,7 +9242,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "數值強化"
     ],
-    "image": "cards/ahc103-13-polished-cane-front.jpg",
+    "image": "img/AHC103/AHC103_13.jpg",
     "landscape": false,
     "originalText": "⏩：攻擊（[力量]）。在本次攻擊中，將你的[敏捷]數值加入你的[力量]上。如果本次攻擊對一名非精英敵人超過難度至少2點，你可以橫置拋光手杖來自動躲避該敵人。",
     "flavor": "",
@@ -9276,7 +9276,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "躲避脫逃"
     ],
-    "image": "cards/ahc103-14-pilfer-and-dash-front.jpg",
+    "image": "img/AHC103/AHC103_14.jpg",
     "landscape": false,
     "originalText": "調查（[智力]）。本次調查你得到+2[智力]。如果你發現了你所在的地點的最後一個線索，你可以移動到一個連接的地點。",
     "flavor": "「祝你下次好運，親愛的。」——R.S.",
@@ -9308,7 +9308,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "調查線索"
     ],
-    "image": "cards/player-92-front.jpg",
+    "image": "img/AHC103/AHC103_15.jpg",
     "originalText": "談判。選擇一名位於你所在地點且剩餘生命值為X的非精英敵人。該敵人與每位調查員解除交戰，並獲得冷漠，直到回合結束。在你所在的地點發現 1 個線索。",
     "flavor": "",
     "summary": "花錢買通非精英敵人的談判事件，費用等於目標敵人的剩餘血量，不需檢定即可讓牠暫時冷漠脫戰，同時直接在該地點撿走 1 個線索。",
@@ -9341,7 +9341,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "數值強化"
     ],
-    "image": "cards/player-93-front.jpg",
+    "image": "img/AHC103/AHC103_16.jpg",
     "originalText": "躲避（[敏捷]）。本次躲避你得到+2[敏捷]。如果超過難度至少2點且被躲避的敵人為非精英，該敵人不會在下一個維持階段中重整。",
     "flavor": "",
     "summary": "花費 2 資源進行一次 +2 敏捷的躲避；若大幅成功（超過難度至少 2 點），還能鎖住非精英敵人讓它在下個維持階段不會重整。",
@@ -9374,7 +9374,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "數值強化"
     ],
-    "image": "cards/player-94-front.jpg",
+    "image": "img/AHC103/AHC103_17.jpg",
     "originalText": "攻擊（[力量]）。本次攻擊你得到+2[力量]。如果目標敵人已橫置，本次攻擊造成+1傷害。",
     "flavor": "「多麼不幸的『意外』啊。」",
     "summary": "花費 2 資源發動一次 +2 力量的攻擊，若目標敵人處於橫置狀態，成功時可造成共 2 點傷害。",
@@ -9407,7 +9407,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "躲避脫逃"
     ],
-    "image": "cards/player-95-front.jpg",
+    "image": "img/AHC103/AHC103_18.jpg",
     "originalText": "快速。在你成功躲避一名敵人後打出。\n在你所在的地點發現1個線索（如果超過難度至少2點，你可以改為在一個連接的地點發現1個線索）。",
     "flavor": "",
     "summary": "不耗行動的快速事件，在成功躲避敵人後立刻從當前地點（或超額 2 點時改從相鄰地點）直接拿 1 個線索。",
@@ -9439,7 +9439,7 @@ export const CARDS: Card[] = [
     "functions": [
       "數值強化"
     ],
-    "image": "cards/player-96-front.jpg",
+    "image": "img/AHC103/AHC103_19.jpg",
     "originalText": "只能投入於你正在執行的技能檢定。\n每次技能檢定最多投入1張。\n你每擁有3項資源，有錢好辦事便獲得1個[萬能]（最多獲得[萬能][萬能][萬能]）。",
     "flavor": "",
     "summary": "依身上存款決定強度的萬能技能卡，只要存滿 9 資源，單張就能為自己的任意檢定提供高達 +4 加值。",
@@ -9472,7 +9472,7 @@ export const CARDS: Card[] = [
       "資源經濟",
       "數值強化"
     ],
-    "image": "cards/player-97-front.jpg",
+    "image": "img/AHC103/AHC103_20.jpg",
     "originalText": "在將奪門而出投入一次技能檢定後，執行該檢定的調查員獲得2項資源。如果該技能檢定未通過，該調查員失去2項資源。",
     "flavor": "",
     "summary": "投入檢定立刻先拿 2 資源並提供敏捷與萬能加值，但若檢定失敗就會把 2 資源扣回去。",
@@ -9505,7 +9505,7 @@ export const CARDS: Card[] = [
       "資源經濟",
       "數值強化"
     ],
-    "image": "cards/player-98-front.jpg",
+    "image": "img/AHC103/AHC103_21.jpg",
     "originalText": "只能投入於你正在進行的技能檢定。將「吃我一招！」投入技能檢定時，花費最多3資源作為額外費用。\n如果你成功且超過難度至少1點，獲得等同花費數量兩倍的資源。",
     "flavor": "赤裸裸的炫耀",
     "summary": "下注型經濟技能卡，投入自己的檢定時最多押 3 資源，只要超過難度至少 1 點就能翻倍回收（最多淨賺 3 資源）。",
@@ -9538,7 +9538,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "數值強化"
     ],
-    "image": "cards/player-99-front.jpg",
+    "image": "img/AHC103/AHC103_22.jpg",
     "originalText": "使用（3個補給）。如果撬鎖工具上沒有補給，將其棄掉。\n⏩橫置撬鎖工具：調查（[智力]）。在本次調查中，將你的（[敏捷]）數值加入你的（[智力]）上。如果你沒有成功並超過難度至少2點，移除撬鎖工具上的1補給。",
     "flavor": "",
     "summary": "流浪者實用的單手調查工具，調查時把敏捷直接加到智力上，只要超過難度 2 點以上就不消耗補給。",
@@ -9571,7 +9571,7 @@ export const CARDS: Card[] = [
       "資源經濟",
       "數值強化"
     ],
-    "image": "cards/player-100-front.jpg",
+    "image": "img/AHC103/AHC103_23.jpg",
     "originalText": "在將奪門而出投入一次技能檢定後，執行該檢定的調查員獲得4項資源。如果該技能檢定未通過，該調查員失去4項資源。",
     "flavor": "",
     "summary": "奪門而出的 1 經驗升級版，投入檢定立刻先拿 4 資源並給敏捷與萬能符號，但失敗會失去 4 資源。",
@@ -9604,7 +9604,7 @@ export const CARDS: Card[] = [
       "補牌濾牌",
       "躲避脫逃"
     ],
-    "image": "cards/player-101-front.jpg",
+    "image": "img/AHC103/AHC103_24.jpg",
     "originalText": "使用（3謠言）。如果小道消息上沒有謠言，將其棄掉。\n⏩花費1謠言並橫置小道消息：談判。選擇一名位於最多3步連接距離內的已揭示地點上的敵人。沿著通往該敵人地點的最短路徑移動（每次移動一個地點）並與其交戰。抽1張牌。",
     "flavor": "",
     "summary": "不占槽位的高機動抽牌引擎，花 1 個行動即可沿最短路徑衝到最多 3 步外的敵人處交戰並抽 1 張牌（共可用 3 次）。",
@@ -9637,7 +9637,7 @@ export const CARDS: Card[] = [
       "資源經濟",
       "扛傷治療"
     ],
-    "image": "cards/player-102-front.jpg",
+    "image": "img/AHC103/AHC103_25.jpg",
     "originalText": "你在維持階段額外獲得1項資源。\n強制—在你未通過一次技能檢定後：對馬庫斯·森斯塔克造成1點恐懼。",
     "flavor": "「我確信這座城市將會知道你的成就。」",
     "summary": "便宜的 2 費專屬經濟盟友，每輪維持階段多給 1 資源並能幫忙分攤 3 點恐懼，但每次你檢定失敗他都會吃 1 點恐懼。",
@@ -9670,7 +9670,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "數值強化"
     ],
-    "image": "cards/player-103-front.jpg",
+    "image": "img/AHC103/AHC103_26.jpg",
     "originalText": "調查（[敏捷]）。在本次檢定中，將你的（[智力]）數值加入你的（[敏捷]）上。本次檢定結算後，你可以移動到一個連接的地點。",
     "flavor": "「祝你下次好運，親愛的。」\n——R.S.",
     "summary": "把智力與敏捷相加進行高成功率調查的事件卡，而且無論是否調查成功，結算後都能免費移動到相鄰地點。",
@@ -9703,7 +9703,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "數值強化"
     ],
-    "image": "cards/player-104-front.jpg",
+    "image": "img/AHC103/AHC103_27.jpg",
     "originalText": "躲避（[敏捷]）。在本次檢定中，將你的（[意志]）數值加入你的（[敏捷]）上。如果你成功且被躲避的敵人為非精英，該敵人不會在下一個維持階段中重整。",
     "flavor": "",
     "summary": "迅速脫身的 2 經驗升級版，直接將意志加進敏捷大幅提高檢定值，且只要成功就能讓非精英敵人在下個維持階段不重整。",
@@ -9736,7 +9736,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "數值強化"
     ],
-    "image": "cards/player-105-front.jpg",
+    "image": "img/AHC103/AHC103_28.jpg",
     "originalText": "攻擊（[敏捷]）。在本次檢定中，將你的（[力量]）數值加入你的（[敏捷]）上。如果目標敵人已橫置，本次攻擊造成+2傷害。",
     "flavor": "「多麼不幸的『意外』啊。」",
     "summary": "失足的 2 經驗升級版，用敏捷加力量進行精準打擊，對付已經橫置的敵人能一次造成 3 點高額傷害。",
@@ -9769,7 +9769,7 @@ export const CARDS: Card[] = [
       "數值強化",
       "扛傷治療"
     ],
-    "image": "cards/player-106-front.jpg",
+    "image": "img/AHC103/AHC103_29.jpg",
     "originalText": "卓越。\n只要你有……\n◆ ……10+資源，你獲得+1生命值和+1神智值。\n◆ ……15+資源，在你回合中你可以進行一次額外行動。\n◆ ……20+資源，你的每項技能+1。",
     "flavor": "",
     "summary": "卓越級高資產被動遺物，只要維持 10 / 15 / 20 資源門檻，就能依序常駐獲得血智 +1、每回合額外行動、以及全技能 +1。",
@@ -9804,7 +9804,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "調查線索"
     ],
-    "image": "cards/player-107-front.jpg",
+    "image": "img/AHC103/AHC103_30.jpg",
     "originalText": "起始。（你可以以1張起始卡牌在你的起始手牌中開始遊戲。）\n⚡花費1資源：你在本次技能檢定中獲得+1[智力]（如果這是一次躲避或談判，改為+2[智力]。）\n⚡花費1資源：你在本次技能檢定中獲得+1[敏捷]（如果這是一次躲避或談判，改為+2[敏捷]。）",
     "flavor": "",
     "summary": "可穩定帶在起始手牌中的才華支援卡，隨時花 1 資源無限次購買智力或敏捷加值，進行躲避或談判時性價比更是翻倍。",
@@ -9836,7 +9836,7 @@ export const CARDS: Card[] = [
     "functions": [
       "數值強化"
     ],
-    "image": "cards/player-108-front.jpg",
+    "image": "img/AHC103/AHC103_31.jpg",
     "originalText": "每位調查員僅限1張。\n⚡橫置良好人脈：你每有4資源，本次技能檢定的技能值 +1。\n⚡花費2資源：重整良好人脈。（每輪僅限一次。）",
     "flavor": "",
     "summary": "不占槽位的純存款加值引擎，橫置即可依每 4 資源為任意檢定提供 +1 技能值，每輪還能花 2 資源重整再用一次。",
@@ -9869,7 +9869,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "躲避脫逃"
     ],
-    "image": "cards/player-109-front.jpg",
+    "image": "img/AHC103/AHC103_32.jpg",
     "originalText": "快速。在你成功躲避一名敵人後打出。\n在你所在的地點發現1個線索（如果超過難度至少2點，你也可以在一個連接的地點發現1個線索）。",
     "flavor": "",
     "summary": "就在眼皮底下的 2 經驗升級版，成功躲避後免行動在當前地點拿 1 個線索，超額 2 點以上還能額外在相鄰地點多拿 1 個（共 2 個線索）。",
@@ -9902,7 +9902,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "躲避脫逃"
     ],
-    "image": "cards/player-110-front.jpg",
+    "image": "img/AHC103/AHC103_33.jpg",
     "originalText": "當以防萬一被投入於一次以一名敵人為目標的技能檢定時，在抽出混沌標記後，你可以花費3資源來取消一個已抽出的標記，將其放回混亂袋中，並抽出一個新的標記。（你可以執行此操作任意次數。）",
     "flavor": "",
     "summary": "針對敵人的雙萬能保險技能卡，抽出不理想的混亂標記時，只要肯花 3 資源就能放回重抽直到過關為止。",
@@ -9935,7 +9935,7 @@ export const CARDS: Card[] = [
       "資源經濟",
       "數值強化"
     ],
-    "image": "cards/player-111-front.jpg",
+    "image": "img/AHC103/AHC103_34.jpg",
     "originalText": "卓越。使用（0充能）。\n強制—在你回合開始後：你可以取走此處所有充能，作為資源。在此放置1充能。如果正好有……\n◆ ……1充能，下次技能檢定你+4技能值。\n◆ ……2充能，你可以移動最多3次。\n◆ ……3充能，這回合你可以進行2個額外行動。",
     "flavor": "",
     "summary": "卓越級循環計時飾品，每回合依充能層數依序贈送 +4 檢定、免費移動最多 3 次或額外 2 個行動，且隨時可在回合開始時把累積充能換成資源重頭來過。",
@@ -9968,7 +9968,7 @@ export const CARDS: Card[] = [
       "補牌濾牌",
       "扛傷治療"
     ],
-    "image": "cards/starter_investigator-13-front.jpg",
+    "image": "img/AHC104/AHC104_1a.jpg",
     "originalText": "【正面】\n↩在傷害被放置於瑪麗·朗博上之後：抽2張卡牌並棄掉其中1張。（每個階段僅限一次。）\n☆效果：+0。如果你成功，治癒1點傷害。\n\n【背面・牌庫構建】\n牌庫卡牌張數：30。\n牌庫構建選項：潛修者卡牌（[潛修者]）等級0—5，中立卡牌等級0—5。\n牌庫建構需求（不計入卡牌張數）：祖母的護身符、幾內亞的召喚、1張隨機基礎弱點。\n\n【背面・背景故事】\n當瑪麗發現她祖母留下那黑暗且令人作嘔的血魔法遺產時，她曾盡最大努力去忽視它。畢竟在阿卡姆煙霧瀰漫的休息室與擁擠的夜總會裡唱歌要容易得多，危險性也低得多。但時局變得艱難。隨著觀眾逐漸減少，顧客變得脾氣暴躁，瑪麗發現自己開始動用祖母的力量來影響觀眾，讓吵鬧的人安靜下來，並誘使其中較為富裕的客人慷慨解囊。越來越頻繁地依賴這些危險能力後，她覺得這已成為度過難關的必備工具。這份新獲得的力量，想必不會帶來任何代價吧。",
     "flavor": "「今晚我為你們準備了一場絕對精彩的壓軸大戲。」",
     "summary": "意志 4、智力 4 且生命高達 8 的潛修者藝人，每當自己身上被放置傷害時，每階段可抽 2 棄 1 來高速過牌濾牌。",
@@ -9980,7 +9980,7 @@ export const CARDS: Card[] = [
     "tip": "注意傷害必須放到「瑪麗本人」上才算（放到護身符或盟友身上不觸發）；因為是「每個階段限一次」，調查階段配《祖母的護身符》抽 2 棄 1，神話或敵軍階段受傷還能再抽一次！",
     "cardCode": "AHC104_1",
     "stats": "意志 4 / 智力 4 / 力量 1 / 敏捷 3",
-    "imageBack": "cards/starter_investigator-13-back.jpg",
+    "imageBack": "img/AHC104/AHC104_1b.jpg",
     "landscape": true,
     "sideLabels": [
       "正面（能力）",
@@ -10008,7 +10008,7 @@ export const CARDS: Card[] = [
       "扛傷治療",
       "資源經濟"
     ],
-    "image": "cards/starter_signature-14-front.jpg",
+    "image": "img/AHC104/AHC104_2.jpg",
     "originalText": "瑪麗·朗博牌庫專用。\n⚡受到1點直接傷害並橫置祖母的護身符：為一張位於你所在地點的支援補充1個充能。",
     "flavor": "",
     "summary": "瑪麗專屬的飾品支援，提供優秀的 3 血 1 智扛傷能力，並可免費自扣 1 點直接傷害並橫置，幫同地點任何一張支援補充 1 個充能。",
@@ -10040,7 +10040,7 @@ export const CARDS: Card[] = [
       "扛傷治療",
       "補牌濾牌"
     ],
-    "image": "cards/starter_signature-15-front.jpg",
+    "image": "img/AHC104/AHC104_3.jpg",
     "originalText": "顯現—將「幾內亞的召喚」放置於你的威脅區域中。\n你無法治癒傷害。\n⏩選擇並從你的手牌中棄置3張卡牌：棄掉「幾內亞的召喚」。",
     "flavor": "",
     "summary": "瑪麗專屬弱點，在威脅區域時會完全封鎖你對傷害的治療能力，必須花 1 個行動並棄掉 3 張手牌才能解除。",
@@ -10072,7 +10072,7 @@ export const CARDS: Card[] = [
     "functions": [
       "扛傷治療"
     ],
-    "image": "cards/basic_weakness-20-front.jpg",
+    "image": "img/AHC104/AHC104_4.jpg",
     "originalText": "顯現－將「恐血症」放置於你的威脅區域中。\n強制－每回合第一次有一名位於你所在地點的調查員受到傷害時：受到1點恐懼。\n⏩⏩：棄掉「恐血症」。",
     "flavor": "",
     "summary": "基礎弱點，待在威脅區域期間只要同地點有人受傷，你每回合第一次就會跟著受到 1 點恐懼，需花 2 個行動才能棄掉。",
@@ -10105,7 +10105,7 @@ export const CARDS: Card[] = [
       "牌庫檢索",
       "補牌濾牌"
     ],
-    "image": "cards/player-116-front.jpg",
+    "image": "img/AHC104/AHC104_5.jpg",
     "originalText": "強制－在新晉術士入場後：在該卡上放置1個毀滅標記。\n⚡橫置新晉術士：從你的牌庫頂3張卡牌中查找並抽取1張法術卡。混洗你的牌庫。",
     "flavor": "",
     "summary": "低費潛修者盟友，進場雖會自帶 1 個毀滅標記，但可橫置翻找牌庫頂 3 張牌來抽取法術卡，並提供 1 生命／2 神智的擋傷空間。",
@@ -10137,7 +10137,7 @@ export const CARDS: Card[] = [
     "functions": [
       "資源經濟"
     ],
-    "image": "cards/player-117-front.jpg",
+    "image": "img/AHC104/AHC104_6.jpg",
     "originalText": "使用（3奉獻）。如果供碗上沒有奉獻，將其棄掉。\n⚡花費1奉獻並橫置供碗：受到1點傷害並獲得2項資源。",
     "flavor": "「凡事皆有代價，但支付方式可以商量。」",
     "summary": "無需槽位的潛修者經濟支援，進場帶 3 個奉獻，可用 1 點傷害換取 2 點資源，共可免費換取 6 點資源。",
@@ -10170,7 +10170,7 @@ export const CARDS: Card[] = [
       "數值強化",
       "扛傷治療"
     ],
-    "image": "cards/player-118-front.jpg",
+    "image": "img/AHC104/AHC104_7.jpg",
     "originalText": "你獲得+1[意志]。",
     "flavor": "作為遠古時代生命力與勇氣的象徵，戴上這塊血玉髓讓你納悶，那些古老傳說是否也有幾分真實。",
     "summary": "佔用飾品槽的基礎屬性支援，常駐提供 +1 意志，並附帶 2 點生命與 1 點神智可供分擔傷害。",
@@ -10202,7 +10202,7 @@ export const CARDS: Card[] = [
     "functions": [
       "數值強化"
     ],
-    "image": "cards/player-119-front.jpg",
+    "image": "img/AHC104/AHC104_8.jpg",
     "originalText": "當你剩餘的生命值為3或更低時，獻祭人偶不佔用手部槽位。\n↩在你在一次技能檢定中抽出一個非[古神]混亂標記後，受到1點傷害並橫置獻祭人偶：取消該標記，並從混亂袋中抽出標記，直到抽出一個符號標記為止。結算該標記並忽略其餘標記。",
     "flavor": "",
     "summary": "可於生命低於等於 3 時免佔手部槽的潛修者保命與改運道具，能以 1 點傷害將抽出的非古神標記重抽，直到出現符號標記為止。",
@@ -10236,7 +10236,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "數值強化"
     ],
-    "image": "cards/ahc104-9-cosmic-flame-front.jpg",
+    "image": "img/AHC104/AHC104_9.jpg",
     "landscape": false,
     "originalText": "使用（3充能）。\n⏩：攻擊（[意志]）。如果你成功，你可以花費1充能來為本次攻擊造成+1傷害。如果你在本次檢定中抽出了骷髏標記，從宇宙焰火上移除1充能（如果你無法如此做，受到1點傷害並棄掉此卡牌）。",
     "flavor": "",
@@ -10269,7 +10269,7 @@ export const CARDS: Card[] = [
     "functions": [
       "調查線索"
     ],
-    "image": "cards/ahc104-10-otherworldly-sight-front.jpg",
+    "image": "img/AHC104/AHC104_10.jpg",
     "landscape": false,
     "originalText": "使用（3充能）。\n⏩：調查（[意志]）。如果你成功，你可以花費1充能來在你所在的地點額外發現1個線索。如果你在本次檢定中抽出了異教徒標記，從異視界上移除1充能（如果你無法如此做，受到1點恐懼並棄掉此卡牌）。",
     "flavor": "",
@@ -10301,7 +10301,7 @@ export const CARDS: Card[] = [
     "functions": [
       "躲避脫逃"
     ],
-    "image": "cards/player-120-front.jpg",
+    "image": "img/AHC104/AHC104_11.jpg",
     "originalText": "使用（4充能）。\n⏩：躲避（[意志]）。如果你成功，你可以花費1充能來移動到一個連接的地點。如果你在本次檢定中抽出了[石板]標記，從融入暗影上移除1充能（如果你無法如此做，失去1個行動並棄掉此卡牌）。",
     "flavor": "",
     "summary": "佔用法術槽的意志躲避法術，不僅讓潛修者改用意志閃避敵人，成功後還能額外花費 1 充能直接移動到相鄰地點。",
@@ -10334,7 +10334,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "扛傷治療"
     ],
-    "image": "cards/player-121-front.jpg",
+    "image": "img/AHC104/AHC104_12.jpg",
     "originalText": "攻擊（[意志]）。本次攻擊造成+1傷害。如果本次攻擊擊敗一名敵人，治癒一名位於你所在地點的調查員或盟友支援上的1點傷害。",
     "flavor": "真正的力量存在於血液之中。",
     "summary": "高費但多功能的法術攻擊事件，改用意志打出 2 點傷害的攻擊，若順利擊殺敵人還能治療同地點調查員或盟友 1 點傷害。",
@@ -10366,7 +10366,7 @@ export const CARDS: Card[] = [
     "functions": [
       "資源經濟"
     ],
-    "image": "cards/player-122-front.jpg",
+    "image": "img/AHC104/AHC104_13.jpg",
     "originalText": "作為打出巴爾山多之恩的額外費用，受到1點傷害。\n從你的手牌中打出一張法術或儀式支援，並將其費用減少3。打出此卡牌不會觸發趁亂攻擊。",
     "flavor": "",
     "summary": "以 1 點傷害換取高額降費的 0 費事件，可讓你不吃趁亂攻擊地從手牌打出昂貴的法術或儀式支援，並直接減免 3 點費用。",
@@ -10398,7 +10398,7 @@ export const CARDS: Card[] = [
     "functions": [
       "扛傷治療"
     ],
-    "image": "cards/player-123-front.jpg",
+    "image": "img/AHC104/AHC104_14.jpg",
     "originalText": "從位於你所在地點的調查員和/或盟友支援上治癒總計3點傷害。",
     "flavor": "我的命換你的命。",
     "summary": "單次總治療量達 3 點的法術治療事件，可自由分配給同地點的多名調查員或盟友支援。",
@@ -10429,7 +10429,7 @@ export const CARDS: Card[] = [
     "functions": [
       "資源經濟"
     ],
-    "image": "cards/player-124-front.jpg",
+    "image": "img/AHC104/AHC104_15.jpg",
     "originalText": "快速。只能在你的回合打出。\n選擇你手牌中的一張法術或守護支援，並將其在你的控制下放置入場。當回合結束時，如果該支援仍在場上，將其混洗進你的牌庫。",
     "flavor": "",
     "summary": "1 費快速事件，能將手牌中的法術或守護支援免費直接放入場中暫用一回合，回合結束後會洗回牌庫。",
@@ -10461,7 +10461,7 @@ export const CARDS: Card[] = [
     "functions": [
       "資源經濟"
     ],
-    "image": "cards/player-125-front.jpg",
+    "image": "img/AHC104/AHC104_16.jpg",
     "originalText": "談判。選擇一名位於你所在地點或一個連接地點的非精英敵人。將該敵人移動到你的地點，與其交戰，並獲得等同於其總計傷害/恐懼值的資源。",
     "flavor": "",
     "summary": "0 費談判事件，能遠距把鄰近的非精英敵人拉過來與自己交戰，並依該敵人的傷害與恐懼總和換取大量資源。",
@@ -10493,7 +10493,7 @@ export const CARDS: Card[] = [
     "functions": [
       "數值強化"
     ],
-    "image": "cards/player-126-front.jpg",
+    "image": "img/AHC104/AHC104_17.jpg",
     "originalText": "每次技能檢定最多投入1張。\n如果本次技能檢定成功，受到1點直接傷害。",
     "flavor": "為了品嚐真正力量的滋味，有什麼是你不能捨棄的？",
     "summary": "Lv.0 的強力萬能技能卡，單張直接提供高達 4 個萬能圖標助你過檢定，但只要檢定成功就必須承受 1 點直接傷害。",
@@ -10525,7 +10525,7 @@ export const CARDS: Card[] = [
       "數值強化",
       "扛傷治療"
     ],
-    "image": "cards/player-127-front.jpg",
+    "image": "img/AHC104/AHC104_18.jpg",
     "originalText": "如果本次技能檢定成功，從執行檢定的調查員身上治癒1點傷害。",
     "flavor": "「人們不時……對白天遊蕩的黑色小斑點，以及夜晚舞動的閃爍磷火[感到不寒而慄]。」\n——H.P.洛夫克拉夫特，《墳丘》",
     "summary": "提供 +1 意志的通用治療技能卡，只要支援的技能檢定成功，就能為執行檢定的調查員治癒 1 點傷害。",
@@ -10556,7 +10556,7 @@ export const CARDS: Card[] = [
     "functions": [
       "數值強化"
     ],
-    "image": "cards/player-128-front.jpg",
+    "image": "img/AHC104/AHC104_19.jpg",
     "originalText": "將力量洪流投入技能檢定時，從你控制的支援上花費最多3充能作為額外費用。\n每以此方式花費1充能，力量洪流獲得（[意志]）[萬能]。",
     "flavor": "",
     "summary": "可透過消耗場上支援充能來大幅灌注檢定數值的技能卡，最多花 3 個充能即可將提供圖標堆高到最多 4 個萬能與 3 個意志。",
@@ -10588,7 +10588,7 @@ export const CARDS: Card[] = [
       "資源經濟",
       "扛傷治療"
     ],
-    "image": "cards/player-129-front.jpg",
+    "image": "img/AHC104/AHC104_20.jpg",
     "originalText": "你每回合打出的第一張法術或儀式卡的費用減少1。",
     "flavor": "「據他們所說，他們崇拜著在人類出現之前便已存在的舊日支配者，他們是從天外降臨到這個年輕世界的。」\n——H.P.洛夫克拉夫特，《克蘇魯的呼喚》",
     "summary": "1 費 1 經驗的潛修者身體槽支援，每回合打出的第一張法術或儀式卡直接減免 1 費，並附帶 1 點生命與 1 點神智。",
@@ -10620,7 +10620,7 @@ export const CARDS: Card[] = [
       "數值強化",
       "資源經濟"
     ],
-    "image": "cards/player-130-front.jpg",
+    "image": "img/AHC104/AHC104_21.jpg",
     "originalText": "每次技能檢定最多投入1張。\n如果在本次檢定中抽出了一個符號標記，在你控制的支援上放置總計最多2個充能或2個秘密。",
     "flavor": "",
     "summary": "1 經驗的潛修者補充型技能卡，提供 +2 意志，若檢定過程中抽出符號標記，就能為場上的支援補充最多 2 個充能或 2 個秘密。",
@@ -10651,7 +10651,7 @@ export const CARDS: Card[] = [
     "functions": [
       "扛傷治療"
     ],
-    "image": "cards/player-131-front.jpg",
+    "image": "img/AHC104/AHC104_22.jpg",
     "originalText": "快速。在一名非精英敵人攻擊一名位於你所在地點的調查員時打出。\n取消該次攻擊，並從成為目標的調查員身上治癒2點傷害。",
     "flavor": "",
     "summary": "1 費 2 經驗的快速救命法術，能在同地點非精英敵人發動攻擊時直接取消整次攻擊，並幫受攻擊的調查員回復 2 點傷害。",
@@ -10683,7 +10683,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "扛傷治療"
     ],
-    "image": "cards/player-132-front.jpg",
+    "image": "img/AHC104/AHC104_23.jpg",
     "originalText": "快速。在一名敵人攻擊一名位於你所在地點的調查員時打出。\n你受到來自此次攻擊的所有傷害與恐懼。每以此方式受到1點傷害/恐懼，便對一名位於你所在地點的敵人造成1點傷害。",
     "flavor": "",
     "summary": "2 費 2 經驗的快速反傷法術，可幫同地點調查員硬吃敵人的整次攻擊，並將吃到的每一點傷害與恐懼等量反彈打在敵人身上。",
@@ -10715,7 +10715,7 @@ export const CARDS: Card[] = [
     "functions": [
       "戰鬥攻擊"
     ],
-    "image": "cards/player-133-front.jpg",
+    "image": "img/AHC104/AHC104_24.jpg",
     "originalText": "卓越。\n⏩在阿撒托斯的駭人詛咒上放置1個毀滅：攻擊（[意志]）。本次攻擊你得到+2[意志]並造成+1傷害。如果本次攻擊擊敗了一名敵人，從阿撒托斯的駭人詛咒上移除1個毀滅。如果在本次檢定中抽出了💀或[古神]標記，從此卡牌上移除所有毀滅。",
     "flavor": "",
     "summary": "3 經驗的卓越級法術武器，無充能上限且自帶 +2 意志與 +1 傷害，代價是每次攻擊前須放 1 個毀滅，但擊敗敵人或抽中骷髏／古神可消去毀滅。",
@@ -10748,7 +10748,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "數值強化"
     ],
-    "image": "cards/player-134-front.jpg",
+    "image": "img/AHC104/AHC104_25.jpg",
     "originalText": "⏩：攻擊（[力量]）。在本次攻擊中將你的[意志]數值加入你的[力量]上。\n↩在你打出一張法術事件後，受到1點傷害並橫置儀式匕首：將該事件混洗進你的牌庫，而非將其棄掉。",
     "flavor": "",
     "summary": "4 經驗的近戰法術武器，攻擊時直接把意志力加到力量上拚命中，還能透過自傷 1 點與橫置將剛打出的法術事件洗回牌庫重複利用。",
@@ -10780,7 +10780,7 @@ export const CARDS: Card[] = [
     "functions": [
       "數值強化"
     ],
-    "image": "cards/player-135-front.jpg",
+    "image": "img/AHC104/AHC104_26.jpg",
     "originalText": "起始。（你可以選擇在開局手牌中包含1張帶有起始關鍵字的卡牌。）\n⚡花費1資源：你在本次技能檢定中獲得+1[意志]（如果此檢定位於一張法術或儀式卡上，改為+2[意志]）。\n⚡花費1資源：你在本次技能檢定中獲得+1[力量]（如果此檢定位於一張法術或儀式卡上，改為+2[力量]）。",
     "flavor": "",
     "summary": "2 經驗且自帶「起始」關鍵字的永久加持天賦，不佔槽位，可隨時花 1 資源為意志或力量檢定灌水，用於法術或儀式卡檢定更直接 +2。",
@@ -10813,7 +10813,7 @@ export const CARDS: Card[] = [
       "數值強化",
       "戰鬥攻擊"
     ],
-    "image": "cards/player-136-front.jpg",
+    "image": "img/AHC104/AHC104_27.jpg",
     "originalText": "每次技能檢定最多投入1張。\n如果本次技能檢定成功，對一張位於你所在地點且具有生命值的卡牌造成1點傷害。",
     "flavor": "為了品嚐真正力量的滋味，有什麼是你不能捨棄的？",
     "summary": "3 經驗的升級版萬能技能卡，單張提供高達 5 個萬能圖標，檢定成功時的 1 點傷害不再反傷自己，而是能砸在同地點任何有血量的卡牌上。",
@@ -10844,7 +10844,7 @@ export const CARDS: Card[] = [
     "functions": [
       "數值強化"
     ],
-    "image": "cards/player-137-front.jpg",
+    "image": "img/AHC104/AHC104_28.jpg",
     "originalText": "永久。每個牌庫僅限1張。\n你獲得1個額外的法術槽位。",
     "flavor": "「這些女巫所屬的隱秘教派，往往守護並傳承著來自古老、被遺忘紀元的驚人秘密。」\n——H.P.洛夫克拉夫特，《魔女屋中之夢》",
     "summary": "3 經驗的永久狀態支援，開局即自動在場且無法被移除，直接讓你的法術槽位上限永久多 1 個（共 3 個）。",
@@ -10877,7 +10877,7 @@ export const CARDS: Card[] = [
       "補牌濾牌",
       "資源經濟"
     ],
-    "image": "cards/player-138-front.jpg",
+    "image": "img/AHC104/AHC104_29.jpg",
     "originalText": "你獲得+1[意志]。\n↩在你受到傷害和/或恐懼後，橫置吉姆·卡爾弗：抽1張牌並獲得1項資源。",
     "flavor": "「你也看到這些傢伙了？\n你永遠無法真正習慣他們的存在。」",
     "summary": "4 經驗的獨有潛修者盟友，提供 3/3 高額血智與常駐 +1 意志，每當你受到傷害或恐懼後，就能橫置抽 1 張牌並拿 1 資源。",
@@ -10910,7 +10910,7 @@ export const CARDS: Card[] = [
       "劇本推進",
       "調查線索"
     ],
-    "image": "cards/player-139-front.jpg",
+    "image": "img/AHC104/AHC104_30.jpg",
     "originalText": "快速。在調查階段結束時打出。\n重複調查階段。在該階段結束時，你被擊敗並承受1點肉體創傷。每場遊戲最多一次。",
     "flavor": "",
     "summary": "零費高風險的翻盤事件，能在調查階段結束時讓全隊直接重跑一輪調查階段，代價是自己在本階段結束時被擊敗並吃下 1 點肉體創傷。",
@@ -10943,7 +10943,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "數值強化"
     ],
-    "image": "cards/player-140-front.jpg",
+    "image": "img/AHC104/AHC104_31.jpg",
     "originalText": "使用（4充能）。\n⏩：調查（[意志]）。本次調查你得到+2[意志]。如果你成功，你可以花費1充能來在你所在的地點額外發現1個線索，或在一個連接地點發現1個線索。如果你在本次檢定中抽出了[異教徒]標記，從異視界上移除1充能（如果你無法如此做，受到1點恐懼並棄掉此卡牌）。",
     "flavor": "",
     "summary": "進階版法術調查支援，常駐免費 +2 意志檢定調查，且只在成功時才需花費充能多拿 1 個本地或連接地點的線索。",
@@ -10977,7 +10977,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "數值強化"
     ],
-    "image": "cards/player-141-front.jpg",
+    "image": "img/AHC104/AHC104_32.jpg",
     "originalText": "使用（5充能）。\n⏩：躲避（[意志]）。本次躲避你得到+2[意志]。如果你成功，你可以花費1充能來移動到一個連接次數不超過2的地點。如果你在本次檢定中抽出了[異教徒]標記，從融入暗影上移除1充能（如果你無法如此做，失去1個行動並棄掉此卡牌）。",
     "flavor": "",
     "summary": "潛修者的高機動躲避法術，用 +2 意志檢定代替敏捷躲避，成功時只需花 1 充能就能瞬間位移最多 2 格。",
@@ -11012,7 +11012,7 @@ export const CARDS: Card[] = [
       "數值強化",
       "躲避脫逃"
     ],
-    "image": "cards/player-142-front.jpg",
+    "image": "img/AHC104/AHC104_33.jpg",
     "originalText": "攻擊（[意志]）。本次攻擊你得到+3[意志]並造成+1傷害。如果你成功，對你所在地點的每一個其他敵人造成1點傷害。每個受到御血術傷害的敵人，在本回合的剩餘時間內無法攻擊你。",
     "flavor": "",
     "summary": "潛修者頂級清場法術事件，以 +3 意志打主目標 2 傷並波及同格所有敵人各 1 傷，且凡受傷者本輪內都無法攻擊你。",
@@ -11045,7 +11045,7 @@ export const CARDS: Card[] = [
       "資源經濟",
       "補牌濾牌"
     ],
-    "image": "cards/starter_investigator-16-front.jpg",
+    "image": "img/AHC105/AHC105_1a.jpg",
     "originalText": "【正面】\n↩在你的回合中，你可以執行1個額外的行動，該行動只能用於打出事件。\n☆效果：+1。你可以將棄牌庫中的1張技巧或陷阱卡牌加入手牌。\n\n【背面・牌庫構建】\n牌庫卡牌張數：30。\n牌庫構建選項：求生者卡牌（[求生者]）等級0—5，中立卡牌等級0—5。\n牌庫建構選項（不計入卡牌張數）：米格爾的行囊、貓科混種、1張隨機基礎弱點。\n\n【背面・背景故事】\n米格爾從未想過自己會管理一個牲畜場。離開故鄉阿根廷後，他不知疲倦地工作，努力存下足夠的錢，好將他的丈夫吉列爾莫（Guillermo）和他們的女兒阿多妮亞（Adonia）接到阿卡姆。但現在他的生意岌岌可危。有某種東西一直在夜間殘殺牲畜，只留下殘缺不全的屍體。更奇怪的是，它甚至不是為了覓食而殺戮。但米格爾絕對有能力反擊。他一路追蹤這個神秘的掠食者進入了當地的樹林，決心將牠一網打盡。",
     "flavor": "「比起任何地方，野外更讓我有家的感覺。」",
     "summary": "敏捷 4、8 血 8 智的求生者牧場主人，每回合都多擁有 1 個只能用來打出事件的額外行動，舊印還能回收棄牌堆的技巧或陷阱卡。",
@@ -11057,7 +11057,7 @@ export const CARDS: Card[] = [
     "tip": "把常用事件或陷阱事件留到這個額外行動來打，幾乎等於每回合「免費打事件」；搭配《米格爾的行囊》更能遠距對隔壁地點下陷阱或摸線索！",
     "cardCode": "AHC105_1",
     "stats": "意志 3 / 智力 2 / 力量 3 / 敏捷 4",
-    "imageBack": "cards/starter_investigator-16-back.jpg",
+    "imageBack": "img/AHC105/AHC105_1b.jpg",
     "landscape": true,
     "sideLabels": [
       "正面（能力）",
@@ -11085,7 +11085,7 @@ export const CARDS: Card[] = [
       "補牌濾牌",
       "扛傷治療"
     ],
-    "image": "cards/starter_signature-17-front.jpg",
+    "image": "img/AHC105/AHC105_2.jpg",
     "originalText": "米格爾·德拉克魯茲牌庫專用。\n↩在你打出一張事件時，橫置米格爾的行囊：選擇在一個連接地點打出該事件（視同你位於該地點），或者抽1張牌。",
     "flavor": "",
     "summary": "米格爾專屬身體支援，提供 2 血 1 智扛傷，並在你打出事件時橫置來把事件投射到連接地點執行，或額外抽 1 張牌。",
@@ -11117,7 +11117,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "躲避脫逃"
     ],
-    "image": "cards/starter_signature-18-front.jpg",
+    "image": "img/AHC105/AHC105_3.jpg",
     "originalText": "選戰。獵手。獵物（僅限米格爾·德拉克魯茲）。貓科混種對玩家卡牌效果免疫。",
     "flavor": "牠為取樂而殺戮，而非為了果腹。",
     "summary": "米格爾專屬敵人弱點，對一切玩家卡牌效果免疫，只能靠基本行動打死；且在重整時一被攻擊或攻擊完就會立刻逃到連接地點並橫置。",
@@ -11151,7 +11151,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "躲避脫逃"
     ],
-    "image": "cards/basic_weakness-19-front.jpg",
+    "image": "img/AHC105/AHC105_4.jpg",
     "originalText": "獵手。反擊。\n強制－在飲血者攻擊後：從其身上治癒1點傷害。",
     "flavor": "",
     "summary": "基礎弱點敵人，戰鬥僅 2 但躲避高達 4、3 點血量，帶有獵手與反擊，且每次攻擊或反擊後都會幫自己回 1 點血。",
@@ -11185,7 +11185,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "數值強化"
     ],
-    "image": "cards/player-147-front.jpg",
+    "image": "img/AHC105/AHC105_5.jpg",
     "originalText": "你獲得+1[敏捷]。\n↩在你一次攻擊或躲避失敗後，橫置丹尼爾·詹姆森：再次嘗試該技能檢定，並獲得 +1 技能值。",
     "flavor": "「這可不是普通的動物皮毛，這點我可以向你保證。」",
     "summary": "兼顧戰場生存與容錯的獵人盟友，常駐 +1 敏捷與 2/2 血量，攻擊或躲避失敗還能橫置重考並多拿 +1 技能值。",
@@ -11218,7 +11218,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "扛傷治療"
     ],
-    "image": "cards/player-148-front.jpg",
+    "image": "img/AHC105/AHC105_6.jpg",
     "originalText": "↩在一名敵人進入場上時，橫置獵犬：朝該敵人的地點移動一次。",
     "flavor": "無論發生什麼事，她都會陪在你身邊。",
     "summary": "能幫全場隊友免費趕路的低費盟友，只要場上冒出新敵人就能橫置免費朝牠移動一格。",
@@ -11250,7 +11250,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "調查線索"
     ],
-    "image": "cards/player-149-front.jpg",
+    "image": "img/AHC105/AHC105_7.jpg",
     "originalText": "每位調查員僅限1張。\n⚡在你的回合中，橫置獨行俠：移動到一個空的連接地點。",
     "flavor": "「我始終知道我是個局外人；在這個世紀，在那些依舊是人類的群體中，我是個陌生人。」\n——H.P.洛夫克拉夫特，《局外人》",
     "summary": "不佔槽位的個人機動支援，每回合能免費橫置移動到一個沒有任何敵人與隊友的相鄰地點。",
@@ -11282,7 +11282,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "數值強化"
     ],
-    "image": "cards/player-150-front.jpg",
+    "image": "img/AHC105/AHC105_8.jpg",
     "originalText": "⏩：調查（[智力]）。在本次調查中，你所在的地點隱藏值-1。如果你失敗，你可以橫置舊羅盤來再次嘗試該技能檢定。",
     "flavor": "「那東西又大又笨重，裂開了，而且還很髒。」\n「是啊，但它還是指著北方！」",
     "summary": "0 級求生者經典調查支援，自帶 -1 地點隱藏值，檢定失手時還能每輪橫置重抽一次。",
@@ -11316,7 +11316,7 @@ export const CARDS: Card[] = [
       "資源經濟",
       "數值強化"
     ],
-    "image": "cards/player-151-front.jpg",
+    "image": "img/AHC105/AHC105_9.jpg",
     "originalText": "⏩：攻擊（[力量]或[敏捷]）。你在本次檢定中獲得+1技能值。如果本次攻擊擊敗了一名敵人，你可以橫置折疊小刀來獲得1資源。",
     "flavor": "非常適合用來剝皮、削木頭，以及刺穿駭人異魔的眼睛。",
     "summary": "求生者的輕便副手武器，可自由選擇用力量或敏捷出手並獲得 +1 技能值，成功補刀敵人還能橫置賺 1 資源。",
@@ -11348,7 +11348,7 @@ export const CARDS: Card[] = [
     "functions": [
       "補牌濾牌"
     ],
-    "image": "cards/player-152-front.jpg",
+    "image": "img/AHC105/AHC105_10.jpg",
     "originalText": "↩在你技能檢定失敗後，橫置幸運兔腳：抽取1張卡牌。",
     "flavor": "他們聲稱這會給我帶來好運。我倒不覺得那是真的。但現在我覺得如果把它丟掉，運氣可能會更糟。",
     "summary": "求生者核心低費過牌神器，只要檢定失敗就能橫置抽 1 張牌，將每次失誤轉化為手牌資源。",
@@ -11379,7 +11379,7 @@ export const CARDS: Card[] = [
     "functions": [
       "資源經濟"
     ],
-    "image": "cards/player-153-front.jpg",
+    "image": "img/AHC105/AHC105_11.jpg",
     "originalText": "使用（5補給）。如果老樣子上沒有補給，將其棄掉。\n你可以將老樣子上的補給當作資源花費，用來支付由你所在地點的任何調查員所打出的事件。",
     "flavor": "「只有我、一杯咖啡，還有昨晚的鼻煙。對我來說這就是個美好的早晨。」",
     "summary": "不佔槽位的事件專用小金庫，花 2 費就能預存 5 點補給，專供自己與同地點隊友打出事件卡時抵扣費用。",
@@ -11412,7 +11412,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "數值強化"
     ],
-    "image": "cards/player-154-front.jpg",
+    "image": "img/AHC105/AHC105_12.jpg",
     "originalText": "快速。附屬到你所在的地點。每個地點最多1張陷阱。\n↩在一名敵人進入疊加的地點後，橫置誘餌陷阱：躲避（[智力]或[敏捷]）。躲避該敵人。本次躲避你得到+1技能值。如果你成功，你可以棄掉誘餌陷阱以移動到此地點。（你可以從任何地點觸發此能力。）",
     "flavor": "",
     "summary": "可預先埋設的快速陷阱事件，只要有敵人踏入就能遠距離橫置進行「智力或敏捷 +1」的自動躲避，成功還能棄卡飛過去。",
@@ -11445,7 +11445,7 @@ export const CARDS: Card[] = [
       "調查線索",
       "數值強化"
     ],
-    "image": "cards/player-155-front.jpg",
+    "image": "img/AHC105/AHC105_13.jpg",
     "originalText": "快速。附屬到你所在的地點。每個地點最多1張陷阱。\n↩在一名敵人進入附屬的地點後，橫置望遠偵察：調查（[智力]或[敏捷]）。調查疊加的地點。本次調查你得到+1技能值。如果本次檢定成功，你可以棄掉望遠偵察以在此地點額外發現1個線索。（你可以從任何地點觸發此能力。）",
     "flavor": "",
     "summary": "趁敵人經過時遠端白嫖調查的快速陷阱，用智力或敏捷 +1 檢定，成功並棄掉卡可一口氣遠距掃走 2 個線索。",
@@ -11479,7 +11479,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "數值強化"
     ],
-    "image": "cards/player-156-front.jpg",
+    "image": "img/AHC105/AHC105_14.jpg",
     "originalText": "攻擊（[力量]）或躲避（[敏捷]）。你在本次檢定中獲得+1技能值，並且你可以將一個位於連接地點的敵人作為目標，視同你正與該敵人交戰。",
     "flavor": "",
     "summary": "能跨地點發動突襲的靈活事件卡，以 +1 技能值對相鄰地點的敵人進行遠距攻擊或隔空躲避。",
@@ -11512,7 +11512,7 @@ export const CARDS: Card[] = [
       "資源經濟",
       "扛傷治療"
     ],
-    "image": "cards/player-157-front.jpg",
+    "image": "img/AHC105/AHC105_15.jpg",
     "originalText": "附屬到你所在的地點。每個地點最多1張。\n↩在回合結束時，每位位於此地點的調查員可以選擇以下一項：抽1張牌，獲得1資源，治療1點傷害，或治療1點恐懼。\n強制—在一名敵人進入此地點後：棄掉隱蔽庇護所。",
     "flavor": "",
     "summary": "低費團隊後勤基地事件，只要沒有敵人闖入，每回合結束時都能讓同格所有隊友免費補牌、拿錢或回血回神智。",
@@ -11545,7 +11545,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "數值強化"
     ],
-    "image": "cards/player-158-front.jpg",
+    "image": "img/AHC105/AHC105_16.jpg",
     "originalText": "快速。附屬到你所在的地點。每個地點最多1張陷阱。\n↩在一名敵人進入疊加的地點後，橫置潛伏：攻擊（[力量]或[敏捷]）。攻擊該敵人。本次攻擊你得到+1技能值。如果你成功，你可以棄掉潛伏以在本次攻擊中造成+1傷害。（你可以從任何地點觸發此能力。）",
     "flavor": "",
     "summary": "專打伏擊戰的快速陷阱，敵人踩進來就能從全場任意位置以力量或敏捷 +1 遠端開打，棄掉本卡更可打出 2 點傷害。",
@@ -11579,7 +11579,7 @@ export const CARDS: Card[] = [
       "補牌濾牌",
       "牌庫檢索"
     ],
-    "image": "cards/player-159-front.jpg",
+    "image": "img/AHC105/AHC105_17.jpg",
     "originalText": "查找遭遇牌庫頂的9張卡牌以找出一名敵人，將其抽出，並混洗遭遇牌庫。然後，抽1張牌並在你所在的地點發現1個線索。如果該敵人不在你所在的地點，你可以朝牠的地點移動一次。",
     "flavor": "",
     "summary": "自願把敵人翻出來換取資源的特殊事件，花 1 行動找 1 隻敵人上場後，直接白賺 1 張手牌、1 個本地線索，還能免費往牠移動 1 步。",
@@ -11612,7 +11612,7 @@ export const CARDS: Card[] = [
       "補牌濾牌",
       "數值強化"
     ],
-    "image": "cards/player-160-front.jpg",
+    "image": "img/AHC105/AHC105_18.jpg",
     "originalText": "如果本次技能檢定成功，選擇你棄牌堆中的一張[求生者]支援或事件牌，並將其加入你的手牌。",
     "flavor": "成敗在此一舉！",
     "summary": "求生者泛用檢定回收技能卡，不只提供實用的三種圖標，只要過關就能從棄牌堆撿回一張求生者支援或事件牌。",
@@ -11644,7 +11644,7 @@ export const CARDS: Card[] = [
       "補牌濾牌",
       "數值強化"
     ],
-    "image": "cards/player-161-front.jpg",
+    "image": "img/AHC105/AHC105_19.jpg",
     "originalText": "每次技能檢定最多投入1張。\n如果本次檢定失敗，將投入到本次檢定的每張其他卡牌移回其所有者的手牌。",
     "flavor": "沒人知道當你被逼向極限時會做出什麼事。",
     "summary": "0 級版檢定保險技能卡，萬一投入大量手牌衝檢定卻不幸抽到大失敗或沒過，能將同檢定投入的所有其他卡牌全部退回手牌。",
@@ -11675,7 +11675,7 @@ export const CARDS: Card[] = [
     "functions": [
       "扛傷治療"
     ],
-    "image": "cards/player-162-front.jpg",
+    "image": "img/AHC105/AHC105_20.jpg",
     "originalText": "使用（4補給）。如果額外口糧上沒有補給，將其棄掉。\n⚡ 花費1補給並橫置額外口糧：從你的調查員或一個由你控制的盟友支援上治療1點傷害。",
     "flavor": "這不算多，但足以讓你繼續撐下去。",
     "summary": "不佔槽位的求生者治療支援，進場提供 4 次補給，每輪可免費橫置為自己或盟友治療 1 點傷害。",
@@ -11707,7 +11707,7 @@ export const CARDS: Card[] = [
     "functions": [
       "扛傷治療"
     ],
-    "image": "cards/player-163-front.jpg",
+    "image": "img/AHC105/AHC105_21.jpg",
     "originalText": "快速。在你所在的地點一名生物或怪物敵人被擊敗後打出。\n從你所在地點的調查員和/或盟友支援中，分配治癒最多3點傷害。",
     "flavor": "",
     "summary": "擊敗同地點生物或怪物敵人後可免費時機打出的快速事件，能在現場自由分配最多 3 點傷害治癒。",
@@ -11738,7 +11738,7 @@ export const CARDS: Card[] = [
     "functions": [
       "數值強化"
     ],
-    "image": "cards/player-164-front.jpg",
+    "image": "img/AHC105/AHC105_22.jpg",
     "originalText": "你身上每有2點傷害（無條件進位），粗暴便獲得[萬能]。",
     "flavor": "保鑣。魚人。怪物。只要有脈搏，你他媽就能揍扁它。",
     "summary": "依照自身受傷程度大幅提升加成的求生者技能卡，身上只要有傷就能額外獲得萬能圖示。",
@@ -11769,7 +11769,7 @@ export const CARDS: Card[] = [
     "functions": [
       "扛傷治療"
     ],
-    "image": "cards/player-165-front.jpg",
+    "image": "img/AHC105/AHC105_23.jpg",
     "originalText": "使用（3補給）。\n⚡花費1補給並橫置水壺：治癒2點恐懼。",
     "flavor": "無論你往裡面裝什麼，總有一股淡淡的苦味。",
     "summary": "僅需 1 資源的飾品支援，可分 3 次免費橫置各治癒 2 點恐懼，共能處理 6 點精神壓力。",
@@ -11801,7 +11801,7 @@ export const CARDS: Card[] = [
       "補牌濾牌",
       "牌庫檢索"
     ],
-    "image": "cards/player-166-front.jpg",
+    "image": "img/AHC105/AHC105_24.jpg",
     "originalText": "每位調查員僅限1張。使用（3補給）。如果獵手本能上沒有補給，將其棄掉。\n↩在你與一名敵人交戰後，花費1補給並橫置獵人本能：將你棄牌堆中一張0-2級的事件加入你的手牌。",
     "flavor": "",
     "summary": "不佔槽位的回收型支援，每次與敵人交戰就能從棄牌堆拿回一張 0–2 級的事件卡，最多可重複使用 3 次。",
@@ -11835,7 +11835,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "數值強化"
     ],
-    "image": "cards/player-167-front.jpg",
+    "image": "img/AHC105/AHC105_25.jpg",
     "originalText": "使用（2子彈）。\n⏩花費1子彈：攻擊（[力量]）。本次攻擊你得到+3[力量]，並造成+1傷害。\n⏩棄掉溫徹斯特52型：攻擊（[力量]）。本次攻擊你得到+3[力量]。如果本次檢定成功，自動躲避成為目標的敵人。",
     "flavor": "「開槍射它！別拿來當棍子揮！」",
     "summary": "雙手槍械武器，附帶 2 發高命中、2 點傷害的射擊，子彈打光後還能將槍棄掉揮擊敵人並附帶自動躲避。",
@@ -11869,7 +11869,7 @@ export const CARDS: Card[] = [
       "躲避脫逃",
       "數值強化"
     ],
-    "image": "cards/player-168-front.jpg",
+    "image": "img/AHC105/AHC105_26.jpg",
     "originalText": "攻擊（[力量]）或躲避（[敏捷]）。你在本次檢定中獲得+2技能值，並且你可以將一個位於連接地點的敵人作為目標，視同你正與該敵人交戰。如果你成功，對該敵人造成1點傷害（附屬到其標準傷害之上）。",
     "flavor": "",
     "summary": "只花 1 資源的遠程戰術事件，能對相鄰連接地點的敵人隔空發動 +2 數值的攻擊或躲避，成功時還附帶額外 1 點傷害。",
@@ -11901,7 +11901,7 @@ export const CARDS: Card[] = [
     "functions": [
       "補牌濾牌"
     ],
-    "image": "cards/player-169-front.jpg",
+    "image": "img/AHC105/AHC105_27.jpg",
     "originalText": "僅能在你所在的地點沒有敵人時打出。\n選擇你棄牌堆中最多3張0級的事件和/或技能卡牌，並將它們洗入你的牌庫。抽1張牌。",
     "flavor": "",
     "summary": "僅限安全地點使用的牌庫循環事件，能把棄牌堆最多 3 張 0 級事件或技能洗回牌庫並補抽 1 張牌。",
@@ -11932,7 +11932,7 @@ export const CARDS: Card[] = [
     "functions": [
       "戰鬥攻擊"
     ],
-    "image": "cards/player-170-front.jpg",
+    "image": "img/AHC105/AHC105_28.jpg",
     "originalText": "附屬到你所在的地點。最多附加1張陷阱。\n↩在一名敵人進入所附加的地點後，橫置繩索陷阱：對該敵人造成1點傷害。從混亂袋中隨機展示1個標記。如果展示出💀或[自動失敗]標記，棄掉繩索陷阱。（你可以從任何地點觸發此能力。）",
     "flavor": "",
     "summary": "可預先佈署在地點上的陷阱事件，每當敵人踏入就能遠端橫置造成 1 點傷害，只要沒抽到骷髏或自動失敗就能反覆使用。",
@@ -11964,7 +11964,7 @@ export const CARDS: Card[] = [
     "functions": [
       "數值強化"
     ],
-    "image": "cards/player-171-front.jpg",
+    "image": "img/AHC105/AHC105_29.jpg",
     "originalText": "起始。（你可以讓你的起手牌中包含1張具有起始關鍵字的卡牌。）\n⚡花費1資源：你在本次技能檢定中獲得+1[意志]（如果本次檢定是在一張劇情卡牌上進行，改為獲得+2[意志]）。\n⚡花費1資源：你在本次技能檢定中獲得+1[敏捷]（如果本次檢定是在一張劇情卡牌上進行，改為獲得+2[敏捷]）。",
     "flavor": "",
     "summary": "自帶「起始」可穩定進起手牌的才能支援，花 1 資源即可強化意志或敏捷，面對劇情卡牌檢定更直接翻倍為 +2。",
@@ -11996,7 +11996,7 @@ export const CARDS: Card[] = [
       "戰鬥攻擊",
       "數值強化"
     ],
-    "image": "cards/player-172-front.jpg",
+    "image": "img/AHC105/AHC105_30.jpg",
     "originalText": "使用（1箭矢）。\n⏩花費1箭矢：攻擊（[敏捷]）。本次攻擊你得到+2[敏捷]，並造成+2傷害。本次攻擊無視冷漠關鍵字。\n⏩：在長弓上補充1箭矢。",
     "flavor": "",
     "summary": "用敏捷攻擊的強力雙手遠程武器，單發可造成高達 3 點傷害並無視「冷漠」關鍵字，且能花行動無限補箭。",
@@ -12028,7 +12028,7 @@ export const CARDS: Card[] = [
     "functions": [
       "戰鬥攻擊"
     ],
-    "image": "cards/player-173-front.jpg",
+    "image": "img/AHC105/AHC105_31.jpg",
     "originalText": "附屬到你所在的地點。每個地點僅限疊加1張陷阱。\n↩在一名敵人或調查員進入所附加的地點後，棄掉土製炸彈：對該地點的每個敵人和調查員造成3點傷害。（你可以從任何地點觸發此能力。）",
     "flavor": "",
     "summary": "佈置在地點上的高威力一次性陷阱，無論敵人或調查員進入時都能遠端引爆，對現場所有單位無差別造成 3 點傷害。",
@@ -12059,7 +12059,7 @@ export const CARDS: Card[] = [
     "functions": [
       "數值強化"
     ],
-    "image": "cards/player-174-front.jpg",
+    "image": "img/AHC105/AHC105_32.jpg",
     "originalText": "每次技能檢定最多投入1張。\n在你進行的技能檢定中展示混沌標記後，你可以從手牌將及時出手投入。",
     "flavor": "",
     "summary": "能在「看完混亂標記後」才臨時從手牌補投的萬能技能卡，一口氣提供 +3 全能力點數來挽救失敗檢定。",
@@ -12090,7 +12090,7 @@ export const CARDS: Card[] = [
     "functions": [
       "劇本推進"
     ],
-    "image": "cards/reference-1-front.jpg",
+    "image": "img/reference/reference-1a.jpg",
     "originalText": "【正面】\nI. 神話階段（第一輪期間跳過）\n◆ 在密謀上放置一個毀滅標記。\n◆ 如果達到毀滅閾值，移除場上所有卡牌上的毀滅標記並推進密謀。\n◆ 每位調查員從遭遇牌庫頂抽取1張遭遇卡牌。\nII. 調查階段\n◆ 以任意順序，每位調查員進行各自的回合，最多執行三個行動。\nIII. 敵軍階段\n◆ 帶有獵手和巡邏關鍵字的敵人移動。\n（記住：獵手敵人往最接近的調查員移動；而巡邏敵人往各自指定目標移動。）\n◆ 如果可以的話，每個重整並交戰的敵人攻擊。\nIV. 補給階段\n◆ 重置行動（將迷你卡牌/調查員標記翻面）。\n◆ 重整所有橫置的卡牌。\n◆ 每位調查員抽取1張卡牌並獲得1資源。\n◆ 每位調查員檢查各自的手牌上限（棄至8張手牌為止）。\n\n【背面】\n每位調查員在各自的回合期間可以最多執行三個行動。可以執行的行動有：\n◆ 抽取1張卡牌。\n◆ 獲得1資源。\n◆ 啟動一個卡牌上的⏩能力。\n◆ 從手中打出一張事件或支援卡牌。\n（快速卡牌不需要花費行動來打出。）\n◆ 移動到一個連接地點。\n◆ 調查你所在的地點。\n◆ 與你所在地點的一個敵人交戰。\n◆ 嘗試躲避一個與你交戰的敵人。\n◆ 攻擊你所在地點的一個敵人。\n◆ 使用一個卡牌能力與你所在地點的一個敵人談判。\n◆ 使用一個卡牌能力從冒險中撤退。\n\n⚡或↩卡牌能力不需要花費行動來啟動。\n\n記住：如果你與至少一個重整敵人交戰，執行除躲避、攻擊；啟動談判或撤退能力之外的任意行動會觸發每個與你交戰的重整敵人的趁亂攻擊。",
     "flavor": "",
     "summary": "雙面規則速查卡，正面列出每輪神話、調查、敵軍、補給四大階段流程，背面列出調查員可用的行動種類與趁亂攻擊規則。",
@@ -12101,7 +12101,7 @@ export const CARDS: Card[] = [
     ],
     "tip": "遊戲第一輪記得跳過「神話階段」，直接從調查階段開始；有重整敵人貼身時，抽牌、拿資源或打支援都會吃趁亂攻擊，先躲避或解決敵人再做事！",
     "cardCode": "規則參考",
-    "imageBack": "cards/reference-1-back.jpg",
+    "imageBack": "img/reference/reference-1b.jpg",
     "sideLabels": [
       "一輪順序",
       "行動說明"

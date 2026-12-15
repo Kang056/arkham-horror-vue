@@ -108,15 +108,14 @@
 
 ## 5. UI/UX 評估與視覺排版微調方案（R2 評估實踐）
 
-經全面審視原始 `index.html` 的排版與互動體驗，原始設計已相當成熟且緊湊，**不應進行破壞性的版面重設計**；針對重構為 SPA 後的外部圖片載入與鍵盤可及性，提出以下 **5 項低風險、高價值的微調優化方案**：
+經全面審視原始 `index.html` 的排版與互動體驗，原始設計已相當成熟且緊湊，**不應進行破壞性的版面重設計**；針對重構為 SPA 後的外部圖片載入（`public/img/` 靜態資產）與鍵盤可及性，僅落實以下 **4 項低風險、高價值的非破壞性微調方案**（並完整維持 `.deck-qty-btn` 等所有元件之原版尺寸與排版座標）：
 
-| 優化項目 | 現況問題評估 | 微調實作方案 | 影響範圍與風險評估 |
+| 優化項目 | 現況問題評估 | 實際微調實作方案 | 影響範圍與風險評估 |
 | :--- | :--- | :--- | :--- |
-| **1. 鍵盤焦點視覺提示（`:focus-visible`）** | 原 `.card-item`、`.pill`、`.icon-btn`、`.modal-btn`、`.fav-btn` 無明確的 `:focus-visible` 樣式，鍵盤導覽時難以辨識目前焦點所在 | 統一為可互動按鈕與卡片補上 `outline: 2px solid var(--gold); outline-offset: 2px;`（僅於 `:focus-visible` 觸發，滑鼠點擊不出現） | 零佈局變動，大幅提升鍵盤操作與無障礙體驗 |
-| **2. 外部圖檔載入佔位穩定性（Anti-CLS）** | 圖片由 Base64 改為外部 JPEG 檔案後，網路尚未載入完成前可能短暫出現空白閃爍 | 保留 `.card-thumb`、`detail-img-frame`、`deck-inv-thumb`、`deck-pick-thumb` 的明確寬高或深色佔位底色（`#0b0d12`）與平滑載入，避免排版跳動（CLS） | 僅強化圖片容器佔位一致性，不改變任何既有尺寸 |
-| **3. 橫向卡圖於詳情燈箱的長寬適應** | 原 `.lightbox img` 與 `.detail-img-frame img` 皆已設定比例自適應，但需確保切換至純靜態 URL 後仍維持完整邊框與陰影 | 維持 `.detail-img-frame` `max-width: 320px` 與 `.lightbox img` `max-height: 90dvh` 及 `border-radius: 12px`，確保橫向（`landscape`）地點／調查員卡不會撐破視窗 | 與原版視覺完全對齊 |
-| **4. 彈窗與標籤垂直對齊微調** | `.deck-qty-btn` 固定 `20×20px` 在極小指尖點擊時略緊湊，而卡片 `badge-row` 與 `func-tags` 在多標籤換行時須維持穩定的上下呼吸感 | 在不改變卡片總高與絕對定位座標（`left: 78px; bottom: 8px`）前提下，微調 `.deck-qty-btn` padding/hit-area 及維持 `gap: 5px`、`-webkit-tap-highlight-color: transparent` | 不影響卡片外框尺寸與 E2E 點擊定位 |
-| **5. 瀏覽器分頁識別圖示（SVG Favicon）** | 原單檔 `index.html` 未設定 `<link rel="icon">`，在 HTTP 伺服器託管下瀏覽器會請求 `/favicon.ico` 產生 404 console error | 於 Vite SPA 入口 `index.html` `<head>` 內嵌金色舊印／放大鏡 SVG Data URI favicon | 完全消除 404 主控台錯誤，提升 GitHub Pages 正式站專業度 |
+| **1. 鍵盤焦點視覺提示（`:focus-visible`）** | 原 `.card-item`、`.pill`、`.icon-btn`、`.modal-btn`、`.fav-btn`、牌組互動鈕等無明確 `:focus-visible` 樣式，鍵盤導覽時難以辨識目前焦點所在 | 統一於 `src/styles/main.css` 為所有可互動按鈕與卡片（含頂部按鈕、篩選膠囊、卡牌項、彈窗鈕、牌組卡片與數量鈕）補上 `outline: 2px solid var(--gold); outline-offset: 2px;`（僅於 `:focus-visible` 觸發，滑鼠點擊不出現） | 零佈局變動，大幅提升鍵盤操作與無障礙體驗 |
+| **2. 外部圖檔載入佔位穩定性（Anti-CLS）** | 圖片由 Base64 改為 `public/img/` 外部靜態 JPEG 檔案後，網路尚未載入完成前詳情大圖區可能短暫塌陷閃爍 | 保留 `.card-thumb`、`.deck-inv-thumb`、`.deck-pick-thumb` 原有固定寬高與 `#0b0d12` 佔位底色，並為 `.detail-img-frame img` 加上 `background: #0a0c10; min-height: 180px;` 載入佔位樣式，避免排版跳動（CLS） | 僅強化圖片容器佔位穩定性，不改變任何既有尺寸 |
+| **3. 橫向卡圖於詳情燈箱的長寬適應** | 原 `.lightbox img` 與 `.detail-img-frame img` 皆已設定比例自適應，但需確保切換至 `public/img/` 靜態 URL 後仍維持完整邊框與陰影 | 維持 `.detail-img-frame` `max-width: 320px` 與 `.lightbox img` `max-height: 90dvh` 及 `border-radius: 12px`，確保橫向（`landscape`）地點／調查員卡不會撐破視窗 | 與原版視覺完全對齊 |
+| **4. 瀏覽器分頁識別圖示（SVG Favicon）** | 原單檔 `index.html` 未設定 `<link rel="icon">`，在 HTTP 伺服器託管下瀏覽器會請求 `/favicon.ico` 產生 404 console error | 於 Vite SPA 入口 `index.html` `<head>` 內嵌金色符號 SVG Data URI favicon | 完全消除 404 主控台錯誤，提升 GitHub Pages 正式站專業度 |
 
 ---
 

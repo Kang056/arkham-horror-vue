@@ -121,7 +121,7 @@ export function getDeckStats(deck: DeckItem, allCards: Card[] = CARDS): DeckStat
 }
 
 /**
- * 取得牌組驗證與狀態徽章資訊（供牌組建構器橫幅使用）
+ * 取得牌組驗證與狀態徽章資訊（供牌組建構器與單元測試驗證使用）
  */
 export function getDeckValidationInfo(
   deck: DeckItem,
