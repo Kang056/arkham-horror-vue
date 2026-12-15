@@ -1,7 +1,7 @@
 import type { SymbolGuideItem } from '../types/card';
 
 /**
- * 常用符號與遭遇組說明清單（共 16 張說明卡，逐字對應原始 index.html）
+ * 常用符號與遭遇組說明清單（共 17 張說明卡）
  * 顯示時需透過 renderGameIcons 進行向量 SVG 圖示替換。
  */
 export const SYMBOL_GUIDE_ITEMS: SymbolGuideItem[] = [
@@ -73,9 +73,9 @@ export const SYMBOL_GUIDE_ITEMS: SymbolGuideItem[] = [
   },
   {
     id: 'combat-agility',
-    titleHtml: '戰鬥 / 躲避',
+    titleHtml: '戰鬥 / 攻擊 / 躲避',
     descriptionHtml:
-      '「戰鬥」使用力量圖示代表與敵人作戰的檢定；「躲避」使用敏捷圖示代表擺脫交戰並橫置敵人的檢定。',
+      '「戰鬥」與「攻擊」使用力量圖示代表與敵人作戰的檢定；「躲避」使用敏捷圖示代表擺脫交戰並橫置敵人的檢定。',
   },
   {
     id: 'scenario-themes',
@@ -97,5 +97,11 @@ export const SYMBOL_GUIDE_ITEMS: SymbolGuideItem[] = [
     id: 'scenario-enemies',
     titleHtml: '劇本敵人遭遇組',
     descriptionHtml: '灰燼朝聖者、旁人、飛行懼物、阿卡姆幫派、阿卡姆居民、三聲夜鶯、異教徒。',
+  },
+  {
+    id: 'clue-doom',
+    titleHtml: '線索 / 毀滅標記',
+    descriptionHtml:
+      '「線索」為推進場景所需的綠色放大鏡標記；「毀滅標記」為累積於密謀或部分卡牌上的暗紅邪眼標記，達到毀滅閾值時將推進密謀並清空場上所有毀滅標記。',
   },
 ];
