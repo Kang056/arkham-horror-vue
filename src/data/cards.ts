@@ -7087,12 +7087,12 @@ export const CARDS: Card[] = [
     "image": "img/AHC101/AHC101_11.jpg",
     "originalText": "快速。在一個你所在的地點的敵人被擊敗後打出。在你所在的地點的調查員獲得總共X個資源，由你自由分配。X為該敵人印製的生命值（最多為6）。",
     "flavor": "",
-    "summary": "0 費快速賺錢事件，只要同地點有敵人被擊敗就能立刻發放等於該敵人印製生命值（上限 6）的資源給現場隊友自由分配。",
+    "summary": "0 費快速賺資源事件，只要同地點有敵人被擊敗就能立刻發放等於該敵人印製生命值（上限 6）的資源給現場隊友自由分配。",
     "steps": [
       "<strong>觸發時機（快速）</strong>：每當你<strong>所在地點</strong>的一個敵人被擊敗後（無論誰打死的），不需花費行動與資源即可打出。",
-      "<strong>分配賞金</strong>：統計該敵人卡牌上<strong>印製的生命值</strong>（最多計算至 <strong>6</strong>），將總共等量的資源<strong>自由分配</strong>給目前位於你所在地點的調查員（可全給自己或分給隊友）。"
+      "<strong>分配資源</strong>：統計該敵人卡牌上<strong>印製的生命值</strong>（最多計算至 <strong>6</strong>），將總共等量的資源<strong>自由分配</strong>給目前位於你所在地點的調查員（可全給自己或分給隊友）。"
     ],
-    "tip": "因為看的是「印製生命值」且不限誰擊殺，就算隊友補最後一刀或用效果秒殺高血怪，你都能順手發一筆橫財補貼團隊經濟。",
+    "tip": "因為看的是「印製生命值」且不限誰擊殺，就算隊友補最後一刀或用效果秒殺高血怪，你都能順手獲得大量資源補貼團隊經濟。",
     "cardCode": "AHC101_11",
     "productCode": "AHC101"
   },
@@ -7638,11 +7638,11 @@ export const CARDS: Card[] = [
     "image": "img/AHC101/AHC101_28.jpg",
     "originalText": "起始。（在遊戲開始時，你的起始手牌中可以有1張起始卡牌。）\n⚡花費1資源：你在本次技能檢定中獲得+1[力量]（如果這是一次攻擊或躲避，改為獲得+2[力量]）。\n⚡花費1資源：你在本次技能檢定中獲得+1[敏捷]（如果這是一次攻擊或躲避，改為獲得+2[敏捷]）。",
     "flavor": "",
-    "summary": "附帶「起始」關鍵字的永久花錢強化才能卡，可在起始手牌直接起手，進行攻擊或躲避檢定時每花 1 資源就能爆發性 +2 力量或 +2 敏捷。",
+    "summary": "附帶「起始」關鍵字的永久花資源強化才能卡，可在起始手牌直接起手，進行攻擊或躲避檢定時每花 1 資源就能爆發性 +2 力量或 +2 敏捷。",
     "steps": [
       "<strong>起始起手與部署</strong>：具備<strong>起始</strong>關鍵字（遊戲開始時，你的起始手牌中可以有 1 張起始卡牌）；花費 <strong>1 個行動 + 2 資源</strong>打出至場上（<strong>不佔槽位</strong>）。",
-      "<strong>花錢加力量（免費觸發）</strong>：在技能檢定的玩家窗口花費 <strong>1 資源</strong>，本次檢定 <strong>+1 力量</strong>；若該次檢定為<strong>攻擊或躲避</strong>，改為 <strong>+2 力量</strong>。",
-      "<strong>花錢加敏捷（免費觸發）</strong>：在技能檢定的玩家窗口花費 <strong>1 資源</strong>，本次檢定 <strong>+1 敏捷</strong>；若該次檢定為<strong>攻擊或躲避</strong>，改為 <strong>+2 敏捷</strong>。"
+      "<strong>花資源加力量（免費觸發）</strong>：在技能檢定的玩家窗口花費 <strong>1 資源</strong>，本次檢定 <strong>+1 力量</strong>；若該次檢定為<strong>攻擊或躲避</strong>，改為 <strong>+2 力量</strong>。",
+      "<strong>花資源加敏捷（免費觸發）</strong>：在技能檢定的玩家窗口花費 <strong>1 資源</strong>，本次檢定 <strong>+1 敏捷</strong>；若該次檢定為<strong>攻擊或躲避</strong>，改為 <strong>+2 敏捷</strong>。"
     ],
     "tip": "在攻擊或躲避時性價比翻倍（1 資源換 +2 數值），而且不佔任何裝備槽，只要資源充足就能在同一次檢定多次疊加衝高數值。",
     "cardCode": "AHC101_28",
@@ -8005,7 +8005,7 @@ export const CARDS: Card[] = [
     "summary": "將治癒恐懼轉化為經濟來源的低費職業卡，每次成功治癒恐懼後就能橫置免費賺取 1 資源。",
     "steps": [
       "<strong>進場部署</strong>：花費 <strong>1 個行動 + 1 資源</strong>打出（<strong>不佔槽位</strong>，每位調查員場上僅限 1 張）。",
-      "<strong>治療生錢（反應）</strong>：每當<strong>你治癒 1 點或更多恐懼之後</strong>，將《私人診療》<strong>橫置</strong>，即可<strong>獲得 1 個資源</strong>。"
+      "<strong>治療產出資源（反應）</strong>：每當<strong>你治癒 1 點或更多恐懼之後</strong>，將《私人診療》<strong>橫置</strong>，即可<strong>獲得 1 個資源</strong>。"
     ],
     "tip": "適合搭配《密教檔案》、《心理學學生》等頻繁治療恐懼的體系，只要觸發一次就能回本，之後每次治療都是純賺資源。",
     "cardCode": "AHC102_7",
@@ -8653,7 +8653,7 @@ export const CARDS: Card[] = [
     "steps": [
       "<strong>起始設置</strong>：本卡具有<strong>起始</strong>關鍵字，劇本開始抽起始手牌前，你可直接將 1 張《起始》卡牌放進你的起始手牌（計入手牌上限）。",
       "<strong>進場部署</strong>：花費 <strong>1 個行動 + 2 資源</strong>打出本卡（<strong>不佔用槽位</strong>）。",
-      "<strong>花錢買數值（⚡）</strong>：在技能檢定期間的任意玩家窗口，花費 <strong>1 資源</strong>讓本次檢定獲得 <strong>+1 智力</strong>或 <strong>+1 意志</strong>；若本次檢定屬於<strong>調查</strong>或<strong>談判</strong>，則改為獲得 <strong>+2 智力</strong>或 <strong>+2 意志</strong>（只要資源足夠可重複觸發）。"
+      "<strong>花資源換數值（⚡）</strong>：在技能檢定期間的任意玩家窗口，花費 <strong>1 資源</strong>讓本次檢定獲得 <strong>+1 智力</strong>或 <strong>+1 意志</strong>；若本次檢定屬於<strong>調查</strong>或<strong>談判</strong>，則改為獲得 <strong>+2 智力</strong>或 <strong>+2 意志</strong>（只要資源足夠可重複觸發）。"
     ],
     "tip": "在調查或談判中花 1 資源換 +2 智力效率極高，搭配《起始》保證開局就能摸到，讓你幾乎不怕高隱藏值地點或談判檢定！",
     "cardCode": "AHC102_27",
@@ -9082,9 +9082,9 @@ export const CARDS: Card[] = [
     "summary": "只要地點有敵人就能用 1 費換總計 8 資源的高效率談判經濟卡，而且不觸發趁亂攻擊！",
     "steps": [
       "<strong>入場計數</strong>：花費 1 資源打出，不佔槽位，放上 <strong>4 個聲望</strong>標記；聲望歸零時丟棄。",
-      "<strong>談判賺錢（行動）</strong>：當你所在地點至少有 1 名敵人時，花費 1 個行動與 1 個聲望執行<strong>談判</strong>（不會觸發趁亂攻擊），直接獲得 <strong>2 項資源</strong>。"
+      "<strong>談判賺資源（行動）</strong>：當你所在地點至少有 1 名敵人時，花費 1 個行動與 1 個聲望執行<strong>談判</strong>（不會觸發趁亂攻擊），直接獲得 <strong>2 項資源</strong>。"
     ],
-    "tip": "因為帶有「談判」關鍵字，就算跟敵人交戰也能安心啟動賺錢，還能配合其他觸發談判的流浪者卡牌。",
+    "tip": "因為帶有「談判」關鍵字，就算跟敵人交戰也能安心啟動賺資源，還能配合其他觸發談判的流浪者卡牌。",
     "xp": 0
   },
   {
@@ -9211,13 +9211,13 @@ export const CARDS: Card[] = [
     "landscape": false,
     "originalText": "你在維持階段額外獲得1項資源。\n強制—在你未通過一次技能檢定後：對馬庫斯·森斯塔克造成1點恐懼。",
     "flavor": "「我確信這座城市將會知道你的成就。」",
-    "summary": "每輪穩定多發 1 塊錢的財神盟友，但如果你檢定失敗他就會掉 1 點神智（最多容錯 1 次）。",
+    "summary": "每輪穩定多發 1 資源的資源型盟友，但如果你檢定失敗他就會掉 1 點神智（最多容錯 1 次）。",
     "steps": [
       "<strong>入場生效</strong>：花費 3 資源打出，佔用 1 個盟友槽（1 血／2 神智）。",
-      "<strong>被動生錢</strong>：每個<strong>維持（補給）階段</strong>抽牌領錢時，額外多拿 <strong>1 項資源</strong>。",
+      "<strong>被動產資源</strong>：每個<strong>維持（補給）階段</strong>抽牌領取資源時，額外多拿 <strong>1 項資源</strong>。",
       "<strong>失敗懲罰（強制）</strong>：只要你未通過任何一次技能檢定，必須對馬庫斯造成 <strong>1 點恐懼</strong>（累計 2 點恐懼即退場）。"
     ],
-    "tip": "只要撐過 3 輪就回本、第 4 輪起淨賺！適合高把握度或搭配加值卡的回合穩定刷錢，關鍵時也能幫你擋下 1 血 1 腦。",
+    "tip": "只要撐過 3 輪就回本、第 4 輪起淨賺！適合高把握度或搭配加值卡的回合穩定賺資源，關鍵時也能幫你擋下 1 血 1 腦。",
     "xp": 0
   },
   {
@@ -9311,13 +9311,13 @@ export const CARDS: Card[] = [
     "image": "img/AHC103/AHC103_15.jpg",
     "originalText": "談判。選擇一名位於你所在地點且剩餘生命值為X的非精英敵人。該敵人與每位調查員解除交戰，並獲得冷漠，直到回合結束。在你所在的地點發現 1 個線索。",
     "flavor": "",
-    "summary": "花錢買通非精英敵人的談判事件，費用等於目標敵人的剩餘血量，不需檢定即可讓牠暫時冷漠脫戰，同時直接在該地點撿走 1 個線索。",
+    "summary": "花資源買通非精英敵人的談判事件，費用等於目標敵人的剩餘血量，不需檢定即可讓牠暫時冷漠脫戰，同時直接在該地點撿走 1 個線索。",
     "steps": [
       "<strong>選擇目標並付費（談判）</strong>：花費 <strong>1 個行動</strong>，選擇你所在地點的一名<strong>剩餘生命值為 X 的非精英敵人</strong>，並支付 <strong>X 資源</strong>打出本卡（無需進行技能檢定）。",
-      "<strong>買通脫戰</strong>：該敵人立即與<strong>每位調查員解除交戰</strong>，並獲得<strong>冷漠</strong>關鍵字直到本回合結束（不會主動與調查員交戰）。",
+      "<strong>付資源脫戰</strong>：該敵人立即與<strong>每位調查員解除交戰</strong>，並獲得<strong>冷漠</strong>關鍵字直到本回合結束（不會主動與調查員交戰）。",
       "<strong>發現線索</strong>：最後在<strong>你所在的地點直接發現 1 個線索</strong>。"
     ],
-    "tip": "因為完全免檢定，拿來對付 1～2 血（或已被打殘）又守在高隱藏值地點的敵人特別划算，花個小錢直接脫身兼拿線索！",
+    "tip": "因為完全免檢定，拿來對付 1～2 血（或已被打殘）又守在高隱藏值地點的敵人特別划算，花少量資源直接脫身兼拿線索！",
     "cardCode": "AHC103_15",
     "productCode": "AHC103"
   },
@@ -9442,13 +9442,13 @@ export const CARDS: Card[] = [
     "image": "img/AHC103/AHC103_19.jpg",
     "originalText": "只能投入於你正在執行的技能檢定。\n每次技能檢定最多投入1張。\n你每擁有3項資源，有錢好辦事便獲得1個[萬能]（最多獲得[萬能][萬能][萬能]）。",
     "flavor": "",
-    "summary": "依身上存款決定強度的萬能技能卡，只要存滿 9 資源，單張就能為自己的任意檢定提供高達 +4 加值。",
+    "summary": "依持有資源決定強度的萬能技能卡，只要存滿 9 資源，單張就能為自己的任意檢定提供高達 +4 加值。",
     "steps": [
       "<strong>投入限制</strong>：只能投入於<strong>你自己正在執行的技能檢定</strong>，且每次技能檢定<strong>最多只能投入 1 張</strong>本卡。",
-      "<strong>依存款加值</strong>：本卡自帶 <strong>1 個（萬能）</strong>，且你每擁有 <strong>3 資源</strong>便額外獲得 <strong>1 個（萬能）</strong>（額外最多獲得 <strong>3 個（萬能）</strong>）。",
+      "<strong>依持有資源加值</strong>：本卡自帶 <strong>1 個（萬能）</strong>，且你每擁有 <strong>3 資源</strong>便額外獲得 <strong>1 個（萬能）</strong>（額外最多獲得 <strong>3 個（萬能）</strong>）。",
       "<strong>上限效益</strong>：當你身上擁有 <strong>9 資源以上</strong>時，單張共計可提供 <strong>+4 全技能值</strong>。"
     ],
-    "tip": "要注意檢定途中若有先花資源買數值（如天賦加值），存款跌破 3 的倍數門檻會讓這張提供的萬能符號同步變少！",
+    "tip": "要注意檢定途中若有先花資源換數值（如天賦加值），持有資源跌破 3 的倍數門檻會讓這張提供的萬能符號同步變少！",
     "cardCode": "AHC103_19",
     "productCode": "AHC103"
   },
@@ -9477,7 +9477,7 @@ export const CARDS: Card[] = [
     "flavor": "",
     "summary": "投入檢定立刻先拿 2 資源並提供敏捷與萬能加值，但若檢定失敗就會把 2 資源扣回去。",
     "steps": [
-      "<strong>投入即領錢</strong>：將本卡投入自己或同地點隊友的技能檢定後，執行該檢定的調查員<strong>立刻獲得 2 資源</strong>。",
+      "<strong>投入即領資源</strong>：將本卡投入自己或同地點隊友的技能檢定後，執行該檢定的調查員<strong>立刻獲得 2 資源</strong>。",
       "<strong>符號協助</strong>：同時提供 <strong>1 個敏捷</strong>與 <strong>1 個萬能</strong>符號協助通過本次檢定。",
       "<strong>失敗吐回</strong>：如果該次技能檢定<strong>未通過</strong>，執行該檢定的調查員<strong>失去 2 資源</strong>。"
     ],
@@ -9576,11 +9576,11 @@ export const CARDS: Card[] = [
     "flavor": "",
     "summary": "奪門而出的 1 經驗升級版，投入檢定立刻先拿 4 資源並給敏捷與萬能符號，但失敗會失去 4 資源。",
     "steps": [
-      "<strong>投入即領錢</strong>：將本卡投入自己或同地點隊友的技能檢定後，執行該檢定的調查員<strong>立刻獲得 4 資源</strong>。",
+      "<strong>投入即領資源</strong>：將本卡投入自己或同地點隊友的技能檢定後，執行該檢定的調查員<strong>立刻獲得 4 資源</strong>。",
       "<strong>符號協助</strong>：同時提供 <strong>1 個敏捷</strong>與 <strong>1 個萬能</strong>符號協助本次檢定。",
       "<strong>失敗懲罰</strong>：如果該次技能檢定<strong>未通過</strong>，執行該檢定的調查員<strong>失去 4 資源</strong>。"
     ],
-    "tip": "收益與風險同步翻倍，最適合投入在已經極穩的檢定（或把剛拿到的 4 資源直接砸進付費加值卡）來白賺一大筆啟動資金。",
+    "tip": "收益與風險同步翻倍，最適合投入在已經極穩的檢定（或把剛拿到的 4 資源直接砸進付費加值卡）來白賺一大筆啟動資源。",
     "cardCode": "AHC103_23",
     "productCode": "AHC103"
   },
@@ -9772,14 +9772,14 @@ export const CARDS: Card[] = [
     "image": "img/AHC103/AHC103_29.jpg",
     "originalText": "卓越。\n只要你有……\n◆ ……10+資源，你獲得+1生命值和+1神智值。\n◆ ……15+資源，在你回合中你可以進行一次額外行動。\n◆ ……20+資源，你的每項技能+1。",
     "flavor": "",
-    "summary": "卓越級高資產被動遺物，只要維持 10 / 15 / 20 資源門檻，就能依序常駐獲得血智 +1、每回合額外行動、以及全技能 +1。",
+    "summary": "卓越級高資源門檻被動遺物，只要維持 10 / 15 / 20 資源門檻，就能依序常駐獲得血智 +1、每回合額外行動、以及全技能 +1。",
     "steps": [
       "<strong>進場部署</strong>：花費 <strong>1 個行動 + 3 資源</strong>裝備到 <strong>1 個手部槽</strong>（獨有且為<strong>卓越</strong>卡牌，牌庫中最多 1 張並需雙倍經驗）。",
       "<strong>10+ 資源加成</strong>：只要你擁有至少 <strong>10 資源</strong>，獲得 <strong>+1 生命值與 +1 神智值</strong>。",
       "<strong>15+ 資源加成</strong>：只要你擁有至少 <strong>15 資源</strong>，在你的回合中可以進行 <strong>1 次額外行動</strong>（同時保留 10+ 資源效果）。",
       "<strong>20+ 資源加成</strong>：只要你擁有至少 <strong>20 資源</strong>，你的<strong>每項技能（意志、智力、力量、敏捷）各 +1</strong>。"
     ],
-    "tip": "這些加成會隨當前資源量即時變動；如果身上已經承受過傷害或恐懼，花錢導致存款跌破 10 資源可能會讓你因為最大血智瞬間減少而立刻退場，務必留意安全線！",
+    "tip": "這些加成會隨當前資源量即時變動；如果身上已經承受過傷害或恐懼，花費資源導致持有資源跌破 10 資源可能會讓你因為最大血智瞬間減少而立刻退場，務必留意安全線！",
     "cardCode": "AHC103_29",
     "productCode": "AHC103"
   },
@@ -9807,13 +9807,13 @@ export const CARDS: Card[] = [
     "image": "img/AHC103/AHC103_30.jpg",
     "originalText": "起始。（你可以以1張起始卡牌在你的起始手牌中開始遊戲。）\n⚡花費1資源：你在本次技能檢定中獲得+1[智力]（如果這是一次躲避或談判，改為+2[智力]。）\n⚡花費1資源：你在本次技能檢定中獲得+1[敏捷]（如果這是一次躲避或談判，改為+2[敏捷]。）",
     "flavor": "",
-    "summary": "可穩定帶在起始手牌中的才華支援卡，隨時花 1 資源無限次購買智力或敏捷加值，進行躲避或談判時性價比更是翻倍。",
+    "summary": "可穩定帶在起始手牌中的才華支援卡，隨時花 1 資源無限次換取智力或敏捷加值，進行躲避或談判時性價比更是翻倍。",
     "steps": [
       "<strong>起始手牌與部署</strong>：具備<strong>起始</strong>關鍵字（可於遊戲開始時直接以 1 張起始卡牌進入起始手牌）；花費 <strong>1 個行動 + 2 資源</strong>打出（不占槽位）。",
       "<strong>智力增幅（免費）</strong>：在技能檢定窗口花費 <strong>1 資源</strong>，獲得 <strong>+1 智力</strong>（若本次是<strong>躲避或談判</strong>，改為 <strong>+2 智力</strong>）。",
       "<strong>敏捷增幅（免費）</strong>：在技能檢定窗口花費 <strong>1 資源</strong>，獲得 <strong>+1 敏捷</strong>（若本次是<strong>躲避或談判</strong>，改為 <strong>+2 敏捷</strong>）。"
     ],
-    "tip": "因為開局就能在手中（不占槽位、費用低），能讓財富充裕的流浪者在整場遊戲都不缺智力與敏捷數值。",
+    "tip": "因為開局就能在手中（不占槽位、費用低），能讓資源充裕的流浪者在整場遊戲都不缺智力與敏捷數值。",
     "cardCode": "AHC103_30",
     "productCode": "AHC103"
   },
@@ -9839,13 +9839,13 @@ export const CARDS: Card[] = [
     "image": "img/AHC103/AHC103_31.jpg",
     "originalText": "每位調查員僅限1張。\n⚡橫置良好人脈：你每有4資源，本次技能檢定的技能值 +1。\n⚡花費2資源：重整良好人脈。（每輪僅限一次。）",
     "flavor": "",
-    "summary": "不占槽位的純存款加值引擎，橫置即可依每 4 資源為任意檢定提供 +1 技能值，每輪還能花 2 資源重整再用一次。",
+    "summary": "不占槽位的純資源加值引擎，橫置即可依每 4 資源為任意檢定提供 +1 技能值，每輪還能花 2 資源重整再用一次。",
     "steps": [
       "<strong>進場部署</strong>：花費 <strong>1 個行動 + 2 資源</strong>打出（不占槽位，每位調查員場上<strong>僅限 1 張</strong>）。",
-      "<strong>存款加值（免費）</strong>：在技能檢定窗口<strong>橫置</strong>本卡，你每擁有 <strong>4 資源</strong>，本次技能檢定的技能值 <strong>+1</strong>。",
+      "<strong>資源加值（免費）</strong>：在技能檢定窗口<strong>橫置</strong>本卡，你每擁有 <strong>4 資源</strong>，本次技能檢定的技能值 <strong>+1</strong>。",
       "<strong>付費重整（免費）</strong>：在任意玩家窗口花費 <strong>2 資源</strong>將本卡<strong>重整</strong>（每輪<strong>僅限一次</strong>）。"
     ],
-    "tip": "只要存到 12～16 資源，每回合等於穩定提供兩次大幅度全屬性檢定加值；注意先「橫置加值」再視需求「花 2 資源重整」，才不會讓剛花掉的錢影響當次檢定的數值！",
+    "tip": "只要存到 12～16 資源，每回合等於穩定提供兩次大幅度全屬性檢定加值；注意先「橫置加值」再視需求「花 2 資源重整」，才不會讓剛花掉的資源影響當次檢定的數值！",
     "cardCode": "AHC103_31",
     "productCode": "AHC103"
   },
@@ -9908,10 +9908,10 @@ export const CARDS: Card[] = [
     "summary": "針對敵人的雙萬能保險技能卡，抽出不理想的混亂標記時，只要肯花 3 資源就能放回重抽直到過關為止。",
     "steps": [
       "<strong>投入條件</strong>：將本卡投入於一次<strong>以一名敵人為目標</strong>的技能檢定（如攻擊、躲避或對敵人談判），先提供 <strong>+2 萬能</strong>技能值。",
-      "<strong>花錢洗掉標記</strong>：在抽出混亂標記後，你可以花費 <strong>3 資源</strong>取消一個已抽出的標記，將它<strong>放回混亂袋</strong>並<strong>抽出一個新的標記</strong>。",
+      "<strong>花資源洗掉標記</strong>：在抽出混亂標記後，你可以花費 <strong>3 資源</strong>取消一個已抽出的標記，將它<strong>放回混亂袋</strong>並<strong>抽出一個新的標記</strong>。",
       "<strong>無限重抽</strong>：只要資源足夠，你可以重複此重抽步驟<strong>任意次數</strong>。"
     ],
-    "tip": "雖然每次重抽要價 3 資源非常昂貴，但在面對不能失敗的王戰關鍵一擊或致命躲避時，能用錢直接買掉「自動失敗」觸手標記。",
+    "tip": "雖然每次重抽要價 3 資源非常昂貴，但在面對不能失敗的王戰關鍵一擊或致命躲避時，能用資源直接取消「自動失敗」觸手標記。",
     "cardCode": "AHC103_33",
     "productCode": "AHC103"
   },
@@ -9941,7 +9941,7 @@ export const CARDS: Card[] = [
     "summary": "卓越級循環計時飾品，每回合依充能層數依序贈送 +4 檢定、免費移動最多 3 次或額外 2 個行動，且隨時可在回合開始時把累積充能換成資源重頭來過。",
     "steps": [
       "<strong>進場部署</strong>：花費 <strong>1 個行動 + 2 資源</strong>裝備到 <strong>1 個飾品槽</strong>（獨有且<strong>卓越</strong>卡牌），進場時上有 <strong>0 充能</strong>。",
-      "<strong>回合開始領錢選擇（強制）</strong>：每當你的回合開始後，可先選擇<strong>取走鬧鐘上所有充能作為資源</strong>（歸零領錢），或不領取繼續累積。",
+      "<strong>回合開始領資源選擇（強制）</strong>：每當你的回合開始後，可先選擇<strong>取走鬧鐘上所有充能作為資源</strong>（歸零換資源），或不領取繼續累積。",
       "<strong>放充能並觸發獎勵</strong>：接著在此放置 <strong>1 充能</strong>，並依鬧鐘上<strong>正好有</strong>的充能數觸發對應效果：<strong>1 充能</strong>→你下次技能檢定 <strong>+4 技能值</strong>；<strong>2 充能</strong>→你可以立刻<strong>移動最多 3 次</strong>；<strong>3 充能</strong>→這回合你可以進行 <strong>2 個額外行動</strong>。"
     ],
     "tip": "剛進場的回合充能還是 0，下回合開始會變 1 充能觸發 +4 技能值；當走到 3 充能白賺 2 個額外行動後，再於下一回合開始時把這 3 充能領走變成 3 資源，就會完美回到 1 充能重新循環！",
@@ -10143,7 +10143,7 @@ export const CARDS: Card[] = [
     "summary": "無需槽位的潛修者經濟支援，進場帶 3 個奉獻，可用 1 點傷害換取 2 點資源，共可免費換取 6 點資源。",
     "steps": [
       "<strong>進場部署</strong>：花費 <strong>1 個行動 + 1 資源</strong>打進場（不佔用任何槽位），入場時自帶 <strong>3 個奉獻</strong>標記。",
-      "<strong>自殘換錢（免費觸發）</strong>：在玩家窗口內花費 <strong>1 個奉獻</strong>並將供碗<strong>橫置（轉 90 度）</strong>，受到 <strong>1 點傷害</strong>並獲得 <strong>2 項資源</strong>。",
+      "<strong>自傷換資源（免費觸發）</strong>：在玩家窗口內花費 <strong>1 個奉獻</strong>並將供碗<strong>橫置（轉 90 度）</strong>，受到 <strong>1 點傷害</strong>並獲得 <strong>2 項資源</strong>。",
       "<strong>耗盡棄置</strong>：當供碗上沒有任何奉獻時，立即將其棄置進棄牌堆。"
     ],
     "tip": "搭配能從受傷獲益或需要壓低剩餘生命值的卡牌（如《獻祭人偶》、《吉姆·卡爾弗》或治療手段）一起使用，能讓換資源的代價變成優勢。",
@@ -10470,7 +10470,7 @@ export const CARDS: Card[] = [
       "<strong>強制拉怪</strong>：將該敵人移動到你的地點（若原本已在不同地點）並<strong>與你交戰</strong>。",
       "<strong>榨取資源</strong>：統計該敵人卡牌上的<strong>傷害值與恐懼值總和</strong>，獲得等量的資源。"
     ],
-    "tip": "專挑傷害＋恐懼合計 3～4 點的強敵下手能一口氣暴富，但記得留好後續躲避或擊殺的手段，別拉來交戰卻被反打一波！",
+    "tip": "專挑傷害＋恐懼合計 3～4 點的強敵下手能一口氣賺取大量資源，但記得留好後續躲避或擊殺的手段，別拉來交戰卻被反打一波！",
     "cardCode": "AHC104_16",
     "productCode": "AHC104"
   },
@@ -10596,7 +10596,7 @@ export const CARDS: Card[] = [
       "<strong>進場部署</strong>：花費 <strong>1 個行動 + 1 資源</strong>裝備到 1 個身體槽（提供 <strong>1 點生命／1 點神智</strong>）。",
       "<strong>每回合降費</strong>：在每個回合中，你打出的<strong>第一張法術或儀式卡牌</strong>（支援或事件皆可），其資源費用<strong>減少 1 點</strong>。"
     ],
-    "tip": "僅需 1 費進場，只要靠它打出 1 張法術就已經回本，後續每回合持續省錢，非常適合大量仰賴法術事件或重複拍法術支援的構築。",
+    "tip": "僅需 1 費進場，只要靠它打出 1 張法術就已經回本，後續每回合持續節省資源，非常適合大量仰賴法術事件或重複拍法術支援的構築。",
     "cardCode": "AHC104_20",
     "productCode": "AHC104"
   },
@@ -10789,7 +10789,7 @@ export const CARDS: Card[] = [
       "<strong>意志灌注（免費觸發）</strong>：在技能檢定窗口內花費 <strong>1 資源</strong>，本次檢定獲得 <strong>+1 意志</strong>；若該檢定是由<strong>法術或儀式卡牌</strong>發起的，改為獲得 <strong>+2 意志</strong>。",
       "<strong>力量灌注（免費觸發）</strong>：在技能檢定窗口內花費 <strong>1 資源</strong>，本次檢定獲得 <strong>+1 力量</strong>；若該檢定是由<strong>法術或儀式卡牌</strong>發起的，改為獲得 <strong>+2 力量</strong>。"
     ],
-    "tip": "沒有限制每回合或每次檢定只能用幾次！只要資源足夠，就能在同一次法術攻擊或關鍵檢定裡連續花錢把意志或力量疊到必過。",
+    "tip": "沒有限制每回合或每次檢定只能用幾次！只要資源足夠，就能在同一次法術攻擊或關鍵檢定裡連續花資源把意志或力量疊到必過。",
     "cardCode": "AHC104_26",
     "productCode": "AHC104"
   },
@@ -11323,7 +11323,7 @@ export const CARDS: Card[] = [
     "steps": [
       "<strong>進場部署</strong>：花費 <strong>1 個行動 + 2 資源</strong>裝備到 1 個手部槽。",
       "<strong>彈性攻擊（行動）</strong>：花費 <strong>1 個行動</strong>，可任選使用<strong>力量或敏捷</strong>發動近戰攻擊，並在本次檢定獲得 <strong>+1 技能值</strong>（基礎 <strong>1 點傷害</strong>）。",
-      "<strong>擊殺賺錢</strong>：若本次攻擊成功<strong>擊敗一名敵人</strong>，可將《折疊小刀》<strong>橫置（轉 90 度）</strong>，獲得 <strong>1 點資源</strong>。"
+      "<strong>擊殺賺資源</strong>：若本次攻擊成功<strong>擊敗一名敵人</strong>，可將《折疊小刀》<strong>橫置（轉 90 度）</strong>，獲得 <strong>1 點資源</strong>。"
     ],
     "tip": "雖然只造成 1 點傷害，但高敏捷角色也能用來穩定解決 1 血雜魚或收尾殘血敵人，順手橫置回本 1 點資源非常實用。",
     "cardCode": "AHC105_9",
@@ -11515,7 +11515,7 @@ export const CARDS: Card[] = [
     "image": "img/AHC105/AHC105_15.jpg",
     "originalText": "附屬到你所在的地點。每個地點最多1張。\n↩在回合結束時，每位位於此地點的調查員可以選擇以下一項：抽1張牌，獲得1資源，治療1點傷害，或治療1點恐懼。\n強制—在一名敵人進入此地點後：棄掉隱蔽庇護所。",
     "flavor": "",
-    "summary": "低費團隊後勤基地事件，只要沒有敵人闖入，每回合結束時都能讓同格所有隊友免費補牌、拿錢或回血回神智。",
+    "summary": "低費團隊後勤基地事件，只要沒有敵人闖入，每回合結束時都能讓同格所有隊友免費補牌、拿資源或回血回神智。",
     "steps": [
       "<strong>進場佈置</strong>：花費 <strong>1 個行動 + 1 資源</strong>打出並附屬到<strong>你目前所在的地點</strong>（每個地點最多 1 張；本卡無圖標不可投入檢定）。",
       "<strong>回合結束補給（反應）</strong>：每到<strong>回合結束時</strong>，所有停留在此地點的調查員各自可四選一：<strong>抽 1 張牌</strong>、<strong>獲得 1 資源</strong>、<strong>治療 1 點傷害</strong>或<strong>治療 1 點恐懼</strong>。",
