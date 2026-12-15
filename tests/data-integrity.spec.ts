@@ -48,6 +48,69 @@ const NON_IMAGE_FIELDS = [
   'cardCode',
 ] as const;
 
+/** Round 2 允許調整「資源」用語的白話欄位（其餘 24 個欄位對全體 359 卡皆嚴格不變） */
+const RESOURCE_TERM_MUTABLE_FIELDS = new Set<string>(['summary', 'steps', 'tip']);
+
+/** Round 2 資源用語校正白名單（43 張卡牌） */
+const RESOURCE_WORDING_WHITELIST = new Set<string>([
+  'detectives-intuition',
+  'trish-scarborough',
+  'grit-your-teeth',
+  'logan-hastings',
+  'dorothy-simmons',
+  'sharp-rhetoric',
+  'silver-tongued',
+  'pickpocketing',
+  'thieves-kit',
+  'live-it-up',
+  'player-88',
+  'player-89',
+  'spiritual-intuition',
+  'levelheaded',
+  'emergency-cache',
+  'paranoia',
+  'organizational-liability',
+  'scenario-213',
+  'scenario-217',
+  'scenario-221',
+  'scenario-224',
+  'scenario-236',
+  'player-36',
+  'player-52',
+  'player-63',
+  'player-82',
+  'ahc103-8-fame',
+  'ahc103-12-marcus-sengstacke',
+  'player-92',
+  'player-96',
+  'player-97',
+  'player-100',
+  'player-106',
+  'player-107',
+  'player-108',
+  'player-110',
+  'player-111',
+  'player-117',
+  'player-125',
+  'player-129',
+  'player-135',
+  'player-151',
+  'player-157',
+]);
+
+/** 禁用錢財俗稱驗證正則（明確排除「買通」動詞與「購買」XP 規則詞） */
+const FORBIDDEN_MONEY_SLANG_RE =
+  /(?:塊錢|拿錢|領錢|花錢|賺錢|省錢|回錢|生錢|刷錢|小錢|用錢|有錢|沒錢|掉的錢|賞金|資金|提款機|生財|暴富|橫財|財神|財富|抄家|買數值|買掉|買線索|買光|高資產|純存款|依存款|存款|領賞|自殘換錢)/;
+
+/** 正規化 SVG 字串（去除 xmlns 屬性與標籤間多餘空白）以利 icons/*.svg 與 AH_ICONS 比對 */
+function normalizeSvgForCompare(svg: string): string {
+  return svg
+    .replace(/\s+xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/>\s+</g, '><')
+    .trim();
+}
+
 /** 計算二進位 Buffer 的 SHA-256 雜湊值 */
 function sha256(buf: Buffer): string {
   return createHash('sha256').update(buf).digest('hex');
@@ -199,29 +262,37 @@ describe('客觀資料完整性比對（對照 baseline-v1:index.html）', () =>
     expect(countByProduct(CARDS)).toEqual(expectedCounts);
   });
 
-  it('359 張卡牌的 ID 順序與 27 個非圖片欄位、選填鍵存在狀態皆與基準 100% 一致', () => {
+  it('359 張卡牌 ID 順序與 24 個不變欄位、選填鍵存在狀態與基準 100% 一致；非白名單 316 卡白話欄位亦一致', () => {
     const baselineIds = baseline.cards.map((c) => c.id);
     const currentIds = CARDS.map((c) => c.id);
     expect(currentIds).toEqual(baselineIds);
 
-    // 確認無任何重複 ID 或 number
+    // 確認無任何重複 ID 或 number，且白名單為 43 張有效卡牌
     expect(new Set(currentIds).size).toBe(359);
     expect(new Set(CARDS.map((c) => c.number)).size).toBe(359);
+    expect(RESOURCE_WORDING_WHITELIST.size).toBe(43);
 
     let landscapeFalseCount = 0;
     let landscapeTrueCount = 0;
+    let whitelistHitCount = 0;
+    let nonWhitelistCount = 0;
 
     for (let i = 0; i < baseline.cards.length; i += 1) {
       const baseCard = baseline.cards[i];
       const curCard = CARDS[i] as Card & Record<string, unknown>;
+      const isWhitelisted = RESOURCE_WORDING_WHITELIST.has(curCard.id);
+      if (isWhitelisted) whitelistHitCount += 1;
+      else nonWhitelistCount += 1;
 
-      // 逐一比對 27 個非圖片欄位值與鍵存在狀態
+      // 逐一比對 27 個非圖片欄位存在狀態；24 個不變欄位與非白名單 316 卡內容須與基準 100% 一致
       for (const field of NON_IMAGE_FIELDS) {
         const baseHasKey = Object.prototype.hasOwnProperty.call(baseCard, field);
         const curHasKey = Object.prototype.hasOwnProperty.call(curCard, field);
         expect(curHasKey, `卡牌 ${curCard.id} 欄位 ${field} 存在狀態不一致`).toBe(baseHasKey);
-        if (baseHasKey) {
-          expect(curCard[field], `卡牌 ${curCard.id} 欄位 ${field} 內容不一致`).toEqual(baseCard[field]);
+        if (baseHasKey && (!isWhitelisted || !RESOURCE_TERM_MUTABLE_FIELDS.has(field))) {
+          expect(curCard[field], `卡牌 ${curCard.id} 欄位 ${field} 內容不一致`).toEqual(
+            baseCard[field],
+          );
         }
       }
 
@@ -242,9 +313,30 @@ describe('客觀資料完整性比對（對照 baseline-v1:index.html）', () =>
       if (curCard.landscape === true) landscapeTrueCount += 1;
     }
 
+    expect(whitelistHitCount).toBe(43);
+    expect(nonWhitelistCount).toBe(316);
     // 驗證 landscape: false (13 筆) 與 landscape: true (25 筆) 均原樣保留
     expect(landscapeFalseCount).toBe(13);
     expect(landscapeTrueCount).toBe(25);
+  });
+
+  it('43 張資源用語白名單卡牌的 summary / steps / tip 皆標準化為「資源」且不含禁用錢財俗稱', () => {
+    const cardMap = new Map(CARDS.map((c) => [c.id, c]));
+
+    for (const id of RESOURCE_WORDING_WHITELIST) {
+      const card = cardMap.get(id);
+      expect(card, `找不到白名單卡牌：${id}`).toBeDefined();
+
+      const combined = [card!.summary, ...(card!.steps || []), card!.tip || ''].join('\n');
+      expect(combined, `卡牌 ${id} 白話欄位應包含「資源」`).toContain('資源');
+
+      // 移除 《...》 卡名引用（如 《有錢好辦事》）後驗證不得命中錢財俗稱
+      const withoutCardRefs = combined.replace(/《[^》]+》/g, '');
+      expect(
+        withoutCardRefs,
+        `卡牌 ${id} 移除卡名引用後不應包含禁用錢財俗稱`,
+      ).not.toMatch(FORBIDDEN_MONEY_SLANG_RE);
+    }
   });
 
   it('public/img/ 共 415 張卡圖存在（舊 public/cards/ 已移除），且二進位 SHA-256 與基準 Base64 解碼完全相等', () => {
@@ -301,16 +393,40 @@ describe('客觀資料完整性比對（對照 baseline-v1:index.html）', () =>
     expect(Array.from(referencedFiles).sort()).toEqual(filesOnDisk);
   });
 
-  it('AH_ICONS 52 個向量圖示鍵值、cls、label 與 SVG 路徑與基準 100% 一致', () => {
+  it('AH_ICONS 擴充為 53 個向量圖示（含 doom），除 clue 與 doom 外其餘 51 個與基準一致且與 icons/*.svg 同步', () => {
     const baseKeys = Object.keys(baseline.icons);
     const curKeys = Object.keys(AH_ICONS);
 
     expect(baseKeys).toHaveLength(52);
-    expect(curKeys).toHaveLength(52);
-    expect(curKeys).toEqual(baseKeys);
-
+    expect(curKeys).toHaveLength(53);
+    expect(curKeys).toContain('doom');
     for (const key of baseKeys) {
+      expect(curKeys).toContain(key);
+    }
+    expect(new Set(curKeys)).toEqual(new Set([...baseKeys, 'doom']));
+
+    // 除 clue（升級）與 doom（新增）外，其餘 51 個與基準 100% 一致
+    let unchangedCount = 0;
+    for (const key of baseKeys) {
+      if (key === 'clue') continue;
       expect(AH_ICONS[key], `圖示 ${key} 定義不一致`).toEqual(baseline.icons[key]);
+      unchangedCount += 1;
+    }
+    expect(unchangedCount).toBe(51);
+
+    // 驗證 clue 與 doom 之 cls / label 與 icons/*.svg 檔案同步且含有效 SVG 幾何元素
+    expect(AH_ICONS.clue.cls).toBe('ah-icon-clue');
+    expect(AH_ICONS.clue.label).toBe('線索');
+    expect(AH_ICONS.doom.cls).toBe('ah-icon-doom');
+    expect(AH_ICONS.doom.label).toBe('毀滅標記');
+
+    for (const key of ['clue', 'doom'] as const) {
+      const svgFilePath = resolve(process.cwd(), 'icons', `${key}.svg`);
+      expect(existsSync(svgFilePath), `缺少 icons/${key}.svg`).toBe(true);
+      const fileSvg = normalizeSvgForCompare(readFileSync(svgFilePath, 'utf8'));
+      const iconSvg = normalizeSvgForCompare(AH_ICONS[key].svg);
+      expect(iconSvg, `AH_ICONS.${key}.svg 與 icons/${key}.svg 不同步`).toBe(fileSvg);
+      expect(iconSvg).toMatch(/<(?:path|circle|rect|polygon|line|ellipse)\b/i);
     }
   });
 
@@ -329,13 +445,29 @@ describe('客觀資料完整性比對（對照 baseline-v1:index.html）', () =>
     }
   });
 
-  it('SYMBOL_GUIDE_ITEMS 16 張常用符號說明卡與基準 HTML 內容一致', () => {
+  it('SYMBOL_GUIDE_ITEMS 擴充為 17 張（前 16 張除 combat-agility 外與基準一致，第 17 張含線索與毀滅標記）', () => {
     expect(baseline.symbolCards).toHaveLength(16);
-    expect(SYMBOL_GUIDE_ITEMS).toHaveLength(16);
+    expect(SYMBOL_GUIDE_ITEMS).toHaveLength(17);
 
     for (let i = 0; i < 16; i += 1) {
-      expect(SYMBOL_GUIDE_ITEMS[i].titleHtml).toBe(baseline.symbolCards[i].titleHtml);
-      expect(SYMBOL_GUIDE_ITEMS[i].descriptionHtml).toBe(baseline.symbolCards[i].descriptionHtml);
+      const item = SYMBOL_GUIDE_ITEMS[i];
+      if (item.id === 'combat-agility') {
+        expect(item.titleHtml).toContain('戰鬥');
+        expect(item.titleHtml).toContain('攻擊');
+        expect(item.titleHtml).toContain('躲避');
+        expect(item.descriptionHtml).toContain('攻擊');
+        expect(item.descriptionHtml).toContain('躲避');
+      } else {
+        expect(item.titleHtml).toBe(baseline.symbolCards[i].titleHtml);
+        expect(item.descriptionHtml).toBe(baseline.symbolCards[i].descriptionHtml);
+      }
     }
+
+    const clueDoom = SYMBOL_GUIDE_ITEMS[16];
+    expect(clueDoom.id).toBe('clue-doom');
+    expect(clueDoom.titleHtml).toContain('線索');
+    expect(clueDoom.titleHtml).toContain('毀滅標記');
+    expect(clueDoom.descriptionHtml).toContain('線索');
+    expect(clueDoom.descriptionHtml).toContain('毀滅標記');
   });
 });

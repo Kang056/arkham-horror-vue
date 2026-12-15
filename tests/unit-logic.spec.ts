@@ -116,6 +116,138 @@ describe('iconRenderer.ts 核心圖示渲染與邊界保護', () => {
   });
 });
 
+describe('iconRenderer.ts Round 2 圖示強化與全量卡表契約', () => {
+  /** 計算渲染後特定 CSS class 的圖示出現次數 */
+  const countIconClass = (html: string, iconCls: string): number =>
+    (html.match(new RegExp(`class="ah-icon [^"]*\\b${iconCls}\\b`, 'g')) || []).length;
+
+  it('線索、毀滅、攻擊、生命（值）、躲避與資源（標記）皆輸出對應圖示與 label；方括號標記採 standalone fallback', () => {
+    const labelCases: ReadonlyArray<{ term: string; iconCls: string }> = [
+      { term: '線索', iconCls: 'ah-icon-clue' },
+      { term: '線索標記', iconCls: 'ah-icon-clue' },
+      { term: '線索閾值', iconCls: 'ah-icon-clue' },
+      { term: '毀滅標記', iconCls: 'ah-icon-doom' },
+      { term: '毀滅閾值', iconCls: 'ah-icon-doom' },
+      { term: '毀滅', iconCls: 'ah-icon-doom' },
+      { term: '攻擊', iconCls: 'ah-icon-combat' },
+      { term: '生命', iconCls: 'ah-icon-damage' },
+      { term: '生命值', iconCls: 'ah-icon-damage' },
+      { term: '躲避', iconCls: 'ah-icon-agility' },
+      { term: '資源', iconCls: 'ah-icon-resource' },
+      { term: '資源標記', iconCls: 'ah-icon-resource' },
+    ];
+
+    for (const { term, iconCls } of labelCases) {
+      const rendered = renderGameIcons(term);
+      expect(countIconClass(rendered, iconCls), `「${term}」應輸出 1 個 ${iconCls}`).toBe(1);
+      expect(rendered, `「${term}」應以 .ah-icon-label 包裹文字`).toContain(
+        `<span class="ah-icon-label">${term}</span>`,
+      );
+      expect(rendered).not.toContain('ah-icon-fallback');
+    }
+
+    // [毀滅]、[毀滅標記]、[線索] 嚴格走 iconStandalone（含 .ah-icon-fallback）
+    const standaloneCases: ReadonlyArray<{ token: string; iconCls: string }> = [
+      { token: '[毀滅]', iconCls: 'ah-icon-doom' },
+      { token: '[毀滅標記]', iconCls: 'ah-icon-doom' },
+      { token: '[線索]', iconCls: 'ah-icon-clue' },
+    ];
+
+    for (const { token, iconCls } of standaloneCases) {
+      const rendered = renderGameIcons(token);
+      expect(countIconClass(rendered, iconCls), `${token} 應輸出 1 個 ${iconCls}`).toBe(1);
+      expect(rendered, `${token} 應使用 .ah-icon-fallback`).toContain(
+        `<span class="ah-icon-fallback">${token}</span>`,
+      );
+    }
+  });
+
+  it('複合詞（戰鬥攻擊/力量攻擊/敏捷躲避）防重複輸出；趁亂攻擊保留修飾詞；多屬性字串正確組合', () => {
+    // 複合詞僅輸出單一圖示，避免連續兩個拳頭或雙腳
+    const combatCompound1 = renderGameIcons('戰鬥攻擊');
+    expect(countIconClass(combatCompound1, 'ah-icon-combat')).toBe(1);
+    expect(combatCompound1).toContain('<span class="ah-icon-label">戰鬥攻擊</span>');
+
+    const combatCompound2 = renderGameIcons('力量攻擊');
+    expect(countIconClass(combatCompound2, 'ah-icon-combat')).toBe(1);
+    expect(combatCompound2).toContain('<span class="ah-icon-label">力量攻擊</span>');
+
+    const agilityCompound = renderGameIcons('敏捷躲避');
+    expect(countIconClass(agilityCompound, 'ah-icon-agility')).toBe(1);
+    expect(agilityCompound).toContain('<span class="ah-icon-label">敏捷躲避</span>');
+
+    // 趁亂攻擊：輸出「趁亂」+ 單一 ah-icon-combat，於 hide-icon-text 隱藏 .ah-icon-label 後仍保留「趁亂」
+    const aoAttack = renderGameIcons('會觸發趁亂攻擊');
+    expect(countIconClass(aoAttack, 'ah-icon-combat')).toBe(1);
+    expect(aoAttack).toContain('趁亂<span class="ah-icon');
+    expect(aoAttack).toContain('<span class="ah-icon-label">攻擊</span>');
+    const textWhenIconTextHidden = aoAttack
+      .replace(/<span class="ah-icon [^"]*"[^>]*>[\s\S]*?<\/svg><\/span>/g, '')
+      .replace(/<span class="ah-icon-label">[\s\S]*?<\/span>/g, '');
+    expect(textWhenIconTextHidden).toBe('會觸發趁亂');
+
+    // 多屬性與閾值組合字串
+    const enemyStats = renderStatIcons('攻擊 4 / 生命 2 / 躲避 4');
+    expect(countIconClass(enemyStats, 'ah-icon-combat')).toBe(1);
+    expect(countIconClass(enemyStats, 'ah-icon-damage')).toBe(1);
+    expect(countIconClass(enemyStats, 'ah-icon-agility')).toBe(1);
+
+    const doomThreshold = renderStatIcons('毀滅閾值 3');
+    expect(countIconClass(doomThreshold, 'ah-icon-doom')).toBe(1);
+    expect(doomThreshold).toContain('<span class="ah-icon-label">毀滅閾值</span>');
+
+    const clueThreshold = renderStatIcons('線索閾值 2[每位調查員]');
+    expect(countIconClass(clueThreshold, 'ah-icon-clue')).toBe(1);
+    expect(countIconClass(clueThreshold, 'ah-icon-per-inv')).toBe(1);
+  });
+
+  it('全量掃描 359 張卡牌：非原文展示欄位正確產出對應圖示，originalText 僅渲染卡面符號', () => {
+    const keywordChecks: ReadonlyArray<{ keyword: string; iconCls: string }> = [
+      { keyword: '線索', iconCls: 'ah-icon-clue' },
+      { keyword: '毀滅', iconCls: 'ah-icon-doom' },
+      { keyword: '攻擊', iconCls: 'ah-icon-combat' },
+      { keyword: '生命', iconCls: 'ah-icon-damage' },
+      { keyword: '躲避', iconCls: 'ah-icon-agility' },
+      { keyword: '資源', iconCls: 'ah-icon-resource' },
+    ];
+
+    for (const card of CARDS) {
+      const displayTexts: Array<{ field: string; value: string }> = [
+        ...(card.stats ? [{ field: 'stats', value: card.stats }] : []),
+        ...(card.healthSanity && card.healthSanity !== '—'
+          ? [{ field: 'healthSanity', value: card.healthSanity }]
+          : []),
+        ...(card.traits ? [{ field: 'traits', value: card.traits }] : []),
+        ...card.functions.map((fn, idx) => ({ field: `functions[${idx}]`, value: fn })),
+        { field: 'summary', value: card.summary },
+        ...card.steps.map((step, idx) => ({ field: `steps[${idx}]`, value: step })),
+        ...(card.tip ? [{ field: 'tip', value: card.tip }] : []),
+      ];
+
+      for (const { field, value } of displayTexts) {
+        const rendered = renderGameIcons(value);
+        for (const { keyword, iconCls } of keywordChecks) {
+          if (value.includes(keyword)) {
+            expect(
+              rendered,
+              `卡牌 ${card.id} 的 ${field} 含有「${keyword}」應渲染 ${iconCls}`,
+            ).toContain(iconCls);
+          }
+        }
+      }
+
+      // originalText 經 renderOriginalIcons 後，圖示數量必須精確等於實體卡面符號數量，絕不為純文字硬加 SVG
+      const origTokens = card.originalText.match(ORIGINAL_ICON_TOKEN_RE) || [];
+      const origRendered = renderOriginalIcons(card.originalText);
+      const renderedIconCount = (origRendered.match(/class="ah-icon /g) || []).length;
+      expect(
+        renderedIconCount,
+        `卡牌 ${card.id} originalText 渲染圖示數應與卡面符號數一致`,
+      ).toBe(origTokens.length);
+    }
+  });
+});
+
 describe('assets.ts 子路徑與 URL 解析', () => {
   afterEach(() => {
     vi.unstubAllEnvs();
