@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -126,6 +126,8 @@ async function expectCatalogParity(vuePage: Page, basePage: Page, label: string)
 }
 
 test.beforeAll(() => {
+  // 確保 E2E 關鍵場景截圖目錄存在
+  mkdirSync('test-results/screenshots', { recursive: true });
   // 自 Git 基準標籤 baseline-v1:index.html 讀取原始單檔並寫入暫存目錄供雙版本對照
   tmpBaselineDir = mkdtempSync(join(tmpdir(), 'ah-e2e-baseline-'));
   const htmlBuffer = execFileSync('git', ['show', 'baseline-v1:index.html'], {
@@ -169,6 +171,10 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
         .locator('.card-item[data-card-id="daniela-reyes"] img')
         .getAttribute('src');
       expect(danielaSrc).toContain('/arkham-horror-vue/img/AHC100/AHC100_1a.jpg');
+
+      // 留存首頁／目錄核心畫面截圖
+      await vuePage.evaluate(() => window.scrollTo(0, 0));
+      await vuePage.screenshot({ path: 'test-results/screenshots/01-catalog-home.png' });
 
       const refImg = vuePage.locator('.card-item[data-card-id="reference-1"] img');
       await refImg.scrollIntoViewIfNeeded();
@@ -508,7 +514,7 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
     }
   });
 
-  test('7. 常用符號速查彈窗（16 張說明卡與 SVG 圖示渲染）', async ({ browser }) => {
+  test('7. 常用符號速查彈窗（新版 17 張說明卡含線索/毀滅與攻擊說明 vs 基準 16 張）', async ({ browser }) => {
     const session = await openDualSession(browser);
     try {
       const { vuePage, basePage } = session;
@@ -520,12 +526,27 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
       await expect(vuePage.locator('#symbolModal')).toHaveClass(/\bopen\b/);
       await expect(basePage.locator('#symbolModal')).toHaveClass(/\bopen\b/);
 
-      await expect(vuePage.locator('#symbolGrid .symbol-card')).toHaveCount(16);
+      await expect(vuePage.locator('#symbolGrid .symbol-card')).toHaveCount(17);
       await expect(basePage.locator('#symbolGrid .symbol-card')).toHaveCount(16);
+
+      // 驗證第 12 張（combat-agility）納入「攻擊」與對應圖示
+      const combatCard = vuePage.locator('#symbolGrid .symbol-card').nth(11);
+      await expect(combatCard).toContainText('攻擊');
+      await expect(combatCard.locator('.ah-icon-combat').first()).toBeVisible();
+      await expect(combatCard.locator('.ah-icon-agility').first()).toBeVisible();
+
+      // 驗證第 17 張（clue-doom）同時呈現 .ah-icon-clue 與 .ah-icon-doom SVG
+      const clueDoomCard = vuePage.locator('#symbolGrid .symbol-card').nth(16);
+      await expect(clueDoomCard).toContainText('線索');
+      await expect(clueDoomCard).toContainText('毀滅標記');
+      await expect(clueDoomCard.locator('.ah-icon-clue svg').first()).toBeVisible();
+      await expect(clueDoomCard.locator('.ah-icon-doom svg').first()).toBeVisible();
+      await clueDoomCard.scrollIntoViewIfNeeded();
+      await vuePage.screenshot({ path: 'test-results/screenshots/02-symbol-guide-17-items.png' });
 
       // 驗證 SVG 圖示已正確渲染
       const svgCount = await vuePage.locator('#symbolGrid svg').count();
-      expect(svgCount).toBeGreaterThan(20);
+      expect(svgCount).toBeGreaterThan(24);
 
       await vuePage.locator('#closeSymbolBtn').click();
       await expect(vuePage.locator('#symbolModal')).not.toHaveClass(/\bopen\b/);
@@ -771,6 +792,116 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
 
       await vuePage.reload();
       await expect(vuePage.locator('#deckBuilderBtn')).toContainText('🃏 牌組 (1)');
+
+      assertNoRuntimeErrors(session);
+    } finally {
+      await closeDualSession(session);
+    }
+  });
+
+  test('9. Round 2 圖示強化、線索/毀滅/攻擊/資源呈現與顯示模式切換驗證', async ({ browser }) => {
+    const session = await openDualSession(browser);
+    try {
+      const { vuePage } = session;
+
+      // 9a. 羅根・海斯汀斯（logan-hastings）：資源用語校正與原文字保持純文字
+      await vuePage.locator('.card-item[data-card-id="logan-hastings"]').click();
+      await expect(vuePage.locator('#cardModal')).toHaveClass(/\bopen\b/);
+      await expect(vuePage.locator('#modalCardTitle')).toContainText('賞金獵人');
+
+      const loganSummary = vuePage.locator('#cardModal .core-summary');
+      const loganSteps = vuePage.locator('#cardModal .step-list');
+      const loganOrig = vuePage.locator('#cardModal .original-text');
+      await expect(loganSummary).toContainText('資源');
+      await expect(loganSummary).not.toContainText('塊錢');
+      await expect(loganSummary).not.toContainText('賞金');
+      await expect(loganSteps).not.toContainText('領賞');
+      await expect(loganSummary.locator('.ah-icon-resource').first()).toBeVisible();
+      await expect(loganSteps.locator('.ah-icon-resource').first()).toBeVisible();
+
+      // 羊皮紙原文區維持原樣：僅卡面 [力量] 與 ↩ 轉為 SVG，純文字「資源」不加圖示
+      await expect(loganOrig.locator('.ah-icon-combat')).toHaveCount(1);
+      await expect(loganOrig.locator('.ah-icon-reaction')).toHaveCount(1);
+      await expect(loganOrig.locator('.ah-icon-resource')).toHaveCount(0);
+      await vuePage.screenshot({ path: 'test-results/screenshots/03-logan-hastings-resource-fix.png' });
+      await vuePage.keyboard.press('Escape');
+
+      // 9b. 密碼局特工（cipher-bureau-agent）：基礎屬性攻擊/生命/躲避與複合詞戰鬥攻擊防重複
+      await vuePage.locator('.card-item[data-card-id="cipher-bureau-agent"]').click();
+      const agentStatsBox = vuePage.locator('#cardModal .spec-box', { hasText: '基礎屬性' });
+      await expect(agentStatsBox.locator('.ah-icon-combat')).toHaveCount(1);
+      await expect(agentStatsBox.locator('.ah-icon-damage')).toHaveCount(1);
+      await expect(agentStatsBox.locator('.ah-icon-agility')).toHaveCount(1);
+
+      const agentFuncBox = vuePage.locator('#cardModal .spec-box', { hasText: '功能分類' });
+      await expect(agentFuncBox.locator('.ah-icon-combat')).toHaveCount(1);
+      await expect(agentFuncBox.locator('.ah-icon-agility')).toHaveCount(1);
+
+      // 羊皮紙原文區維持純文字「線索」「躲避」「攻擊」不轉為 SVG
+      const agentOrig = vuePage.locator('#cardModal .original-text');
+      await expect(agentOrig.locator('.ah-icon-clue')).toHaveCount(0);
+      await expect(agentOrig.locator('.ah-icon-combat')).toHaveCount(0);
+      await expect(agentOrig.locator('.ah-icon-agility')).toHaveCount(0);
+      await vuePage.screenshot({ path: 'test-results/screenshots/04-cipher-bureau-agent-stats-icons.png' });
+      await vuePage.keyboard.press('Escape');
+
+      // 9c. 密謀（scenario-178）：毀滅閾值與毀滅圖示
+      await vuePage.locator('.card-item[data-card-id="scenario-178"]').click();
+      const agendaStatsBox = vuePage.locator('#cardModal .spec-box', { hasText: '基礎屬性' });
+      await expect(agendaStatsBox.locator('.ah-icon-doom')).toHaveCount(1);
+      await expect(vuePage.locator('#cardModal .core-summary .ah-icon-doom')).toHaveCount(1);
+      await expect(vuePage.locator('#cardModal .step-list .ah-icon-doom').first()).toBeVisible();
+      await expect(vuePage.locator('#cardModal .tip-box .ah-icon-doom')).toHaveCount(1);
+
+      const agendaOrig = vuePage.locator('#cardModal .original-text');
+      await expect(agendaOrig.locator('.ah-icon-action')).toHaveCount(1);
+      await expect(agendaOrig.locator('.ah-icon-doom')).toHaveCount(0);
+      await vuePage.screenshot({ path: 'test-results/screenshots/05-scenario-178-doom-clue-icons.png' });
+      await vuePage.keyboard.press('Escape');
+
+      // 9d. 宇宙意志（cosmic-will）：同時呈現毀滅與線索圖示，測試「隱藏 Icon」與「隱藏文字」切換
+      await vuePage.locator('.card-item[data-card-id="cosmic-will"]').click();
+      await expect(vuePage.locator('#cardModal .core-summary .ah-icon-doom')).toHaveCount(1);
+      await expect(vuePage.locator('#cardModal .core-summary .ah-icon-clue')).toHaveCount(1);
+      await expect(vuePage.locator('#cardModal .original-text .ah-icon-doom')).toHaveCount(0);
+      await expect(vuePage.locator('#cardModal .original-text .ah-icon-clue')).toHaveCount(0);
+      await vuePage.screenshot({ path: 'test-results/screenshots/05b-cosmic-will-doom-clue-icons.png' });
+
+      // 關閉詳情彈窗，先在列表上切換顯示模式（#hideIconsBtn / #hideIconTextBtn），再檢查詳情與符號速查
+      await vuePage.keyboard.press('Escape');
+
+      // 切換為「隱藏 Icon」
+      await vuePage.locator('#hideIconsBtn').click();
+      await expect(vuePage.locator('body')).toHaveClass(/\bhide-icons\b/);
+      await vuePage.locator('.card-item[data-card-id="cosmic-will"]').click();
+      await expect(vuePage.locator('#cardModal .core-summary .ah-icon-doom')).toBeHidden();
+      await expect(vuePage.locator('#cardModal .core-summary .ah-icon-clue')).toBeHidden();
+      await expect(vuePage.locator('#cardModal .core-summary')).toContainText('毀滅標記');
+      await expect(vuePage.locator('#cardModal .core-summary')).toContainText('線索');
+      await vuePage.keyboard.press('Escape');
+
+      // 切換為「隱藏文字」
+      await vuePage.locator('#hideIconTextBtn').click();
+      await expect(vuePage.locator('body')).toHaveClass(/\bhide-icon-text\b/);
+      await expect(vuePage.locator('body')).not.toHaveClass(/\bhide-icons\b/);
+
+      await vuePage.locator('.card-item[data-card-id="cosmic-will"]').click();
+      await expect(vuePage.locator('#cardModal .core-summary .ah-icon-doom')).toBeVisible();
+      await expect(vuePage.locator('#cardModal .core-summary .ah-icon-clue')).toBeVisible();
+      await expect(
+        vuePage.locator('#cardModal .core-summary .ah-icon-label').first(),
+      ).toBeHidden();
+      await vuePage.screenshot({ path: 'test-results/screenshots/06-toggle-hide-icon-text.png' });
+      await vuePage.keyboard.press('Escape');
+
+      // 驗證「趁亂攻擊」於隱藏文字模式保留「趁亂」修飾詞與單一拳頭圖示
+      await vuePage.locator('#symbolGuideBtn').click();
+      const actionCard = vuePage.locator('#symbolGrid .symbol-card').nth(0);
+      await expect(actionCard.locator('.ah-icon-combat').first()).toBeVisible();
+      const visibleText = await actionCard.locator('p').innerText();
+      expect(visibleText).toContain('趁亂');
+      expect(visibleText).not.toContain('趁亂攻擊');
+      await vuePage.locator('#closeSymbolBtn').click();
 
       assertNoRuntimeErrors(session);
     } finally {

@@ -1,6 +1,6 @@
 # 詭鎮奇談：卡牌速查手冊 — 系統設計文件（SD）
 
-> **文件版本**：v1.0  
+> **文件版本**：v1.1（Round 2 圖示強化與資源用語校正）  
 > **架構模式**：Vue 3.5 Composition API + Vite 8 + TypeScript 嚴格分層 SPA  
 > **技術合規紅線**：禁止引入 Vue 官方建置生態系以外的第三方函式庫來實作核心查詢、篩選、排序、狀態管理或牌組邏輯；禁止執行或保留外部抽離腳本。
 
@@ -41,17 +41,17 @@
 │    assets.ts / iconRenderer.ts / deckRules.ts                   │
 ├─────────────────────────────────────────────────────────────────┤
 │ 1. 靜態資料與型別層 (src/types/card.ts, src/data/*.ts)           │
-│    cards.ts (359筆) / constants.ts / icons.ts (52個) /          │
-│    symbolGuide.ts (16張)                                         │
+│    cards.ts (359筆) / constants.ts / icons.ts (53個) /          │
+│    symbolGuide.ts (17張)                                         │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
 ### 2.1 目錄與檔案職責對照
 - `src/types/card.ts`：系統核心型別合約（`Card`、`DeckItem`、`FilterState`、`InvestigatorRule`、`DeckStats`、`FilterOption`、`IconDef`、`SymbolGuideItem` 等）。
-- `src/data/cards.ts`：359 張卡牌純結構化資料陣列（`image` / `imageBack` 採 `img/<productCode>/<cardCode>(a|b)?.jpg` 與 `img/reference/reference-1(a|b).jpg` 相對路徑）。
+- `src/data/cards.ts`：359 張卡牌純結構化資料陣列（`image` / `imageBack` 採 `img/<productCode>/<cardCode>(a|b)?.jpg` 與 `img/reference/reference-1(a|b).jpg` 相對路徑；其中 43 張白名單卡牌之 `summary`/`steps`/`tip` 已校正為「資源」為主之用語，其餘 24 個不變欄位與 XP「購買」規則維持原樣）。
 - `src/data/constants.ts`：`PRODUCTS`、`ROLES`、`FACTIONS`、`TYPES`、`SLOTS`、`FUNCTIONS`、`FACTION_ORDER`、`INVESTIGATOR_RULES`、`STORAGE_KEY`、`STORAGE_DISPLAY_KEY`、`STORAGE_DECKS_KEY`。
-- `src/data/icons.ts`：52 個 `AH_ICONS` 圖示鍵值、CSS class、無障礙標籤與無損 SVG 字串。
-- `src/data/symbolGuide.ts`：16 張符號與遭遇組說明資料。
+- `src/data/icons.ts`：53 個 `AH_ICONS` 圖示鍵值、CSS class、無障礙標籤與無損 SVG 字串（Round 2 升級 `clue` 為綠底實物標記並新增 `doom` 毀滅標記）。
+- `src/data/symbolGuide.ts`：17 張符號與遭遇組說明資料（含第 12 張 `combat-agility` 納入「攻擊」，末項新增第 17 張 `clue-doom`）。
 - `src/utils/assets.ts`：跨環境靜態圖片 URL 解析函式 `resolveCardImageUrl`。
 - `src/utils/iconRenderer.ts`：`iconHtml`、`renderGameIcons`、`renderOriginalIcons`、`renderStatIcons`、`costLabel`、`getImageOrientClass`、`escapeHtml`。
 - `src/utils/deckRules.ts`：`DeckValidationInfo`、`createEmptyDeck`、`getInvestigatorRule`、`isDeckSignatureOrWeakness`、`isCardLegalForInvestigator`、`getMaxCopiesForCard`、`getDeckStats`、`getDeckValidationInfo`。
@@ -239,9 +239,17 @@ export interface DeckValidationInfo {
 
 ### 4.2 圖示正則替換引擎（`src/utils/iconRenderer.ts`）
 1. **標籤保護分割**：`renderGameIcons` 與 `renderOriginalIcons` 皆須先以 `String(text).split(/(<[^>]+>)/g)` 切割，跳過 `<...>` HTML 標籤片段，僅對純文字片段進行替換，避免破壞 `<strong>` 或 `<br>`。
-2. **正則分支與後行斷言不變量**：
-   - 必須逐字保留 `GAME_ICON_TOKEN_RE`（含負向後行斷言 `(?<![A-Za-z])X` 避免誤傷英文單字、`(?<![術惡母的新得這那有種股])力量` 避免誤傷「法術力量／邪惡力量」等複合詞、以及大小寫旗標 `gi`）。
-   - 必須逐字保留 `ORIGINAL_ICON_TOKEN_RE`：羊皮紙原文區僅將實體卡面真正印有符號的 `[...]` 與符號字元轉為 SVG，純文字詞彙絕不額外附加圖示。
+2. **正則分支與後行斷言不變量（Round 2 擴充規則）**：
+   - **方括號獨立標記（`iconStandalone`）**：除既有 `[線索]` 外，新增 `\[毀滅標記\]|\[毀滅\]` 呼叫 `iconStandalone('doom', match)`（產出 `.ah-icon` + `.ah-icon-fallback` 供 `hide-icons` 模式顯示純文字）。
+   - **文字敘述詞彙（`iconWithLabel`，長詞／複合詞必須置於短詞之前）**：
+     - 毀滅：`毀滅標記|毀滅閾值|毀滅` → `iconWithLabel('doom', match)`
+     - 線索：`線索標記|線索閾值|線索` → `iconWithLabel('clue', match)`
+     - 力量／戰鬥／攻擊：`戰鬥攻擊|力量攻擊`（置前合併單一圖示）與 `(?<![術惡母的新得這那有種股])力量|戰鬥|攻擊` → `iconWithLabel('combat', match)`（不合併 `趁亂攻擊`，使 `趁亂` 等修飾詞於 `hide-icon-text` 模式得以保留）
+     - 敏捷／躲避：`敏捷躲避`（置前）與 `敏捷|躲避` → `iconWithLabel('agility', match)`
+     - 傷害／生命：`生命值`（置前）與 `傷害|生命` → `iconWithLabel('damage', match)`
+     - 資源／費用：`資源標記`（置前）與 `資源|費用` → `iconWithLabel('resource', match)`
+   - **負向後行斷言保護**：嚴守 `(?<![A-Za-z])X`（避免誤傷 `AX 費`、`XP 費`）與 `(?<![術惡母的新得這那有種股])力量`（避免誤傷「法術力量／邪惡力量」等複合詞）及大小寫旗標 `gi`。
+   - **原文區不變量**：`ORIGINAL_ICON_TOKEN_RE` 與 `renderOriginalIcons()` **完全維持現狀不變**；羊皮紙原文區僅將實體卡面真正印有符號的 `[...]` 與符號字元轉為 SVG，純文字詞彙（「線索」「毀滅」「攻擊」「生命」「躲避」「資源」）絕不額外附加圖示。
 3. **雙切換 CSS 標記**：
    - `iconStandalone(key, fallback)` 產出 `<span class="ah-icon ...">...</span><span class="ah-icon-fallback">...</span>`（供符號與方括號使用）。
    - `iconWithLabel(key, text)` 產出 `<span class="ah-icon ...">...</span><span class="ah-icon-label">...</span>`（供文字敘述與費用詞彙使用）。
@@ -291,7 +299,7 @@ export interface DeckValidationInfo {
     - **單面卡（`AHC100`～`AHC105`）**：`public/img/<productCode>/<cardCode>.jpg`（例如 `public/img/AHC100/AHC100_2.jpg`）。
     - **雙面卡（`AHC100`～`AHC105`）**：正面 `public/img/<productCode>/<cardCode>a.jpg`、背面 `public/img/<productCode>/<cardCode>b.jpg`（例如 `public/img/AHC100/AHC100_1a.jpg`、`public/img/AHC100/AHC100_1b.jpg`）。
     - **規則參考卡（`reference-1`）**：正面 `public/img/reference/reference-1a.jpg`、背面 `public/img/reference/reference-1b.jpg`。
-  - 生成 `src/data/cards.ts`，將 `image` / `imageBack` 替換為 `"img/<productCode>/<cardCode>(a|b)?.jpg"`（含 `"img/reference/reference-1(a|b).jpg"`）相對路徑，**原樣保留所有 27 個非圖片欄位（含 13 筆 `landscape: false`，且不補入不存在之 `backUpsideDown` 鍵）**。
+  - 生成 `src/data/cards.ts`，將 `image` / `imageBack` 替換為 `"img/<productCode>/<cardCode>(a|b)?.jpg"`（含 `"img/reference/reference-1(a|b).jpg"`）相對路徑，**原樣保留所有非圖片欄位（含 13 筆 `landscape: false`，且不補入不存在之 `backUpsideDown` 鍵）**；Round 2 僅針對 43 張白名單卡牌校正 `summary`/`steps`/`tip` 為「資源」為主之用語，其餘 24 個不變欄位與 316 張非白名單卡牌皆維持與 `baseline-v1` 100% 一致。
   - **`.gitignore` 排除準則**：使用帶前導斜線的 `/img/` 僅排除工作目錄根目錄未轉正原始 `img/`，確保 `public/img/` 內的 415 張已轉正卡圖正常納入 Git 版控；**禁止在工作目錄保留任何抽離腳本**，亦不將 `rule/`、`/img/`、`.agents/` 納入版控。
 
 ### 6.2 GitHub Pages 子路徑解析與 CI 部署（`.github/workflows/deploy.yml`）
@@ -316,12 +324,20 @@ export interface DeckValidationInfo {
 
 ---
 
-## 7. 雙版本對照與 Playwright E2E 驗證架構
+## 7. 自動化測試架構與 Playwright 截圖規格（共 39 項）
 
-1. **客觀資料完整性測試（`tests/data-integrity.spec.ts`）**：
-   - 透過 Node.js `node:child_process` (`execFileSync('git', ['show', 'baseline-v1:index.html'], { maxBuffer: 64 * 1024 * 1024 })`) 讀取永久保留的 `baseline-v1` 單檔基準。
-   - 驗證 359 張卡牌筆數、各 `productCode` 分布、27 個非圖片欄位深層相等、`public/img/` 目錄（`AHC100/`～`AHC105/` 與 `reference/`）下 415 個 `.jpg` 檔案 SHA-256 雜湊值 100% 相等、`AH_ICONS` 52 個圖示及 `INVESTIGATOR_RULES` 10 位調查員規則完全相等。
-2. **核心演算法單元測試（`tests/unit-logic.spec.ts`）**：
-   - 獨立驗證 `renderGameIcons` / `renderOriginalIcons` 正則邊界、槽位篩選映射、費用排序邊界、`deckRules` 合法性與單雙張上限邏輯。
-3. **Playwright 雙版本行為一致性 E2E 測試（`tests/e2e/app.spec.ts`）**：
-   - 使用 `vite preview --port 4173 --strictPort` 啟動建置後產物於 `http://localhost:4173/arkham-horror-vue/`，並以獨立分頁載入自 `baseline-v1:index.html` 暫存的原始單檔頁面，逐項比對搜尋、六維篩選、5 種排序、檢視切換、RWD、收藏持久化、詳情正背面與燈箱、符號速查、以及牌組建構器所有互動結果 100% 一致，測試結束自動清理暫存檔。
+1. **Vitest 單元與資料完整性測試（合計 25 項）**：
+   - `tests/data-integrity.spec.ts`（**7 項**）：比對 `baseline-v1` 之 359 卡牌 24 個不變欄位、非白名單 316 卡 `summary`/`steps`/`tip`、白名單 43 卡資源用語合規性、415 張卡圖 SHA-256 雜湊、53 個 `AH_ICONS`（含 `icons/clue.svg` 與 `icons/doom.svg` 去除 `xmlns` 並正規化空白後的 100% 同步驗證）、17 張 `SYMBOL_GUIDE_ITEMS` 及 10 位 `INVESTIGATOR_RULES`。
+   - `tests/unit-logic.spec.ts`（**18 項**）：涵蓋 `escapeHtml`、HTML 標籤保護、負向後行斷言邊界、Round 2 `線索`／`毀滅標記`／`毀滅閾值`／`毀滅`／`攻擊`／`生命值`／`資源標記`／複合詞防重複與 `趁亂攻擊` 修飾詞保留、全量 359 卡非原文／原文欄位渲染驗證、`useCardCatalog` 搜尋／槽位／排序／重置與 `deckRules` 規則。
+2. **Playwright E2E 雙版本與邊界測試（合計 14 項）**：
+   - `tests/e2e/app.spec.ts`（**9 項**）與 `tests/e2e/challenger-edge.spec.ts`（**5 項**）：啟動 `vite preview --port 4173 --strictPort` 並對照 `baseline-v1` 驗證核心互動、RWD、圖片與 SVG 完整性、17 張符號速查、Round 2 圖示渲染與顯示模式互斥切換。
+3. **Playwright 自動化截圖留存（`playwright.config.ts`）**：
+   - `playwright.config.ts` 已設定 `outputDir: './test-results'` 與 `use.screenshot: 'on'`，執行 `npm run test:e2e` 會自動於 `test-results/` 留存每項測試結果截圖，並於 `test-results/screenshots/` 輸出 **8 張關鍵驗證場景截圖**（由 `.gitignore` 排除，不納入版控）：
+     - `01-catalog-home.png`：主清單首屏與圖示渲染總覽
+     - `02-symbol-guide-17-items.png`：17 張常用符號速查彈窗（含 `combat-agility` 與 `clue-doom`）
+     - `03-logan-hastings-resource-fix.png`：羅根・海斯汀斯詳情彈窗（羊皮紙原文維持原樣，白話摘要顯示「資源」與圖示）
+     - `04-cipher-bureau-agent-stats-icons.png`：密碼局探員規格欄（「攻擊 4 / 生命 2 / 躲避 4」圖示）
+     - `05-scenario-178-doom-clue-icons.png`：密謀卡「毀滅閾值 / 線索」圖示渲染
+     - `05b-cosmic-will-doom-clue-icons.png`：宇宙意志詳情「毀滅標記」與步驟圖示渲染
+     - `06-toggle-hide-icon-text.png`：`隱藏文字` 模式切換驗證（含保留 `趁亂` 修飾詞）
+     - `07-resource-search-results.png`：搜尋「資源」跨白名單卡牌檢索結果

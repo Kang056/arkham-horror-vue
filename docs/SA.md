@@ -1,6 +1,6 @@
 # 詭鎮奇談：卡牌速查手冊 — 系統分析文件（SA）
 
-> **文件版本**：v1.0  
+> **文件版本**：v1.1（Round 2 圖示強化與資源用語校正）  
 > **基準版本**：`baseline-v1`（單檔 `index.html`，40,032,525 bytes，15,980 行）  
 > **適用範圍**：《詭鎮奇談：卡牌版（Arkham Horror: The Card Game）》2026 繁體中文版（產品編號 `AHC100`～`AHC105` 及規則速查）
 
@@ -17,7 +17,7 @@
 
 ### 1.2 重構核心目標
 1. **架構現代化**：採用 **2026 年 12 月穩定版 Vue 3.5 + Vite 8 + TypeScript** 建置為標準單頁應用（SPA），將資料、渲染工具、狀態管理（Composables）與 UI 元件解耦，作為可長期維護的正式產品。
-2. **功能與資料 100% 零差異（Zero-Regression）**：完整保留原始系統的所有查詢、篩選、排序、檢視、收藏、符號圖示切換、詳情正背面切換、全螢幕燈箱、常用符號速查與調查員牌組建構器功能，並確保 **359 張卡牌、415 張卡圖與 52 個 SVG 圖示**零遺漏、零失真。
+2. **功能與資料 100% 零差異（Zero-Regression）與 Round 2 體驗強化**：完整保留原始系統的所有查詢、篩選、排序、檢視、收藏、符號圖示切換、詳情正背面切換、全螢幕燈箱、常用符號速查與調查員牌組建構器功能，確保 **359 張卡牌、415 張卡圖與 53 個 SVG 圖示**（Round 2 升級 `clue` 實物標記並新增 `doom` 毀滅標記）零遺漏、零失真；並完成非原文欄位「線索、毀滅標記、攻擊、生命、躲避、資源」圖示覆蓋及 43 張白名單卡牌「資源」用語校正。
 3. **合規與輕量化部署**：嚴禁導入第三方核心查詢／篩選／狀態／UI 函式庫；透過將 415 張 Base64 圖檔抽離至靜態資產目錄 `public/img/`（維持原版 `AHC100/`～`AHC105/` 與 `reference/` 分類），使 SPA 初屏封包由 40 MB 降至數百 KB，並完整相容 GitHub Pages 子路徑（`/arkham-horror-vue/`）託管規範。
 4. **相容既有玩家本地資料**：沿用原系統的三組 `localStorage` 鍵值（`ah_card_guide_favs_v1`、`ah_card_guide_display_v1`、`ah_card_guide_decks_v1`），確保舊玩家無痛遷移既有的收藏與自組牌組。
 
@@ -47,9 +47,9 @@
 | **M5** | **卡牌網格清單與空狀態（`#cardGrid`）** | 1/2/3 欄 RWD 網格；卡片左側 4px 陣營色條；縮圖支援 `.landscape` 與 `loading="lazy"`；支援 `Enter`/`Space` 鍵盤開啟詳情；右上 `☆/★` 阻止事件冒泡直接切換收藏；無結果顯示 `.empty-state`。 | `src/components/CardGrid.vue`<br>`src/components/CardItem.vue` |
 | **M6** | **卡牌詳情彈窗（`#cardModal`）** | 顯示卡名、副標、獨有星號、`faction`、遭遇組、`Lv.X`、卡號；頂部提供收藏、`◀` 上一張、`▶` 下一張（依目前 `filteredIds` 與邊界禁用）、`✕` 關閉；具備正背面切換（56 筆雙面卡）、規格格（最多 7 格）及四大內容區塊（羊皮紙原文、白話核心功能、執行步驟、實戰小提醒）；支援 `ArrowLeft`/`ArrowRight`/`Escape`。 | `src/components/CardDetailModal.vue`<br>`src/composables/useModals.ts` |
 | **M7** | **全螢幕圖片燈箱（`#lightbox`）** | `z-index: 100` 全螢幕黑底預覽目前正面或背面卡圖（保留方向 class）；點擊背景、右上 `✕` 按鈕或按 `Escape` 關閉。 | `src/components/ImageLightbox.vue`<br>`src/composables/useModals.ts` |
-| **M8** | **常用符號與操作速查（`#symbolModal`）** | 16 張規則與遭遇組圖示說明卡，經 `renderGameIcons` 將關鍵詞與符號字元轉換為內嵌向量 SVG。 | `src/components/SymbolGuideModal.vue`<br>`src/data/symbolGuide.ts` |
+| **M8** | **常用符號與操作速查（`#symbolModal`）** | 17 張規則與遭遇組圖示說明卡（第 12 張 `combat-agility` 納入「攻擊」，第 17 張新增 `clue-doom`「線索 / 毀滅標記」），經 `renderGameIcons` 將關鍵詞與符號字元轉換為內嵌向量 SVG。 | `src/components/SymbolGuideModal.vue`<br>`src/data/symbolGuide.ts` |
 | **M9** | **調查員牌組建構器（`#deckModal`）** | `z-index: 75`（支援疊加開啟 `CardDetailModal`）；多牌組切換／新增／刪除（至少保留 1 組）、名稱編輯與即時/手動儲存提示、10 位調查員單選與換將自動過濾非法卡、一鍵加入專屬卡、清空已選卡牌、主牌庫/專屬弱點/總經驗統計、已選清單 chips、合法卡搜尋與動態分類 pills、張數增減（上限 1 或 2）。 | `src/components/DeckBuilderModal.vue`<br>`src/composables/useDeckBuilder.ts`<br>`src/utils/deckRules.ts` |
-| **M10** | **SVG 圖示系統與 LocalStorage 持久化** | 52 個官方向量 SVG 圖示與兩套正則替換引擎（`renderGameIcons` / `renderOriginalIcons`）；三組 LocalStorage 持久化狀態之安全讀寫與異常容錯。 | `src/data/icons.ts`<br>`src/utils/iconRenderer.ts`<br>`src/composables/useFavorites.ts`<br>`src/composables/useDisplayPreferences.ts`<br>`src/composables/useDeckBuilder.ts` |
+| **M10** | **SVG 圖示系統與 LocalStorage 持久化** | 53 個官方向量 SVG 圖示（升級 `clue`、新增 `doom`）與兩套正則替換引擎（`renderGameIcons` 支援線索/毀滅/攻擊/生命值/躲避/資源及複合詞防重複；`renderOriginalIcons` 嚴守實體卡面原文不變）；三組 LocalStorage 持久化狀態之安全讀寫與異常容錯。 | `src/data/icons.ts`<br>`src/utils/iconRenderer.ts`<br>`src/composables/useFavorites.ts`<br>`src/composables/useDisplayPreferences.ts`<br>`src/composables/useDeckBuilder.ts` |
 
 ---
 
@@ -84,14 +84,17 @@
   - `sideLabels`：51 筆（自訂正背面按鈕名稱）。
   - `encounterSet`：91 筆（23 種遭遇組）。
   - `backUpsideDown`：0 筆（原資料不含此鍵，僅於 TypeScript 型別合約保留支援）。
-- **卡面文字標記規範**：卡牌欄位內的 HTML 標籤僅包含 `<strong>`、`</strong>`、`<br>` 三種。
+- **卡面文字標記與資源用語規範**：
+  - 卡牌欄位內的 HTML 標籤僅包含 `<strong>`、`</strong>`、`<br>` 三種。
+  - **24 個不變欄位零異動**：全體 359 張卡之 `id`, `number`, `name`, `subtitle`, `unique`, `xp`, `role`, `faction`, `factionKey`, `type`, `cost`, `slot`, `stats`, `healthSanity`, `icons`, `traits`, `functions`, `image`, `imageBack`, `landscape`, `sideLabels`, `encounterSet`, **`originalText`**, **`flavor`**, `productCode`, `cardCode` 與 `baseline-v1` 100% 一致（含官方卡名如《幹一天活計拿一天錢》、《有錢好辦事》及副標《賞金獵人》）。
+  - **43 張白名單資源用語校正**：已將 `src/data/cards.ts` 中 43 張卡牌之 `summary` / `steps` / `tip` 錢財俗稱統一校正為「資源」為主並觸發對應圖示，同時保留「購買」經驗值（XP）規則用語不誤改。
 
 ### 4.3 靜態圖檔與向量圖示資產盤點
 1. **卡圖資產（415 張 JPEG）**：
    - `index.html` 內嵌 **359 張正面圖 + 56 張背面圖 = 415 張**已執行正向 EXIF 轉正與編碼最佳化之 `data:image/jpeg;base64` 圖片。
    - 工作目錄根目錄 `/img/` 僅含 414 個未轉正原圖（缺少 `reference-1` 正背面 2 張，且含 1 張未被引用之冗餘檔 `img/AHC100/AHC100_181_2.jpg`）。因此重構時**直接由基準 `index.html` 解碼抽離這 415 張已轉正圖檔至 `public/img/`**，保留原本 `AHC100/`～`AHC105/` 目錄分類與 `<cardCode>(a|b)?.jpg` 命名方式，並以 `public/img/reference/` 存放 `reference-1a.jpg` / `reference-1b.jpg`（共 415 張），保證零遺漏與顯示方向 100% 正確。
-2. **向量 SVG 圖示（52 個）**：
-   - `AH_ICONS` 與專案 `icons/` 目錄下的 52 個 `.svg` 檔案鍵值與 `<path>` 幾何數據 100% 一致，涵蓋行動/反應/免費/橫置/獨有、5 種混亂標記、5 大陣營、4 項技能＋萬能、傷害/恐懼/資源/線索/法典/每位調查員/弱點/遭遇，以及 23 種劇本主題與遭遇組圖示。
+2. **向量 SVG 圖示（53 個）**：
+   - `AH_ICONS` 與專案 `icons/` 目錄下的 53 個 `.svg` 檔案鍵值與幾何數據 100% 一致，涵蓋行動/反應/免費/橫置/獨有、5 種混亂標記、5 大陣營、4 項技能＋萬能、傷害/恐懼/資源/線索（升級為綠底星芒放大鏡觸手圓形實物標記）/毀滅標記（Round 2 新增 `doom.svg` 暗紅黑底邪惡之眼＋對稱觸手漩渦）/法典/每位調查員/弱點/遭遇，以及 23 種劇本主題與遭遇組圖示。
 
 ---
 
@@ -106,4 +109,4 @@
    - 完整支援手機（375px 單欄與 Bottom Sheet）、平板（640px 雙欄）與桌面（960px 三欄、1280px 精簡三欄）流暢操作，無水平捲動溢位（`overflow-x: hidden`）。
 4. **100% 行為一致性與自動化驗證**：
    - 所有業務邏輯以純 TypeScript 撰寫，禁止使用外部第三方查詢／狀態／UI 函式庫。
-   - 須具備自動化測試套件：Vitest 資料比對測試（比對 `baseline-v1:index.html` 的 359 張卡牌欄位與 415 張圖片 SHA-256 雜湊）與 Playwright 瀏覽器雙版本 E2E 測試。
+   - 須具備自動化測試套件（共 **39 項**）：Vitest 單元與資料比對測試（**25 項**：`data-integrity.spec.ts` 7 項 + `unit-logic.spec.ts` 18 項，比對 `baseline-v1:index.html` 的 359 張卡牌不變欄位、43 卡資源用語、415 張圖片 SHA-256 雜湊、53 個圖示與 17 張符號速查）及 Playwright 瀏覽器雙版本 E2E 與邊界測試（**14 項**：`app.spec.ts` 9 項 + `challenger-edge.spec.ts` 5 項）。

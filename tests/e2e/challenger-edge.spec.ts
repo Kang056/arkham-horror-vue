@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -103,6 +103,7 @@ async function getDeckLegalIds(page: Page): Promise<string[]> {
 }
 
 test.beforeAll(() => {
+  mkdirSync('test-results/screenshots', { recursive: true });
   tmpBaselineDir = mkdtempSync(join(tmpdir(), 'ah-challenger-edge-'));
   const htmlStr = execFileSync('git', ['show', 'baseline-v1:index.html'], {
     maxBuffer: 64 * 1024 * 1024,
@@ -439,6 +440,9 @@ test.describe('Gate 2 邊界與實證挑戰套件', () => {
       }
 
       await s.vuePage.locator('#symbolGuideBtn').click();
+      await expect(s.vuePage.locator('#symbolGrid .symbol-card')).toHaveCount(17);
+      await expect(s.vuePage.locator('#symbolGrid .ah-icon-clue svg').first()).toBeVisible();
+      await expect(s.vuePage.locator('#symbolGrid .ah-icon-doom svg').first()).toBeVisible();
       const emptySvgs = await s.vuePage.locator('#symbolGrid svg').evaluateAll((svgs) =>
         svgs.filter((svg) => svg.querySelectorAll('path, circle, rect, polygon, line').length === 0).length,
       );
@@ -580,6 +584,55 @@ test.describe('Gate 2 邊界與實證挑戰套件', () => {
       await s.vuePage.keyboard.press('Escape');
       expect(await s.vuePage.evaluate(() => document.body.style.overflow)).toBe('');
 
+      expect(s.pageErrors).toEqual([]);
+      expect(s.consoleErrors).toEqual([]);
+    } finally {
+      await closeProbeSession(s);
+    }
+  });
+
+  test('5. Round 2 搜尋「資源」涵蓋校正卡牌、新圖示幾何尺寸與隱藏文字語意保留實證', async ({
+    browser,
+  }) => {
+    const s = await openProbeSession(browser);
+    try {
+      // 5A. 搜尋「資源」可檢索到白名單校正後的卡牌（如 logan-hastings、grit-your-teeth、player-96）
+      await s.vuePage.locator('#searchInput').fill('資源');
+      const resourceIds = await getVisibleCardIds(s.vuePage);
+      expect(resourceIds).toContain('logan-hastings');
+      expect(resourceIds).toContain('grit-your-teeth');
+      expect(resourceIds).toContain('player-96');
+      expect(resourceIds.length).toBeGreaterThan(40);
+      await s.vuePage.screenshot({ path: 'test-results/screenshots/07-resource-search-results.png' });
+      await s.vuePage.locator('#searchClear').click();
+
+      // 5B. 驗證新版 clue 與 doom SVG 具有實際非零渲染尺寸與多幾何元素
+      await s.vuePage.locator('#symbolGuideBtn').click();
+      const clueDoomCard = s.vuePage.locator('#symbolGrid .symbol-card').nth(16);
+      await clueDoomCard.scrollIntoViewIfNeeded();
+      for (const cls of ['ah-icon-clue', 'ah-icon-doom']) {
+        const meta = await clueDoomCard.locator(`.${cls} svg`).first().evaluate((svg) => {
+          const rect = svg.getBoundingClientRect();
+          const shapeCount = svg.querySelectorAll('path, circle, rect, polygon, line').length;
+          return { w: rect.width, h: rect.height, shapeCount };
+        });
+        expect(meta.w, `${cls} 寬度應大於 0`).toBeGreaterThan(0);
+        expect(meta.h, `${cls} 高度應大於 0`).toBeGreaterThan(0);
+        expect(meta.shapeCount, `${cls} 幾何元素應不少於 2 個`).toBeGreaterThanOrEqual(2);
+      }
+
+      // 5C. 開啟「隱藏文字」時，「趁亂攻擊」於真實 DOM 保留「趁亂」而隱藏「攻擊」label
+      await s.vuePage.locator('#closeSymbolBtn').click();
+      await s.vuePage.locator('#hideIconTextBtn').click();
+      await s.vuePage.locator('#symbolGuideBtn').click();
+      const actionDesc = s.vuePage.locator('#symbolGrid .symbol-card').nth(0).locator('p');
+      const renderedText = await actionDesc.innerText();
+      expect(renderedText).toContain('趁亂');
+      expect(renderedText).not.toContain('趁亂攻擊');
+      await expect(actionDesc.locator('.ah-icon-combat').first()).toBeVisible();
+      await s.vuePage.locator('#closeSymbolBtn').click();
+
+      expect(s.failedRequests).toEqual([]);
       expect(s.pageErrors).toEqual([]);
       expect(s.consoleErrors).toEqual([]);
     } finally {

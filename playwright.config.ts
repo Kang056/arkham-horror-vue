@@ -3,6 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 // Playwright E2E 設定檔：以 vite preview 模擬 GitHub Pages 子路徑託管（/arkham-horror-vue/）
 export default defineConfig({
   testDir: './tests/e2e',
+  outputDir: './test-results',
   fullyParallel: false,
   workers: 1,
   retries: 0,
@@ -14,7 +15,7 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:4173/arkham-horror-vue/',
     trace: 'on-first-retry',
-    screenshot: 'only-on-failure',
+    screenshot: 'on',
   },
   projects: [
     {
