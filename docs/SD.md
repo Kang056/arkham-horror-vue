@@ -1,6 +1,6 @@
 # 詭鎮奇談：卡牌速查手冊 — 系統設計文件（SD）
 
-> **文件版本**：v1.1（Round 2 圖示強化與資源用語校正）  
+> **文件版本**：v1.2（新增混亂袋／圓形實體混亂標記與 8 種裝備槽位圖示）  
 > **架構模式**：Vue 3.5 Composition API + Vite 8 + TypeScript 嚴格分層 SPA  
 > **技術合規紅線**：禁止引入 Vue 官方建置生態系以外的第三方函式庫來實作核心查詢、篩選、排序、狀態管理或牌組邏輯；禁止執行或保留外部抽離腳本。
 
@@ -50,10 +50,10 @@
 - `src/types/card.ts`：系統核心型別合約（`Card`、`DeckItem`、`FilterState`、`InvestigatorRule`、`DeckStats`、`FilterOption`、`IconDef`、`SymbolGuideItem` 等）。
 - `src/data/cards.ts`：359 張卡牌純結構化資料陣列（`image` / `imageBack` 採 `img/<productCode>/<cardCode>(a|b)?.jpg` 與 `img/reference/reference-1(a|b).jpg` 相對路徑；其中 43 張白名單卡牌之 `summary`/`steps`/`tip` 已校正為「資源」為主之用語，其餘 24 個不變欄位與 XP「購買」規則維持原樣）。
 - `src/data/constants.ts`：`PRODUCTS`、`ROLES`、`FACTIONS`、`TYPES`、`SLOTS`、`FUNCTIONS`、`FACTION_ORDER`、`INVESTIGATOR_RULES`、`STORAGE_KEY`、`STORAGE_DISPLAY_KEY`、`STORAGE_DECKS_KEY`。
-- `src/data/icons.ts`：53 個 `AH_ICONS` 圖示鍵值、CSS class、無障礙標籤與無損 SVG 字串（Round 2 升級 `clue` 為綠底實物標記並新增 `doom` 毀滅標記）。
-- `src/data/symbolGuide.ts`：17 張符號與遭遇組說明資料（含第 12 張 `combat-agility` 納入「攻擊」，末項新增第 17 張 `clue-doom`）。
+- `src/data/icons.ts`：79 個 `AH_ICONS` 圖示鍵值、CSS class、無障礙標籤與無損 SVG 字串（含 51 個基準圖示、`clue` 升級、`doom`、18 個混亂袋／圓形實體混亂標記與 8 個官方裝備槽位圖示）。
+- `src/data/symbolGuide.ts`：19 張符號與遭遇組說明資料（保留原 6 種單色混亂符號，並新增第 18 張 `chaos-bag-tokens` 與第 19 張 `equipment-slots`）。
 - `src/utils/assets.ts`：跨環境靜態圖片 URL 解析函式 `resolveCardImageUrl`。
-- `src/utils/iconRenderer.ts`：`iconHtml`、`renderGameIcons`、`renderOriginalIcons`、`renderStatIcons`、`costLabel`、`getImageOrientClass`、`escapeHtml`。
+- `src/utils/iconRenderer.ts`：`iconHtml`、`renderGameIcons`、`renderOriginalIcons`、`renderStatIcons`、`renderSlotFilterLabel`、`costLabel`、`getImageOrientClass`、`escapeHtml`。
 - `src/utils/deckRules.ts`：`DeckValidationInfo`、`createEmptyDeck`、`getInvestigatorRule`、`isDeckSignatureOrWeakness`、`isCardLegalForInvestigator`、`getMaxCopiesForCard`、`getDeckStats`、`getDeckValidationInfo`。
 - `src/composables/`：5 個單一職責狀態模組（詳見第 4 節）。
 - `src/components/`：9 個模組化 UI 元件與 `App.vue` 根元件組合。
@@ -248,6 +248,8 @@ export interface DeckValidationInfo {
      - 敏捷／躲避：`敏捷躲避`（置前）與 `敏捷|躲避` → `iconWithLabel('agility', match)`
      - 傷害／生命：`生命值`（置前）與 `傷害|生命` → `iconWithLabel('damage', match)`
      - 資源／費用：`資源標記`（置前）與 `資源|費用` → `iconWithLabel('resource', match)`
+     - 混亂袋與混亂標記：`混亂袋` → `iconWithLabel('chaosBag', match)`、`混亂標記` → `iconWithLabel('chaosToken', match)`；並支援 `[混亂袋]`、`[混亂標記]`、`[混亂+1]`、`[混亂0]`、`[混亂-1]`～`[混亂-8]`、`[混亂遠古印記]`、`[混亂大失敗]`、`[混亂骷髏]`、`[混亂異教徒]`、`[混亂碑匾]`、`[混亂古老者]` 走 `iconStandalone` 渲染圓形實體標記（保留原 6 種單色符號供卡面與速查對照）。
+     - 8 種裝備槽位：於 `CardItem` 槽位徽章、`CardDetailModal` 規格格、全量卡牌 `summary`/`steps`/`tip` 中匹配 `手部槽×2`/`手部槽×1`/`法術槽×2`/`法術槽×1`/`盟友槽×1`/`飾品槽×1`/`身體槽×1`/`頭部槽×1` 與白話敘述（`1/2 個手部槽(位)`、`單手/雙手(槽位)`、`1/2 個法術槽(位)`、`1 個盟友槽(位)`、`飾品(槽位)`、`身體(槽位)`、`頭部(槽位)`），同時透過 `renderSlotFilterLabel()` 專責補齊 `FilterPanel` `#slotPills` 的「盟友」與「法術」槽位圖示，避免在一般敘述中誤傷「盟友／法術」屬性詞。
    - **負向後行斷言保護**：嚴守 `(?<![A-Za-z])X`（避免誤傷 `AX 費`、`XP 費`）與 `(?<![術惡母的新得這那有種股])力量`（避免誤傷「法術力量／邪惡力量」等複合詞）及大小寫旗標 `gi`。
    - **原文區不變量**：`ORIGINAL_ICON_TOKEN_RE` 與 `renderOriginalIcons()` **完全維持現狀不變**；羊皮紙原文區僅將實體卡面真正印有符號的 `[...]` 與符號字元轉為 SVG，純文字詞彙（「線索」「毀滅」「攻擊」「生命」「躲避」「資源」）絕不額外附加圖示。
 3. **雙切換 CSS 標記**：
