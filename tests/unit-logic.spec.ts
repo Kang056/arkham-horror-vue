@@ -1,0 +1,388 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ref } from 'vue';
+import { useCardCatalog } from '../src/composables/useCardCatalog';
+import { CARDS } from '../src/data/cards';
+import { FACTION_ORDER, INVESTIGATOR_RULES } from '../src/data/constants';
+import type { Card, DeckItem } from '../src/types/card';
+import { resolveCardImageUrl } from '../src/utils/assets';
+import {
+  createEmptyDeck,
+  getDeckStats,
+  getDeckValidationInfo,
+  getInvestigatorRule,
+  getMaxCopiesForCard,
+  isCardLegalForInvestigator,
+  isDeckSignatureOrWeakness,
+} from '../src/utils/deckRules';
+import {
+  costLabel,
+  escapeHtml,
+  GAME_ICON_TOKEN_RE,
+  getImageOrientClass,
+  iconHtml,
+  ORIGINAL_ICON_TOKEN_RE,
+  renderGameIcons,
+  renderOriginalIcons,
+  renderStatIcons,
+} from '../src/utils/iconRenderer';
+
+describe('iconRenderer.ts 核心圖示渲染與邊界保護', () => {
+  it('escapeHtml 正確跳脫 HTML 特殊字元避免 XSS', () => {
+    expect(escapeHtml('<script>"alert&test"</script>')).toBe(
+      '&lt;script&gt;&quot;alert&amp;test&quot;&lt;/script&gt;',
+    );
+    expect(escapeHtml(null)).toBe('');
+    expect(escapeHtml(undefined)).toBe('');
+  });
+
+  it('renderGameIcons 保護 <strong> 等 HTML 標籤屬性與內容不被破壞', () => {
+    const input = '<strong class="tip-combat">力量</strong>檢定：花費 X 費或 2 費';
+    const rendered = renderGameIcons(input);
+    // 標籤本身必須原樣保留，不能在 class="tip-combat" 內插入 SVG
+    expect(rendered).toContain('<strong class="tip-combat">');
+    expect(rendered).toContain('</strong>');
+    // 標籤內的「力量」需轉成 combat icon（實際 cls 為 ah-icon-stat ah-icon-combat）
+    expect(rendered).toContain('class="ah-icon ah-icon-stat ah-icon-combat"');
+    // 「X 費」與「2 費」需正確轉成 resource icon
+    expect(rendered).toContain('ah-icon-resource');
+    expect(rendered).toContain('X<span class="ah-icon-label"> 費</span>');
+    expect(rendered).toContain('2<span class="ah-icon-label"> 費</span>');
+  });
+
+  it('GAME_ICON_TOKEN_RE 負向後行斷言嚴格遵守「X 費」與「力量」邊界', () => {
+    // 前面緊接英文字母（如 AX 費、XP 費）時，X 不可被誤判為「X 費」
+    const noMatchX = renderGameIcons('AX 費測試');
+    expect(noMatchX).not.toContain('X<span class="ah-icon-label"> 費</span>');
+    // 獨立「X 費」或「x 費」應正確匹配（大小寫不敏感）
+    expect(renderGameIcons('花費 X 費')).toContain('X<span class="ah-icon-label"> 費</span>');
+    expect(renderGameIcons('花費 x 費')).toContain('x<span class="ah-icon-label"> 費</span>');
+
+    // 前面緊接「術/惡/母/的/新/得/這/那/有/種/股」時，「力量」不可被誤轉為力量圖示
+    const protectedWords = [
+      '法術力量',
+      '邪惡力量',
+      '聖母力量',
+      '神秘的力量',
+      '新力量',
+      '獲得力量',
+      '這力量',
+      '那力量',
+      '有力量',
+      '這種力量',
+      '一股力量',
+    ];
+    for (const phrase of protectedWords) {
+      expect(renderGameIcons(phrase), `${phrase} 不應被替換為 combat 圖示`).not.toContain(
+        'ah-icon-combat',
+      );
+    }
+
+    // 正常語境下的「力量」應轉成 combat 圖示
+    expect(renderGameIcons('進行力量檢定 (+2 力量)')).toContain('ah-icon-combat');
+  });
+
+  it('renderOriginalIcons 僅替換實體卡面符號，絕不為純文字「力量」「線索」硬加圖示', () => {
+    const raw = '⏩：進行一次調查。[智力]+2，獲得1個線索與[線索]，以及[求生者]支援。';
+    const rendered = renderOriginalIcons(raw);
+    expect(rendered).toContain('ah-icon-action');
+    expect(rendered).toContain('ah-icon-intellect');
+    expect(rendered).toContain('ah-icon-clue');
+    expect(rendered).toContain('ah-icon-survivor');
+    // 純文字「線索」仍保持純文字，不被誤加上圖示
+    expect(rendered).toContain('獲得1個線索與');
+    expect(ORIGINAL_ICON_TOKEN_RE.flags).toContain('g');
+    expect(GAME_ICON_TOKEN_RE.flags).toContain('i');
+  });
+
+  it('renderStatIcons / iconHtml / costLabel / getImageOrientClass 輸出一致', () => {
+    expect(renderStatIcons('—')).toBe('—');
+    expect(renderStatIcons('')).toBe('—');
+    expect(renderStatIcons('意志 3 / 力量 5')).toContain('ah-icon-willpower');
+
+    expect(iconHtml('nonexistent-key')).toBe('');
+    expect(iconHtml('unique')).toContain('ah-icon-unique');
+
+    expect(costLabel({ type: '調查員', cost: null })).toBe('調查員');
+    expect(costLabel({ type: '技能', cost: null })).toBe('無費用');
+    expect(costLabel({ type: '事件', cost: 'X' })).toBe('X 費');
+    expect(costLabel({ type: '支援', cost: 3 })).toBe('3 費');
+
+    // public/img/ 已為轉正抽離圖檔，無論 landscape 或 backUpsideDown 均回傳空字串（維持零額外旋轉）
+    expect(getImageOrientClass({ landscape: true }, 'front', 'img/AHC100/AHC100_1a.jpg')).toBe('');
+    expect(
+      getImageOrientClass({ backUpsideDown: true }, 'back', 'img/AHC100/AHC100_1b.jpg'),
+    ).toBe('');
+    expect(getImageOrientClass({ landscape: false }, 'front', 'img/AHC100/AHC100_2.jpg')).toBe('');
+  });
+});
+
+describe('assets.ts 子路徑與 URL 解析', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it('預設與 GitHub Pages 子路徑（/arkham-horror-vue/）正確拼接 public/img/ 卡圖路徑', () => {
+    vi.stubEnv('BASE_URL', '/arkham-horror-vue/');
+    expect(resolveCardImageUrl('img/AHC100/AHC100_1a.jpg')).toBe(
+      '/arkham-horror-vue/img/AHC100/AHC100_1a.jpg',
+    );
+    expect(resolveCardImageUrl('/img/reference/reference-1b.jpg')).toBe(
+      '/arkham-horror-vue/img/reference/reference-1b.jpg',
+    );
+  });
+
+  it('保留 data:、http(s): 與空字串輸入', () => {
+    expect(resolveCardImageUrl('')).toBe('');
+    expect(resolveCardImageUrl('data:image/jpeg;base64,ABC')).toBe('data:image/jpeg;base64,ABC');
+    expect(resolveCardImageUrl('https://example.com/card.jpg')).toBe('https://example.com/card.jpg');
+  });
+});
+
+describe('deckRules.ts 調查員組牌規則與統計邏輯', () => {
+  const investigators = CARDS.filter((c) => c.type === '調查員');
+  const getCard = (id: string): Card => {
+    const found = CARDS.find((c) => c.id === id);
+    if (!found) throw new Error(`找不到測試卡牌 ${id}`);
+    return found;
+  };
+
+  it('涵蓋全部 10 位調查員且各自規則與專屬卡判定正確', () => {
+    expect(investigators).toHaveLength(10);
+    expect(Object.keys(INVESTIGATOR_RULES)).toHaveLength(10);
+
+    const daniela = getCard('daniela-reyes');
+    const danielaRule = getInvestigatorRule(daniela);
+    expect(danielaRule).toEqual({
+      deckSize: 30,
+      summary: '守衛者 Lv.0–5 · 求生者 Lv.0–2 · 中立 Lv.0–5',
+      allowed: [
+        { faction: '守衛者', maxXp: 5 },
+        { faction: '求生者', maxXp: 2 },
+        { faction: '中立', maxXp: 5 },
+      ],
+    });
+    expect(getInvestigatorRule(null)).toBeNull();
+  });
+
+  it('合法卡牌過濾正確區分主副職等級上限、中立、專屬卡與基礎弱點', () => {
+    const daniela = getCard('daniela-reyes'); // 守衛者 0-5, 求生者 0-2, 中立 0-5
+    const joe = getCard('joe-diamond'); // 探求者 0-5, 守衛者 0-2, 中立 0-5
+
+    // 調查員本身、遭遇／劇本、規則速查永不合法
+    expect(isCardLegalForInvestigator(daniela, daniela)).toBe(false);
+    expect(isCardLegalForInvestigator(getCard('reference-1'), daniela)).toBe(false);
+    const encounterCard = CARDS.find((c) => c.faction === '遭遇／劇本');
+    expect(encounterCard).toBeDefined();
+    expect(isCardLegalForInvestigator(encounterCard, daniela)).toBe(false);
+
+    // 專屬卡僅對該調查員合法，對他人非法
+    const danielaWrench = getCard('danielas-wrench');
+    const inHarmsWay = getCard('in-harms-way');
+    expect(isCardLegalForInvestigator(danielaWrench, daniela)).toBe(true);
+    expect(isCardLegalForInvestigator(inHarmsWay, daniela)).toBe(true);
+    expect(isCardLegalForInvestigator(danielaWrench, joe)).toBe(false);
+    expect(isCardLegalForInvestigator(inHarmsWay, joe)).toBe(false);
+
+    // 守衛者 Lv.3+ 卡牌：丹妮拉可用，喬（守衛者僅限 Lv.0-2）不可用
+    const highGuardianCard = CARDS.find(
+      (c) => c.faction === '守衛者' && c.xp >= 3 && !c.role.endsWith('專屬'),
+    );
+    expect(highGuardianCard).toBeDefined();
+    expect(isCardLegalForInvestigator(highGuardianCard, daniela)).toBe(true);
+    expect(isCardLegalForInvestigator(highGuardianCard, joe)).toBe(false);
+
+    // 求生者 Lv.0-2 對丹妮拉合法，Lv.3+ 對丹妮拉非法
+    const lowSurvivor = CARDS.find(
+      (c) => c.faction === '求生者' && c.xp <= 2 && !c.role.endsWith('專屬'),
+    );
+    const highSurvivor = CARDS.find(
+      (c) => c.faction === '求生者' && c.xp >= 3 && !c.role.endsWith('專屬'),
+    );
+    expect(lowSurvivor).toBeDefined();
+    expect(highSurvivor).toBeDefined();
+    expect(isCardLegalForInvestigator(lowSurvivor, daniela)).toBe(true);
+    expect(isCardLegalForInvestigator(highSurvivor, daniela)).toBe(false);
+
+    // 基礎弱點對任何調查員合法
+    const basicWeakness = CARDS.find((c) => c.faction === '基礎弱點');
+    expect(basicWeakness).toBeDefined();
+    expect(isCardLegalForInvestigator(basicWeakness, daniela)).toBe(true);
+    expect(isCardLegalForInvestigator(basicWeakness, joe)).toBe(true);
+  });
+
+  it('專屬卡與弱點張數上限為 1、不計入 30 張主牌庫與總 XP；一般牌上限為 2（限 1 張除外）', () => {
+    const daniela = getCard('daniela-reyes');
+    const danielaWrench = getCard('danielas-wrench');
+    const inHarmsWay = getCard('in-harms-way');
+    const basicWeakness = CARDS.find((c) => c.faction === '基礎弱點')!;
+    const normalGuardian = CARDS.find(
+      (c) =>
+        c.faction === '守衛者' &&
+        !c.role.endsWith('專屬') &&
+        !c.originalText.includes('每個牌庫僅限1張') &&
+        c.xp > 0,
+    )!;
+    const limitOneCard = CARDS.find((c) => c.originalText.includes('每個牌庫僅限1張'));
+    expect(limitOneCard).toBeDefined();
+
+    expect(isDeckSignatureOrWeakness(danielaWrench, daniela)).toBe(true);
+    expect(isDeckSignatureOrWeakness(inHarmsWay, daniela)).toBe(true);
+    expect(isDeckSignatureOrWeakness(basicWeakness, daniela)).toBe(true);
+    expect(isDeckSignatureOrWeakness(normalGuardian, daniela)).toBe(false);
+
+    expect(getMaxCopiesForCard(danielaWrench, daniela)).toBe(1);
+    expect(getMaxCopiesForCard(basicWeakness, daniela)).toBe(1);
+    expect(getMaxCopiesForCard(normalGuardian, daniela)).toBe(2);
+    expect(getMaxCopiesForCard(limitOneCard!, daniela)).toBe(1);
+
+    // 驗證統計邏輯：專屬/弱點計入 extraCount，一般牌計入 mainCount 與 totalXp
+    const deck: DeckItem = {
+      ...createEmptyDeck(),
+      name: '丹妮拉測試牌組',
+      investigatorId: daniela.id,
+      cards: {
+        [danielaWrench.id]: 1,
+        [inHarmsWay.id]: 1,
+        [basicWeakness.id]: 1,
+        [normalGuardian.id]: 2,
+      },
+    };
+
+    const stats = getDeckStats(deck);
+    expect(stats.inv?.id).toBe('daniela-reyes');
+    expect(stats.mainCount).toBe(2);
+    expect(stats.extraCount).toBe(3);
+    expect(stats.totalCount).toBe(5);
+    expect(stats.totalXp).toBe(normalGuardian.xp * 2);
+
+    const validation = getDeckValidationInfo(deck);
+    expect(validation.deckSize).toBe(30);
+    expect(validation.countClass).toBe('');
+    expect(validation.isComplete).toBe(false);
+  });
+});
+
+describe('useCardCatalog.ts 16 欄位搜尋、六維篩選、槽位邊界與排序邏輯', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('依據 window.innerWidth 決定 filtersOpen 預設展開或收合', () => {
+    vi.stubGlobal('window', { innerWidth: 375 });
+    const mobileCatalog = useCardCatalog({ favorites: ref(new Set<string>()) });
+    expect(mobileCatalog.filtersOpen.value).toBe(false);
+
+    vi.stubGlobal('window', { innerWidth: 1280 });
+    const desktopCatalog = useCardCatalog({ favorites: ref(new Set<string>()) });
+    expect(desktopCatalog.filtersOpen.value).toBe(true);
+  });
+
+  it('16 欄位全文搜尋涵蓋等級（lv.X / X級）、遭遇組、卡號與提示文字', () => {
+    const catalog = useCardCatalog({ favorites: ref(new Set<string>()) });
+
+    // lv.3 等級字串搜尋
+    catalog.search.value = 'lv.3';
+    expect(catalog.filteredCards.value.length).toBeGreaterThan(0);
+    expect(catalog.filteredCards.value.every((c) => c.xp === 3)).toBe(true);
+
+    // 遭遇組搜尋（火舌蔓延／著火！等）
+    catalog.search.value = '著火！';
+    expect(catalog.filteredCards.value.length).toBeGreaterThan(0);
+
+    // 產品編號與卡號搜尋
+    catalog.search.value = 'AHC100_1';
+    expect(catalog.filteredCards.value.some((c) => c.id === 'daniela-reyes')).toBe(true);
+  });
+
+  it('SLOTS 槽位邊界：單手/雙手精確映射，且「無槽位」嚴格限定 type === 支援', () => {
+    const catalog = useCardCatalog({ favorites: ref(new Set<string>()) });
+
+    catalog.setFilter('slot', '手部（單手）');
+    expect(catalog.filteredCards.value.length).toBeGreaterThan(0);
+    expect(catalog.filteredCards.value.every((c) => c.slot === '手部槽×1')).toBe(true);
+
+    catalog.setFilter('slot', '手部（雙手）');
+    expect(catalog.filteredCards.value.length).toBeGreaterThan(0);
+    expect(catalog.filteredCards.value.every((c) => c.slot === '手部槽×2')).toBe(true);
+
+    catalog.setFilter('slot', '無槽位');
+    expect(catalog.filteredCards.value.length).toBeGreaterThan(0);
+    expect(
+      catalog.filteredCards.value.every(
+        (c) => c.type === '支援' && (c.slot === '無' || c.slot === '無槽位'),
+      ),
+    ).toBe(true);
+  });
+
+  it('cost-asc / cost-desc 正確處理 null 與 "X" 費用邊界；faction 與 name 排序一致', () => {
+    const catalog = useCardCatalog({ favorites: ref(new Set<string>()) });
+
+    // cost-asc: 數字費用 -> "X" (98) -> null (99)
+    catalog.sort.value = 'cost-asc';
+    const asc = catalog.filteredCards.value;
+    const ascKeys = asc.map((c) => (c.cost === null ? 99 : c.cost === 'X' ? 98 : Number(c.cost)));
+    for (let i = 1; i < ascKeys.length; i += 1) {
+      expect(ascKeys[i]).toBeGreaterThanOrEqual(ascKeys[i - 1]);
+      if (ascKeys[i] === ascKeys[i - 1]) {
+        expect(asc[i].number).toBeGreaterThan(asc[i - 1].number);
+      }
+    }
+    const firstXAsc = asc.findIndex((c) => c.cost === 'X');
+    const firstNullAsc = asc.findIndex((c) => c.cost === null);
+    expect(firstXAsc).toBeGreaterThan(0);
+    expect(firstNullAsc).toBeGreaterThan(firstXAsc);
+
+    // cost-desc: "X" (98) -> 高費 -> 0費 -> null (-1)，同費依 number 升冪
+    catalog.sort.value = 'cost-desc';
+    const desc = catalog.filteredCards.value;
+    expect(desc[0].cost).toBe('X');
+    expect(desc[desc.length - 1].cost).toBeNull();
+    const descKeys = desc.map((c) => (c.cost === null ? -1 : c.cost === 'X' ? 98 : Number(c.cost)));
+    for (let i = 1; i < descKeys.length; i += 1) {
+      expect(descKeys[i]).toBeLessThanOrEqual(descKeys[i - 1]);
+      if (descKeys[i] === descKeys[i - 1]) {
+        expect(desc[i].number).toBeGreaterThan(desc[i - 1].number);
+      }
+    }
+
+    // faction: 依 FACTION_ORDER 排序
+    catalog.sort.value = 'faction';
+    const byFaction = catalog.filteredCards.value;
+    const facOrders = byFaction.map((c) => FACTION_ORDER[c.faction] || 9);
+    for (let i = 1; i < facOrders.length; i += 1) {
+      expect(facOrders[i]).toBeGreaterThanOrEqual(facOrders[i - 1]);
+    }
+
+    // name: zh-Hant localeCompare
+    catalog.sort.value = 'name';
+    const byName = catalog.filteredCards.value;
+    for (let i = 1; i < byName.length; i += 1) {
+      expect(byName[i - 1].name.localeCompare(byName[i].name, 'zh-Hant')).toBeLessThanOrEqual(0);
+    }
+  });
+
+  it('resetAllFilters 重置 8 項查詢條件且保留 sort / view / favorites', () => {
+    const favorites = ref(new Set<string>(['daniela-reyes']));
+    const catalog = useCardCatalog({ favorites });
+
+    catalog.search.value = '扳手';
+    catalog.setFilter('product', 'AHC100');
+    catalog.setFilter('role', '丹妮拉·雷耶絲專屬');
+    catalog.setFilter('faction', '守衛者');
+    catalog.setFilter('type', '支援');
+    catalog.setFilter('slot', '手部（單手）');
+    catalog.setFilter('func', '戰鬥攻擊');
+    catalog.toggleOnlyFav();
+    catalog.sort.value = 'cost-desc';
+    catalog.view.value = 'compact';
+
+    expect(catalog.activeFilterCount.value).toBe(8);
+    catalog.resetAllFilters();
+
+    expect(catalog.activeFilterCount.value).toBe(0);
+    expect(catalog.shownCount.value).toBe(359);
+    expect(catalog.sort.value).toBe('cost-desc');
+    expect(catalog.view.value).toBe('compact');
+    expect(favorites.value.has('daniela-reyes')).toBe(true);
+  });
+});

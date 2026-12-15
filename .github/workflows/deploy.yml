@@ -1,0 +1,66 @@
+# GitHub Pages 自動測試、建置與部署工作流
+name: Deploy to GitHub Pages
+
+on:
+  # 推送至 main 分支時自動觸發部署
+  push:
+    branches:
+      - main
+  # 允許於 GitHub Actions 介面手動觸發
+  workflow_dispatch:
+
+# 設定 GitHub Pages 部署所需權限
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 避免同一時間多個 Pages 部署工作流相互覆蓋衝突
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build & Verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: 檢出程式碼（含完整 Git 歷史與 baseline-v1 標籤）
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 設定 Node.js 24 與 npm 快取
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: 安裝相依套件
+        run: npm ci
+
+      - name: 執行 TypeScript 與 Vue 模板型別檢查
+        run: npm run typecheck
+
+      - name: 執行資料完整性比對與單元測試
+        run: npm run test:unit
+
+      - name: 建置 GitHub Pages 靜態產物
+        run: npm run build
+
+      - name: 上傳 GitHub Pages 建置產物
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './dist'
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 部署至 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
