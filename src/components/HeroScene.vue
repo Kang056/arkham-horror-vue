@@ -193,14 +193,14 @@ onUnmounted(() => {
         class="hero-art-img hero-muzzle-flash"
         decoding="async"
       />
-      <!-- 雙層無縫捲曲霧氣繚繞緩慢移動（僅動畫 transform / opacity） -->
+      <!-- 遠景與中景雙層無縫捲曲霧氣交錯翻湧（僅動畫 transform / opacity） -->
       <div class="fog-track fog-track-back">
         <img :src="heroFogSrc" alt="" class="fog-tile" decoding="async" />
         <img :src="heroFogSrc" alt="" class="fog-tile" decoding="async" />
       </div>
-      <div class="fog-track fog-track-front">
-        <img :src="heroFogSrc" alt="" class="fog-tile" decoding="async" />
-        <img :src="heroFogSrc" alt="" class="fog-tile" decoding="async" />
+      <div class="fog-track fog-track-mid">
+        <img :src="heroFogSrc" alt="" class="fog-tile fog-tile-flipped" decoding="async" />
+        <img :src="heroFogSrc" alt="" class="fog-tile fog-tile-flipped" decoding="async" />
       </div>
       <span
         v-for="p in emberParticles"
@@ -216,7 +216,7 @@ onUnmounted(() => {
       ></span>
     </div>
 
-    <!-- 2. 前景動態層：透明去背怪物素材精準重疊於相同位置並上下晃動 -->
+    <!-- 2. 前景動態層：透明去背怪物素材＋前景低空詭譎蔓延霧幕 -->
     <div class="hero-layer hero-layer-fg" :style="fgParallaxStyle">
       <img
         :src="heroMonsterSrc"
@@ -224,6 +224,10 @@ onUnmounted(() => {
         class="hero-art-img hero-monster-sprite winged-horror winged-horror-left"
         decoding="async"
       />
+      <div class="fog-track fog-track-fore">
+        <img :src="heroFogSrc" alt="" class="fog-tile" decoding="async" />
+        <img :src="heroFogSrc" alt="" class="fog-tile" decoding="async" />
+      </div>
     </div>
 
     <!-- 3. 四週暗角漸層遮罩，確保與頁面文字對比清晰 -->
@@ -297,7 +301,7 @@ onUnmounted(() => {
   animation: monsterBob 4.8s ease-in-out infinite;
 }
 
-/* 無縫捲曲霧氣繚繞緩慢移動層（雙張水平無縫捲軸，僅使用 transform / opacity） */
+/* 三層立體詭譎雲霧繚繞蔓延系統（雙張水平無縫捲軸，僅使用 transform / opacity） */
 .fog-track {
   position: absolute;
   left: 0;
@@ -316,18 +320,35 @@ onUnmounted(() => {
   display: block;
 }
 
-.fog-track-back {
-  top: 10%;
-  height: 52%;
-  opacity: 0.62;
-  animation: fogScrollLeft 36s linear infinite;
+.fog-tile-flipped {
+  transform: scaleY(-1);
 }
 
-.fog-track-front {
-  bottom: 2%;
-  height: 56%;
+/* 遠景高空幽青冷霧：向左緩慢捲動蔓延 */
+.fog-track-back {
+  top: 2%;
+  height: 60%;
+  opacity: 0.68;
+  filter: saturate(1.18) brightness(0.95);
+  animation: fogCreepBack 22s linear infinite;
+}
+
+/* 中景城鎮翻湧濃霧：反向向右交錯纏繞蔓延 */
+.fog-track-mid {
+  top: 24%;
+  height: 62%;
   opacity: 0.78;
-  animation: fogScrollRight 48s linear infinite;
+  filter: saturate(1.24) brightness(1.04);
+  animation: fogCreepMid 16s linear infinite;
+}
+
+/* 前景低空逼近霧幕：掠過怪物與建築前方，營造詭譎蔓延壓迫感 */
+.fog-track-fore {
+  bottom: -6%;
+  height: 58%;
+  opacity: 0.72;
+  filter: saturate(1.28) brightness(1.08);
+  animation: fogCreepFore 12.5s linear infinite;
 }
 
 /* 微光餘燼粒子 */
@@ -428,34 +449,61 @@ onUnmounted(() => {
   }
 }
 
-/* 霧氣繚繞緩慢無縫橫移（嚴格限定 transform 與 opacity） */
-@keyframes fogScrollLeft {
+/* 三層詭譎雲霧繚繞蔓延動畫（嚴格限定 transform 與 opacity） */
+@keyframes fogCreepBack {
   0% {
-    opacity: 0.52;
-    transform: translate3d(0, 0, 0);
+    opacity: 0.48;
+    transform: translate3d(0, 0, 0) scale(1);
   }
-  50% {
-    opacity: 0.78;
-    transform: translate3d(-25%, -8px, 0);
+  35% {
+    opacity: 0.82;
+    transform: translate3d(-17.5%, -14px, 0) scale(1.03);
+  }
+  70% {
+    opacity: 0.62;
+    transform: translate3d(-35%, 8px, 0) scale(1.01);
   }
   100% {
-    opacity: 0.52;
-    transform: translate3d(-50%, 0, 0);
+    opacity: 0.48;
+    transform: translate3d(-50%, 0, 0) scale(1);
   }
 }
 
-@keyframes fogScrollRight {
+@keyframes fogCreepMid {
   0% {
-    opacity: 0.62;
-    transform: translate3d(-50%, 0, 0);
+    opacity: 0.56;
+    transform: translate3d(-50%, 4px, 0) scale(1.02);
   }
-  50% {
-    opacity: 0.9;
-    transform: translate3d(-25%, 10px, 0);
+  40% {
+    opacity: 0.92;
+    transform: translate3d(-30%, -16px, 0) scale(1.05);
+  }
+  75% {
+    opacity: 0.68;
+    transform: translate3d(-12.5%, 10px, 0) scale(1.01);
   }
   100% {
-    opacity: 0.62;
-    transform: translate3d(0, 0, 0);
+    opacity: 0.56;
+    transform: translate3d(0, 4px, 0) scale(1.02);
+  }
+}
+
+@keyframes fogCreepFore {
+  0% {
+    opacity: 0.44;
+    transform: translate3d(0, 12px, 0) scale(1);
+  }
+  30% {
+    opacity: 0.86;
+    transform: translate3d(-15%, -14px, 0) scale(1.06);
+  }
+  65% {
+    opacity: 0.58;
+    transform: translate3d(-32.5%, 6px, 0) scale(1.02);
+  }
+  100% {
+    opacity: 0.44;
+    transform: translate3d(-50%, 12px, 0) scale(1);
   }
 }
 
@@ -506,6 +554,10 @@ onUnmounted(() => {
   opacity: 0.25;
 }
 
+.hero-scene.reduced-motion .fog-track {
+  opacity: 0.22;
+}
+
 .hero-scene.reduced-motion .ember-particle {
   opacity: 0.35;
 }
@@ -538,6 +590,10 @@ onUnmounted(() => {
   .hero-moon-halo,
   .hero-moon-glow {
     opacity: 0.25;
+  }
+
+  .fog-track {
+    opacity: 0.22;
   }
 
   .ember-particle {
