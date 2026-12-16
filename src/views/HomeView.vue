@@ -68,7 +68,7 @@ onUnmounted(() => {
             </div>
             <div class="plaque-text-overlay">
               <h1 class="plaque-title">詭鎮奇談：卡牌速查手冊</h1>
-              <p class="plaque-subtitle">2026 新版核心盒《灰燼兄弟會》與五大擴充全指南</p>
+              <p class="plaque-subtitle">2026 新版主遊戲與調查員牌組擴充</p>
             </div>
           </div>
         </header>
@@ -106,14 +106,12 @@ onUnmounted(() => {
             </li>
           </ul>
 
-          <!-- 2 顆主要 CTA 按鈕 -->
+          <!-- 2 顆主要 CTA 按鈕（仿舊木紋羊皮紙風格，移除無關 Emoji） -->
           <div class="hero-cta-row">
             <RouterLink to="/cards" class="cta-btn cta-primary">
-              <span class="cta-icon" aria-hidden="true">🔍</span>
               <span>進入卡牌速查手冊</span>
             </RouterLink>
             <RouterLink to="/deck" class="cta-btn cta-secondary">
-              <span class="cta-icon" aria-hidden="true">🃏</span>
               <span>開啟調查員組牌器</span>
             </RouterLink>
           </div>
@@ -863,21 +861,19 @@ onUnmounted(() => {
   }
 }
 
+/* 手機尺寸時隱藏首頁銘牌與英文副標，改由頂部導覽列顯示「詭鎮奇談．卡牌速查手冊」 */
+@media (max-width: 767px) {
+  .hero-header {
+    display: none;
+  }
+
+  .hero-spacer {
+    flex: 1 1 200px;
+    min-height: 36vh;
+  }
+}
+
 @media (max-width: 480px) {
-  .plaque-text-overlay {
-    padding: 0 6% 7%;
-  }
-
-  .plaque-title {
-    font-size: clamp(17px, 5.2vw, 24px);
-    letter-spacing: 0.04em;
-  }
-
-  .plaque-subtitle {
-    margin-top: 2px;
-    font-size: 9px;
-  }
-
   .hero-lower {
     padding: 14px;
   }

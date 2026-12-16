@@ -36,14 +36,8 @@ onUnmounted(() => {
     aria-label="全站主導覽列"
   >
     <div class="site-navbar-inner">
-      <RouterLink to="/" class="site-brand" aria-label="返回詭鎮奇談首頁">
-        <span class="site-brand-symbol" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9.5" />
-            <path d="M12 2.5L15.2 18.2L5.2 9.4H18.8L8.8 18.2L12 2.5Z" />
-          </svg>
-        </span>
-        <span class="site-brand-title">詭鎮奇談</span>
+      <RouterLink to="/" class="site-brand" aria-label="返回詭鎮奇談．卡牌速查手冊首頁">
+        <span class="site-brand-title">詭鎮奇談．卡牌速查手冊</span>
       </RouterLink>
 
       <button
@@ -101,68 +95,64 @@ onUnmounted(() => {
 .site-brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   text-decoration: none;
-  color: var(--text);
+  color: var(--accent, #e7dbc0);
   min-width: 0;
   border-radius: 10px;
   padding: 2px 6px 2px 2px;
   transition: opacity 0.16s ease;
 }
 
+/* 手機以上尺寸預設隱藏導覽列品牌文字 */
+@media (min-width: 768px) {
+  .site-brand {
+    display: none;
+  }
+}
+
 .site-brand:hover,
 .site-brand:focus-visible {
   opacity: 0.92;
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--accent, #d9c79e);
   outline-offset: 2px;
 }
 
-.site-brand-symbol {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
-  color: var(--gold);
-  background: linear-gradient(135deg, rgba(45, 37, 24, 0.92), rgba(75, 58, 30, 0.92));
-  border: 1px solid rgba(217, 174, 95, 0.52);
-  flex-shrink: 0;
-}
-
-.site-brand-symbol svg {
-  width: 18px;
-  height: 18px;
-}
-
 .site-brand-title {
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--text);
+  font-family: "Noto Serif TC", "PMingLiU", Georgia, serif;
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--accent, #e7dbc0);
+  text-shadow: 0 1px 6px rgba(4, 16, 16, 0.85);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .nav-drawer-toggle {
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   height: 36px;
   padding: 0 12px;
   border-radius: 10px;
-  border: 1px solid rgba(217, 174, 95, 0.35);
-  background: rgba(23, 26, 35, 0.78);
-  color: var(--text);
+  border: 1px solid var(--primary-border, rgba(31, 128, 122, 0.62));
+  background: var(--btn-primary-bg, linear-gradient(180deg, #165e5b 0%, #0d3e3d 100%));
+  color: var(--accent, #efe5cd);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+  box-shadow: inset 0 1px 0 rgba(235, 224, 198, 0.18), 0 4px 12px rgba(0, 0, 0, 0.42);
+  transition: border-color 0.16s ease, filter 0.16s ease, color 0.16s ease;
 }
 
 .nav-drawer-toggle:hover,
 .nav-drawer-toggle:focus-visible {
-  border-color: var(--gold);
-  background: rgba(217, 174, 95, 0.14);
-  color: var(--gold);
+  border-color: var(--accent, #dfd0ad);
+  filter: brightness(1.12);
+  color: #fff8e7;
   outline: none;
 }
 
