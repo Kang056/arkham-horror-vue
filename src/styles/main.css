@@ -1998,14 +1998,17 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.55);
 }
 
-/* 亮羊皮紙底上的高對比復古墨色文字適配 */
+/* 亮羊皮紙底上的高對比復古墨色文字與圖示適配 */
+.card-item .card-title,
 .card-item .card-name,
 .deck-inv-card .deck-inv-name,
 .deck-pick-card .deck-pick-name {
   color: #093b39;
-  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.72);
+  font-weight: 800;
+  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.78);
 }
 
+.card-item .card-subtitle,
 .card-item .card-sub,
 .card-item .card-num,
 .card-item .thumb-code,
@@ -2020,6 +2023,13 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
 .deck-inv-card .deck-inv-desc,
 .deck-pick-card .deck-pick-summary {
   color: #241c13;
+  font-weight: 500;
+}
+
+.card-item .card-title .ah-icon,
+.card-item .card-summary .ah-icon,
+.deck-pick-card .ah-icon {
+  filter: drop-shadow(0 0 1px rgba(10, 18, 18, 0.85));
 }
 
 .card-item .fav-btn {
