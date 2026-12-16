@@ -252,7 +252,7 @@ onUnmounted(() => {
 /* FFG_AHC100_Logo 風格仿舊木紋羊皮紙銘牌主標題 */
 .plaque-frame {
   position: relative;
-  max-width: 780px;
+  max-width: 620px;
   width: 100%;
   aspect-ratio: 1294 / 320;
   display: grid;
@@ -330,9 +330,9 @@ onUnmounted(() => {
 .plaque-title {
   margin: 0;
   font-family: "Noto Serif TC", "Source Han Serif TC", "PMingLiU", "MingLiU", Georgia, "Times New Roman", serif;
-  font-size: clamp(20px, 4.1vw, 44px);
+  font-size: clamp(19px, 3.2vw, 35px);
   font-weight: 900;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   line-height: 1.15;
   background: linear-gradient(180deg, #1b7f7c 0%, #0d5a58 48%, #073837 100%);
   -webkit-background-clip: text;
@@ -343,19 +343,19 @@ onUnmounted(() => {
 }
 
 .plaque-subtitle {
-  margin: 4px 0 0;
+  margin: 3px 0 0;
   font-family: "Noto Serif TC", "PMingLiU", Georgia, serif;
-  font-size: clamp(9.5px, 1.45vw, 14px);
+  font-size: clamp(9px, 1.2vw, 12.5px);
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: #0b4a48;
   text-shadow: 0 1px 0 rgba(255, 250, 236, 0.72);
 }
 
 /* 中央空間保留，讓背後圓月、上下晃動怪物與逃生梯調查員清晰露出 */
 .hero-spacer {
-  flex: 1 1 130px;
-  min-height: clamp(84px, 20vh, 220px);
+  flex: 1 1 40px;
+  min-height: clamp(24px, 6vh, 72px);
 }
 
 /* Hero 下半部敘事與互動區 */
@@ -795,6 +795,18 @@ onUnmounted(() => {
 }
 
 @media (min-width: 980px) {
+  /* 桌面版參照 FFG 官網構圖：銘牌置於圓月下方偏左中景，完整露出上方晃動怪物與右側逃生梯調查員 */
+  .hero-header {
+    align-items: flex-start;
+    text-align: left;
+    margin-top: clamp(140px, 24vh, 220px);
+    padding-left: clamp(8px, 3vw, 42px);
+  }
+
+  .plaque-frame {
+    max-width: 560px;
+  }
+
   .expansions-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
