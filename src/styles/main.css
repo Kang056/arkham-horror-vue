@@ -1,4 +1,7 @@
 :root {
+  /* 全站統一古典襯線標題字體（對齊首頁主標題光亮動效銘牌） */
+  --font-heading-serif: "Noto Serif TC", "Source Han Serif TC", "PMingLiU", "MingLiU", Georgia, "Times New Roman", serif;
+
   /* 全站克蘇魯神話主題色（源自 FFG_AHC100_Logo 銘牌，Primary / Accent 正式定位） */
   /* Primary 主題色：主標題銘牌中央仿舊羊皮紙木紋（#e5d8b8 / #cbb88e） */
   --primary: #e5d8b8;
@@ -2148,6 +2151,22 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
 .sort-select:focus,
 .deck-name-input:focus {
   border-color: var(--primary);
+}
+
+/* 4. 全系統段落標題、頁面主標、彈窗標題與手機導覽列統一採用主標題銘牌襯線字體 */
+.section-title,
+.tool-page-title,
+.chaos-title,
+.tracker-title,
+.panel-title,
+.panel-heading,
+.odds-subtitle,
+.deck-section-title,
+.modal-title,
+.nav-drawer-title,
+.site-brand-title {
+  font-family: var(--font-heading-serif);
+  letter-spacing: 0.04em;
 }
 
 

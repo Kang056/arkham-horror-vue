@@ -104,9 +104,30 @@ onUnmounted(() => {
   transition: opacity 0.16s ease;
 }
 
-/* 手機以上尺寸預設隱藏導覽列品牌文字 */
+/* 手機以上（桌機）尺寸：移除上方 nav 背景色與邊線，隱藏品牌文字與「選單」字樣，只顯示漢堡菜單 icon */
 @media (min-width: 768px) {
+  .site-navbar,
+  .site-navbar.scrolled {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom: none;
+    pointer-events: none;
+  }
+
   .site-brand {
+    display: none;
+  }
+
+  .nav-drawer-toggle {
+    pointer-events: auto;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .nav-toggle-text {
     display: none;
   }
 }
@@ -119,12 +140,14 @@ onUnmounted(() => {
 }
 
 .site-brand-title {
-  font-family: "Noto Serif TC", "PMingLiU", Georgia, serif;
-  font-size: 15.5px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: var(--primary, #e5d8b8);
-  text-shadow: 0 1px 6px rgba(4, 16, 16, 0.85);
+  font-family: var(--font-heading-serif, "Noto Serif TC", "Source Han Serif TC", "PMingLiU", "MingLiU", Georgia, "Times New Roman", serif);
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+  color: var(--accent-light, #1f7d78);
+  text-shadow:
+    0 1px 0 rgba(229, 216, 184, 0.28),
+    0 1px 8px rgba(4, 16, 16, 0.92);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, onUnmounted, watch } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import { useDeckBuilder } from '../composables/useDeckBuilder';
 import { useModals } from '../composables/useModals';
@@ -73,6 +73,47 @@ function handleOpenBackupModal(): void {
   closeDrawer();
   openBackupModal();
 }
+
+/** 漢堡選單展開時鎖定背景頁面捲動（防止手機滿版展開時後方頁面跟著滑動） */
+let prevHtmlOverflow = '';
+let prevBodyOverflow = '';
+let prevBodyOverscroll = '';
+let isScrollLocked = false;
+
+function lockBodyScroll(): void {
+  if (typeof document === 'undefined' || isScrollLocked) return;
+  prevHtmlOverflow = document.documentElement.style.overflow;
+  prevBodyOverflow = document.body.style.overflow;
+  prevBodyOverscroll = document.body.style.overscrollBehavior;
+  document.documentElement.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
+  document.body.style.overscrollBehavior = 'none';
+  isScrollLocked = true;
+}
+
+function unlockBodyScroll(): void {
+  if (typeof document === 'undefined' || !isScrollLocked) return;
+  document.documentElement.style.overflow = prevHtmlOverflow;
+  document.body.style.overflow = prevBodyOverflow;
+  document.body.style.overscrollBehavior = prevBodyOverscroll;
+  isScrollLocked = false;
+}
+
+watch(
+  drawerOpen,
+  (open) => {
+    if (open) {
+      lockBodyScroll();
+    } else {
+      unlockBodyScroll();
+    }
+  },
+  { immediate: true },
+);
+
+onUnmounted(() => {
+  unlockBodyScroll();
+});
 </script>
 
 <template>
@@ -93,11 +134,7 @@ function handleOpenBackupModal(): void {
     >
       <div class="nav-drawer-header">
         <div class="nav-drawer-brand">
-          <span class="nav-drawer-badge">AHC</span>
-          <div>
-            <div class="nav-drawer-title">全站導覽選單</div>
-            <div class="nav-drawer-sub">詭鎮奇談：卡牌版工具箱</div>
-          </div>
+          <div class="nav-drawer-title">全站導覽選單</div>
         </div>
         <button
           id="closeNavDrawerBtn"
@@ -171,6 +208,8 @@ function handleOpenBackupModal(): void {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  overscroll-behavior: contain;
+  touch-action: none;
   transition: opacity 0.22s ease, visibility 0.22s ease;
 }
 
@@ -197,6 +236,17 @@ function handleOpenBackupModal(): void {
 
 .nav-drawer.open {
   transform: translate3d(0, 0, 0);
+}
+
+/* 手機版漢堡選單展開時滿版顯示，完全覆蓋視窗並鎖定後方捲動 */
+@media (max-width: 767px) {
+  .nav-drawer {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    border-left: none;
+    padding-left: env(safe-area-inset-left, 0px);
+  }
 }
 
 .nav-drawer-header {
@@ -228,8 +278,10 @@ function handleOpenBackupModal(): void {
 }
 
 .nav-drawer-title {
-  font-size: 15px;
-  font-weight: 700;
+  font-family: var(--font-heading-serif, "Noto Serif TC", "Source Han Serif TC", "PMingLiU", "MingLiU", Georgia, "Times New Roman", serif);
+  font-size: 16.5px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
   color: var(--text);
 }
 
@@ -262,6 +314,9 @@ function handleOpenBackupModal(): void {
 .nav-drawer-links {
   flex: 1 1 auto;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
   padding: 12px;
   display: flex;
   flex-direction: column;
