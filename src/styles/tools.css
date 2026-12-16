@@ -1,0 +1,85 @@
+/* ==========================================================================
+   全站工具頁面通用樣式系統（tools.css）
+   涵蓋工具頁容器版面、安全區域預留、互動卡片狀態與鍵盤焦點無障礙外框
+   ========================================================================== */
+
+/* 錨點平滑捲動（動態減弱時自動降級） */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* 全站通用工具頁面容器安全距離（避免被固定頂部導覽列 SiteNavbar 遮擋） */
+.tool-page-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: calc(70px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(14px, env(safe-area-inset-left, 0px));
+  padding-right: max(14px, env(safe-area-inset-right, 0px));
+}
+
+.tool-page-container {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+/* 共通工具面板與互動卡片邊框提升 */
+.tool-surface-panel {
+  background: var(--surface, var(--bg-elevated));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+/* 全站統一鍵盤焦點可及性（:focus-visible）外框 */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible,
+.chaos-pill:focus-visible,
+.chaos-btn:focus-visible,
+.stepper-btn:focus-visible,
+.seal-btn:focus-visible,
+.reference-toggle-btn:focus-visible,
+.trk-btn:focus-visible,
+.trk-step-btn:focus-visible,
+.mini-step-btn:focus-visible,
+.mini-reset-btn:focus-visible,
+.phase-step-btn:focus-visible,
+.workspace-tab-btn:focus-visible,
+.deck-mode-btn:focus-visible,
+.violation-fix-btn:focus-visible,
+.share-btn-primary:focus-visible,
+.share-btn-secondary:focus-visible,
+.mulligan-primary-btn:focus-visible,
+.mulligan-exec-btn:focus-visible,
+.nav-drawer-link:focus-visible,
+.nav-tool-btn:focus-visible,
+.backup-file-label:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* 確保固定頂部導覽列跳轉錨點時不被遮蔽 */
+[id] {
+  scroll-margin-top: calc(72px + env(safe-area-inset-top, 0px));
+}
+
+/* 圖片與排版行動裝置溢位保護 */
+img {
+  max-width: 100%;
+}
+
+@media (min-width: 640px) {
+  .tool-page-shell {
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+}
