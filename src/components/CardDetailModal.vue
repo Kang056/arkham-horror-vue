@@ -10,6 +10,7 @@ import {
   renderOriginalIcons,
   renderStatIcons,
 } from '../utils/iconRenderer';
+import CardUpgradeCompare from './CardUpgradeCompare.vue';
 
 const props = defineProps<{
   isOpen: boolean;
@@ -27,14 +28,33 @@ const emit = defineEmits<{
   next: [];
   changeSide: [side: CardSide];
   openLightbox: [src: string, orientClass: string];
+  selectCard: [cardId: string];
 }>();
 
 const modalBodyRef = ref<HTMLElement | null>(null);
 
-/** 開啟新卡牌或切換正背面時將彈窗內文捲軸歸零 */
+/** 手機左右滑動切卡門檻常數（px） */
+const SWIPE_THRESHOLD_PX = 50;
+const AXIS_LOCK_THRESHOLD_PX = 10;
+
+const activePointerId = ref<number | null>(null);
+const swipeStartX = ref(0);
+const swipeStartY = ref(0);
+const swipeAxisLocked = ref<'x' | 'y' | null>(null);
+
+/** 重設觸控滑動追蹤狀態 */
+function resetSwipeState(): void {
+  activePointerId.value = null;
+  swipeAxisLocked.value = null;
+  swipeStartX.value = 0;
+  swipeStartY.value = 0;
+}
+
+/** 開啟新卡牌或切換正背面時將彈窗內文捲軸歸零並重設滑動狀態 */
 watch(
   [() => props.isOpen, () => props.card?.id, () => props.activeSide],
   ([open]) => {
+    resetSwipeState();
     if (open && modalBodyRef.value) {
       modalBodyRef.value.scrollTop = 0;
     }
@@ -66,6 +86,107 @@ const sideLabels = computed<[string, string]>(() => {
   return props.card?.sideLabels || ['正面（能力）', '背面（組牌）'];
 });
 
+/** 判斷觸控起點是否位於互動控制項或可橫向捲動容器內 */
+function isInteractiveOrHorizontallyScrollable(
+  target: EventTarget | null,
+  boundaryEl: HTMLElement | null,
+): boolean {
+  let el: HTMLElement | null =
+    target instanceof HTMLElement
+      ? target
+      : target instanceof Node
+        ? target.parentElement
+        : null;
+
+  while (el && el !== boundaryEl) {
+    const tag = el.tagName;
+    if (
+      tag === 'INPUT' ||
+      tag === 'BUTTON' ||
+      tag === 'SELECT' ||
+      tag === 'TEXTAREA' ||
+      tag === 'A'
+    ) {
+      return true;
+    }
+    if (el.scrollWidth > el.clientWidth + 1 && typeof window !== 'undefined') {
+      const style = window.getComputedStyle(el);
+      if (style.overflowX === 'auto' || style.overflowX === 'scroll') {
+        return true;
+      }
+    }
+    el = el.parentElement;
+  }
+  return false;
+}
+
+/** 開始追蹤單指觸控滑動（嚴格排除滑鼠與多指手勢） */
+function onSheetPointerDown(e: PointerEvent): void {
+  if (e.pointerType === 'mouse' || !e.isPrimary) {
+    if (activePointerId.value !== null && e.pointerId !== activePointerId.value) {
+      resetSwipeState();
+    }
+    return;
+  }
+  // 偵測多指觸碰即取消追蹤，保留雙指縮放與系統手勢
+  if (activePointerId.value !== null && e.pointerId !== activePointerId.value) {
+    resetSwipeState();
+    return;
+  }
+  if (!props.isOpen || !props.card) return;
+
+  const sheetEl = e.currentTarget as HTMLElement | null;
+  if (isInteractiveOrHorizontallyScrollable(e.target, sheetEl)) {
+    resetSwipeState();
+    return;
+  }
+
+  activePointerId.value = e.pointerId;
+  swipeStartX.value = e.clientX;
+  swipeStartY.value = e.clientY;
+  swipeAxisLocked.value = null;
+}
+
+/** 移動中判斷是否達成水平或垂直軸向鎖定（不阻斷點擊事件） */
+function onSheetPointerMove(e: PointerEvent): void {
+  if (e.pointerType === 'mouse' || !e.isPrimary) return;
+  if (activePointerId.value === null || e.pointerId !== activePointerId.value) return;
+
+  const dx = e.clientX - swipeStartX.value;
+  const dy = e.clientY - swipeStartY.value;
+
+  if (!swipeAxisLocked.value) {
+    if (Math.abs(dx) < AXIS_LOCK_THRESHOLD_PX && Math.abs(dy) < AXIS_LOCK_THRESHOLD_PX) {
+      return;
+    }
+    swipeAxisLocked.value = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+  }
+}
+
+/** 鬆手時依水平鎖定與 50px 門檻切換上一張／下一張卡牌 */
+function onSheetPointerUp(e: PointerEvent): void {
+  if (e.pointerType === 'mouse' || !e.isPrimary) return;
+  if (activePointerId.value === null || e.pointerId !== activePointerId.value) return;
+
+  const dx = e.clientX - swipeStartX.value;
+  const dy = e.clientY - swipeStartY.value;
+  const locked = swipeAxisLocked.value;
+  resetSwipeState();
+
+  if (locked === 'x' && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) >= SWIPE_THRESHOLD_PX) {
+    if (dx <= -SWIPE_THRESHOLD_PX && !props.isNextDisabled) {
+      emit('next');
+    } else if (dx >= SWIPE_THRESHOLD_PX && !props.isPrevDisabled) {
+      emit('prev');
+    }
+  }
+}
+
+/** 指標取消時重設手勢狀態 */
+function onSheetPointerCancel(): void {
+  resetSwipeState();
+}
+
 /** 點擊遮罩背景關閉詳情彈窗 */
 function onBackdropClick(e: MouseEvent): void {
   if (e.target === e.currentTarget) {
@@ -90,7 +211,13 @@ function onImageClick(): void {
     aria-labelledby="modalCardTitle"
     @click="onBackdropClick"
   >
-    <div class="modal-sheet">
+    <div
+      class="modal-sheet detail-modal-sheet"
+      @pointerdown="onSheetPointerDown"
+      @pointermove="onSheetPointerMove"
+      @pointerup="onSheetPointerUp"
+      @pointercancel="onSheetPointerCancel"
+    >
       <div class="modal-header">
         <div class="modal-title-group">
           <h2 class="modal-title" id="modalCardTitle">
@@ -199,6 +326,12 @@ function onImageClick(): void {
               <img :class="activeOrientClass" :src="activeImgUrl" :alt="props.card.name" />
             </div>
             <span class="zoom-hint">點擊卡圖可全螢幕放大</span>
+            <span
+              v-if="!props.isPrevDisabled || !props.isNextDisabled"
+              class="swipe-mobile-hint"
+            >
+              ↔ 手機端左右滑動可切換上下張
+            </span>
           </div>
 
           <div class="detail-info-col">
@@ -276,9 +409,34 @@ function onImageClick(): void {
               <strong>💡 實戰小提醒：</strong>
               <span v-html="renderGameIcons(props.card.tip)" />
             </div>
+
+            <!-- R4：同名升級卡版本對照與快速切換 -->
+            <CardUpgradeCompare
+              :card="props.card"
+              @select-card="emit('selectCard', $event)"
+            />
           </div>
         </template>
       </div>
     </div>
   </div>
 </template>
+
+<style scoped>
+.detail-modal-sheet {
+  touch-action: pan-y;
+}
+
+.swipe-mobile-hint {
+  display: inline-block;
+  font-size: 11px;
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
+@media (min-width: 960px) {
+  .swipe-mobile-hint {
+    display: none;
+  }
+}
+</style>
