@@ -101,7 +101,7 @@ const investigatorThumbUrl = computed<string>(() => {
               class="trk-btn trk-btn-gold"
               @click="syncFromDeckBuilder"
             >
-              🃏 帶入組牌器調查員
+              帶入組牌器調查員
             </button>
             <button
               id="trackerResetAllBtn"

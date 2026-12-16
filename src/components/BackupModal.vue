@@ -168,7 +168,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
   >
     <div class="modal-sheet backup-sheet">
       <div class="modal-header">
-        <h2 id="backupModalTitle" class="modal-title">💾 資料備份與牌組分享</h2>
+        <h2 id="backupModalTitle" class="modal-title">資料備份與牌組分享</h2>
         <button
           id="closeBackupModalBtn"
           type="button"
@@ -310,7 +310,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
               class="backup-btn backup-btn-primary"
               @click="copyToClipboard(deckShareUrl, '分享連結')"
             >
-              🔗 複製連結
+              複製連結
             </button>
           </div>
 
@@ -330,7 +330,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
               class="backup-btn"
               @click="copyToClipboard(deckTextPreview, '純文字牌表')"
             >
-              📋 複製純文字牌表
+              複製純文字牌表
             </button>
             <span v-if="copyStatusMsg" class="backup-feedback success">
               {{ copyStatusMsg }}

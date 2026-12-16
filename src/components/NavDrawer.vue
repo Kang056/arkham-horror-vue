@@ -7,7 +7,6 @@ import { useModals } from '../composables/useModals';
 interface NavRouteItem {
   to: string;
   name: string;
-  icon: string;
   label: string;
   desc: string;
   badgeCount?: number;
@@ -21,21 +20,18 @@ const navItems = computed<NavRouteItem[]>(() => [
   {
     to: '/',
     name: 'home',
-    icon: '🏠',
     label: '首頁',
     desc: '《灰燼兄弟會》沉浸式導覽入口',
   },
   {
     to: '/cards',
     name: 'cards',
-    icon: '🔍',
     label: '卡牌速查手冊',
     desc: '全 359 張卡牌六維篩選與詳解',
   },
   {
     to: '/deck',
     name: 'deck',
-    icon: '🃏',
     label: '調查員組牌器',
     desc: '起始／劇本升級、統計與起手模擬',
     badgeCount: savedDeckCount.value,
@@ -43,14 +39,12 @@ const navItems = computed<NavRouteItem[]>(() => [
   {
     to: '/chaos-bag',
     name: 'chaos-bag',
-    icon: '🎲',
     label: '混亂袋模擬器',
     desc: '官方預設配置、封印與機率分析',
   },
   {
     to: '/tracker',
     name: 'tracker',
-    icon: '⏱',
     label: '桌面實戰計數器',
     desc: '生命神智、行動階段與線索資源追蹤',
   },
@@ -126,7 +120,6 @@ function handleOpenBackupModal(): void {
           :aria-current="isCurrentRoute(item) ? 'page' : undefined"
           @click="closeDrawer"
         >
-          <span class="nav-link-icon" aria-hidden="true">{{ item.icon }}</span>
           <span class="nav-link-body">
             <span class="nav-link-title">
               {{ item.label }}
@@ -149,7 +142,6 @@ function handleOpenBackupModal(): void {
             class="nav-tool-btn"
             @click="handleOpenSymbolGuide"
           >
-            <span aria-hidden="true">📖</span>
             <span>常用符號速查</span>
           </button>
           <button
@@ -158,7 +150,6 @@ function handleOpenBackupModal(): void {
             class="nav-tool-btn nav-tool-btn-accent"
             @click="handleOpenBackupModal"
           >
-            <span aria-hidden="true">💾</span>
             <span>資料備份（匯出／匯入）</span>
           </button>
         </div>

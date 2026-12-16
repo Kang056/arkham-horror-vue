@@ -84,7 +84,7 @@ function inspectCard(card: Card): void {
           :disabled="!hasDrawableCards"
           @click="startOpeningHand"
         >
-          {{ mulliganState ? '🔄 重新模擬起手' : '🎲 模擬起手 5 張' }}
+          {{ mulliganState ? '重新模擬起手' : '模擬起手 5 張' }}
         </button>
 
         <button
@@ -105,7 +105,7 @@ function inspectCard(card: Card): void {
     </div>
 
     <div v-else-if="!mulliganState" class="mulligan-empty">
-      點擊上方「🎲 模擬起手 5 張」，將依正式規則自動分離永久卡、置旁重抽弱點並支援 1 次勾選重調。
+      點擊上方「模擬起手 5 張」，將依正式規則自動分離永久卡、置旁重抽弱點並支援 1 次勾選重調。
     </div>
 
     <template v-else>
@@ -116,7 +116,7 @@ function inspectCard(card: Card): void {
         id="mulliganPermanentBox"
       >
         <div class="mulligan-subhead">
-          <span>✨ 開局已在場上（永久卡・{{ mulliganState.permanentInPlay.length }} 張）</span>
+          <span>開局已在場上（永久卡・{{ mulliganState.permanentInPlay.length }} 張）</span>
         </div>
         <div class="mulligan-chip-list">
           <button
@@ -127,7 +127,7 @@ function inspectCard(card: Card): void {
             @click="inspectCard(card)"
           >
             <span>{{ card.name }}{{ card.xp > 0 ? ` (Lv.${card.xp})` : '' }}</span>
-            <span class="chip-inspect">🔍</span>
+            <span class="chip-inspect">詳情</span>
           </button>
         </div>
       </div>
@@ -151,7 +151,7 @@ function inspectCard(card: Card): void {
             @click="inspectCard(wCard)"
           >
             <span>{{ wCard.name }}</span>
-            <span class="chip-inspect">🔍</span>
+            <span class="chip-inspect">詳情</span>
           </button>
         </div>
       </div>
@@ -209,7 +209,7 @@ function inspectCard(card: Card): void {
             :aria-label="`檢視 ${card.name} 詳情`"
             @click.stop="inspectCard(card)"
           >
-            🔍
+            詳情
           </button>
         </article>
       </div>

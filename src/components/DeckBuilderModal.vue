@@ -303,7 +303,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   >
     <div :class="props.embedded ? 'deck-workspace-sheet' : 'modal-sheet deck-sheet'">
       <div class="modal-header" :class="{ 'deck-workspace-header': props.embedded }">
-        <h2 class="modal-title" id="deckModalTitle">🃏 調查員組牌器</h2>
+        <h2 class="modal-title" id="deckModalTitle">調查員組牌器</h2>
 
         <div class="deck-header-tools">
           <button
@@ -313,7 +313,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
             title="複製 Discord / Line 純文字牌表"
             @click="onCopyDeckText"
           >
-            📋 複製純文字牌表
+            複製純文字牌表
           </button>
           <button
             type="button"
@@ -322,7 +322,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
             title="複製單副牌組壓縮分享連結"
             @click="onCopyShareUrl"
           >
-            🔗 複製分享連結
+            複製分享連結
           </button>
           <button
             v-if="!props.embedded"
@@ -406,7 +406,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
               id="deckSaveBtn"
               @click="emit('saveDeck')"
             >
-              💾 儲存牌組
+              儲存牌組
             </button>
           </div>
 
@@ -432,7 +432,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                 :aria-pressed="resolvedMode === 'campaign'"
                 @click="emit('setMode', 'campaign')"
               >
-                ⚔️ 劇本升級模式（Lv.0–5）
+                劇本升級模式（Lv.0–5）
               </button>
             </div>
             <span class="deck-mode-hint">
@@ -501,7 +501,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                 :aria-label="`檢視 ${inv.name} 詳情`"
                 @click.stop="emit('inspectCard', inv.id)"
               >
-                🔍
+                詳情
               </button>
             </article>
           </div>
@@ -618,7 +618,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
               :aria-selected="activeTab === 'build'"
               @click="activeTab = 'build'"
             >
-              🃏 選卡構築
+              選卡構築
             </button>
             <button
               type="button"
@@ -629,7 +629,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
               :aria-selected="activeTab === 'stats'"
               @click="activeTab = 'stats'"
             >
-              📊 牌組統計圖表
+              牌組統計圖表
             </button>
             <button
               type="button"
@@ -640,7 +640,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
               :aria-selected="activeTab === 'mulligan'"
               @click="activeTab = 'mulligan'"
             >
-              🎲 起手模擬 (Mulligan)
+              起手模擬 (Mulligan)
             </button>
           </div>
 
@@ -792,7 +792,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                       </span>
                       <span class="badge badge-meta" v-html="renderGameIcons(costLabel(card))" />
                       <span v-if="upgradeableCardIds.has(card.id)" class="badge badge-upgrade-hint">
-                        ✨ 有升級版
+                        有升級版
                       </span>
                     </div>
                     <p class="deck-pick-summary" v-html="renderGameIcons(card.summary)" />
@@ -838,7 +838,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                     :aria-label="`檢視 ${card.name} 詳情`"
                     @click.stop="emit('inspectCard', card.id)"
                   >
-                    🔍
+                    詳情
                   </button>
                 </article>
               </template>
