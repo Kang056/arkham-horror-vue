@@ -183,9 +183,9 @@ function handleOpenBackupModal(): void {
 .nav-drawer {
   width: min(340px, 88vw);
   height: 100%;
-  background: var(--surface, var(--bg-elevated));
-  border-left: 1px solid var(--border);
-  box-shadow: -12px 0 36px rgba(0, 0, 0, 0.55);
+  background-image: var(--card-parchment-bg);
+  border-left: 1.5px solid var(--primary-border);
+  box-shadow: -12px 0 36px rgba(0, 0, 0, 0.65);
   display: flex;
   flex-direction: column;
   padding-top: env(safe-area-inset-top, 0px);
@@ -377,28 +377,32 @@ function handleOpenBackupModal(): void {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 9px;
+  justify-content: center;
+  gap: 8px;
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--bg-card);
-  color: var(--text);
+  border: 1px solid var(--primary-border);
+  background-image: var(--btn-primary-bg);
+  color: var(--accent);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  text-align: left;
-  transition: border-color 0.16s ease, background-color 0.16s ease;
+  text-align: center;
+  box-shadow: inset 0 1px 0 rgba(235, 224, 198, 0.16), 0 2px 6px rgba(0, 0, 0, 0.32);
+  transition: border-color 0.16s ease, filter 0.16s ease;
 }
 
 .nav-tool-btn:hover,
 .nav-tool-btn:focus-visible {
-  border-color: var(--gold);
-  background: var(--bg-card-hover, #242938);
+  border-color: var(--accent-mid);
+  filter: brightness(1.12);
   outline: none;
 }
 
 .nav-tool-btn-accent {
-  border-color: rgba(217, 174, 95, 0.35);
-  color: var(--gold);
+  background-image: var(--btn-accent-bg);
+  border-color: var(--primary-light);
+  color: #093b39;
+  font-weight: 800;
 }
 </style>
