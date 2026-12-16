@@ -1389,8 +1389,11 @@ body.hide-icon-text .badge .ah-icon,
 body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
 
 /* Deck Builder Modal & Components */
-#deckModal {
+#deckModal.modal-backdrop {
   z-index: 75;
+}
+#deckModal.deck-workspace {
+  z-index: auto;
 }
 .deck-sheet {
   max-width: 1120px;
