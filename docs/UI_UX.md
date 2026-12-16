@@ -66,11 +66,11 @@
 
 ### 2.2 沉浸式神話首頁（`HomeView.vue` & `HeroScene.vue`）
 1. **100dvh 滿版 Hero 舞台**：
-   - 以官方 2026 新版 `FFG_AHC100_Hero-Slider` 消除圓月前怪物後的乾淨原畫（`public/img/hero/hero-bg.jpg`）作為底層滿版背景，並將去背透明背景之飛天怪物素材（`public/img/hero/hero-monster.png`）精準重疊於相同座標位置，搭配 CSS3 上下晃動動態效果（`@keyframes monsterBob`）、流動薄霧、餘燼微光與四週 `radial-gradient` 暗角遮罩。
+   - 以 1920×1080 高解析官方 `FFG_AHC100_Hero-Slider` 消除圓月前怪物後的乾淨原畫（`public/img/hero/hero-bg.jpg`）作為底層滿版背景，疊加像素級對齊的去背滿月呼吸微光層（`public/img/hero/hero-moon.png`，`@keyframes moonBreath`）、三層極緩慢薄霧流動（Fog Drift）與去背透明飛天怪物素材（`public/img/hero/hero-monster.png`，`@keyframes monsterBob` 上下晃動），搭配四週 `radial-gradient` 暗角遮罩。
    - **純 GPU 合成動畫與微幅視差**：所有漂浮、薄霧與流光動效僅操作 `transform` 與 `opacity`；於桌面精細指標裝置（`(hover: hover) and (pointer: fine)`）透過 `requestAnimationFrame` 提供 `±8px` 以內的極微幅滑鼠視差，中央調查員與逃生梯主體保持重心穩定。
    - **`prefers-reduced-motion: reduce` 即時偵測**：`HeroScene.vue` 與 `HomeView.vue` 同時於 CSS `@media` 與 JS `window.matchMedia('(prefers-reduced-motion: reduce)')` 監聽 `'change'` 事件，一旦啟用即刻停用飛行動畫、呼吸光暈、流光與滑鼠視差。
 2. **主標題銘牌與敘事導流區**：
-   - 全頁唯一 `<h1>`：「**詭鎮奇談：卡牌速查手冊**」，採用去字還原之官方 `FFG_AHC100_Logo` 仿舊木紋羊皮紙銘牌底圖（`public/img/hero/logo-plaque.png`，含深青綠復古雙層邊框與底部經典拱形凹槽），搭配深青綠漸層襯線字體、呼吸光暈與依銘牌輪廓遮罩之斜向流光偽元素；桌面版置於圓月下方偏左中景，完整呈現上方晃動怪物與右側逃生梯調查員。
+   - 全頁唯一 `<h1>`：「**詭鎮奇談：卡牌速查手冊**」，採用去字還原之官方 `FFG_AHC100_Logo` 仿舊木紋羊皮紙銘牌底圖（`public/img/hero/logo-plaque.png`，含深青綠復古雙層邊框與底部經典拱形凹槽），搭配深青綠漸層襯線字體、呼吸光暈與固定輪廓遮罩容器（`.plaque-shimmer-clip`）內的斜向金屬流光（僅在銘牌本體內流動、不穿透背景圖）；桌面版精巧置於圓月下方偏左中景，完全避開上方晃動怪物與右側全部三位調查員。
    - **Hero 下半部（不遮擋人物主體）**：克蘇魯世界觀短引言、即時狀態徽章（`359` 收錄卡牌、`AHC100–AHC105` 收錄範圍、`10` 位調查員、本地已存牌組數、已收藏卡數）、2 顆主要 CTA（「進入卡牌速查手冊」導向 `/cards`、「開啟調查員組牌器」導向 `/deck`）與向下捲動導引鈕。
    - **向下捲動延伸區**：`#homeFeatures`（四大核心工具簡介卡片，點擊直達各頁面）與 `#homeExpansions`（`AHC100`–`AHC105` 收錄擴充清單，點擊直達 `/cards?product=AHC10X`）。
 

@@ -347,10 +347,11 @@ describe('客觀資料完整性比對（對照 baseline-v1:index.html）', () =>
     const heroAssetFiles = filesOnDisk.filter((f) => f.startsWith('img/hero/'));
     const cardFilesOnDisk = filesOnDisk.filter((f) => !f.startsWith('img/hero/'));
 
-    // 首頁 Hero 視覺素材固定為 3 張
+    // 首頁 Hero 視覺素材固定為 4 張（高解析底圖、去背怪物、去背滿月、銘牌底圖）
     expect(heroAssetFiles).toEqual([
       'img/hero/hero-bg.jpg',
       'img/hero/hero-monster.png',
+      'img/hero/hero-moon.png',
       'img/hero/logo-plaque.png',
     ]);
     // 基準卡圖維持 415 張（AHC100–AHC105 與 reference/）
