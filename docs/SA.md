@@ -1,25 +1,25 @@
 # 詭鎮奇談：卡牌速查手冊 — 系統分析文件（SA）
 
-> **文件版本**：v1.2（新增混亂袋／圓形實體混亂標記與 8 種裝備槽位圖示）  
+> **文件版本**：v2.0（R1–R5 全功能升級：進階組牌規則、備份分享與 URL 同步、沉浸式首頁、混亂袋模擬器與桌面實戰計數器）  
 > **基準版本**：`baseline-v1`（單檔 `index.html`，40,032,525 bytes，15,980 行）  
 > **適用範圍**：《詭鎮奇談：卡牌版（Arkham Horror: The Card Game）》2026 繁體中文版（產品編號 `AHC100`～`AHC105` 及規則速查）
 
 ---
 
-## 1. 業務背景與重構目標
+## 1. 業務背景與重構演進目標
 
-### 1.1 現況痛點分析
-原系統「詭鎮奇談：卡牌速查手冊」為單一獨立檔案 `index.html`（約 **40 MB**），將 CSS 樣式（1,713 行）、DOM 骨架（270 行）、359 張卡牌結構化資料與 **415 張 Base64 編碼卡圖**（12,105 行）、以及所有商業邏輯與 DOM 操作（1,887 行）全數混合於單一 HTML 檔案中。雖然滿足單檔離線攜帶需求，但在長期產品維護與公開網站託管上存在以下結構性瓶頸：
+### 1.1 現況痛點與升級脈絡
+原系統「詭鎮奇談：卡牌速查手冊」為單一獨立檔案 `index.html`（約 **40 MB**），將 CSS 樣式（1,713 行）、DOM 骨架（270 行）、359 張卡牌結構化資料與 **415 張 Base64 編碼卡圖**（12,105 行），以及所有商業邏輯與 DOM 操作（1,887 行）混合於單一 HTML 檔案中。於第一階段重構為 **Vue 3.5 + Vite 8 + TypeScript** SPA 後，進一步針對桌遊實戰與多裝置測試人員回饋進行 **R1–R5 全方位功能擴充**：
 
-1. **靜態託管與初屏載入過重**：每次開啟網頁皆須下載超過 40 MB 的單一 HTML，無法善用瀏覽器快取與圖片延遲載入（`loading="lazy"` 無法真正節省 Base64 下載頻寬），不利於 GitHub Pages 與行動網路環境使用。
-2. **缺乏模組邊界與型別安全**：全域變數 `state`、`deckState`、`CARDS`、`AH_ICONS` 直接操作裸 DOM 字串模板（`innerHTML`），缺乏靜態型別檢查與關注點分離，擴充新系列（如未來的 `AHC106+`）或維護牌組規則時容易產生回歸錯誤。
-3. **無自動化回歸驗證**：缺乏資料完整性比對測試與瀏覽器端到端（E2E）測試，無法客觀保證異動後查詢邏輯與原系統完全一致。
+1. **從單頁工具升級為多路由玩家平台**：將原本集於 `/` 的圖鑑與彈窗式組牌器拆分為沉浸式首頁（`/`）與四大獨立工具路由（`/cards`、`/deck`、`/chaos-bag`、`/tracker`），並以統一頂部導覽列與漢堡抽屜選單整合入口。
+2. **補齊進階組牌校驗與統計模擬需求**：支援「卓越（Exceptional）」「永久（Permanent）」關鍵字、調查員專屬卡與弱點自動納入鎖定、起始 Lv.0／劇本升級模式切換與 XP 差額精算，以及費用／類型／技能圖示統計、起手 5 張與重調模擬、同名升級卡對照。
+3. **消除 `localStorage` 跨裝置遺失風險與強化行動端體驗**：導入 JSON 全站備份匯出／匯入、純文字牌表複製、無外部依賴壓縮分享連結（`#/deck?share=...`）、URL 查詢參數雙向同步，以及手機詳情單指左右滑動切卡與 Active Filter Chips 快速單項取消。
+4. **整合跑團實戰工具**：內建《灰燼兄弟會》三部曲混亂袋模擬器（含封印與即時機率統計）及桌面實戰計數器（生命／神智上限連動與四階段循環提醒）。
 
-### 1.2 重構核心目標
-1. **架構現代化**：採用 **2026 年 12 月穩定版 Vue 3.5 + Vite 8 + TypeScript** 建置為標準單頁應用（SPA），將資料、渲染工具、狀態管理（Composables）與 UI 元件解耦，作為可長期維護的正式產品。
-2. **功能與資料 100% 零差異（Zero-Regression）與 Round 2 體驗強化**：完整保留原始系統的所有查詢、篩選、排序、檢視、收藏、符號圖示切換、詳情正背面切換、全螢幕燈箱、常用符號速查與調查員牌組建構器功能，確保 **359 張卡牌、415 張卡圖與 53 個 SVG 圖示**（Round 2 升級 `clue` 實物標記並新增 `doom` 毀滅標記）零遺漏、零失真；並完成非原文欄位「線索、毀滅標記、攻擊、生命、躲避、資源」圖示覆蓋及 43 張白名單卡牌「資源」用語校正。
-3. **合規與輕量化部署**：嚴禁導入第三方核心查詢／篩選／狀態／UI 函式庫；透過將 415 張 Base64 圖檔抽離至靜態資產目錄 `public/img/`（維持原版 `AHC100/`～`AHC105/` 與 `reference/` 分類），使 SPA 初屏封包由 40 MB 降至數百 KB，並完整相容 GitHub Pages 子路徑（`/arkham-horror-vue/`）託管規範。
-4. **相容既有玩家本地資料**：沿用原系統的三組 `localStorage` 鍵值（`ah_card_guide_favs_v1`、`ah_card_guide_display_v1`、`ah_card_guide_decks_v1`），確保舊玩家無痛遷移既有的收藏與自組牌組。
+### 1.2 核心建置原則
+1. **資料層 100% 零回歸保護**：嚴格不修改 `src/data/cards.ts`（359 卡）、`src/data/icons.ts`（79 SVG 圖示）、`src/data/symbolGuide.ts`（18 張速查卡）及 `src/data/constants.ts`（10 位調查員規則），確保與 `baseline-v1` 資料完整性比對 100% 通過；R1/R4/R5 新增規則一律由純函式動態解析或獨立資料檔提供。
+2. **輕量化與官方生態系合規**：僅新增官方路由套件 `vue-router@^4.6.5`（採 `createWebHashHistory()` 相容純靜態 GitHub Pages `/arkham-horror-vue/` 子路徑託管），不引入外部 UI、圖表、狀態管理或壓縮套件。
+3. **完全向下相容既有玩家本地資料**：完整沿用並擴充既有 `localStorage` 儲存鍵值，載入舊版牌組時自動補齊專屬卡／弱點並預設 `'campaign'` 模式。
 
 ---
 
@@ -27,86 +27,78 @@
 
 | 使用者角色 | 核心需求 | 典型操作路徑 |
 | :--- | :--- | :--- |
-| **新手桌遊玩家** | 跑團對局時不懂實體卡面術語或行動時機，需快速查詢白話解釋與執行步驟 | 搜尋關鍵字（如「橫置」、「線索」）→ 點擊卡片開啟詳情彈窗 → 閱讀「白話核心功能」與「實際執行步驟」→ 點擊「📖 符號」查詢觸發符號意義 |
-| **進階牌庫玩家** | 比對不同職業與升級卡（Lv.1–5）效益，規劃經驗值投資方向 | 展開六維篩選面板 → 選擇產品編號（如 `AHC104`）與職業／功能標籤 → 依「費用」或「職業分類」排序 → 標記 `★ 收藏` |
-| **組牌規劃玩家** | 依照特定調查員職業限制與張數上限（30 張主牌庫）組建與保存多組牌組 | 點擊頂部 `🃏 牌組` → 建立／命名牌組 → 單選 10 位調查員之一 → 使用「＋ 加入專屬卡」與合法卡牌篩選挑選卡牌並調整張數（`×1` / `×2`） |
-| **行動端現場玩家** | 跑團桌面空間有限，使用手機查詢卡圖細節或切換純文字顯示加速閱讀 | 手機視窗下篩選面板預設收合節省空間 → 切換「精簡」檢視或「隱藏 Icon／隱藏文字」→ 點擊卡圖開啟全螢幕燈箱放大檢視 |
+| **首次造訪／導覽玩家** | 認識新版核心盒與收錄擴充範圍，快速進入對應功能工具 | 瀏覽 `/` 100dvh 沉浸式首頁與即時狀態徽章 → 點擊主要 CTA 或向下捲動至四大核心工具／`AHC100`–`AHC105` 擴充清單直接跳轉 |
+| **新手桌遊玩家** | 跑團對局時不懂實體卡面術語或行動時機，需快速查詢白話解釋與執行步驟 | 進入 `/cards` 搜尋關鍵字 → 點擊卡片開啟詳情（支援手機左右滑動切卡）→ 閱讀原文、白話摘要與步驟 → 自漢堡選單底部開啟「📖 常用符號速查」 |
+| **進階組牌玩家** | 精確校驗起始／升級牌組、分析曲線、模擬起手並比較同名升級版本 | 進入 `/deck` 選擇調查員（自動鎖定專屬卡與弱點）→ 切換「起始牌組 Lv.0」或「劇本升級」模式 → 檢視統計圖表與起手 5 張重調模擬 → 於詳情或組牌中比對同名升級卡 XP 差額 |
+| **跨裝置與團隊玩家** | 與隊友討論牌組配置，或在電腦與手機之間同步備份所有資料 | 一鍵複製純文字牌表貼入 Discord/Line → 或產生 `#/deck?share=...` 壓縮連結供隊友預覽匯入 → 開啟漢堡選單「💾 資料備份」匯出／匯入全站 JSON |
+| **桌面實戰現場玩家** | 實體跑團時省去實體混亂袋與繁瑣標記加減，並追蹤調查員行動與傷恐 | 開啟 `/chaos-bag` 選擇劇本與難度抽牌、再揭示或封印標記並觀察即時抽率 → 開啟 `/tracker` 帶入調查員上限追蹤 3 動、資源、線索與四階段推進 |
 
 ---
 
-## 3. 原系統十大功能模組盤點與新舊對照矩陣
+## 3. 全站功能模組盤點與架構矩陣（M1–M15）
 
-經完整解析原始 `index.html`（1–1,984 行 DOM 與樣式、14,092–15,980 行邏輯），原系統共包含 **10 大功能模組**。重構後之對應模組規劃如下：
+除延續並強化基準版核心圖鑑模組（M1–M10）外，R1–R5 升級新增並整合至五大獨立路由與全站導覽（M11–M15）：
 
-| 編號 | 原系統模組 / DOM 區塊 | 原系統核心行為摘要 | 重構後對應模組 |
+| 編號 | 功能模組 | 核心功能與規格摘要 | 對應程式模組 |
 | :--- | :--- | :--- | :--- |
-| **M1** | **頂部固定列（`.topbar`）** | 顯示品牌標題與副標；提供 `🃏 牌組`（含已儲存非空牌組計數 `(N)`）、`隱藏 Icon` 與 `隱藏文字`（互斥切換）、`★ 收藏`（含收藏計數 `(N)`）、`📖 符號`；即時搜尋框 `#searchInput`、清除鈕 `#searchClear` 與篩選收合鈕 `#filterToggleBtn`（含啟用條件數徽章）。 | `src/components/AppTopbar.vue`<br>`src/composables/useDisplayPreferences.ts` |
-| **M2** | **六維膠囊篩選面板（`#filterPanel`）** | 支援 6 個維度單選膠囊篩選：`產品編號`（7 項）、`角色 / 歸屬`（16 項）、`職業（陣營）`（11 項，含陣營色）、`卡牌類型`（12 項）、`支援槽位`（9 項，含單雙手與無槽位邊界映射）、`功能標籤`（10 項）；`<640px` 手機預設收合，`>=640px` 預設展開。 | `src/components/FilterPanel.vue`<br>`src/data/constants.ts`<br>`src/composables/useCardCatalog.ts` |
-| **M3** | **即時全文搜尋引擎** | 以 `trim().toLowerCase()` 比對 16 個卡牌欄位串接字串（包含 `lv.X` / `X級`、遭遇組、產品與卡號、步驟、小提醒等）。 | `src/composables/useCardCatalog.ts` |
-| **M4** | **狀態統計與排序工具列（`.toolbar-row`）** | 顯示 `顯示 X / Y 張`；當存在任何篩選條件（6 維 + 收藏 + 搜尋，共 8 項）時顯示 `重置條件`；提供 5 種排序模式（`number`、`cost-asc`、`cost-desc`、`faction`、`name`）與「卡片 / 精簡」檢視切換。 | `src/components/CatalogToolbar.vue`<br>`src/composables/useCardCatalog.ts` |
-| **M5** | **卡牌網格清單與空狀態（`#cardGrid`）** | 1/2/3 欄 RWD 網格；卡片左側 4px 陣營色條；縮圖支援 `.landscape` 與 `loading="lazy"`；支援 `Enter`/`Space` 鍵盤開啟詳情；右上 `☆/★` 阻止事件冒泡直接切換收藏；無結果顯示 `.empty-state`。 | `src/components/CardGrid.vue`<br>`src/components/CardItem.vue` |
-| **M6** | **卡牌詳情彈窗（`#cardModal`）** | 顯示卡名、副標、獨有星號、`faction`、遭遇組、`Lv.X`、卡號；頂部提供收藏、`◀` 上一張、`▶` 下一張（依目前 `filteredIds` 與邊界禁用）、`✕` 關閉；具備正背面切換（56 筆雙面卡）、規格格（最多 7 格）及四大內容區塊（羊皮紙原文、白話核心功能、執行步驟、實戰小提醒）；支援 `ArrowLeft`/`ArrowRight`/`Escape`。 | `src/components/CardDetailModal.vue`<br>`src/composables/useModals.ts` |
-| **M7** | **全螢幕圖片燈箱（`#lightbox`）** | `z-index: 100` 全螢幕黑底預覽目前正面或背面卡圖（保留方向 class）；點擊背景、右上 `✕` 按鈕或按 `Escape` 關閉。 | `src/components/ImageLightbox.vue`<br>`src/composables/useModals.ts` |
-| **M8** | **常用符號與操作速查（`#symbolModal`）** | 18 張規則與遭遇組圖示說明卡（第 7 張「混亂標記」合併原舊印標記內容、第 8 張「混亂袋與實體混亂標記」緊接其後且兩者符號順序統一為遠古印記→骷髏→異教徒→石板→古神→自動失敗；混亂標記與裝備槽位標題精簡去冗餘 icon），並支援點擊任意資訊區塊放大顯示及滑鼠／觸控左右拖曳切換查看。 | `src/components/SymbolGuideModal.vue`<br>`src/data/symbolGuide.ts` |
-| **M9** | **調查員牌組建構器（`#deckModal`）** | `z-index: 75`（支援疊加開啟 `CardDetailModal`）；多牌組切換／新增／刪除（至少保留 1 組）、名稱編輯與即時/手動儲存提示、10 位調查員單選與換將自動過濾非法卡、一鍵加入專屬卡、清空已選卡牌、主牌庫/專屬弱點/總經驗統計、已選清單 chips、合法卡搜尋與動態分類 pills、張數增減（上限 1 或 2）。 | `src/components/DeckBuilderModal.vue`<br>`src/composables/useDeckBuilder.ts`<br>`src/utils/deckRules.ts` |
-| **M10** | **SVG 圖示系統與 LocalStorage 持久化** | 79 個官方向量 SVG 圖示（含 51 個基準圖示、`clue` 升級、`doom`、18 個混亂袋／圓形實體混亂標記與 8 個裝備槽位）與兩套正則替換引擎（`renderGameIcons` 與 `renderSlotFilterLabel` 支援線索/毀滅/攻擊/生命值/躲避/資源/混亂袋/混亂標記/裝備槽位；`renderOriginalIcons` 嚴守實體卡面原文不變）；三組 LocalStorage 持久化狀態之安全讀寫與異常容錯。 | `src/data/icons.ts`<br>`src/utils/iconRenderer.ts`<br>`src/composables/useFavorites.ts`<br>`src/composables/useDisplayPreferences.ts`<br>`src/composables/useDeckBuilder.ts` |
+| **M1** | **圖鑑工具列（`AppTopbar`）** | 專注圖鑑操作（`隱藏 Icon`、`隱藏文字` 互斥切換、`★ 收藏` 計數、搜尋框 `#searchInput`、篩選收合鈕 `#filterToggleBtn`）；移除重複組牌與符號入口，粘性定位配合 `SiteNavbar` 下移 `calc(56px + env(safe-area-inset-top))`。 | `src/components/AppTopbar.vue`<br>`src/composables/useDisplayPreferences.ts` |
+| **M2** | **六維膠囊篩選與 Active Chips** | 支援 `產品編號`、`角色 / 歸屬`、`職業（陣營）`、`卡牌類型`、`支援槽位`、`功能標籤` 篩選；於工具列上方新增 `ActiveFilterChips`，供手機端單項點擊 `✕` 快速移除啟用條件。 | `src/components/FilterPanel.vue`<br>`src/components/ActiveFilterChips.vue`<br>`src/composables/useCardCatalog.ts` |
+| **M3** | **16 欄位即時全文搜尋** | `trim().toLowerCase()` 比對 16 個卡牌欄位（含 `lv.X` / `X級`、遭遇組、產品與卡號、步驟、提醒等），支援與 URL `q` 參數即時雙向同步。 | `src/composables/useCardCatalog.ts`<br>`src/composables/useUrlSync.ts` |
+| **M4** | **狀態統計與排序工具列** | 顯示 `顯示 X / Y 張`、條件計數重置、5 種排序（`number`、`cost-asc`、`cost-desc`、`faction`、`name`）與「卡片 / 精簡」雙檢視模式。 | `src/components/CatalogToolbar.vue` |
+| **M5** | **卡牌網格清單與空狀態** | 1/2/3 欄 RWD 網格、左側陣營色條、懶載入卡圖、鍵盤 `Enter`/`Space` 開啟詳情與收藏防冒泡切換。 | `src/components/CardGrid.vue`<br>`src/components/CardItem.vue` |
+| **M6** | **卡牌詳情彈窗與升級對照** | 支援正背面切換、規格格、四大內容區、同名升級卡對照（`CardUpgradeCompare`，排除遭遇／弱點／調查員，精確命中 40 組升級家族）、鍵盤 `ArrowLeft`/`ArrowRight` 及手機單指水平滑動（`>=50px`）切換上下張。 | `src/components/CardDetailModal.vue`<br>`src/components/CardUpgradeCompare.vue`<br>`src/utils/cardUpgrades.ts` |
+| **M7** | **全螢幕圖片燈箱** | `z-index: 100` 全螢幕黑底預覽卡圖，點擊背景、`✕` 或 `Escape` 關閉。 | `src/components/ImageLightbox.vue` |
+| **M8** | **常用符號與操作速查** | 18 張說明卡（含混亂標記、混亂袋與 16 枚實體圓形標記、8 種裝備槽位），支援點擊區塊放大檢視（`z-index: 120`）與拖曳／方向鍵切換，由漢堡選單固定開啟。 | `src/components/SymbolGuideModal.vue`<br>`src/data/symbolGuide.ts` |
+| **M9** | **進階調查員組牌器（`/deck`）** | 嵌入式獨立工作區；支援**卓越（上限 1、XP×2）**、**永久（不計入 30 張上限、計 XP、受職階限制）**、**自動納入鎖定專屬卡與弱點**、**起始 Lv.0／劇本升級模式**、基準快照與升級 XP 差額精算、**統計圖表（費用／類型／技能圖示）**、**起手 5 張與 1 次重調模擬**。 | `src/views/DeckView.vue`<br>`src/components/DeckBuilderModal.vue`<br>`src/components/DeckStatsPanel.vue`<br>`src/components/DeckMulliganSim.vue`<br>`src/utils/deckRules.ts`, `deckStats.ts`, `mulligan.ts` |
+| **M10** | **SVG 圖示系統與單例狀態** | 79 個官方向量 SVG 圖示與兩套正則替換引擎（`renderGameIcons`、`renderOriginalIcons`）；全站 Composables 升級為模組單例並保留測試隔離接縫。 | `src/data/icons.ts`<br>`src/utils/iconRenderer.ts`<br>`src/composables/*` |
+| **M11** | **全站固定導覽列與漢堡抽屜** | `SiteNavbar`（首頁透明漸層、捲動／功能頁深色毛玻璃、適配 `safe-area-inset`）與 `NavDrawer`（5 頁高亮導覽、牌組數量徽章、底部「常用符號速查」與「資料備份」2 快捷鈕、遮罩與統一 `Escape` 關閉）。 | `src/components/SiteNavbar.vue`<br>`src/components/NavDrawer.vue`<br>`src/composables/useModals.ts` |
+| **M12** | **沉浸式首頁與路由系統（`/`）** | 100dvh 深色神話 Hero（純向量 SVG 分層視效＋暗角漸層、僅使用 `transform`/`opacity`、支援 `prefers-reduced-motion` 即時停用）、羊皮紙銘牌主標題（唯一 `<h1>`＋呼吸光暈與斜向流光）、即時狀態徽章、雙主 CTA 及四大核心工具／`AHC100`–`AHC105` 擴充延伸區。 | `src/router/index.ts`<br>`src/views/HomeView.vue`<br>`src/components/HeroScene.vue`<br>`src/data/homeMeta.ts` |
+| **M13** | **JSON 備份、純文字與 URL 分享** | 全站 JSON 匯出／匯入（支援合併與覆蓋、無效欄位清洗與自動補齊專屬卡）、Discord/Line 純文字牌表輸出、無依賴 Base64URL `v1.` 壓縮分享連結（唯讀預覽橫幅確認匯入或關閉並清除 `share` 參數）及五大路由 Query 雙向同步。 | `src/components/BackupModal.vue`<br>`src/utils/backupCodec.ts`<br>`src/composables/useUrlSync.ts` |
+| **M14** | **混亂袋模擬器（`/chaos-bag`）** | 內建《火舌蔓延》《煙與鏡》《灰燼女王》四難度官方預設、關聯參考卡（`scenario-177`/`205`/`240`）、16 種標記手動增減（下限 `sealed + drawn`）、抽取／再揭示／結束檢定／封印／解封與即時區間及特殊符號機率統計。 | `src/views/ChaosBagView.vue`<br>`src/data/chaosBagPresets.ts`<br>`src/utils/chaosBagEngine.ts`<br>`src/composables/useChaosBag.ts` |
+| **M15** | **桌面實戰計數器（`/tracker`）** | 10 位調查員生命／神智上限連動（支援自訂覆寫及一鍵帶入組牌器調查員）、剩餘 `<= 2` 瀕危與 `<= 0` 擊敗警示、3 動一鍵重置、獨立額外行動／資源／線索／傷恐計數，以及 `神話 → 調查 → 敵軍 → 補給` 四階段循環推進（補給進神話自動進位回合並恢復 3 動）。 | `src/views/TrackerView.vue`<br>`src/composables/useGameTracker.ts` |
 
 ---
 
-## 4. 資料實體與資產盤點規格
+## 4. 路由表與資料持久化規模盤點
 
-### 4.1 卡牌資料規模與產品分布（`CARDS`）
-原始 `index.html` 共收錄 **359 筆**唯一卡牌（`id` 與 `number` 皆唯一不重複），按產品編號（`productCode`）分布如下：
+### 4.1 全站 Hash 路由規劃（`src/router/index.ts`）
+| 路由 Path | Route Name | 頁面元件 | 支援 URL Query Parameters |
+| :--- | :--- | :--- | :--- |
+| `/` | `home` | `HomeView.vue` | 無（含舊版頂層 `window.location.search` 一次性自動轉寫守衛） |
+| `/cards` | `cards` | `CardsView.vue` | `q`, `product`, `role`, `faction`, `type`, `slot`, `func`, `fav`, `sort`, `view`, `card`, `side` |
+| `/deck` | `deck` | `DeckView.vue` | `deck`, `share`, `card`, `side` |
+| `/chaos-bag` | `chaos-bag` | `ChaosBagView.vue` | `scenario`, `diff` |
+| `/tracker` | `tracker` | `TrackerView.vue` | `inv` |
+| `/:pathMatch(.*)*` | `not-found` | 重新導向 `{ name: 'home' }` | — |
 
-| 產品編號（`productCode`） | 產品說明 | 筆數 | 占比 |
-| :--- | :--- | :---: | :---: |
-| `AHC100` | 核心盒（含 5 位調查員、玩家卡、三大劇本遭遇組） | 195 | 54.3% |
-| `AHC101` | 調查員起始牌組：托米・馬爾登（守衛者／藍） | 32 | 8.9% |
-| `AHC102` | 調查員起始牌組：卡洛琳・弗恩（探求者／黃） | 32 | 8.9% |
-| `AHC103` | 調查員起始牌組：安德烈・皮特爾（流浪者／綠） | 34 | 9.5% |
-| `AHC104` | 調查員起始牌組：瑪麗・朗博（潛修者／紫） | 33 | 9.2% |
-| `AHC105` | 調查員起始牌組：米格爾・德拉克魯茲（求生者／紅） | 32 | 8.9% |
-| `規則速查` | 一輪順序／行動參考（`id: "reference-1"`, `number: 900000`） | 1 | 0.3% |
-| **合計** | **全系列完整收錄** | **359** | **100%** |
+### 4.2 卡牌與衍生資產不變量
+- **卡牌總數**：**359 筆**（`AHC100` 195、`AHC101` 32、`AHC102` 32、`AHC103` 34、`AHC104` 33、`AHC105` 32、`規則速查` 1），對應 **415 張**已轉正卡圖（`public/img/`）及 **79 個** SVG 圖示（`icons/*.svg`）。
+- **動態規則解析實證數據**：
+  - **卓越（Exceptional）卡牌**：`3` 張（`player-106`《黑色扇子》、`player-111`《紅色鬧鐘》、`player-133`《阿撒托斯的駭人詛咒》）。
+  - **永久（Permanent）卡牌**：`6` 張（`player-59`《苦心鑽研》、`player-90`《幹一天活計拿一天錢》、`player-137`《秘法歷練》、`player-175`《魅力超凡》、`player-176`《寶物獵人》、`scenario-253`《收藏家》）。
+  - **調查員專屬卡／弱點**：`10` 位調查員全數覆蓋（`starter_investigator-8` 安德烈·皮特爾 4 張，其餘 9 位各 2 張）。
+  - **同名跨等級升級家族**：精確識別 `40` 組（已嚴格排除 5 組全 Lv.0 同名遭遇／地點卡與所有調查員／弱點卡）。
 
-#### 陣營（`faction`）與類型（`type`）分布
-- **陣營分布**：`守衛者` (46)、`探求者` (46)、`流浪者` (48)、`潛修者` (47)、`求生者` (46)、`中立` (12)、`基礎弱點` (13)、`弱點` (10)、`遭遇／劇本` (90)、`規則速查` (1)。
-- **類型分布**：`支援` (123)、`事件` (76)、`技能` (40)、`詭計` (40)、`地點` (26)、`敵人` (25)、`調查員` (10)、`密謀` (8)、`場景` (7)、`劇本參考` (3)、`規則參考` (1)。
-- **遭遇組（`encounterSet`）**：涵蓋 `23` 種不重複遭遇組，共 `91` 筆卡牌帶有此欄位。
-
-### 4.2 卡牌欄位 Schema（共 29 個定義欄位）
-- **必填核心欄位（23 個）**：`id`, `number`, `name`, `subtitle`, `unique`, `xp` (0–5), `role`, `faction`, `factionKey`, `type`, `cost` (`number | "X" | null`), `slot`, `healthSanity`, `icons`, `traits`, `functions`, `image`, `originalText`, `flavor`, `summary`, `steps`, `productCode`, `cardCode`。
-- **選填欄位（實測出現統計）**：
-  - `imageBack`：56 筆（含 10 位調查員背面與雙面劇本／地點／密謀／場景／規則參考卡）。
-  - `landscape`：38 筆存在此鍵（其中 `true` 為 25 筆、`false` 為 13 筆；資料抽離時須原樣保留 `false` 鍵）。
-  - `stats`：76 筆（調查員技能值、敵人戰力/生命/躲避、地點隱藏值/線索等）。
-  - `tip`：342 筆（實戰小提醒）。
-  - `sideLabels`：51 筆（自訂正背面按鈕名稱）。
-  - `encounterSet`：91 筆（23 種遭遇組）。
-  - `backUpsideDown`：0 筆（原資料不含此鍵，僅於 TypeScript 型別合約保留支援）。
-- **卡面文字標記與資源用語規範**：
-  - 卡牌欄位內的 HTML 標籤僅包含 `<strong>`、`</strong>`、`<br>` 三種。
-  - **24 個不變欄位零異動**：全體 359 張卡之 `id`, `number`, `name`, `subtitle`, `unique`, `xp`, `role`, `faction`, `factionKey`, `type`, `cost`, `slot`, `stats`, `healthSanity`, `icons`, `traits`, `functions`, `image`, `imageBack`, `landscape`, `sideLabels`, `encounterSet`, **`originalText`**, **`flavor`**, `productCode`, `cardCode` 與 `baseline-v1` 100% 一致（含官方卡名如《幹一天活計拿一天錢》、《有錢好辦事》及副標《賞金獵人》）。
-  - **43 張白名單資源用語校正**：已將 `src/data/cards.ts` 中 43 張卡牌之 `summary` / `steps` / `tip` 錢財俗稱統一校正為「資源」為主並觸發對應圖示，同時保留「購買」經驗值（XP）規則用語不誤改。
-
-### 4.3 靜態圖檔與向量圖示資產盤點
-1. **卡圖資產（415 張 JPEG）**：
-   - `index.html` 內嵌 **359 張正面圖 + 56 張背面圖 = 415 張**已執行正向 EXIF 轉正與編碼最佳化之 `data:image/jpeg;base64` 圖片。
-   - 工作目錄根目錄 `/img/` 僅含 414 個未轉正原圖（缺少 `reference-1` 正背面 2 張，且含 1 張未被引用之冗餘檔 `img/AHC100/AHC100_181_2.jpg`）。因此重構時**直接由基準 `index.html` 解碼抽離這 415 張已轉正圖檔至 `public/img/`**，保留原本 `AHC100/`～`AHC105/` 目錄分類與 `<cardCode>(a|b)?.jpg` 命名方式，並以 `public/img/reference/` 存放 `reference-1a.jpg` / `reference-1b.jpg`（共 415 張），保證零遺漏與顯示方向 100% 正確。
-2. **向量 SVG 圖示（79 個）**：
-   - `AH_ICONS` 與專案 `icons/` 目錄下的 79 個 `.svg` 檔案鍵值與幾何數據 100% 一致，涵蓋行動/反應/免費/橫置/獨有、原 6 種卡面混亂符號、5 大陣營、4 項技能＋萬能、傷害/恐懼/資源/線索/毀滅標記/法典/每位調查員/弱點/遭遇、23 種劇本主題與遭遇組圖示，以及依 `AHC100 Rulebook _TW_small.pdf` 設計之 **18 個混亂袋與圓形實體混亂標記**（`chaosBag`、`chaosToken`、`+1`/`0`/`-1`～`-8` 數值標記及 6 種圓形彩色符號標記，預先為未來混亂袋模擬器準備）與 **8 個官方裝備槽位圖示**（飾品、頭部、身體、盟友、單手、雙手、單法術、雙法術）。
+### 4.3 LocalStorage 持久化契約（5 組鍵值）
+| Storage Key | 對應 Composable | 型別與預設值 |
+| :--- | :--- | :--- |
+| `ah_card_guide_favs_v1` | `useFavorites` | `string[]`（預設 `[]`） |
+| `ah_card_guide_display_v1` | `useDisplayPreferences` | `{ hideIcons: boolean; hideIconText: boolean }`（預設皆 `false`） |
+| `ah_card_guide_decks_v1` | `useDeckBuilder` | `DeckItem[]`（缺 `mode` 視為 `'campaign'`，自動補齊專屬卡） |
+| `ah_card_guide_chaos_bag_v1` | `useChaosBag` | `ChaosBagPersistedState`（預設《火舌蔓延》＋ `standard`） |
+| `ah_card_guide_tracker_v1` | `useGameTracker` | `GameTrackerState`（預設 3 動 / 5 資源 / 0 線索 / `mythos`） |
 
 ---
 
-## 5. 非功能性需求（Non-Functional Requirements）
+## 5. 非功能性需求與自動化驗證矩陣
 
-1. **GitHub Pages 靜態託管相容性**：
-   - 產出標準純靜態 SPA 建置產物（`dist/`），不依賴後端伺服器或 SSR 動態路由。
-   - 支援 `/arkham-horror-vue/` 子路徑部署（透過 Vite `base` 與 `import.meta.env.BASE_URL` 解析所有卡圖路徑），確保無 404 資產錯誤。
-2. **載入效能與離線快取潛力**：
-   - 將 40 MB Base64 圖片自 JS Bundle 剝離為獨立靜態 JPG 檔案並配合 `loading="lazy"` 按需載入，首頁初始 JS/CSS 載入體積目標壓縮至 **< 500 KB**（未壓縮），大幅降低記憶體佔用與行動網路耗損；靜態資產檔名具內容雜湊或穩定路徑，具備未來擴充 Service Worker 離線快取之結構基礎。
-3. **跨裝置響應式設計（RWD）**：
-   - 完整支援手機（375px 單欄與 Bottom Sheet）、平板（640px 雙欄）與桌面（960px 三欄、1280px 精簡三欄）流暢操作，無水平捲動溢位（`overflow-x: hidden`）。
-4. **100% 行為一致性與自動化驗證**：
-   - 所有業務邏輯以純 TypeScript 撰寫，禁止使用外部第三方查詢／狀態／UI 函式庫。
-   - 須具備自動化測試套件（共 **39 項**）：Vitest 單元與資料比對測試（**25 項**：`data-integrity.spec.ts` 7 項 + `unit-logic.spec.ts` 18 項，比對 `baseline-v1:index.html` 的 359 張卡牌不變欄位、43 卡資源用語、415 張圖片 SHA-256 雜湊、53 個圖示與 17 張符號速查）及 Playwright 瀏覽器雙版本 E2E 與邊界測試（**14 項**：`app.spec.ts` 9 項 + `challenger-edge.spec.ts` 5 項）。
+1. **GitHub Pages 靜態託管相容性**：透過 `createWebHashHistory()` 與 Vite `base: '/arkham-horror-vue/'` 確保所有子路徑資產載入及任意深度路由重整皆零 404。
+2. **效能與無障礙標準**：各頁面採動態懶載入分包；Hero 分層動效限定 `transform`/`opacity` 並支援 `prefers-reduced-motion: reduce` 即時靜止；全域焦點外框（`:focus-visible`）與有序 `Escape` 堆疊控制。
+3. **雙層自動化測試（共 66 項）**：
+   - **Vitest 單元與資料比對測試（47 項）**：
+     - `tests/data-integrity.spec.ts`（**7 項**）：比對 `baseline-v1:index.html` 的 359 卡牌、43 卡資源用語、415 圖檔 SHA-256、79 個 SVG 圖示、10 位調查員規則與 18 張符號速查。
+     - `tests/unit-logic.spec.ts`（**19 項**）：圖示正則渲染、資產路徑解析、基礎組牌規則與 16 欄位目錄搜尋／排序／槽位邊界。
+     - `tests/unit-advanced.spec.ts`（**21 項**）：涵蓋 R1 卓越／永久／專屬鎖定／起始與升級差額精算、R2 JSON／純文字／壓縮 URL 編解碼、R4 圖表統計／起手重調／40 組升級家族、R5 混亂袋機率與實戰計數器邊界。
+   - **Playwright 瀏覽器端到端測試（19 項）**：
+     - `tests/e2e/app.spec.ts`（**9 項**）與 `tests/e2e/challenger-edge.spec.ts`（**5 項**）：已遷移至 `#/cards` 與 `#/deck` 並保留對 `baseline-v1` 的核心互動、RWD、圖片與圖示等價驗證（並依 R1 更新永久卡與自動專屬卡驗證斷言）。
+     - `tests/e2e/advanced-features.spec.ts`（**5 項**）：驗證 R1–R5 全功能端到端操作、R2 行動端單指滑動切卡與 Active Filter Chips、R3 沉浸式首頁／導覽抽屜／`prefers-reduced-motion` 無障礙結構、以及零 Console Error／零 404 執行期守衛。
