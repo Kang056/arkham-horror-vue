@@ -14,13 +14,11 @@
   --accent-dim: rgba(20, 94, 91, 0.28);
   --accent-border: rgba(34, 134, 128, 0.65);
 
-  /* 仿舊木紋羊皮紙無縫 SVG 紋理（套用對調後之 Primary 羊皮紙木紋 / Accent 深青綠木紋） */
-  --wood-grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Cg fill='none' stroke='%23e5d8b8' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M0 14 Q60 11 120 15 T240 13'/%3E%3Cpath d='M0 32 Q70 36 140 30 T240 33'/%3E%3Cpath d='M0 54 Q50 50 110 55 T240 52'/%3E%3Cpath d='M0 78 Q80 82 160 76 T240 79'/%3E%3Cpath d='M0 102 Q65 98 130 103 T240 100'/%3E%3C/g%3E%3Cg fill='none' stroke='%23051616' stroke-opacity='0.28' stroke-width='1.1'%3E%3Cpath d='M0 22 Q80 25 160 20 T240 23'/%3E%3Cpath d='M0 65 Q60 62 120 67 T240 64'/%3E%3Cpath d='M0 91 Q75 94 150 89 T240 92'/%3E%3C/g%3E%3C/svg%3E");
-  --wood-grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Cg fill='none' stroke='%23544329' stroke-opacity='0.14' stroke-width='1'%3E%3Cpath d='M0 16 Q60 13 120 17 T240 15'/%3E%3Cpath d='M0 38 Q75 41 150 36 T240 39'/%3E%3Cpath d='M0 62 Q55 58 115 63 T240 60'/%3E%3Cpath d='M0 86 Q85 90 165 84 T240 87'/%3E%3Cpath d='M0 108 Q65 104 135 109 T240 106'/%3E%3C/g%3E%3Cg fill='none' stroke='%23fff8e6' stroke-opacity='0.24' stroke-width='0.9'%3E%3Cpath d='M0 26 Q70 29 140 24 T240 27'/%3E%3Cpath d='M0 74 Q60 71 120 76 T240 73'/%3E%3C/g%3E%3C/svg%3E");
-  --btn-primary-bg: var(--wood-grain-light), linear-gradient(180deg, #efe4ca 0%, #dfd0aa 54%, #cbb687 100%);
-  --btn-accent-bg: var(--wood-grain-dark), linear-gradient(180deg, #196b67 0%, #104947 55%, #0a3433 100%);
-  --card-parchment-bg: var(--wood-grain-dark), linear-gradient(165deg, #182526 0%, #121c1d 58%, #0e1617 100%);
-  --card-parchment-hover: var(--wood-grain-dark), linear-gradient(165deg, #1e3031 0%, #162425 58%, #111d1e 100%);
+  /* 全站按鈕與深青墨卡片純淨漸層（僅主標題銘牌保留木紋材質，其餘元件皆無木紋） */
+  --btn-primary-bg: linear-gradient(180deg, #efe4ca 0%, #dfd0aa 54%, #cbb687 100%);
+  --btn-accent-bg: linear-gradient(180deg, #196b67 0%, #104947 55%, #0a3433 100%);
+  --card-parchment-bg: linear-gradient(165deg, #182526 0%, #121c1d 58%, #0e1617 100%);
+  --card-parchment-hover: linear-gradient(165deg, #1e3031 0%, #162425 58%, #111d1e 100%);
 
   --bg: #0b1112;
   --bg-elevated: #10191a;
@@ -1917,12 +1915,12 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
 }
 
 /* ==========================================================================
-   全系統克蘇魯神話仿舊木紋羊皮紙主題系統
-   Primary 主題色：主標題銘牌中央仿舊羊皮紙木紋 (#e5d8b8 / #cbb88e)
-   Accent  強調色：主標題銘牌邊框深青綠仿舊木紋 (#145e5b / #0a3837)
+   全系統克蘇魯神話主題配色系統（僅主標題銘牌保留木紋材質，其餘元件皆無木紋）
+   Primary 主題色：暖金羊皮紙色 (#e5d8b8 / #cbb88e)
+   Accent  強調色：深青綠色 (#145e5b / #0a3837)
    ========================================================================== */
 
-/* 1. 全站卡片底色：深青墨仿舊木紋羊皮紙材質＋復古內描邊 */
+/* 1. 全站卡片底色：沉穩深青墨漸層＋復古內描邊 */
 .card-item,
 .symbol-card,
 .symbol-zoom-card,
@@ -1950,23 +1948,14 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   border-color: var(--primary-border);
 }
 
-/* 2. 有視覺辨識邊框（卡牌左側陣營色條）：保留陣營辨識色並疊加仿舊木紋肌理與舊化描邊 */
+/* 2. 有視覺辨識邊框（卡牌左側陣營色條）：純淨實色邊條（無木紋） */
 .card-item::before {
-  width: 6px;
-  background-image:
-    repeating-linear-gradient(
-      180deg,
-      rgba(255, 248, 226, 0.16) 0px,
-      rgba(255, 248, 226, 0.16) 2px,
-      rgba(0, 0, 0, 0.24) 2px,
-      rgba(0, 0, 0, 0.24) 6px
-    );
-  box-shadow:
-    inset -1px 0 0 rgba(0, 0, 0, 0.52),
-    inset 1px 0 0 rgba(255, 248, 226, 0.28);
+  width: 5px;
+  background-image: none;
+  box-shadow: none;
 }
 
-/* 3. 全系統所有按鈕：深青綠仿舊木紋（Accent）與仿舊羊皮紙木紋（Primary） */
+/* 3. 全系統所有按鈕：深青綠漸層（Accent）與暖金羊皮紙漸層（Primary） */
 .icon-btn,
 .modal-btn,
 .reset-btn,

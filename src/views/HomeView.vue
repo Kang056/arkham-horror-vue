@@ -106,7 +106,7 @@ onUnmounted(() => {
             </li>
           </ul>
 
-          <!-- 2 顆主要 CTA 按鈕（仿舊木紋羊皮紙風格，移除無關 Emoji） -->
+          <!-- 2 顆主要 CTA 按鈕（套用 Primary / Accent 主題配色） -->
           <div class="hero-cta-row">
             <RouterLink to="/cards" class="cta-btn cta-primary">
               <span>進入卡牌速查手冊</span>
@@ -390,7 +390,7 @@ onUnmounted(() => {
   min-height: clamp(24px, 6vh, 72px);
 }
 
-/* Hero 下半部敘事與互動區（深青墨仿舊木紋羊皮紙質感） */
+/* Hero 下半部敘事與互動區（深青墨毛玻璃質感） */
 .hero-lower {
   width: 100%;
   max-width: 820px;
@@ -701,19 +701,8 @@ onUnmounted(() => {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 7px;
+  width: 5px;
   background-color: var(--neutral);
-  background-image:
-    repeating-linear-gradient(
-      180deg,
-      rgba(255, 248, 226, 0.18) 0px,
-      rgba(255, 248, 226, 0.18) 2px,
-      rgba(0, 0, 0, 0.25) 2px,
-      rgba(0, 0, 0, 0.25) 6px
-    );
-  box-shadow:
-    inset -1px 0 0 rgba(0, 0, 0, 0.52),
-    inset 1px 0 0 rgba(255, 248, 226, 0.28);
 }
 
 .expansion-card.faction-guardian::before { background-color: var(--guardian); }
