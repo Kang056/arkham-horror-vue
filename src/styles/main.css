@@ -1,37 +1,40 @@
 :root {
-  /* 全站克蘇魯神話主題色（源自 FFG_AHC100_Logo 銘牌） */
-  --primary: #145e5b;
-  --primary-light: #1f7d78;
-  --primary-dark: #0a3837;
-  --primary-dim: rgba(20, 94, 91, 0.28);
-  --primary-border: rgba(36, 138, 132, 0.62);
-  --accent: #e5d8b8;
-  --accent-mid: #cbb88e;
-  --accent-dark: #8c7852;
+  /* 全站克蘇魯神話主題色（源自 FFG_AHC100_Logo 銘牌，Primary / Accent 正式定位） */
+  /* Primary 主題色：主標題銘牌中央仿舊羊皮紙木紋（#e5d8b8 / #cbb88e） */
+  --primary: #e5d8b8;
+  --primary-mid: #cbb88e;
+  --primary-dark: #8c7852;
+  --primary-dim: rgba(229, 216, 184, 0.16);
+  --primary-border: rgba(203, 184, 142, 0.62);
 
-  /* 仿舊木紋羊皮紙無縫 SVG 紋理 */
-  --wood-grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Cg fill='none' stroke='%23e5d8b8' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M0 14 Q60 11 120 15 T240 13'/%3E%3Cpath d='M0 32 Q70 36 140 30 T240 33'/%3E%3Cpath d='M0 54 Q50 50 110 55 T240 52'/%3E%3Cpath d='M0 78 Q80 82 160 76 T240 79'/%3E%3Cpath d='M0 102 Q65 98 130 103 T240 100'/%3E%3C/g%3E%3Cg fill='none' stroke='%23051616' stroke-opacity='0.28' stroke-width='1.1'%3E%3Cpath d='M0 22 Q80 25 160 20 T240 23'/%3E%3Cpath d='M0 65 Q60 62 120 67 T240 64'/%3E%3Cpath d='M0 91 Q75 94 150 89 T240 92'/%3E%3C/g%3E%3C/svg%3E");
-  --wood-grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Cg fill='none' stroke='%23544329' stroke-opacity='0.14' stroke-width='1'%3E%3Cpath d='M0 16 Q60 13 120 17 T240 15'/%3E%3Cpath d='M0 38 Q75 41 150 36 T240 39'/%3E%3Cpath d='M0 62 Q55 58 115 63 T240 60'/%3E%3Cpath d='M0 86 Q85 90 165 84 T240 87'/%3E%3Cpath d='M0 108 Q65 104 135 109 T240 106'/%3E%3C/g%3E%3Cg fill='none' stroke='%23fff8e6' stroke-opacity='0.24' stroke-width='0.9'%3E%3Cpath d='M0 26 Q70 29 140 24 T240 27'/%3E%3Cpath d='M0 74 Q60 71 120 76 T240 73'/%3E%3C/g%3E%3C/svg%3E");
-  --btn-primary-bg: var(--wood-grain-dark), linear-gradient(180deg, #196b67 0%, #104947 55%, #0a3433 100%);
-  --btn-accent-bg: var(--wood-grain-light), linear-gradient(180deg, #efe4ca 0%, #dfd0aa 54%, #cbb687 100%);
-  --card-parchment-bg: var(--wood-grain-dark), linear-gradient(165deg, #182526 0%, #121c1d 58%, #0e1617 100%);
-  --card-parchment-hover: var(--wood-grain-dark), linear-gradient(165deg, #1e3031 0%, #162425 58%, #111d1e 100%);
+  /* Accent 強調色：主標題銘牌邊框深青綠仿舊木紋（#145e5b / #0a3837） */
+  --accent: #145e5b;
+  --accent-light: #1f7d78;
+  --accent-dark: #0a3837;
+  --accent-dim: rgba(20, 94, 91, 0.28);
+  --accent-border: rgba(34, 134, 128, 0.65);
 
-  --bg: #0b1112;
-  --bg-elevated: #10191a;
-  --bg-card: #152122;
-  --bg-card-hover: #1c2c2d;
-  --bg-panel: #111b1c;
-  --surface: #10191a;
-  --surface-elevated: #172425;
-  --border: rgba(196, 179, 140, 0.25);
-  --border-strong: rgba(34, 134, 128, 0.58);
-  --text: #f0eadc;
+  /* 官方真實仿舊羊皮紙與深青綠木紋材質（由 main.ts 注入相容 BASE_URL 之圖片路徑） */
+  --parchment-wood-img: linear-gradient(180deg, #efe4ca 0%, #dfd0aa 54%, #cbb687 100%);
+  --teal-wood-img: linear-gradient(180deg, #196b67 0%, #104947 55%, #0a3433 100%);
+  --btn-primary-bg: var(--parchment-wood-img);
+  --btn-accent-bg: var(--teal-wood-img);
+
+  --bg: #0f1117;
+  --bg-elevated: #151b1e;
+  --bg-card: #1a2126;
+  --bg-card-hover: #212b30;
+  --bg-panel: #141a1e;
+  --surface: #151b1e;
+  --surface-elevated: #1c2429;
+  --border: rgba(203, 184, 142, 0.24);
+  --border-strong: rgba(34, 134, 128, 0.56);
+  --text: #f1ece0;
   --text-main: #ede6d6;
   --text-muted: #9eb0ac;
   --text-soft: #d5ccb7;
-  --gold: #dfd0a8;
-  --gold-dim: rgba(203, 184, 142, 0.16);
+  --gold: #e5d8b8;
+  --gold-dim: rgba(229, 216, 184, 0.16);
   --seeker: #d98e2b;
   --seeker-bg: rgba(217, 142, 43, 0.16);
   --guardian: #3b82c4;
@@ -1912,56 +1915,160 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
 }
 
 /* ==========================================================================
-   全系統克蘇魯神話仿舊木紋羊皮紙主題系統
-   Primary：主標題銘牌邊框深青綠仿舊木紋 (#145e5b / #0a3837)
-   Accent：主標題銘牌中央仿舊羊皮紙木紋 (#e5d8b8 / #cbb88e)
+   全系統克蘇魯神話高還原仿舊木紋羊皮紙主題系統
+   Primary 主題色：主標題銘牌中央仿舊羊皮紙木紋 (#e5d8b8 / #cbb88e)
+   Accent  強調色：主標題銘牌邊框深青綠仿舊木紋 (#145e5b / #0a3837)
    ========================================================================== */
 
-/* 1. 全站卡片底色：深青墨仿舊木紋羊皮紙材質＋復古內描邊 */
+/* 1. 指定三大卡片區（卡牌速查手冊、調查員組牌器、首頁擴充清單）：
+      採用與主標題銘牌 100% 一致的高還原官方仿舊羊皮紙木紋底圖 + 職業主題色仿舊木紋外框 */
 .card-item,
-.symbol-card,
-.symbol-zoom-card,
 .deck-inv-card,
-.deck-pick-card,
-.deck-chosen-chip,
-.modal-sheet,
-.filter-panel,
-.empty-state,
-.stat-box,
-.detail-section {
-  background-image: var(--card-parchment-bg);
-  border-color: var(--border);
+.deck-pick-card {
+  --card-frame-color: var(--accent);
+  background-color: #dfd2b2;
+  background-image: var(--parchment-wood-img);
+  background-size: cover;
+  background-position: center;
+  border: 4px solid var(--card-frame-color);
+  color: #1e1810;
   box-shadow:
-    inset 0 1px 0 rgba(235, 224, 198, 0.11),
-    inset 0 0 22px rgba(4, 14, 14, 0.56),
-    0 8px 20px rgba(0, 0, 0, 0.36);
+    inset 0 0 0 1.5px rgba(18, 12, 6, 0.58),
+    inset 0 0 18px rgba(72, 52, 24, 0.34),
+    0 8px 20px rgba(0, 0, 0, 0.44);
 }
 
 .card-item:hover,
-.symbol-card-clickable:hover,
 .deck-inv-card:hover,
 .deck-pick-card:hover {
-  background-image: var(--card-parchment-hover);
-  border-color: var(--primary-border);
+  background-image: var(--parchment-wood-img);
+  filter: brightness(1.03);
+  border-color: var(--card-frame-color);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(18, 12, 6, 0.65),
+    inset 0 0 14px rgba(72, 52, 24, 0.24),
+    0 12px 26px rgba(0, 0, 0, 0.55);
 }
 
-/* 2. 有視覺辨識邊框（卡牌左側陣營色條）：保留陣營辨識色並疊加仿舊木紋肌理與舊化描邊 */
+/* 依職業主題色套用仿舊木紋外框與左側木紋辨識色條 */
+.card-item.faction-guardian,
+.deck-inv-card.faction-guardian,
+.deck-pick-card.faction-guardian { --card-frame-color: #245c96; }
+
+.card-item.faction-seeker,
+.deck-inv-card.faction-seeker,
+.deck-pick-card.faction-seeker { --card-frame-color: #a86b18; }
+
+.card-item.faction-rogue,
+.deck-inv-card.faction-rogue,
+.deck-pick-card.faction-rogue { --card-frame-color: #166e51; }
+
+.card-item.faction-mystic,
+.deck-inv-card.faction-mystic,
+.deck-pick-card.faction-mystic { --card-frame-color: #6b369c; }
+
+.card-item.faction-survivor,
+.deck-inv-card.faction-survivor,
+.deck-pick-card.faction-survivor { --card-frame-color: #9e2d38; }
+
+.card-item.faction-neutral,
+.deck-inv-card.faction-neutral,
+.deck-pick-card.faction-neutral { --card-frame-color: #145e5b; }
+
+.card-item.faction-weakness,
+.deck-inv-card.faction-weakness,
+.deck-pick-card.faction-weakness { --card-frame-color: #4b525c; }
+
+.card-item.faction-encounter,
+.card-item.faction-reference,
+.deck-inv-card.faction-encounter,
+.deck-pick-card.faction-encounter { --card-frame-color: #6e4520; }
+
 .card-item::before {
   width: 6px;
+  background-color: var(--card-frame-color);
   background-image:
     repeating-linear-gradient(
       180deg,
-      rgba(255, 248, 226, 0.16) 0px,
-      rgba(255, 248, 226, 0.16) 2px,
-      rgba(0, 0, 0, 0.24) 2px,
-      rgba(0, 0, 0, 0.24) 6px
+      rgba(255, 248, 226, 0.22) 0px,
+      rgba(255, 248, 226, 0.22) 2px,
+      rgba(0, 0, 0, 0.28) 2px,
+      rgba(0, 0, 0, 0.28) 6px
     );
-  box-shadow:
-    inset -1px 0 0 rgba(0, 0, 0, 0.52),
-    inset 1px 0 0 rgba(255, 248, 226, 0.28);
+  box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.55);
 }
 
-/* 3. 全系統所有按鈕：仿舊青綠木紋（Primary）與仿舊羊皮紙木紋（Accent） */
+/* 亮羊皮紙底上的高對比復古墨色文字適配 */
+.card-item .card-name,
+.deck-inv-card .deck-inv-name,
+.deck-pick-card .deck-pick-name {
+  color: #093b39;
+  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.72);
+}
+
+.card-item .card-sub,
+.card-item .card-num,
+.card-item .thumb-code,
+.deck-inv-card .deck-inv-sub,
+.deck-inv-card .deck-inv-meta,
+.deck-pick-card .deck-pick-meta {
+  color: #4d3c24;
+  font-weight: 600;
+}
+
+.card-item .card-summary,
+.deck-inv-card .deck-inv-desc,
+.deck-pick-card .deck-pick-summary {
+  color: #241c13;
+}
+
+.card-item .fav-btn {
+  color: #7c6238;
+}
+
+.card-item .fav-btn.active {
+  color: #b46900;
+}
+
+.card-item .badge,
+.card-item .func-tag,
+.deck-pick-card .badge {
+  background: rgba(14, 34, 34, 0.86);
+  border-color: rgba(20, 94, 91, 0.55);
+  color: #f3ead4;
+}
+
+.card-item .badge-cost,
+.card-item .badge-level {
+  background: rgba(66, 46, 20, 0.88);
+  border-color: rgba(140, 108, 60, 0.65);
+  color: #f5ebd2;
+}
+
+.deck-chosen-chip {
+  background-color: #dfd2b2;
+  background-image: var(--parchment-wood-img);
+  background-size: cover;
+  border: 2px solid var(--accent);
+  color: #093b39;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgba(18, 12, 6, 0.35);
+}
+
+.deck-chosen-chip .deck-chosen-rm,
+.deck-chosen-chip .deck-inspect-btn {
+  color: #0a3837;
+}
+
+.deck-inv-card.selected,
+.deck-pick-card.selected {
+  box-shadow:
+    inset 0 0 0 2px #093b39,
+    0 0 0 2px var(--primary),
+    0 10px 24px rgba(0, 0, 0, 0.52);
+}
+
+/* 2. 全系統所有按鈕：高還原官方仿舊羊皮紙木紋（Primary）與深青綠仿舊木紋（Accent） */
 .icon-btn,
 .modal-btn,
 .reset-btn,
@@ -1969,18 +2076,21 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
 .side-btn,
 .symbol-zoom-nav-btn,
 .deck-new-btn,
-.deck-save-btn,
 .deck-mini-btn,
 .deck-inspect-btn,
 .deck-qty-btn,
 .pill {
-  background-image: var(--btn-primary-bg);
-  border-color: var(--primary-border);
-  color: var(--accent);
+  background-color: #0f4b49;
+  background-image: var(--btn-accent-bg);
+  background-size: cover;
+  background-position: center;
+  border: 1.5px solid var(--accent-border);
+  color: var(--primary);
+  text-shadow: 0 1px 2px rgba(4, 16, 16, 0.72);
   box-shadow:
-    inset 0 1px 0 rgba(235, 224, 198, 0.16),
-    inset 0 -1px 0 rgba(4, 18, 18, 0.52),
-    0 2px 6px rgba(0, 0, 0, 0.32);
+    inset 0 1px 0 rgba(235, 224, 198, 0.18),
+    inset 0 -1px 0 rgba(4, 18, 18, 0.58),
+    0 2px 6px rgba(0, 0, 0, 0.34);
 }
 
 .icon-btn:hover:not(:disabled),
@@ -1990,31 +2100,33 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
 .side-btn:hover:not(:disabled),
 .symbol-zoom-nav-btn:hover:not(:disabled),
 .deck-new-btn:hover:not(:disabled),
-.deck-save-btn:hover:not(:disabled),
 .deck-mini-btn:hover:not(:disabled),
 .deck-inspect-btn:hover:not(:disabled),
 .deck-qty-btn:hover:not(:disabled),
 .pill:hover:not(:disabled) {
-  border-color: var(--accent-mid);
+  border-color: var(--primary);
   filter: brightness(1.12);
   color: #fff8e7;
 }
 
-/* 選中／強調狀態按鈕：採用主標題銘牌中央仿舊羊皮紙木紋（Accent）＋深青綠字體 */
+/* 選中／主要操作按鈕：Primary 主題色（高還原仿舊羊皮紙木紋）＋深青綠復古字體 */
 .pill.active,
 .icon-btn.active,
 .view-btn.active,
 .side-btn.active,
 .deck-save-btn {
-  background-image: var(--btn-accent-bg);
-  border-color: var(--primary-light);
+  background-color: #dfd2b2;
+  background-image: var(--btn-primary-bg);
+  background-size: cover;
+  background-position: center;
+  border: 1.5px solid var(--accent-light);
   color: #093b39;
   font-weight: 800;
-  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.62);
+  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.72);
   box-shadow:
-    inset 0 0 0 1.5px rgba(15, 76, 74, 0.38),
-    inset 0 1px 0 rgba(255, 252, 240, 0.72),
-    0 4px 12px rgba(0, 0, 0, 0.38);
+    inset 0 0 0 1.5px rgba(15, 76, 74, 0.42),
+    inset 0 1px 0 rgba(255, 252, 240, 0.76),
+    0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
 .pill.active:hover:not(:disabled),
@@ -2026,15 +2138,16 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   filter: brightness(1.04);
 }
 
+/* 其餘深色容器維持原本沉穩深色樣式，僅套用更新後的 Primary / Accent 配色 */
 .topbar {
-  background: rgba(11, 17, 18, 0.92);
-  border-bottom: 1px solid var(--primary-border);
+  background: rgba(15, 17, 23, 0.92);
+  border-bottom: 1px solid var(--accent-border);
 }
 
 .search-input,
 .sort-select,
 .deck-name-input {
-  background-image: var(--card-parchment-bg);
+  background: var(--bg-card);
   border-color: var(--border);
   color: var(--text);
 }
@@ -2042,7 +2155,8 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
 .search-input:focus,
 .sort-select:focus,
 .deck-name-input:focus {
-  border-color: var(--primary-light);
+  border-color: var(--primary);
 }
+
 
 

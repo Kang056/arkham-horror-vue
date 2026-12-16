@@ -183,8 +183,8 @@ function handleOpenBackupModal(): void {
 .nav-drawer {
   width: min(340px, 88vw);
   height: 100%;
-  background-image: var(--card-parchment-bg);
-  border-left: 1.5px solid var(--primary-border);
+  background: var(--bg-elevated);
+  border-left: 1px solid var(--accent-border);
   box-shadow: -12px 0 36px rgba(0, 0, 0, 0.65);
   display: flex;
   flex-direction: column;
@@ -381,28 +381,34 @@ function handleOpenBackupModal(): void {
   gap: 8px;
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid var(--primary-border);
-  background-image: var(--btn-primary-bg);
-  color: var(--accent);
+  border: 1.5px solid var(--accent-border);
+  background-color: #0f4b49;
+  background-image: var(--btn-accent-bg);
+  background-size: cover;
+  background-position: center;
+  color: var(--primary);
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
   text-align: center;
-  box-shadow: inset 0 1px 0 rgba(235, 224, 198, 0.16), 0 2px 6px rgba(0, 0, 0, 0.32);
+  text-shadow: 0 1px 2px rgba(4, 16, 16, 0.72);
+  box-shadow: inset 0 1px 0 rgba(235, 224, 198, 0.18), 0 2px 6px rgba(0, 0, 0, 0.32);
   transition: border-color 0.16s ease, filter 0.16s ease;
 }
 
 .nav-tool-btn:hover,
 .nav-tool-btn:focus-visible {
-  border-color: var(--accent-mid);
+  border-color: var(--primary);
   filter: brightness(1.12);
   outline: none;
 }
 
 .nav-tool-btn-accent {
-  background-image: var(--btn-accent-bg);
-  border-color: var(--primary-light);
+  background-color: #dfd2b2;
+  background-image: var(--btn-primary-bg);
+  border-color: var(--accent-light);
   color: #093b39;
+  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.72);
   font-weight: 800;
 }
 </style>

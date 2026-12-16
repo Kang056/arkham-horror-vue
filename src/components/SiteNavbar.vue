@@ -97,7 +97,7 @@ onUnmounted(() => {
   align-items: center;
   gap: 8px;
   text-decoration: none;
-  color: var(--accent, #e7dbc0);
+  color: var(--primary, #e5d8b8);
   min-width: 0;
   border-radius: 10px;
   padding: 2px 6px 2px 2px;
@@ -114,7 +114,7 @@ onUnmounted(() => {
 .site-brand:hover,
 .site-brand:focus-visible {
   opacity: 0.92;
-  outline: 2px solid var(--accent, #d9c79e);
+  outline: 2px solid var(--primary, #e5d8b8);
   outline-offset: 2px;
 }
 
@@ -123,7 +123,7 @@ onUnmounted(() => {
   font-size: 15.5px;
   font-weight: 800;
   letter-spacing: 0.06em;
-  color: var(--accent, #e7dbc0);
+  color: var(--primary, #e5d8b8);
   text-shadow: 0 1px 6px rgba(4, 16, 16, 0.85);
   white-space: nowrap;
   overflow: hidden;
@@ -138,9 +138,12 @@ onUnmounted(() => {
   height: 36px;
   padding: 0 12px;
   border-radius: 10px;
-  border: 1px solid var(--primary-border, rgba(31, 128, 122, 0.62));
-  background: var(--btn-primary-bg, linear-gradient(180deg, #165e5b 0%, #0d3e3d 100%));
-  color: var(--accent, #efe5cd);
+  border: 1.5px solid var(--accent-border, rgba(34, 134, 128, 0.65));
+  background-color: #0f4b49;
+  background-image: var(--btn-accent-bg);
+  background-size: cover;
+  background-position: center;
+  color: var(--primary, #e5d8b8);
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
@@ -150,7 +153,7 @@ onUnmounted(() => {
 
 .nav-drawer-toggle:hover,
 .nav-drawer-toggle:focus-visible {
-  border-color: var(--accent, #dfd0ad);
+  border-color: var(--primary, #e5d8b8);
   filter: brightness(1.12);
   color: #fff8e7;
   outline: none;
