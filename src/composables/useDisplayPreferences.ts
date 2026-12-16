@@ -1,4 +1,4 @@
-import { onMounted, ref } from 'vue';
+import { getCurrentInstance, onMounted, ref, type Ref } from 'vue';
 import { STORAGE_DISPLAY_KEY } from '../data/constants';
 import type { DisplayPreferences } from '../types/card';
 
@@ -20,10 +20,16 @@ function loadDisplayPreferences(): DisplayPreferences {
   }
 }
 
-/**
- * 管理「隱藏 Icon」與「隱藏文字」互斥顯示偏好，並同步至 document.body 與 LocalStorage
- */
-export function useDisplayPreferences() {
+export interface DisplayPreferencesStore {
+  hideIcons: Ref<boolean>;
+  hideIconText: Ref<boolean>;
+  toggleHideIcons: () => void;
+  toggleHideIconText: () => void;
+  replaceDisplayPreferences: (prefs: DisplayPreferences) => void;
+}
+
+/** 建立顯示偏好管理實例 */
+function createDisplayPreferencesStore(): DisplayPreferencesStore {
   const initial = loadDisplayPreferences();
   const hideIcons = ref<boolean>(initial.hideIcons);
   const hideIconText = ref<boolean>(initial.hideIconText);
@@ -70,9 +76,15 @@ export function useDisplayPreferences() {
     applyBodyClasses();
   }
 
-  onMounted(() => {
+  /** 批次替換顯示偏好（含互斥矯正、持久化並同步套用至 document.body） */
+  function replaceDisplayPreferences(prefs: DisplayPreferences): void {
+    const nextHideIcons = Boolean(prefs?.hideIcons);
+    const nextHideIconText = !nextHideIcons && Boolean(prefs?.hideIconText);
+    hideIcons.value = nextHideIcons;
+    hideIconText.value = nextHideIconText;
+    savePreferences();
     applyBodyClasses();
-  });
+  }
 
   // 立即套用一次以確保首次渲染前即與偏好一致
   applyBodyClasses();
@@ -82,5 +94,27 @@ export function useDisplayPreferences() {
     hideIconText,
     toggleHideIcons,
     toggleHideIconText,
+    replaceDisplayPreferences,
   };
+}
+
+let singletonStore: DisplayPreferencesStore | null = null;
+
+/**
+ * 管理「隱藏 Icon」與「隱藏文字」互斥顯示偏好，並同步至 document.body 與 LocalStorage（全站單例）
+ */
+export function useDisplayPreferences(): DisplayPreferencesStore {
+  if (!singletonStore) {
+    singletonStore = createDisplayPreferencesStore();
+  }
+  const store = singletonStore;
+  if (getCurrentInstance()) {
+    onMounted(() => {
+      if (typeof document !== 'undefined') {
+        document.body.classList.toggle('hide-icons', store.hideIcons.value);
+        document.body.classList.toggle('hide-icon-text', store.hideIconText.value);
+      }
+    });
+  }
+  return store;
 }

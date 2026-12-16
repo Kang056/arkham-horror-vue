@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue';
+import { computed, ref, type ComputedRef, type Ref } from 'vue';
 import { STORAGE_FAVS_KEY } from '../data/constants';
 
 /**
@@ -15,10 +15,16 @@ function loadFavorites(): Set<string> {
   }
 }
 
-/**
- * 管理使用者收藏卡牌清單與 LocalStorage 持久化
- */
-export function useFavorites() {
+export interface FavoritesStore {
+  favorites: Ref<Set<string>>;
+  favCount: ComputedRef<number>;
+  isFav: (cardId: string) => boolean;
+  toggleFav: (cardId: string) => void;
+  replaceFavorites: (ids: string[]) => void;
+}
+
+/** 建立收藏狀態管理實例 */
+function createFavoritesStore(): FavoritesStore {
   const favorites = ref<Set<string>>(loadFavorites());
 
   /** 收藏總數 */
@@ -50,10 +56,32 @@ export function useFavorites() {
     saveFavorites();
   }
 
+  /** 以備份還原的卡牌 ID 清單批次覆寫收藏集合並即時持久化 */
+  function replaceFavorites(ids: string[]): void {
+    const cleaned = Array.isArray(ids)
+      ? ids.filter((id): id is string => typeof id === 'string' && id.trim().length > 0)
+      : [];
+    favorites.value = new Set<string>(cleaned);
+    saveFavorites();
+  }
+
   return {
     favorites,
     favCount,
     isFav,
     toggleFav,
+    replaceFavorites,
   };
+}
+
+let singletonStore: FavoritesStore | null = null;
+
+/**
+ * 管理使用者收藏卡牌清單與 LocalStorage 持久化（全站單例）
+ */
+export function useFavorites(): FavoritesStore {
+  if (!singletonStore) {
+    singletonStore = createFavoritesStore();
+  }
+  return singletonStore;
 }

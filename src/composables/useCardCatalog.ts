@@ -1,11 +1,58 @@
-import { computed, ref, type Ref } from 'vue';
+import { computed, ref, type ComputedRef, type Ref } from 'vue';
 import { CARDS } from '../data/cards';
 import { FACTION_ORDER } from '../data/constants';
 import type { Card, SortOption, ViewMode } from '../types/card';
+import { useFavorites } from './useFavorites';
+
+export type CatalogFilterKey =
+  | 'search'
+  | 'product'
+  | 'role'
+  | 'faction'
+  | 'type'
+  | 'slot'
+  | 'func'
+  | 'onlyFav';
+
+export interface ActiveFilterChipItem {
+  key: CatalogFilterKey;
+  label: string;
+  value: string;
+}
 
 export interface UseCardCatalogOptions {
-  favorites: Ref<Set<string>>;
+  favorites?: Ref<Set<string>>;
   cards?: Card[];
+}
+
+export interface CardCatalogStore {
+  allCards: Card[];
+  search: Ref<string>;
+  product: Ref<string>;
+  role: Ref<string>;
+  faction: Ref<string>;
+  type: Ref<string>;
+  slot: Ref<string>;
+  func: Ref<string>;
+  onlyFav: Ref<boolean>;
+  sort: Ref<SortOption>;
+  view: Ref<ViewMode>;
+  filtersOpen: Ref<boolean>;
+  activeFilterCount: ComputedRef<number>;
+  activeFilters: ComputedRef<ActiveFilterChipItem[]>;
+  filteredCards: ComputedRef<Card[]>;
+  filteredIds: ComputedRef<string[]>;
+  totalCount: ComputedRef<number>;
+  shownCount: ComputedRef<number>;
+  toggleFiltersOpen: () => void;
+  toggleOnlyFav: () => void;
+  clearSearch: () => void;
+  setFilter: (
+    group: 'product' | 'role' | 'faction' | 'type' | 'slot' | 'func',
+    value: string,
+  ) => void;
+  clearSingleFilter: (key: CatalogFilterKey) => void;
+  resetAllFilters: () => void;
 }
 
 /**
@@ -81,12 +128,10 @@ function compareCards(a: Card, b: Card, sortMode: SortOption): number {
   return a.number - b.number;
 }
 
-/**
- * 卡牌目錄搜尋、六維篩選、排序與檢視模式 Composable
- */
-export function useCardCatalog(options: UseCardCatalogOptions) {
+/** 建立卡牌目錄狀態實例 */
+function createCardCatalogStore(options: UseCardCatalogOptions = {}): CardCatalogStore {
   const allCards = options.cards ?? CARDS;
-  const { favorites } = options;
+  const favorites = options.favorites ?? useFavorites().favorites;
 
   const search = ref<string>('');
   const product = ref<string>('全部');
@@ -102,19 +147,39 @@ export function useCardCatalog(options: UseCardCatalogOptions) {
     typeof window !== 'undefined' ? window.innerWidth >= 640 : true,
   );
 
-  /** 目前啟用中的篩選條件數（6 維篩選 + 收藏篩選 + 搜尋關鍵字） */
-  const activeFilterCount = computed<number>(() => {
-    let count = 0;
-    if (product.value !== '全部') count++;
-    if (role.value !== '全部') count++;
-    if (faction.value !== '全部') count++;
-    if (type.value !== '全部') count++;
-    if (slot.value !== '全部') count++;
-    if (func.value !== '全部') count++;
-    if (onlyFav.value) count++;
-    if (search.value.trim()) count++;
-    return count;
+  /** 目前啟用中的篩選條件清單（供 ActiveFilterChips 渲染） */
+  const activeFilters = computed<ActiveFilterChipItem[]>(() => {
+    const list: ActiveFilterChipItem[] = [];
+    const trimmedSearch = search.value.trim();
+    if (trimmedSearch) {
+      list.push({ key: 'search', label: '搜尋', value: trimmedSearch });
+    }
+    if (product.value !== '全部') {
+      list.push({ key: 'product', label: '產品', value: product.value });
+    }
+    if (role.value !== '全部') {
+      list.push({ key: 'role', label: '歸屬', value: role.value });
+    }
+    if (faction.value !== '全部') {
+      list.push({ key: 'faction', label: '職業', value: faction.value });
+    }
+    if (type.value !== '全部') {
+      list.push({ key: 'type', label: '類型', value: type.value });
+    }
+    if (slot.value !== '全部') {
+      list.push({ key: 'slot', label: '槽位', value: slot.value });
+    }
+    if (func.value !== '全部') {
+      list.push({ key: 'func', label: '功能', value: func.value });
+    }
+    if (onlyFav.value) {
+      list.push({ key: 'onlyFav', label: '收藏', value: '僅看收藏 ★' });
+    }
+    return list;
   });
+
+  /** 目前啟用中的篩選條件數（6 維篩選 + 收藏篩選 + 搜尋關鍵字） */
+  const activeFilterCount = computed<number>(() => activeFilters.value.length);
 
   /** 經過篩選與排序後的卡牌清單 */
   const filteredCards = computed<Card[]>(() => {
@@ -171,6 +236,18 @@ export function useCardCatalog(options: UseCardCatalogOptions) {
     else if (group === 'func') func.value = value;
   }
 
+  /** 清除單一篩選條件並重置為預設值 */
+  function clearSingleFilter(key: CatalogFilterKey): void {
+    if (key === 'search') search.value = '';
+    else if (key === 'product') product.value = '全部';
+    else if (key === 'role') role.value = '全部';
+    else if (key === 'faction') faction.value = '全部';
+    else if (key === 'type') type.value = '全部';
+    else if (key === 'slot') slot.value = '全部';
+    else if (key === 'func') func.value = '全部';
+    else if (key === 'onlyFav') onlyFav.value = false;
+  }
+
   /** 重置所有查詢與篩選條件（不影響排序、檢視模式、收藏與顯示偏好） */
   function resetAllFilters(): void {
     search.value = '';
@@ -197,6 +274,7 @@ export function useCardCatalog(options: UseCardCatalogOptions) {
     view,
     filtersOpen,
     activeFilterCount,
+    activeFilters,
     filteredCards,
     filteredIds,
     totalCount,
@@ -205,6 +283,24 @@ export function useCardCatalog(options: UseCardCatalogOptions) {
     toggleOnlyFav,
     clearSearch,
     setFilter,
+    clearSingleFilter,
     resetAllFilters,
   };
+}
+
+let singletonStore: CardCatalogStore | null = null;
+
+/**
+ * 卡牌目錄搜尋、六維篩選、排序與檢視模式 Composable
+ * - 無參數呼叫時回傳全站單例（自動連結 useFavorites().favorites）
+ * - 傳入 options 時回傳獨立實例（供單元測試隔離使用）
+ */
+export function useCardCatalog(options?: UseCardCatalogOptions): CardCatalogStore {
+  if (options !== undefined) {
+    return createCardCatalogStore(options);
+  }
+  if (!singletonStore) {
+    singletonStore = createCardCatalogStore();
+  }
+  return singletonStore;
 }
