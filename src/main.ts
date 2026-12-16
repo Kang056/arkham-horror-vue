@@ -5,5 +5,14 @@ import './styles/main.css';
 import './styles/hero.css';
 import './styles/tools.css';
 
+// 依 Vite BASE_URL 動態注入卡片左側職業邊條之仿舊木紋羊皮紙疊加貼圖路徑
+if (typeof document !== 'undefined') {
+  const baseUrl = import.meta.env.BASE_URL || '/';
+  document.documentElement.style.setProperty(
+    '--wood-bar-tex-img',
+    `url("${baseUrl}img/hero/wood-bar-tex.png")`,
+  );
+}
+
 // 建立並掛載「詭鎮奇談：卡牌速查手冊」Vue 3 應用程式（啟用全站路由與樣式系統）
 createApp(App).use(router).mount('#app');
