@@ -1,7 +1,7 @@
 import type { SymbolGuideItem } from '../types/card';
 
 /**
- * 常用符號與遭遇組說明清單（共 19 張說明卡）
+ * 常用符號與遭遇組說明清單（共 18 張說明卡）
  * 顯示時需透過 renderGameIcons 進行向量 SVG 圖示替換。
  */
 export const SYMBOL_GUIDE_ITEMS: SymbolGuideItem[] = [
@@ -42,16 +42,16 @@ export const SYMBOL_GUIDE_ITEMS: SymbolGuideItem[] = [
       '數值須乘上<strong>本場遊戲初始的調查員人數</strong>（例如 2[每位調查員] 在 3 人局即為 6）。',
   },
   {
-    id: 'elder-sign',
-    titleHtml: '舊印標記',
-    descriptionHtml:
-      '抽出此混亂標記時，結算你所操控調查員卡面上的「舊印效果」。',
-  },
-  {
     id: 'chaos-tokens',
     titleHtml: '混亂標記',
     descriptionHtml:
-      '包含 💀 [異教徒] [石板] [古神] [自動失敗] 等符號標記，依當前劇本參考卡對應的符號效果結算；抽到「自動失敗」時本次技能檢定視為總值 0 並直接失敗。',
+      '包含 ☆ 💀 [異教徒] [石板] [古神] [自動失敗] 等符號標記。抽出「舊印」時，結算你所操控調查員卡面上的「舊印效果」；其餘符號依當前劇本參考卡對應的效果結算；抽到「自動失敗」時本次技能檢定視為總值 0 並直接失敗。',
+  },
+  {
+    id: 'chaos-bag-tokens',
+    titleHtml: '混亂袋與實體混亂標記',
+    descriptionHtml:
+      '從混亂袋隨機抽取的圓形實體混亂標記，包含數值修正 [混亂+1] [混亂0] [混亂-1] [混亂-2] [混亂-3] [混亂-4] [混亂-5] [混亂-6] [混亂-7] [混亂-8] 與符號標記 [混亂遠古印記] [混亂骷髏] [混亂異教徒] [混亂碑匾] [混亂古老者] [混亂大失敗]（對應卡面符號 ☆ 💀 [異教徒] [石板] [古神] [自動失敗]）。',
   },
   {
     id: 'damage-horror',
@@ -103,12 +103,6 @@ export const SYMBOL_GUIDE_ITEMS: SymbolGuideItem[] = [
     titleHtml: '線索 / 毀滅標記',
     descriptionHtml:
       '「線索」為推進場景所需的綠色放大鏡標記；「毀滅標記」為累積於密謀或部分卡牌上的暗紅邪眼標記，達到毀滅閾值時將推進密謀並清空場上所有毀滅標記。',
-  },
-  {
-    id: 'chaos-bag-tokens',
-    titleHtml: '混亂袋與實體混亂標記',
-    descriptionHtml:
-      '從混亂袋隨機抽取的圓形實體混亂標記，包含數值修正 [混亂+1] [混亂0] [混亂-1] [混亂-2] [混亂-3] [混亂-4] [混亂-5] [混亂-6] [混亂-7] [混亂-8] 與符號標記 [混亂遠古印記] [混亂骷髏] [混亂異教徒] [混亂碑匾] [混亂古老者] [混亂大失敗]（對應卡面符號 ☆ 💀 [異教徒] [石板] [古神] [自動失敗]）。',
   },
   {
     id: 'equipment-slots',

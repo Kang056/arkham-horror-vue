@@ -526,35 +526,20 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
       await expect(vuePage.locator('#symbolModal')).toHaveClass(/\bopen\b/);
       await expect(basePage.locator('#symbolModal')).toHaveClass(/\bopen\b/);
 
-      await expect(vuePage.locator('#symbolGrid .symbol-card')).toHaveCount(19);
+      await expect(vuePage.locator('#symbolGrid .symbol-card')).toHaveCount(18);
       await expect(basePage.locator('#symbolGrid .symbol-card')).toHaveCount(16);
 
-      // 驗證舊印標記標題僅顯示 1 次 icon、混亂標記標題不含 5 個符號 icon 且內文符號順序統一
-      const elderSignCard = vuePage.locator('#symbolGrid .symbol-card').nth(6);
-      await expect(elderSignCard.locator('h4 .ah-icon-elder-sign')).toHaveCount(1);
-
-      const origChaosCard = vuePage.locator('#symbolGrid .symbol-card').nth(7);
+      // 驗證第 7 張（混亂標記，已合併舊印標記內容）：標題僅顯示 1 個混亂標記 icon，內文含全部 6 種符號與舊印效果
+      const origChaosCard = vuePage.locator('#symbolGrid .symbol-card').nth(6);
       await expect(origChaosCard.locator('h4 .ah-icon-chaos-token')).toHaveCount(1);
       await expect(origChaosCard.locator('h4 .ah-icon-skull')).toHaveCount(0);
-      for (const cls of ['ah-icon-skull', 'ah-icon-cultist', 'ah-icon-tablet', 'ah-icon-elder-thing', 'ah-icon-autofail']) {
+      await expect(origChaosCard).toContainText('舊印效果');
+      for (const cls of ['ah-icon-elder-sign', 'ah-icon-skull', 'ah-icon-cultist', 'ah-icon-tablet', 'ah-icon-elder-thing', 'ah-icon-autofail']) {
         await expect(origChaosCard.locator(`p .${cls} svg`).first()).toBeVisible();
       }
 
-      // 驗證第 12 張（combat-agility）納入「攻擊」與對應圖示
-      const combatCard = vuePage.locator('#symbolGrid .symbol-card').nth(11);
-      await expect(combatCard).toContainText('攻擊');
-      await expect(combatCard.locator('.ah-icon-combat').first()).toBeVisible();
-      await expect(combatCard.locator('.ah-icon-agility').first()).toBeVisible();
-
-      // 驗證第 17 張（clue-doom）同時呈現 .ah-icon-clue 與 .ah-icon-doom SVG
-      const clueDoomCard = vuePage.locator('#symbolGrid .symbol-card').nth(16);
-      await expect(clueDoomCard).toContainText('線索');
-      await expect(clueDoomCard).toContainText('毀滅標記');
-      await expect(clueDoomCard.locator('.ah-icon-clue svg').first()).toBeVisible();
-      await expect(clueDoomCard.locator('.ah-icon-doom svg').first()).toBeVisible();
-
-      // 驗證第 18 張（chaos-bag-tokens）呈現混亂袋與全套 16 個實體混亂標記（符號順序與混亂標記統一）
-      const chaosBagCard = vuePage.locator('#symbolGrid .symbol-card').nth(17);
+      // 驗證第 8 張（chaos-bag-tokens，緊接於混亂標記之後）：呈現混亂袋與全套 16 個實體混亂標記且符號順序統一
+      const chaosBagCard = vuePage.locator('#symbolGrid .symbol-card').nth(7);
       await expect(chaosBagCard.locator('.ah-icon-chaos-bag svg').first()).toBeVisible();
       await expect(chaosBagCard.locator('.ah-icon-chaos-token-plus1 svg').first()).toBeVisible();
       await expect(chaosBagCard.locator('.ah-icon-chaos-token-minus8 svg').first()).toBeVisible();
@@ -572,8 +557,21 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
         'ah-icon-chaos-token-autofail',
       ]);
 
-      // 驗證第 19 張（equipment-slots）標題無 icon，內文呈現全部 8 個原配色裝備槽位圖示，且 SVG 漸層 ID 全域唯一不與隱藏篩選列衝突
-      const slotGuideCard = vuePage.locator('#symbolGrid .symbol-card').nth(18);
+      // 驗證第 12 張（combat-agility）納入「攻擊」與對應圖示
+      const combatCard = vuePage.locator('#symbolGrid .symbol-card').nth(11);
+      await expect(combatCard).toContainText('攻擊');
+      await expect(combatCard.locator('.ah-icon-combat').first()).toBeVisible();
+      await expect(combatCard.locator('.ah-icon-agility').first()).toBeVisible();
+
+      // 驗證第 17 張（clue-doom）同時呈現 .ah-icon-clue 與 .ah-icon-doom SVG
+      const clueDoomCard = vuePage.locator('#symbolGrid .symbol-card').nth(16);
+      await expect(clueDoomCard).toContainText('線索');
+      await expect(clueDoomCard).toContainText('毀滅標記');
+      await expect(clueDoomCard.locator('.ah-icon-clue svg').first()).toBeVisible();
+      await expect(clueDoomCard.locator('.ah-icon-doom svg').first()).toBeVisible();
+
+      // 驗證第 18 張（equipment-slots）標題無 icon，內文呈現全部 8 個原配色裝備槽位圖示，且 SVG 漸層 ID 全域唯一不與隱藏篩選列衝突
+      const slotGuideCard = vuePage.locator('#symbolGrid .symbol-card').nth(17);
       await expect(slotGuideCard.locator('h4 .ah-icon')).toHaveCount(0);
       for (const cls of [
         'ah-icon-slot-accessory',
@@ -594,7 +592,7 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
         await expect(vuePage.locator(`[id="${gradId}"]`)).toHaveCount(1);
       }
       await slotGuideCard.scrollIntoViewIfNeeded();
-      await vuePage.screenshot({ path: 'test-results/screenshots/02-symbol-guide-19-items.png' });
+      await vuePage.screenshot({ path: 'test-results/screenshots/02-symbol-guide-18-items.png' });
 
       // 驗證點擊速查資訊區塊可放大顯示，並支援左右拖曳切換與 Escape 優先關閉放大層
       await origChaosCard.scrollIntoViewIfNeeded();
@@ -603,9 +601,9 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
       const zoomCard = vuePage.locator('#symbolZoomCard');
       await expect(zoomOverlay).toBeVisible();
       await expect(zoomCard).toHaveAttribute('data-symbol-id', 'chaos-tokens');
-      await expect(vuePage.locator('#symbolZoomCounter')).toHaveText('8 / 19');
+      await expect(vuePage.locator('#symbolZoomCounter')).toHaveText('7 / 18');
 
-      // 模擬滑鼠向左拖曳切換至下一個區塊（第 9 張 damage-horror）
+      // 模擬滑鼠向左拖曳切換至下一個區塊（第 8 張 chaos-bag-tokens）
       const box = await zoomCard.boundingBox();
       if (!box) throw new Error('symbolZoomCard boundingBox is null');
       const startX = box.x + box.width * 0.75;
@@ -614,10 +612,10 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
       await vuePage.mouse.down();
       await vuePage.mouse.move(startX - 120, midY, { steps: 6 });
       await vuePage.mouse.up();
-      await expect(zoomCard).toHaveAttribute('data-symbol-id', 'damage-horror');
-      await expect(vuePage.locator('#symbolZoomCounter')).toHaveText('9 / 19');
+      await expect(zoomCard).toHaveAttribute('data-symbol-id', 'chaos-bag-tokens');
+      await expect(vuePage.locator('#symbolZoomCounter')).toHaveText('8 / 18');
 
-      // 模擬滑鼠向右拖曳切回上一個區塊（第 8 張 chaos-tokens）
+      // 模擬滑鼠向右拖曳切回上一個區塊（第 7 張 chaos-tokens）
       await vuePage.mouse.move(box.x + box.width * 0.25, midY);
       await vuePage.mouse.down();
       await vuePage.mouse.move(box.x + box.width * 0.25 + 120, midY, { steps: 6 });

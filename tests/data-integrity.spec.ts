@@ -480,19 +480,38 @@ describe('客觀資料完整性比對（對照 baseline-v1:index.html）', () =>
     }
   });
 
-  it('SYMBOL_GUIDE_ITEMS 擴充為 19 張（符合標題精簡、混亂符號順序統一與裝備槽位亮色規範）', () => {
+  it('SYMBOL_GUIDE_ITEMS 為 18 張（舊印併入混亂標記、混亂袋緊接其後，其餘對應基準與擴充規範）', () => {
     expect(baseline.symbolCards).toHaveLength(16);
-    expect(SYMBOL_GUIDE_ITEMS).toHaveLength(19);
+    expect(SYMBOL_GUIDE_ITEMS).toHaveLength(18);
 
-    for (let i = 0; i < 16; i += 1) {
+    // 驗證前 6 張與基準一致
+    for (let i = 0; i < 6; i += 1) {
+      expect(SYMBOL_GUIDE_ITEMS[i].titleHtml).toBe(baseline.symbolCards[i].titleHtml);
+      expect(SYMBOL_GUIDE_ITEMS[i].descriptionHtml).toBe(baseline.symbolCards[i].descriptionHtml);
+    }
+
+    // 第 7 張：混亂標記（合併原舊印標記內容）
+    const chaosCard = SYMBOL_GUIDE_ITEMS[6];
+    expect(chaosCard.id).toBe('chaos-tokens');
+    expect(chaosCard.titleHtml).toBe('混亂標記');
+    expect(chaosCard.descriptionHtml).toContain('☆ 💀 [異教徒] [石板] [古神] [自動失敗]');
+    expect(chaosCard.descriptionHtml).toContain('舊印效果');
+
+    // 第 8 張：混亂袋與實體混亂標記（緊接於混亂標記之後，符號順序與混亂標記統一）
+    const chaosBagCard = SYMBOL_GUIDE_ITEMS[7];
+    expect(chaosBagCard.id).toBe('chaos-bag-tokens');
+    expect(chaosBagCard.titleHtml).toContain('混亂袋');
+    expect(chaosBagCard.descriptionHtml).toContain('[混亂+1]');
+    expect(chaosBagCard.descriptionHtml).toContain('[混亂-8]');
+    expect(chaosBagCard.descriptionHtml).toContain(
+      '[混亂遠古印記] [混亂骷髏] [混亂異教徒] [混亂碑匾] [混亂古老者] [混亂大失敗]',
+    );
+    expect(chaosBagCard.descriptionHtml).toContain('☆ 💀 [異教徒] [石板] [古神] [自動失敗]');
+
+    // 第 9～16 張對應基準第 9～16 張（combat-agility 含攻擊／躲避擴充）
+    for (let i = 8; i < 16; i += 1) {
       const item = SYMBOL_GUIDE_ITEMS[i];
-      if (item.id === 'elder-sign') {
-        expect(item.titleHtml).toBe('舊印標記');
-        expect(item.descriptionHtml).toBe(baseline.symbolCards[i].descriptionHtml);
-      } else if (item.id === 'chaos-tokens') {
-        expect(item.titleHtml).toBe('混亂標記');
-        expect(item.descriptionHtml).toContain('💀 [異教徒] [石板] [古神] [自動失敗]');
-      } else if (item.id === 'combat-agility') {
+      if (item.id === 'combat-agility') {
         expect(item.titleHtml).toContain('戰鬥');
         expect(item.titleHtml).toContain('攻擊');
         expect(item.titleHtml).toContain('躲避');
@@ -504,22 +523,14 @@ describe('客觀資料完整性比對（對照 baseline-v1:index.html）', () =>
       }
     }
 
+    // 第 17 張：線索 / 毀滅標記
     const clueDoom = SYMBOL_GUIDE_ITEMS[16];
     expect(clueDoom.id).toBe('clue-doom');
     expect(clueDoom.titleHtml).toContain('線索');
     expect(clueDoom.titleHtml).toContain('毀滅標記');
 
-    const chaosBagCard = SYMBOL_GUIDE_ITEMS[17];
-    expect(chaosBagCard.id).toBe('chaos-bag-tokens');
-    expect(chaosBagCard.titleHtml).toContain('混亂袋');
-    expect(chaosBagCard.descriptionHtml).toContain('[混亂+1]');
-    expect(chaosBagCard.descriptionHtml).toContain('[混亂-8]');
-    expect(chaosBagCard.descriptionHtml).toContain(
-      '[混亂遠古印記] [混亂骷髏] [混亂異教徒] [混亂碑匾] [混亂古老者] [混亂大失敗]',
-    );
-    expect(chaosBagCard.descriptionHtml).toContain('☆ 💀 [異教徒] [石板] [古神] [自動失敗]');
-
-    const slotCard = SYMBOL_GUIDE_ITEMS[18];
+    // 第 18 張：裝備槽位
+    const slotCard = SYMBOL_GUIDE_ITEMS[17];
     expect(slotCard.id).toBe('equipment-slots');
     expect(slotCard.titleHtml).toBe('裝備槽位');
     expect(slotCard.descriptionHtml).toContain('1 個飾品槽位');
