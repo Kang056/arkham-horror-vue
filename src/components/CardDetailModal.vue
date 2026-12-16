@@ -42,12 +42,42 @@ const swipeStartX = ref(0);
 const swipeStartY = ref(0);
 const swipeAxisLocked = ref<'x' | 'y' | null>(null);
 
+// 原生 Touch Events 追蹤狀態（確保手機全畫面於可捲動內文區也能穩定左右滑動切卡，不因 pointercancel 中斷）
+const touchTracking = ref(false);
+const touchStartX = ref(0);
+const touchStartY = ref(0);
+const touchAxisLocked = ref<'x' | 'y' | null>(null);
+let lastSwipeEmitAt = 0;
+let suppressNextImageClick = false;
+
 /** 重設觸控滑動追蹤狀態 */
 function resetSwipeState(): void {
   activePointerId.value = null;
   swipeAxisLocked.value = null;
   swipeStartX.value = 0;
   swipeStartY.value = 0;
+  touchTracking.value = false;
+  touchAxisLocked.value = null;
+  touchStartX.value = 0;
+  touchStartY.value = 0;
+}
+
+/** 執行左右滑動切卡（附 350ms 防重複節流，避免 Touch 與 Pointer 雙觸發） */
+function triggerSwipeNavigate(dx: number, dy: number, locked: 'x' | 'y' | null): void {
+  const now = Date.now();
+  if (now - lastSwipeEmitAt < 350) return;
+  if (locked === 'x' && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) >= SWIPE_THRESHOLD_PX) {
+    lastSwipeEmitAt = now;
+    suppressNextImageClick = true;
+    setTimeout(() => {
+      suppressNextImageClick = false;
+    }, 320);
+    if (dx <= -SWIPE_THRESHOLD_PX && !props.isNextDisabled) {
+      emit('next');
+    } else if (dx >= SWIPE_THRESHOLD_PX && !props.isPrevDisabled) {
+      emit('prev');
+    }
+  }
 }
 
 /** 開啟新卡牌或切換正背面時將彈窗內文捲軸歸零並重設滑動狀態 */
@@ -172,19 +202,59 @@ function onSheetPointerUp(e: PointerEvent): void {
   const dy = e.clientY - swipeStartY.value;
   const locked = swipeAxisLocked.value;
   resetSwipeState();
+  triggerSwipeNavigate(dx, dy, locked);
+}
 
-  if (locked === 'x' && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) >= SWIPE_THRESHOLD_PX) {
-    if (dx <= -SWIPE_THRESHOLD_PX && !props.isNextDisabled) {
-      emit('next');
-    } else if (dx >= SWIPE_THRESHOLD_PX && !props.isPrevDisabled) {
-      emit('prev');
+/** 指標取消時重設手勢狀態（保留原生 Touch 追蹤以防捲動容器誤中斷） */
+function onSheetPointerCancel(): void {
+  activePointerId.value = null;
+  swipeAxisLocked.value = null;
+}
+
+/** 原生 TouchStart：全畫面（含內文與圖片區）追蹤單指水平滑動 */
+function onSheetTouchStart(e: TouchEvent): void {
+  if (!props.isOpen || !props.card) return;
+  if (e.touches.length !== 1) {
+    touchTracking.value = false;
+    touchAxisLocked.value = null;
+    return;
+  }
+  const sheetEl = e.currentTarget as HTMLElement | null;
+  if (isInteractiveOrHorizontallyScrollable(e.target, sheetEl)) {
+    touchTracking.value = false;
+    touchAxisLocked.value = null;
+    return;
+  }
+  const t = e.touches[0];
+  touchTracking.value = true;
+  touchStartX.value = t.clientX;
+  touchStartY.value = t.clientY;
+  touchAxisLocked.value = null;
+}
+
+/** 原生 TouchMove：判斷軸向鎖定；水平鎖定時不干擾垂直捲動 */
+function onSheetTouchMove(e: TouchEvent): void {
+  if (!touchTracking.value || e.touches.length !== 1) return;
+  const t = e.touches[0];
+  const dx = t.clientX - touchStartX.value;
+  const dy = t.clientY - touchStartY.value;
+  if (!touchAxisLocked.value) {
+    if (Math.abs(dx) < AXIS_LOCK_THRESHOLD_PX && Math.abs(dy) < AXIS_LOCK_THRESHOLD_PX) {
+      return;
     }
+    touchAxisLocked.value = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
   }
 }
 
-/** 指標取消時重設手勢狀態 */
-function onSheetPointerCancel(): void {
+/** 原生 TouchEnd：鬆手時若已水平鎖定且達門檻則切換上下張卡牌 */
+function onSheetTouchEnd(e: TouchEvent): void {
+  if (!touchTracking.value) return;
+  const t = e.changedTouches[0];
+  const dx = t ? t.clientX - touchStartX.value : 0;
+  const dy = t ? t.clientY - touchStartY.value : 0;
+  const locked = touchAxisLocked.value;
   resetSwipeState();
+  triggerSwipeNavigate(dx, dy, locked);
 }
 
 /** 點擊遮罩背景關閉詳情彈窗 */
@@ -194,9 +264,9 @@ function onBackdropClick(e: MouseEvent): void {
   }
 }
 
-/** 點擊卡圖開啟全螢幕燈箱 */
+/** 點擊卡圖開啟全螢幕燈箱（若剛完成滑動切卡則略過） */
 function onImageClick(): void {
-  if (!activeImgUrl.value) return;
+  if (suppressNextImageClick || !activeImgUrl.value) return;
   emit('openLightbox', activeImgUrl.value, activeOrientClass.value);
 }
 </script>
@@ -217,6 +287,10 @@ function onImageClick(): void {
       @pointermove="onSheetPointerMove"
       @pointerup="onSheetPointerUp"
       @pointercancel="onSheetPointerCancel"
+      @touchstart.passive="onSheetTouchStart"
+      @touchmove.passive="onSheetTouchMove"
+      @touchend.passive="onSheetTouchEnd"
+      @touchcancel.passive="resetSwipeState"
     >
       <div class="modal-header">
         <div class="modal-title-group">
@@ -423,8 +497,10 @@ function onImageClick(): void {
 </template>
 
 <style scoped>
-.detail-modal-sheet {
+.detail-modal-sheet,
+.detail-modal-sheet .modal-body {
   touch-action: pan-y;
+  overscroll-behavior: contain;
 }
 
 .swipe-mobile-hint {
@@ -432,6 +508,25 @@ function onImageClick(): void {
   font-size: 11px;
   color: var(--text-muted);
   opacity: 0.85;
+}
+
+/* 手機版卡牌詳情彈窗滿版顯示（全畫面支援手勢左右滑動切卡） */
+@media (max-width: 767px) {
+  #cardModal.modal-backdrop {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .detail-modal-sheet {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: none;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
 }
 
 @media (min-width: 960px) {
