@@ -4,6 +4,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 // 相容 GitHub Pages 子路徑的 Hero 素材網址
 const baseUrl = import.meta.env.BASE_URL || '/';
 const heroBgSrc = `${baseUrl}img/hero/hero-bg.jpg`;
+const heroMoonSrc = `${baseUrl}img/hero/hero-moon.png`;
 const heroMonsterSrc = `${baseUrl}img/hero/hero-monster.png`;
 
 // 系統動態減弱動作偏好狀態
@@ -161,7 +162,7 @@ onUnmounted(() => {
     :class="{ 'reduced-motion': prefersReducedMotion }"
     aria-hidden="true"
   >
-    <!-- 1. 底層背景：已消除圓月前怪物的 FFG_AHC100_Hero-Slider 原畫 -->
+    <!-- 1. 底層背景：1920x1080 高解析 FFG_AHC100_Hero-Slider 原畫、去背滿月呼吸微光與極緩慢薄霧流動 -->
     <div class="hero-layer hero-layer-mid" :style="midParallaxStyle">
       <img
         :src="heroBgSrc"
@@ -170,9 +171,17 @@ onUnmounted(() => {
         decoding="async"
         fetchpriority="high"
       />
-      <!-- 輕柔流動薄霧與餘燼微光（僅動畫 transform / opacity） -->
+      <!-- 去背滿月呼吸微光層（與背景像素級對齊，僅動畫 transform / opacity） -->
+      <img
+        :src="heroMoonSrc"
+        alt=""
+        class="hero-art-img hero-moon-glow"
+        decoding="async"
+      />
+      <!-- 三層極緩慢薄霧流動 Fog Drift（僅動畫 transform / opacity） -->
       <div class="mist-band mist-band-a"></div>
       <div class="mist-band mist-band-b"></div>
+      <div class="mist-band mist-band-c"></div>
       <span
         v-for="p in emberParticles"
         :key="p.id"
@@ -234,6 +243,15 @@ onUnmounted(() => {
   filter: saturate(1.04) contrast(1.04);
 }
 
+/* 去背滿月呼吸微光層（以滿月圓心為軸心柔光呼吸，僅使用 transform / opacity） */
+.hero-moon-glow {
+  mix-blend-mode: screen;
+  transform-origin: 38.2% 21.1%;
+  filter: brightness(1.18) drop-shadow(0 0 28px rgba(255, 224, 152, 0.55));
+  will-change: transform, opacity;
+  animation: moonBreath 6.4s ease-in-out infinite;
+}
+
 /* 去背怪物上下晃動 CSS3 動畫（僅使用 GPU 加速之 transform） */
 .hero-monster-sprite {
   will-change: transform;
@@ -241,26 +259,51 @@ onUnmounted(() => {
   animation: monsterBob 4.8s ease-in-out infinite;
 }
 
-/* 流動薄霧層（僅 transform / opacity） */
+/* 極緩慢薄霧流動層 Fog Drift（僅 transform / opacity） */
 .mist-band {
   position: absolute;
-  left: -12%;
-  right: -12%;
-  height: 34%;
+  left: -18%;
+  right: -18%;
   pointer-events: none;
   border-radius: 50%;
+  filter: blur(22px);
+  will-change: transform, opacity;
 }
 
 .mist-band-a {
-  bottom: 16%;
-  background: radial-gradient(ellipse at 50% 50%, rgba(61, 102, 98, 0.16) 0%, rgba(20, 29, 38, 0.06) 54%, transparent 76%);
-  animation: mistDriftA 18s ease-in-out infinite;
+  bottom: 18%;
+  height: 36%;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(130, 178, 172, 0.22) 0%,
+    rgba(46, 74, 78, 0.12) 48%,
+    transparent 76%
+  );
+  animation: mistDriftA 26s ease-in-out infinite;
 }
 
 .mist-band-b {
   bottom: 2%;
-  background: radial-gradient(ellipse at 50% 50%, rgba(154, 174, 188, 0.1) 0%, rgba(16, 22, 30, 0.04) 56%, transparent 78%);
-  animation: mistDriftB 24s ease-in-out infinite;
+  height: 32%;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(182, 200, 212, 0.16) 0%,
+    rgba(28, 42, 54, 0.08) 52%,
+    transparent 78%
+  );
+  animation: mistDriftB 34s ease-in-out infinite;
+}
+
+.mist-band-c {
+  top: 12%;
+  height: 34%;
+  background: radial-gradient(
+    ellipse at 42% 50%,
+    rgba(235, 216, 176, 0.12) 0%,
+    rgba(82, 114, 118, 0.08) 46%,
+    transparent 74%
+  );
+  animation: mistDriftC 40s ease-in-out infinite;
 }
 
 /* 微光餘燼粒子 */
@@ -283,6 +326,18 @@ onUnmounted(() => {
     linear-gradient(180deg, rgba(8, 10, 16, 0.55) 0%, transparent 22%, transparent 62%, rgba(15, 17, 23, 0.96) 100%);
 }
 
+/* 滿月呼吸微光（嚴格限定 transform 與 opacity） */
+@keyframes moonBreath {
+  0%, 100% {
+    opacity: 0.18;
+    transform: scale(0.992);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.022);
+  }
+}
+
 /* 怪物上下晃動與微幅懸浮傾斜（嚴格限定 transform） */
 @keyframes monsterBob {
   0%, 100% {
@@ -295,23 +350,34 @@ onUnmounted(() => {
 
 @keyframes mistDriftA {
   0%, 100% {
-    opacity: 0.55;
-    transform: translate3d(-2.5%, 0, 0) scale(1);
+    opacity: 0.52;
+    transform: translate3d(-5%, 0, 0) scale(1);
   }
   50% {
-    opacity: 0.85;
-    transform: translate3d(2.5%, -8px, 0) scale(1.04);
+    opacity: 0.88;
+    transform: translate3d(5%, -10px, 0) scale(1.05);
   }
 }
 
 @keyframes mistDriftB {
   0%, 100% {
     opacity: 0.45;
-    transform: translate3d(2.8%, 0, 0) scale(1.02);
+    transform: translate3d(6%, 0, 0) scale(1.02);
   }
   50% {
-    opacity: 0.75;
-    transform: translate3d(-2.8%, -6px, 0) scale(0.98);
+    opacity: 0.82;
+    transform: translate3d(-6%, -8px, 0) scale(0.98);
+  }
+}
+
+@keyframes mistDriftC {
+  0%, 100% {
+    opacity: 0.36;
+    transform: translate3d(-4%, -4px, 0) scale(1);
+  }
+  50% {
+    opacity: 0.74;
+    transform: translate3d(4%, 6px, 0) scale(1.04);
   }
 }
 
@@ -332,8 +398,9 @@ onUnmounted(() => {
   }
 }
 
-/* 無障礙動態減弱：立即停用所有晃動、霧氣與滑鼠視差 */
+/* 無障礙動態減弱：立即停用所有晃動、月光呼吸、霧氣與滑鼠視差 */
 .hero-scene.reduced-motion .hero-layer,
+.hero-scene.reduced-motion .hero-moon-glow,
 .hero-scene.reduced-motion .hero-monster-sprite,
 .hero-scene.reduced-motion .mist-band,
 .hero-scene.reduced-motion .ember-particle {
@@ -342,8 +409,13 @@ onUnmounted(() => {
 }
 
 .hero-scene.reduced-motion .hero-layer,
+.hero-scene.reduced-motion .hero-moon-glow,
 .hero-scene.reduced-motion .hero-monster-sprite {
   transform: none !important;
+}
+
+.hero-scene.reduced-motion .hero-moon-glow {
+  opacity: 0.25;
 }
 
 .hero-scene.reduced-motion .ember-particle {
@@ -352,6 +424,7 @@ onUnmounted(() => {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-layer,
+  .hero-moon-glow,
   .hero-monster-sprite,
   .mist-band,
   .ember-particle {
@@ -360,8 +433,13 @@ onUnmounted(() => {
   }
 
   .hero-layer,
+  .hero-moon-glow,
   .hero-monster-sprite {
     transform: none !important;
+  }
+
+  .hero-moon-glow {
+    opacity: 0.25;
   }
 
   .ember-particle {

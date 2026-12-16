@@ -78,7 +78,6 @@ onUnmounted(() => {
   padding-right: max(16px, env(safe-area-inset-right));
   padding-bottom: 10px;
   background: linear-gradient(180deg, rgba(8, 10, 16, 0.78) 0%, rgba(8, 10, 16, 0) 100%);
-  border-bottom: 1px solid transparent;
   transition: background-color 0.22s ease, border-color 0.22s ease, backdrop-filter 0.22s ease;
 }
 

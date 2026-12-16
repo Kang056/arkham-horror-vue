@@ -62,6 +62,10 @@ onUnmounted(() => {
           <div class="hero-edition-kicker">ARKHAM HORROR · THE CARD GAME · AHC100–AHC105</div>
           <div class="plaque-frame" :style="{ '--plaque-mask': `url('${logoPlaqueSrc}')` }">
             <img :src="logoPlaqueSrc" alt="" class="plaque-bg-img" aria-hidden="true" />
+            <!-- 靜止的銘牌輪廓遮罩容器：確保斜向金屬流光僅於銘牌內流動，絕不穿透背景圖 -->
+            <div class="plaque-shimmer-clip" aria-hidden="true">
+              <div class="plaque-shimmer-bar"></div>
+            </div>
             <div class="plaque-text-overlay">
               <h1 class="plaque-title">詭鎮奇談：卡牌速查手冊</h1>
               <p class="plaque-subtitle">2026 新版核心盒《灰燼兄弟會》與五大擴充全指南</p>
@@ -289,18 +293,15 @@ onUnmounted(() => {
   animation: plaqueBreath 4.6s ease-in-out infinite;
 }
 
-/* 斜向金屬流光掃過偽元素（僅動畫 transform 與 opacity，並以銘牌輪廓遮罩不溢出） */
+/* 銘牌內部柔和光澤偽元素（固定於銘牌輪廓內不溢出，僅動畫 opacity） */
 .plaque-frame::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    108deg,
-    transparent 24%,
-    rgba(255, 250, 232, 0.08) 40%,
-    rgba(255, 252, 238, 0.54) 50%,
-    rgba(255, 250, 232, 0.08) 60%,
-    transparent 76%
+  background: radial-gradient(
+    ellipse 70% 55% at 50% 42%,
+    rgba(255, 250, 232, 0.24) 0%,
+    transparent 75%
   );
   -webkit-mask-image: var(--plaque-mask);
   mask-image: var(--plaque-mask);
@@ -308,10 +309,43 @@ onUnmounted(() => {
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
-  transform: translate3d(-120%, 0, 0) skewX(-14deg);
-  opacity: 0.85;
+  pointer-events: none;
+  z-index: 1;
+  animation: plaqueInnerGlow 4.6s ease-in-out infinite;
+}
+
+/* 靜止的銘牌輪廓遮罩容器：將斜向金屬流光嚴格裁切在銘牌本體內 */
+.plaque-shimmer-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
   pointer-events: none;
   z-index: 3;
+  -webkit-mask-image: var(--plaque-mask);
+  mask-image: var(--plaque-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.plaque-shimmer-bar {
+  position: absolute;
+  top: -20%;
+  left: -35%;
+  width: 44%;
+  height: 140%;
+  background: linear-gradient(
+    108deg,
+    transparent 0%,
+    rgba(255, 250, 232, 0.1) 30%,
+    rgba(255, 252, 238, 0.62) 50%,
+    rgba(255, 250, 232, 0.1) 70%,
+    transparent 100%
+  );
+  transform: translate3d(-130%, 0, 0) skewX(-18deg);
+  opacity: 0;
+  will-change: transform, opacity;
   animation: plaqueSheen 6.5s ease-in-out infinite;
 }
 
@@ -756,16 +790,25 @@ onUnmounted(() => {
   }
 }
 
+@keyframes plaqueInnerGlow {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
 @keyframes plaqueSheen {
   0%, 58% {
     opacity: 0;
-    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+    transform: translate3d(-130%, 0, 0) skewX(-18deg);
   }
   68% {
-    opacity: 0.9;
+    opacity: 0.92;
   }
   88% {
-    opacity: 0.75;
+    opacity: 0.78;
     transform: translate3d(380%, 0, 0) skewX(-18deg);
   }
   100% {
@@ -795,16 +838,24 @@ onUnmounted(() => {
 }
 
 @media (min-width: 980px) {
-  /* 桌面版參照 FFG 官網構圖：銘牌置於圓月下方偏左中景，完整露出上方晃動怪物與右側逃生梯調查員 */
+  /* 桌面版參照 FFG 官網構圖：銘牌精巧靠左中景，完全避開上方晃動怪物與右側全部三位調查員 */
   .hero-header {
     align-items: flex-start;
     text-align: left;
-    margin-top: clamp(140px, 24vh, 220px);
-    padding-left: clamp(8px, 3vw, 42px);
+    margin-top: clamp(165px, 27vh, 235px);
+    padding-left: 0;
   }
 
   .plaque-frame {
-    max-width: 560px;
+    max-width: 470px;
+  }
+
+  .plaque-title {
+    font-size: clamp(24px, 2.35vw, 30px);
+  }
+
+  .plaque-subtitle {
+    font-size: 11px;
   }
 
   .expansions-grid {
@@ -839,6 +890,7 @@ onUnmounted(() => {
 /* 無障礙動態減弱 */
 .home-page.reduced-motion .plaque-frame::before,
 .home-page.reduced-motion .plaque-frame::after,
+.home-page.reduced-motion .plaque-shimmer-bar,
 .home-page.reduced-motion .scroll-cue-arrow,
 .home-page.reduced-motion .cta-btn,
 .home-page.reduced-motion .feature-card,
@@ -847,13 +899,15 @@ onUnmounted(() => {
   transition: none !important;
 }
 
-.home-page.reduced-motion .plaque-frame::after {
+.home-page.reduced-motion .plaque-frame::after,
+.home-page.reduced-motion .plaque-shimmer-bar {
   opacity: 0 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .plaque-frame::before,
   .plaque-frame::after,
+  .plaque-shimmer-bar,
   .scroll-cue-arrow,
   .cta-btn,
   .feature-card,
