@@ -344,7 +344,17 @@ describe('客觀資料完整性比對（對照 baseline-v1:index.html）', () =>
     expect(existsSync(publicImgDir)).toBe(true);
 
     const filesOnDisk = collectRelativeFiles(publicImgDir, resolve(process.cwd(), 'public'));
-    expect(filesOnDisk).toHaveLength(415);
+    const heroAssetFiles = filesOnDisk.filter((f) => f.startsWith('img/hero/'));
+    const cardFilesOnDisk = filesOnDisk.filter((f) => !f.startsWith('img/hero/'));
+
+    // 首頁 Hero 視覺素材固定為 3 張
+    expect(heroAssetFiles).toEqual([
+      'img/hero/hero-bg.jpg',
+      'img/hero/hero-monster.png',
+      'img/hero/logo-plaque.png',
+    ]);
+    // 基準卡圖維持 415 張（AHC100–AHC105 與 reference/）
+    expect(cardFilesOnDisk).toHaveLength(415);
 
     const referencedFiles = new Set<string>();
     let frontCount = 0;
@@ -390,7 +400,7 @@ describe('客觀資料完整性比對（對照 baseline-v1:index.html）', () =>
     expect(frontCount).toBe(359);
     expect(backCount).toBe(56);
     expect(referencedFiles.size).toBe(415);
-    expect(Array.from(referencedFiles).sort()).toEqual(filesOnDisk);
+    expect(Array.from(referencedFiles).sort()).toEqual(cardFilesOnDisk);
   });
 
   it('AH_ICONS 擴充為 79 個向量圖示（含 doom、18 個混亂袋／圓形實體混亂標記與 8 個裝備槽位），其餘 51 個與基準一致且與 icons/*.svg 同步', () => {
