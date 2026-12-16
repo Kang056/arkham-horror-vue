@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { useDeckBuilder } from '../src/composables/useDeckBuilder';
 import { CARDS } from '../src/data/cards';
 import {
   CHAOS_SCENARIO_LIST,
@@ -981,5 +982,352 @@ describe('R5 混亂袋預設、操作引擎、機率統計與首頁資料契約'
       'AHC104',
       'AHC105',
     ]);
+  });
+});
+
+/** 建立記憶體模擬 LocalStorage 供 Node 單元測試使用 */
+function createMemoryStorage(): Storage {
+  const store = new Map<string, string>();
+  return {
+    get length() {
+      return store.size;
+    },
+    clear() {
+      store.clear();
+    },
+    getItem(key: string) {
+      return store.has(key) ? store.get(key)! : null;
+    },
+    key(index: number) {
+      return Array.from(store.keys())[index] ?? null;
+    },
+    removeItem(key: string) {
+      store.delete(key);
+    },
+    setItem(key: string, value: string) {
+      store.set(key, String(value));
+    },
+  };
+}
+
+describe('R5 桌面實戰計數器狀態管理（useGameTracker.ts）', () => {
+  beforeEach(() => {
+    vi.resetModules();
+    vi.stubGlobal('localStorage', createMemoryStorage());
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  });
+
+  it('調查員生命／神智上限解析涵蓋全部 10 位調查員，切換調查員時重置自訂上限', async () => {
+    const { useGameTracker } = await import('../src/composables/useGameTracker');
+    const tracker = useGameTracker();
+
+    expect(tracker.investigators).toHaveLength(10);
+    // 預設未選調查員時預設 7 / 7
+    expect(tracker.maxHealth.value).toBe(7);
+    expect(tracker.maxSanity.value).toBe(7);
+
+    // 驗證全部 10 位調查員的生命／神智上限
+    for (const inv of tracker.investigators) {
+      tracker.selectInvestigator(inv.id);
+      const match = inv.healthSanity.match(/生命\s*(\d+)\s*\/\s*神智\s*(\d+)/);
+      expect(match, `${inv.name} 應有標準生命／神智格式`).not.toBeNull();
+      expect(tracker.maxHealth.value).toBe(Number(match![1]));
+      expect(tracker.maxSanity.value).toBe(Number(match![2]));
+    }
+
+    // 自訂上限下限為 1，且切換其他調查員會重設為 null（改用新調查員預設上限）
+    tracker.selectInvestigator('daniela-reyes');
+    tracker.setCustomMaxHealth(0);
+    tracker.setCustomMaxSanity(-3);
+    expect(tracker.maxHealth.value).toBe(1);
+    expect(tracker.maxSanity.value).toBe(1);
+
+    tracker.setCustomMaxHealth(10);
+    expect(tracker.maxHealth.value).toBe(10);
+
+    tracker.selectInvestigator('starter_investigator-5'); // 卡洛琳·弗恩
+    expect(tracker.state.value.customMaxHealth).toBeNull();
+    expect(tracker.state.value.customMaxSanity).toBeNull();
+    const carolineMatch = tracker.selectedInvestigator.value!.healthSanity.match(
+      /生命\s*(\d+)\s*\/\s*神智\s*(\d+)/,
+    );
+    expect(tracker.maxHealth.value).toBe(Number(carolineMatch![1]));
+    expect(tracker.maxSanity.value).toBe(Number(carolineMatch![2]));
+  });
+
+  it('行動 3 動一鍵重置保留額外行動、各數值下限 0、瀕危警示（<=2）與擊敗（<=0）', async () => {
+    const { useGameTracker } = await import('../src/composables/useGameTracker');
+    const tracker = useGameTracker();
+    tracker.selectInvestigator('daniela-reyes'); // 生命 9 / 神智 5
+    expect(tracker.maxHealth.value).toBe(9);
+    expect(tracker.maxSanity.value).toBe(5);
+
+    // 基礎行動與額外行動獨立運作，下限 0
+    expect(tracker.state.value.actionsRemaining).toBe(3);
+    tracker.adjustActions(-5);
+    expect(tracker.state.value.actionsRemaining).toBe(0);
+    tracker.adjustExtraActions(2);
+    expect(tracker.state.value.extraActions).toBe(2);
+
+    tracker.resetActions();
+    expect(tracker.state.value.actionsRemaining).toBe(3);
+    expect(tracker.state.value.extraActions).toBe(2);
+
+    tracker.adjustExtraActions(-1);
+    expect(tracker.state.value.extraActions).toBe(1);
+    tracker.resetExtraActions();
+    expect(tracker.state.value.extraActions).toBe(0);
+    tracker.adjustExtraActions(-2);
+    expect(tracker.state.value.extraActions).toBe(0);
+
+    // 資源、線索、傷害、恐懼皆不可小於 0
+    tracker.adjustResources(-99);
+    tracker.adjustClues(-5);
+    tracker.adjustDamage(-3);
+    tracker.adjustHorror(-3);
+    expect(tracker.state.value.resources).toBe(0);
+    expect(tracker.state.value.clues).toBe(0);
+    expect(tracker.state.value.damage).toBe(0);
+    expect(tracker.state.value.horror).toBe(0);
+
+    // 生命上限 9：扣 6 剩 3（安全）→ 扣 1 剩 2（瀕危）→ 再扣 2 剩 0（擊敗）
+    tracker.adjustDamage(6);
+    expect(tracker.remainingHealth.value).toBe(3);
+    expect(tracker.isHealthCritical.value).toBe(false);
+    expect(tracker.isDefeatedByDamage.value).toBe(false);
+
+    tracker.adjustDamage(1);
+    expect(tracker.remainingHealth.value).toBe(2);
+    expect(tracker.isHealthCritical.value).toBe(true);
+    expect(tracker.isDefeatedByDamage.value).toBe(false);
+
+    tracker.adjustDamage(2);
+    expect(tracker.remainingHealth.value).toBe(0);
+    expect(tracker.isDefeatedByDamage.value).toBe(true);
+
+    // 神智上限 5：扣 3 剩 2（瀕危）→ 再扣 2 剩 0（發瘋／擊敗）
+    tracker.adjustHorror(3);
+    expect(tracker.remainingSanity.value).toBe(2);
+    expect(tracker.isSanityCritical.value).toBe(true);
+    expect(tracker.isDefeatedByHorror.value).toBe(false);
+
+    tracker.adjustHorror(2);
+    expect(tracker.remainingSanity.value).toBe(0);
+    expect(tracker.isDefeatedByHorror.value).toBe(true);
+  });
+
+  it('一輪四階段循環（補給進神話自動 round + 1 並重置 3 動）與 syncFromDeckBuilder 連動', async () => {
+    vi.useFakeTimers();
+    const { useGameTracker } = await import('../src/composables/useGameTracker');
+    const { useDeckBuilder } = await import('../src/composables/useDeckBuilder');
+    const tracker = useGameTracker();
+    const deckStore = useDeckBuilder();
+
+    // 未選調查員時 syncFromDeckBuilder 回傳 false
+    expect(tracker.syncFromDeckBuilder()).toBe(false);
+
+    deckStore.selectInvestigatorForDeck('joe-diamond');
+    expect(tracker.syncFromDeckBuilder()).toBe(true);
+    expect(tracker.state.value.investigatorId).toBe('joe-diamond');
+
+    // 四階段推進與回退
+    expect(tracker.state.value.round).toBe(1);
+    expect(tracker.state.value.phase).toBe('mythos');
+    tracker.adjustActions(-3);
+    expect(tracker.state.value.actionsRemaining).toBe(0);
+
+    tracker.nextPhase();
+    expect(tracker.state.value.phase).toBe('investigation');
+    tracker.nextPhase();
+    expect(tracker.state.value.phase).toBe('enemy');
+    tracker.nextPhase();
+    expect(tracker.state.value.phase).toBe('upkeep');
+    expect(tracker.state.value.round).toBe(1);
+
+    // 補給進下一輪神話：自動 round + 1 且恢復 3 個基礎行動
+    tracker.nextPhase();
+    expect(tracker.state.value.phase).toBe('mythos');
+    expect(tracker.state.value.round).toBe(2);
+    expect(tracker.state.value.actionsRemaining).toBe(3);
+
+    // 從神話退回上輪補給：round 減 1；在 round 1 神話退回則維持 round 1
+    tracker.prevPhase();
+    expect(tracker.state.value.phase).toBe('upkeep');
+    expect(tracker.state.value.round).toBe(1);
+    tracker.resetAllTracker();
+    expect(tracker.state.value.phase).toBe('mythos');
+    expect(tracker.state.value.investigatorId).toBe('joe-diamond');
+    tracker.prevPhase();
+    expect(tracker.state.value.round).toBe(1);
+  });
+});
+
+describe('R1 & R2 & R4 調查員牌組建構器狀態管理（useDeckBuilder.ts 隔離實例）', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.stubGlobal('localStorage', createMemoryStorage());
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  });
+
+  it('選取調查員自動鎖定專屬卡與弱點，所有移除／減張／清空操作皆不得移除專屬卡', () => {
+    const store = useDeckBuilder(CARDS, { isolated: true });
+    const andre = getCardById('starter_investigator-8'); // 4 張專屬
+    const andreSigs = getSignatureCardsForInvestigator(andre);
+    const rogueLv0 = CARDS.find(
+      (c) =>
+        c.faction === '流浪者' &&
+        c.xp === 0 &&
+        !c.role.endsWith('專屬') &&
+        !isPermanentCard(c),
+    )!;
+
+    store.selectInvestigatorForDeck(andre.id);
+    for (const sc of andreSigs) {
+      expect(store.activeDeck.value.cards[sc.id]).toBe(1);
+    }
+
+    // 加入一般卡 2 張
+    store.toggleDeckCardSelection(rogueLv0.id);
+    store.changeDeckCardQty(rogueLv0.id, 1);
+    expect(store.activeDeck.value.cards[rogueLv0.id]).toBe(2);
+
+    // 對專屬卡執行 removeDeckCard / toggleDeckCardSelection / changeDeckCardQty(-1 / +1) 皆維持 1 張
+    const sigId = andreSigs[0].id;
+    store.removeDeckCard(sigId);
+    expect(store.activeDeck.value.cards[sigId]).toBe(1);
+
+    store.toggleDeckCardSelection(sigId);
+    expect(store.activeDeck.value.cards[sigId]).toBe(1);
+
+    store.changeDeckCardQty(sigId, -1);
+    expect(store.activeDeck.value.cards[sigId]).toBe(1);
+
+    store.changeDeckCardQty(sigId, 1);
+    expect(store.activeDeck.value.cards[sigId]).toBe(1);
+
+    // clearActiveDeckCards 清空一般卡後仍完整保留 4 張專屬卡／弱點
+    store.clearActiveDeckCards();
+    expect(store.activeDeck.value.cards[rogueLv0.id]).toBeUndefined();
+    for (const sc of andreSigs) {
+      expect(store.activeDeck.value.cards[sc.id]).toBe(1);
+    }
+
+    // 切換調查員至丹妮拉時清除安德烈專屬卡並納入丹妮拉專屬卡
+    const daniela = getCardById('daniela-reyes');
+    const danielaSigs = getSignatureCardsForInvestigator(daniela);
+    store.selectInvestigatorForDeck(daniela.id);
+    for (const sc of andreSigs) {
+      expect(store.activeDeck.value.cards[sc.id]).toBeUndefined();
+    }
+    for (const sc of danielaSigs) {
+      expect(store.activeDeck.value.cards[sc.id]).toBe(1);
+    }
+  });
+
+  it('起始／劇本模式切換、removeStarterViolations() 與基準快照 upgradeDeltaXp 精算', () => {
+    const store = useDeckBuilder(CARDS, { isolated: true });
+    const daniela = getCardById('daniela-reyes');
+    const m1911Lv0 = getCardById('m1911-pistol');
+    const m1911Lv2 = getCardById('player-45');
+    const charisma = getCardById('player-175'); // 永久 Lv.3
+    const danielaSigs = getSignatureCardsForInvestigator(daniela);
+
+    store.selectInvestigatorForDeck(daniela.id);
+    store.changeDeckCardQty(m1911Lv0.id, 1);
+    store.changeDeckCardQty(m1911Lv2.id, 1);
+    store.changeDeckCardQty(charisma.id, 1);
+
+    // 劇本模式下允許 Lv.1+ 卡出現在 filteredLegalCards
+    store.setActiveDeckMode('campaign');
+    expect(store.filteredLegalCards.value.some((c) => c.id === m1911Lv2.id)).toBe(true);
+
+    // 切為起始模式：過濾 Lv.1+、偵測違規高階卡、可一鍵移除且不誤刪 Lv.0 與專屬卡
+    store.setActiveDeckMode('starter');
+    expect(store.filteredLegalCards.value.some((c) => c.id === m1911Lv2.id)).toBe(false);
+    expect(store.filteredLegalCards.value.some((c) => c.id === m1911Lv0.id)).toBe(true);
+    expect(store.starterViolationCards.value.map((c) => c.id).sort()).toEqual(
+      [m1911Lv2.id, charisma.id].sort(),
+    );
+
+    store.removeStarterViolations();
+    expect(store.starterViolationCards.value).toHaveLength(0);
+    expect(store.activeDeck.value.cards[m1911Lv2.id]).toBeUndefined();
+    expect(store.activeDeck.value.cards[charisma.id]).toBeUndefined();
+    expect(store.activeDeck.value.cards[m1911Lv0.id]).toBe(1);
+    for (const sc of danielaSigs) {
+      expect(store.activeDeck.value.cards[sc.id]).toBe(1);
+    }
+
+    // 劇本模式基準快照與升級 XP 差額計算
+    store.setActiveDeckMode('campaign');
+    store.snapshotBaseline();
+    expect(store.hasBaselineSnapshot.value).toBe(true);
+    expect(store.activeDeckStats.value.upgradeDeltaXp).toBe(0);
+
+    // 將手頭的 Lv.0 M1911 升級為 Lv.2 M1911（差額應為 2 XP）
+    store.removeDeckCard(m1911Lv0.id);
+    store.changeDeckCardQty(m1911Lv2.id, 1);
+    expect(store.activeDeckStats.value.upgradeDeltaXp).toBe(2);
+
+    store.clearBaseline();
+    expect(store.hasBaselineSnapshot.value).toBe(false);
+    expect(store.activeDeckStats.value.upgradeDeltaXp).toBe(store.activeDeckStats.value.totalXp);
+  });
+
+  it('importSharedDeck() 與 importDecks()（merge / replace）自動補齊專屬卡並處理 ID 衝突', () => {
+    const store = useDeckBuilder(CARDS, { isolated: true });
+    const joe = getCardById('joe-diamond');
+    const joeSigs = getSignatureCardsForInvestigator(joe);
+    const trish = getCardById('trish-scarborough');
+    const trishSigs = getSignatureCardsForInvestigator(trish);
+
+    // 1. importSharedDeck：輸入故意缺少專屬卡
+    const importedShare = store.importSharedDeck({
+      id: 'shared-raw',
+      name: '分享的喬戴蒙德',
+      investigatorId: joe.id,
+      cards: {},
+      updatedAt: 1700000000000,
+      mode: 'starter',
+    });
+    expect(store.activeDeckId.value).toBe(importedShare.id);
+    for (const sc of joeSigs) {
+      expect(importedShare.cards[sc.id]).toBe(1);
+    }
+
+    // 2. importDecks('merge')：保留現有牌組並在 ID 衝突時指派新 ID
+    const countBeforeMerge = store.decks.value.length;
+    store.importDecks(
+      [
+        {
+          id: importedShare.id, // 故意與現有 ID 衝突
+          name: '合併匯入特里希',
+          investigatorId: trish.id,
+          cards: {},
+          updatedAt: 1700000000100,
+          mode: 'campaign',
+        },
+      ],
+      'merge',
+    );
+    expect(store.decks.value).toHaveLength(countBeforeMerge + 1);
+    const mergedDeck = store.decks.value[0];
+    expect(mergedDeck.id).not.toBe(importedShare.id);
+    for (const sc of trishSigs) {
+      expect(mergedDeck.cards[sc.id]).toBe(1);
+    }
+
+    // 3. importDecks('replace')：完整覆蓋且空陣列時仍至少保留 1 組空白牌組
+    store.importDecks([], 'replace');
+    expect(store.decks.value).toHaveLength(1);
+    expect(store.activeDeckId.value).toBe(store.decks.value[0].id);
   });
 });
