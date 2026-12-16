@@ -1969,6 +1969,11 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   padding-left: 16px;
 }
 
+.deck-inspect-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .deck-inv-card::before,
 .deck-pick-card::before {
   content: '';

@@ -132,7 +132,9 @@ function onClearClick(): void {
 }
 
 .topbar-inner {
+  width: 100%;
   max-width: none;
+  margin: 0;
   padding: 0;
   gap: 14px;
 }

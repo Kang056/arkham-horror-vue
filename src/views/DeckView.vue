@@ -205,6 +205,14 @@ const {
   padding: 0;
 }
 
+/* 隱藏嵌入式組牌器內重複的主標題文字，保留右側匯出／分享工具鈕 */
+.deck-page-main :deep(.deck-embedded-sheet > .modal-header > .modal-title) {
+  visibility: hidden;
+  width: 0;
+  overflow: hidden;
+  margin: 0;
+}
+
 .share-banner {
   display: flex;
   flex-wrap: wrap;
