@@ -681,7 +681,7 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   gap: 7px;
-  padding: 18px 18px 16px 24px;
+  padding: 18px 18px 16px 28px;
   border-radius: 14px;
   border: 1px solid var(--border);
   background-image: var(--card-parchment-bg);
@@ -701,15 +701,25 @@ onUnmounted(() => {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 8px;
+  width: 12px;
   background-color: var(--neutral);
-  background-image: var(--wood-bar-tex-img);
-  background-size: 96px auto;
-  background-repeat: repeat-y;
-  background-position: center top;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.42) 0%,
+      rgba(0, 0, 0, 0.08) 16%,
+      rgba(0, 0, 0, 0.04) 50%,
+      rgba(0, 0, 0, 0.1) 84%,
+      rgba(0, 0, 0, 0.46) 100%
+    ),
+    var(--wood-bar-tex-img);
+  background-size: 100% 100%, 34px auto;
+  background-repeat: no-repeat, repeat-y;
+  background-position: center, center top;
   box-shadow:
-    inset -1px 0 0 rgba(0, 0, 0, 0.52),
-    inset 1px 0 0 rgba(255, 248, 226, 0.24);
+    inset 1.5px 0 0 rgba(0, 0, 0, 0.78),
+    inset -2px 0 2px rgba(0, 0, 0, 0.82),
+    inset 2.5px 0 0 rgba(255, 248, 226, 0.28);
 }
 
 .expansion-card.faction-guardian::before { background-color: var(--guardian); }

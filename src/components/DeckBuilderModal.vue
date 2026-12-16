@@ -28,10 +28,16 @@ import {
 import { calculateDeckChartStats } from '../utils/deckStats';
 import {
   costLabel,
+  getImageOrientClass,
   iconHtml,
   renderGameIcons,
   renderStatIcons,
 } from '../utils/iconRenderer';
+
+/** 格式化卡號顯示（與卡牌速查手冊 CardItem 完全一致） */
+function formatCardNum(card: Card): string {
+  return card.cardCode ? card.cardCode : `#${String(card.number).padStart(2, '0')}`;
+}
 import DeckMulliganSim from './DeckMulliganSim.vue';
 import DeckStatsPanel from './DeckStatsPanel.vue';
 
@@ -476,25 +482,52 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
               @keydown="onInvestigatorKeydown($event, inv.id)"
             >
               <span class="deck-selected-tag">✓ 已選擇</span>
-              <img
-                class="deck-inv-thumb"
-                :src="resolveCardImageUrl(inv.image)"
-                :alt="inv.name"
-                loading="lazy"
-              />
-              <div class="deck-inv-info">
-                <div class="deck-inv-name">
-                  <span>{{ inv.name }}</span>
+              <div
+                class="card-thumb-wrap deck-thumb-clickable"
+                title="點擊檢視卡牌詳情"
+                @click.stop="emit('inspectCard', inv.id)"
+              >
+                <img
+                  class="card-thumb"
+                  :class="[{ landscape: inv.landscape }, getImageOrientClass(inv, 'front', inv.image)]"
+                  :src="resolveCardImageUrl(inv.image)"
+                  :alt="inv.name"
+                  loading="lazy"
+                />
+                <span class="card-num">{{ formatCardNum(inv) }}</span>
+              </div>
+              <div class="card-body deck-inv-info">
+                <div class="card-head">
+                  <h3 class="card-title">
+                    <span v-if="inv.unique" v-html="`${iconHtml('unique')} `" />
+                    {{ inv.name }}
+                    <span v-if="inv.subtitle" class="card-subtitle">{{ inv.subtitle }}</span>
+                  </h3>
+                </div>
+                <div class="badge-row">
                   <span
                     class="badge"
                     :class="`badge-${inv.factionKey}`"
                     v-html="renderGameIcons(inv.faction)"
                   />
+                  <span class="badge badge-meta">{{ inv.type }}</span>
+                  <span
+                    v-if="inv.healthSanity && inv.healthSanity !== '—'"
+                    class="badge badge-meta"
+                    v-html="renderGameIcons(inv.healthSanity)"
+                  />
                 </div>
-                <div class="deck-inv-stats">
-                  <span v-html="renderStatIcons(inv.stats)" /> · <span v-html="renderGameIcons(inv.healthSanity)" />
-                </div>
+                <div class="deck-inv-stats" v-html="renderStatIcons(inv.stats)" />
+                <p class="card-summary" v-html="renderGameIcons(inv.summary)" />
                 <div class="deck-inv-rule" v-html="renderGameIcons(getInvRuleSummary(inv))" />
+                <div class="func-tags deck-card-foot-tags">
+                  <span
+                    v-for="fn in inv.functions"
+                    :key="fn"
+                    class="func-tag"
+                    v-html="renderGameIcons(fn)"
+                  />
+                </div>
               </div>
               <button
                 type="button"
@@ -759,20 +792,32 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                   @keydown="onPickCardKeydown($event, card)"
                 >
                   <span class="deck-selected-tag">
-                    <template v-if="isLockedSig(card)">🔒 專屬鎖定</template>
+                    <template v-if="isLockedSig(card)">專屬鎖定</template>
                     <template v-else>
                       ✓ {{ Number(props.activeDeck.cards[card.id] || 0) > 1 ? `×${Number(props.activeDeck.cards[card.id] || 0)}` : '已選' }}
                     </template>
                   </span>
-                  <img
-                    class="deck-pick-thumb"
-                    :src="resolveCardImageUrl(card.image)"
-                    :alt="card.name"
-                    loading="lazy"
-                  />
-                  <div class="deck-pick-info">
-                    <div class="deck-pick-title">
-                      <span v-if="card.unique" v-html="`${iconHtml('unique')} `" />{{ card.name }}
+                  <div
+                    class="card-thumb-wrap deck-thumb-clickable"
+                    title="點擊檢視卡牌詳情"
+                    @click.stop="emit('inspectCard', card.id)"
+                  >
+                    <img
+                      class="card-thumb"
+                      :class="[{ landscape: card.landscape }, getImageOrientClass(card, 'front', card.image)]"
+                      :src="resolveCardImageUrl(card.image)"
+                      :alt="card.name"
+                      loading="lazy"
+                    />
+                    <span class="card-num">{{ formatCardNum(card) }}</span>
+                  </div>
+                  <div class="card-body deck-pick-info">
+                    <div class="card-head">
+                      <h3 class="card-title">
+                        <span v-if="card.unique" v-html="`${iconHtml('unique')} `" />
+                        {{ card.name }}
+                        <span v-if="card.subtitle" class="card-subtitle">{{ card.subtitle }}</span>
+                      </h3>
                     </div>
                     <div class="badge-row">
                       <span
@@ -797,11 +842,29 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                         Lv.{{ card.xp }}{{ isExceptionalCard(card) ? ` (${getEffectiveCardXp(card)}XP)` : '' }}
                       </span>
                       <span class="badge badge-meta" v-html="renderGameIcons(costLabel(card))" />
+                      <span
+                        v-if="card.slot && card.slot !== '無' && card.slot !== '調查員'"
+                        class="badge badge-meta"
+                        v-html="renderGameIcons(card.slot)"
+                      />
+                      <span
+                        v-if="card.healthSanity && card.healthSanity !== '—'"
+                        class="badge badge-meta"
+                        v-html="renderGameIcons(card.healthSanity)"
+                      />
                       <span v-if="upgradeableCardIds.has(card.id)" class="badge badge-upgrade-hint">
                         有升級版
                       </span>
                     </div>
-                    <p class="deck-pick-summary" v-html="renderGameIcons(card.summary)" />
+                    <p class="card-summary" v-html="renderGameIcons(card.summary)" />
+                    <div class="func-tags deck-card-foot-tags">
+                      <span
+                        v-for="fn in card.functions"
+                        :key="fn"
+                        class="func-tag"
+                        v-html="renderGameIcons(fn)"
+                      />
+                    </div>
                   </div>
 
                   <div class="deck-qty-ctrl" :data-qty-wrap="card.id" @click.stop>
