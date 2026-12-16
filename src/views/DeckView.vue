@@ -110,7 +110,7 @@ const {
     >
       <div class="share-banner-info">
         <div class="share-banner-title">
-          🔗 收到分享牌組預覽：<strong>{{ sharedPreview.deck.name || '未命名分享牌組' }}</strong>
+          收到分享牌組預覽：<strong>{{ sharedPreview.deck.name || '未命名分享牌組' }}</strong>
         </div>
         <div class="share-banner-meta">
           <span>調查員：{{ sharedPreview.investigatorName }}</span>

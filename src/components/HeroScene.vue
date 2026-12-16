@@ -5,6 +5,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 const baseUrl = import.meta.env.BASE_URL || '/';
 const heroBgSrc = `${baseUrl}img/hero/hero-bg.jpg`;
 const heroMoonSrc = `${baseUrl}img/hero/hero-moon.png`;
+const heroMuzzleSrc = `${baseUrl}img/hero/hero-muzzle-flash.png`;
 const heroMonsterSrc = `${baseUrl}img/hero/hero-monster.png`;
 
 // 系統動態減弱動作偏好狀態
@@ -178,6 +179,13 @@ onUnmounted(() => {
         class="hero-art-img hero-moon-glow"
         decoding="async"
       />
+      <!-- 伊莎貝拉・巴恩斯開槍槍口火光動態層（每 ~7.5 秒於槍口處發出強光模擬射擊） -->
+      <img
+        :src="heroMuzzleSrc"
+        alt=""
+        class="hero-art-img hero-muzzle-flash"
+        decoding="async"
+      />
       <!-- 三層極緩慢薄霧流動 Fog Drift（僅動畫 transform / opacity） -->
       <div class="mist-band mist-band-a"></div>
       <div class="mist-band mist-band-b"></div>
@@ -243,13 +251,22 @@ onUnmounted(() => {
   filter: saturate(1.04) contrast(1.04);
 }
 
-/* 去背滿月呼吸微光層（以滿月圓心為軸心柔光呼吸，僅使用 transform / opacity） */
+/* 去背滿月呼吸微光層（以滿月圓心為軸心明顯呼吸柔光，僅使用 transform / opacity） */
 .hero-moon-glow {
   mix-blend-mode: screen;
   transform-origin: 38.2% 21.1%;
-  filter: brightness(1.18) drop-shadow(0 0 28px rgba(255, 224, 152, 0.55));
+  filter: brightness(1.42) contrast(1.06) drop-shadow(0 0 42px rgba(255, 232, 168, 0.88));
   will-change: transform, opacity;
-  animation: moonBreath 6.4s ease-in-out infinite;
+  animation: moonBreath 5.2s ease-in-out infinite;
+}
+
+/* 伊莎貝拉・巴恩斯手槍槍口開槍強光動態層（每 7.6 秒爆發強光模擬開槍） */
+.hero-muzzle-flash {
+  mix-blend-mode: screen;
+  transform-origin: 49.7% 55.2%;
+  filter: brightness(1.35) drop-shadow(0 0 24px rgba(255, 196, 88, 0.92));
+  will-change: transform, opacity;
+  animation: muzzleFlash 7.6s linear infinite;
 }
 
 /* 去背怪物上下晃動 CSS3 動畫（僅使用 GPU 加速之 transform） */
@@ -259,51 +276,52 @@ onUnmounted(() => {
   animation: monsterBob 4.8s ease-in-out infinite;
 }
 
-/* 極緩慢薄霧流動層 Fog Drift（僅 transform / opacity） */
+/* 明顯且柔和的緩慢薄霧流動層 Fog Drift（僅 transform / opacity） */
 .mist-band {
   position: absolute;
-  left: -18%;
-  right: -18%;
+  left: -26%;
+  right: -26%;
   pointer-events: none;
   border-radius: 50%;
-  filter: blur(22px);
+  filter: blur(28px);
+  mix-blend-mode: screen;
   will-change: transform, opacity;
 }
 
 .mist-band-a {
-  bottom: 18%;
-  height: 36%;
+  bottom: 14%;
+  height: 40%;
   background: radial-gradient(
     ellipse at 50% 50%,
-    rgba(130, 178, 172, 0.22) 0%,
-    rgba(46, 74, 78, 0.12) 48%,
-    transparent 76%
+    rgba(165, 212, 206, 0.36) 0%,
+    rgba(74, 128, 126, 0.2) 45%,
+    transparent 74%
   );
-  animation: mistDriftA 26s ease-in-out infinite;
+  animation: mistDriftA 22s ease-in-out infinite;
 }
 
 .mist-band-b {
-  bottom: 2%;
-  height: 32%;
+  bottom: -2%;
+  height: 38%;
   background: radial-gradient(
     ellipse at 50% 50%,
-    rgba(182, 200, 212, 0.16) 0%,
-    rgba(28, 42, 54, 0.08) 52%,
-    transparent 78%
+    rgba(218, 224, 212, 0.28) 0%,
+    rgba(96, 126, 134, 0.16) 50%,
+    transparent 76%
   );
-  animation: mistDriftB 34s ease-in-out infinite;
+  animation: mistDriftB 28s ease-in-out infinite;
 }
 
 .mist-band-c {
-  top: 12%;
-  height: 34%;
+  top: 8%;
+  height: 38%;
   background: radial-gradient(
-    ellipse at 42% 50%,
-    rgba(235, 216, 176, 0.12) 0%,
-    rgba(82, 114, 118, 0.08) 46%,
-    transparent 74%
+    ellipse at 40% 50%,
+    rgba(246, 228, 186, 0.22) 0%,
+    rgba(112, 152, 150, 0.14) 44%,
+    transparent 72%
   );
-  animation: mistDriftC 40s ease-in-out infinite;
+  animation: mistDriftC 34s ease-in-out infinite;
 }
 
 /* 微光餘燼粒子 */
@@ -329,12 +347,36 @@ onUnmounted(() => {
 /* 滿月呼吸微光（嚴格限定 transform 與 opacity） */
 @keyframes moonBreath {
   0%, 100% {
-    opacity: 0.18;
-    transform: scale(0.992);
+    opacity: 0.12;
+    transform: scale(0.985);
   }
   50% {
-    opacity: 0.72;
-    transform: scale(1.022);
+    opacity: 0.96;
+    transform: scale(1.045);
+  }
+}
+
+/* 槍口開槍強光模擬（每 7.6 秒瞬間爆發強光與快速餘光閃爍，嚴格限定 transform 與 opacity） */
+@keyframes muzzleFlash {
+  0%, 62%, 71%, 100% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  63.5% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+  65.2% {
+    opacity: 0.28;
+    transform: scale(0.92);
+  }
+  66.8% {
+    opacity: 0.92;
+    transform: scale(1.1);
+  }
+  69% {
+    opacity: 0.18;
+    transform: scale(0.88);
   }
 }
 
@@ -350,34 +392,34 @@ onUnmounted(() => {
 
 @keyframes mistDriftA {
   0%, 100% {
-    opacity: 0.52;
-    transform: translate3d(-5%, 0, 0) scale(1);
+    opacity: 0.58;
+    transform: translate3d(-13%, 0, 0) scale(1);
   }
   50% {
-    opacity: 0.88;
-    transform: translate3d(5%, -10px, 0) scale(1.05);
+    opacity: 0.96;
+    transform: translate3d(13%, -14px, 0) scale(1.07);
   }
 }
 
 @keyframes mistDriftB {
   0%, 100% {
-    opacity: 0.45;
-    transform: translate3d(6%, 0, 0) scale(1.02);
+    opacity: 0.5;
+    transform: translate3d(14%, 0, 0) scale(1.03);
   }
   50% {
-    opacity: 0.82;
-    transform: translate3d(-6%, -8px, 0) scale(0.98);
+    opacity: 0.9;
+    transform: translate3d(-14%, -10px, 0) scale(0.97);
   }
 }
 
 @keyframes mistDriftC {
   0%, 100% {
-    opacity: 0.36;
-    transform: translate3d(-4%, -4px, 0) scale(1);
+    opacity: 0.42;
+    transform: translate3d(-11%, -6px, 0) scale(1);
   }
   50% {
-    opacity: 0.74;
-    transform: translate3d(4%, 6px, 0) scale(1.04);
+    opacity: 0.84;
+    transform: translate3d(11%, 8px, 0) scale(1.05);
   }
 }
 
@@ -398,9 +440,10 @@ onUnmounted(() => {
   }
 }
 
-/* 無障礙動態減弱：立即停用所有晃動、月光呼吸、霧氣與滑鼠視差 */
+/* 無障礙動態減弱：立即停用所有晃動、月光呼吸、槍口火光、霧氣與滑鼠視差 */
 .hero-scene.reduced-motion .hero-layer,
 .hero-scene.reduced-motion .hero-moon-glow,
+.hero-scene.reduced-motion .hero-muzzle-flash,
 .hero-scene.reduced-motion .hero-monster-sprite,
 .hero-scene.reduced-motion .mist-band,
 .hero-scene.reduced-motion .ember-particle {
@@ -410,8 +453,13 @@ onUnmounted(() => {
 
 .hero-scene.reduced-motion .hero-layer,
 .hero-scene.reduced-motion .hero-moon-glow,
+.hero-scene.reduced-motion .hero-muzzle-flash,
 .hero-scene.reduced-motion .hero-monster-sprite {
   transform: none !important;
+}
+
+.hero-scene.reduced-motion .hero-muzzle-flash {
+  opacity: 0 !important;
 }
 
 .hero-scene.reduced-motion .hero-moon-glow {
@@ -425,6 +473,7 @@ onUnmounted(() => {
 @media (prefers-reduced-motion: reduce) {
   .hero-layer,
   .hero-moon-glow,
+  .hero-muzzle-flash,
   .hero-monster-sprite,
   .mist-band,
   .ember-particle {
@@ -434,8 +483,13 @@ onUnmounted(() => {
 
   .hero-layer,
   .hero-moon-glow,
+  .hero-muzzle-flash,
   .hero-monster-sprite {
     transform: none !important;
+  }
+
+  .hero-muzzle-flash {
+    opacity: 0 !important;
   }
 
   .hero-moon-glow {

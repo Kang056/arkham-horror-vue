@@ -39,7 +39,7 @@ function onClearClick(): void {
     <div class="topbar-inner">
       <div class="title-row">
         <div class="topbar-context">
-          <span class="topbar-context-badge" aria-hidden="true">🔍</span>
+          <span class="topbar-context-badge" aria-hidden="true">AHC</span>
           <div class="topbar-context-text">
             <span class="topbar-context-title">卡牌速查手冊</span>
             <span class="topbar-context-sub">全角色・升級卡・劇本總覽｜原圖・原文・實戰步驟</span>

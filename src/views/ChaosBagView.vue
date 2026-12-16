@@ -334,7 +334,7 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
             :disabled="totalRemaining === 0"
             @click="drawToken"
           >
-            🎲 抽取標記
+            抽取標記
           </button>
 
           <button

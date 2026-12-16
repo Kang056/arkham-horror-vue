@@ -7,7 +7,6 @@ import { useModals } from '../composables/useModals';
 interface NavRouteItem {
   to: string;
   name: string;
-  icon: string;
   label: string;
   desc: string;
   badgeCount?: number;
@@ -21,21 +20,18 @@ const navItems = computed<NavRouteItem[]>(() => [
   {
     to: '/',
     name: 'home',
-    icon: '🏠',
     label: '首頁',
     desc: '《灰燼兄弟會》沉浸式導覽入口',
   },
   {
     to: '/cards',
     name: 'cards',
-    icon: '🔍',
     label: '卡牌速查手冊',
     desc: '全 359 張卡牌六維篩選與詳解',
   },
   {
     to: '/deck',
     name: 'deck',
-    icon: '🃏',
     label: '調查員組牌器',
     desc: '起始／劇本升級、統計與起手模擬',
     badgeCount: savedDeckCount.value,
@@ -43,14 +39,12 @@ const navItems = computed<NavRouteItem[]>(() => [
   {
     to: '/chaos-bag',
     name: 'chaos-bag',
-    icon: '🎲',
     label: '混亂袋模擬器',
     desc: '官方預設配置、封印與機率分析',
   },
   {
     to: '/tracker',
     name: 'tracker',
-    icon: '⏱',
     label: '桌面實戰計數器',
     desc: '生命神智、行動階段與線索資源追蹤',
   },
@@ -126,7 +120,6 @@ function handleOpenBackupModal(): void {
           :aria-current="isCurrentRoute(item) ? 'page' : undefined"
           @click="closeDrawer"
         >
-          <span class="nav-link-icon" aria-hidden="true">{{ item.icon }}</span>
           <span class="nav-link-body">
             <span class="nav-link-title">
               {{ item.label }}
@@ -149,7 +142,6 @@ function handleOpenBackupModal(): void {
             class="nav-tool-btn"
             @click="handleOpenSymbolGuide"
           >
-            <span aria-hidden="true">📖</span>
             <span>常用符號速查</span>
           </button>
           <button
@@ -158,7 +150,6 @@ function handleOpenBackupModal(): void {
             class="nav-tool-btn nav-tool-btn-accent"
             @click="handleOpenBackupModal"
           >
-            <span aria-hidden="true">💾</span>
             <span>資料備份（匯出／匯入）</span>
           </button>
         </div>
@@ -192,9 +183,9 @@ function handleOpenBackupModal(): void {
 .nav-drawer {
   width: min(340px, 88vw);
   height: 100%;
-  background: var(--surface, var(--bg-elevated));
-  border-left: 1px solid var(--border);
-  box-shadow: -12px 0 36px rgba(0, 0, 0, 0.55);
+  background-image: var(--card-parchment-bg);
+  border-left: 1.5px solid var(--primary-border);
+  box-shadow: -12px 0 36px rgba(0, 0, 0, 0.65);
   display: flex;
   flex-direction: column;
   padding-top: env(safe-area-inset-top, 0px);
@@ -386,28 +377,32 @@ function handleOpenBackupModal(): void {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 9px;
+  justify-content: center;
+  gap: 8px;
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--bg-card);
-  color: var(--text);
+  border: 1px solid var(--primary-border);
+  background-image: var(--btn-primary-bg);
+  color: var(--accent);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  text-align: left;
-  transition: border-color 0.16s ease, background-color 0.16s ease;
+  text-align: center;
+  box-shadow: inset 0 1px 0 rgba(235, 224, 198, 0.16), 0 2px 6px rgba(0, 0, 0, 0.32);
+  transition: border-color 0.16s ease, filter 0.16s ease;
 }
 
 .nav-tool-btn:hover,
 .nav-tool-btn:focus-visible {
-  border-color: var(--gold);
-  background: var(--bg-card-hover, #242938);
+  border-color: var(--accent-mid);
+  filter: brightness(1.12);
   outline: none;
 }
 
 .nav-tool-btn-accent {
-  border-color: rgba(217, 174, 95, 0.35);
-  color: var(--gold);
+  background-image: var(--btn-accent-bg);
+  border-color: var(--primary-light);
+  color: #093b39;
+  font-weight: 800;
 }
 </style>

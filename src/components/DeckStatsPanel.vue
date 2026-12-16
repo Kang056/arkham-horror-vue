@@ -83,7 +83,7 @@ function getSkillBarWidth(count: number): string {
       <!-- 2. 卡牌類型比例 -->
       <section class="stats-card deck-type-chart" aria-label="卡牌類型比例">
         <div class="stats-card-head">
-          <h4>🃏 卡牌類型比例</h4>
+          <h4>卡牌類型比例</h4>
           <span class="stats-sub">
             共 {{ totalTypedCards }} 張<template v-if="props.mainCount !== undefined && props.deckSize !== undefined">（主牌庫 {{ props.mainCount }}/{{ props.deckSize }}）</template>
           </span>
