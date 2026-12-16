@@ -35,15 +35,15 @@ function onClearClick(): void {
 </script>
 
 <template>
-  <header class="topbar">
+  <header class="topbar tool-surface-panel tool-page-header">
     <div class="topbar-inner">
-      <div class="title-row">
+      <div class="title-row tool-page-head-row">
         <div class="topbar-context">
-          <span class="topbar-context-badge" aria-hidden="true">AHC</span>
-          <div class="topbar-context-text">
-            <span class="topbar-context-title">卡牌速查手冊</span>
-            <span class="topbar-context-sub">全角色・升級卡・劇本總覽｜原圖・原文・實戰步驟</span>
-          </div>
+          <span class="tool-page-eyebrow">CARD COMPENDIUM · AHC100–AHC105</span>
+          <h1 class="tool-page-title">卡牌速查手冊</h1>
+          <p class="tool-page-subtitle">
+            全角色・升級卡・劇本總覽｜原圖・原文・實戰步驟與白話速查
+          </p>
         </div>
 
         <div class="header-actions">
@@ -85,7 +85,6 @@ function onClearClick(): void {
 
       <div class="search-row">
         <div class="search-wrap">
-          <span class="search-icon" aria-hidden="true">🔎</span>
           <input
             ref="searchInputRef"
             type="search"
@@ -123,52 +122,31 @@ function onClearClick(): void {
 </template>
 
 <style scoped>
-/* 緊貼全站固定導覽列 SiteNavbar 下方，避免重疊遮擋 */
+/* 整合進統一工具頁標頭卡片（與組牌器、混亂袋、實戰計數器排版一致） */
 .topbar {
-  top: calc(56px + env(safe-area-inset-top, 0px));
+  position: static;
+  top: auto;
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.topbar-inner {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  gap: 14px;
 }
 
 .topbar-context {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  flex: 1 1 180px;
-}
-
-.topbar-context-badge {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #2d2518, #4b3a1e);
-  border: 1px solid rgba(217, 174, 95, 0.45);
-  display: grid;
-  place-items: center;
-  font-size: 14px;
-  flex-shrink: 0;
-}
-
-.topbar-context-text {
-  display: flex;
   flex-direction: column;
   min-width: 0;
+  flex: 1 1 260px;
 }
 
-.topbar-context-title {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--gold);
-  line-height: 1.25;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.topbar-context-sub {
-  font-size: 11px;
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.search-input {
+  padding-left: 14px;
 }
 </style>

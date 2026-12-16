@@ -14,7 +14,8 @@
   --accent-dim: rgba(20, 94, 91, 0.28);
   --accent-border: rgba(34, 134, 128, 0.65);
 
-  /* 全站按鈕與深青墨卡片純淨漸層（僅主標題銘牌保留木紋材質，其餘元件皆無木紋） */
+  /* 全站按鈕與深青墨卡片純淨漸層（僅主標題銘牌與左側職業邊條保留仿舊木紋羊皮紙材質） */
+  --wood-bar-tex-img: none;
   --btn-primary-bg: linear-gradient(180deg, #efe4ca 0%, #dfd0aa 54%, #cbb687 100%);
   --btn-accent-bg: linear-gradient(180deg, #196b67 0%, #104947 55%, #0a3433 100%);
   --card-parchment-bg: linear-gradient(165deg, #182526 0%, #121c1d 58%, #0e1617 100%);
@@ -1948,12 +1949,66 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   border-color: var(--primary-border);
 }
 
-/* 2. 有視覺辨識邊框（卡牌左側陣營色條）：純淨實色邊條（無木紋） */
+/* 2. 左側職業主題色邊框（卡牌速查手冊、調查員組牌器）：
+      維持原本各職業主題色，疊加真實仿舊木紋羊皮紙裂紋／水漬貼圖 */
 .card-item::before {
-  width: 5px;
-  background-image: none;
-  box-shadow: none;
+  width: 8px;
+  background-image: var(--wood-bar-tex-img);
+  background-size: 96px auto;
+  background-repeat: repeat-y;
+  background-position: center top;
+  box-shadow:
+    inset -1px 0 0 rgba(0, 0, 0, 0.52),
+    inset 1px 0 0 rgba(255, 248, 226, 0.24);
 }
+
+.deck-inv-card,
+.deck-pick-card {
+  position: relative;
+  overflow: hidden;
+  padding-left: 16px;
+}
+
+.deck-inspect-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.deck-inv-card::before,
+.deck-pick-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  background-color: var(--neutral);
+  background-image: var(--wood-bar-tex-img);
+  background-size: 96px auto;
+  background-repeat: repeat-y;
+  background-position: center top;
+  box-shadow:
+    inset -1px 0 0 rgba(0, 0, 0, 0.52),
+    inset 1px 0 0 rgba(255, 248, 226, 0.24);
+  pointer-events: none;
+}
+
+.deck-inv-card.faction-guardian::before,
+.deck-pick-card.faction-guardian::before { background-color: var(--guardian); }
+.deck-inv-card.faction-seeker::before,
+.deck-pick-card.faction-seeker::before { background-color: var(--seeker); }
+.deck-inv-card.faction-rogue::before,
+.deck-pick-card.faction-rogue::before { background-color: var(--rogue); }
+.deck-inv-card.faction-mystic::before,
+.deck-pick-card.faction-mystic::before { background-color: var(--mystic); }
+.deck-inv-card.faction-survivor::before,
+.deck-pick-card.faction-survivor::before { background-color: var(--survivor); }
+.deck-inv-card.faction-neutral::before,
+.deck-pick-card.faction-neutral::before { background-color: var(--neutral); }
+.deck-inv-card.faction-weakness::before,
+.deck-pick-card.faction-weakness::before { background-color: var(--weakness); }
+.deck-inv-card.faction-encounter::before,
+.deck-pick-card.faction-encounter::before { background-color: var(--encounter); }
 
 /* 3. 全系統所有按鈕：深青綠漸層（Accent）與暖金羊皮紙漸層（Primary） */
 .icon-btn,

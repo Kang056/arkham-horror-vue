@@ -558,15 +558,16 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
 <style scoped>
 .chaos-page {
   min-height: 100vh;
+  min-height: 100dvh;
   padding-top: calc(70px + env(safe-area-inset-top, 0px));
-  padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px));
   padding-left: max(14px, env(safe-area-inset-left, 0px));
   padding-right: max(14px, env(safe-area-inset-right, 0px));
-  background: radial-gradient(circle at 50% 0%, #191d29 0%, #0f1117 44%);
+  background: radial-gradient(circle at 50% 0%, rgba(20, 94, 91, 0.22) 0%, var(--bg) 42%);
 }
 
 .chaos-container {
-  max-width: 1220px;
+  max-width: 1240px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -574,10 +575,15 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
 }
 
 .chaos-panel {
-  background: var(--bg-elevated);
+  background-color: var(--bg-elevated);
+  background-image: var(--card-parchment-bg);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 16px;
+  padding: 18px 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(235, 224, 198, 0.11),
+    inset 0 0 22px rgba(4, 14, 14, 0.52),
+    0 8px 20px rgba(0, 0, 0, 0.34);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -651,44 +657,46 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
 .chaos-btn-primary {
   height: 44px;
   padding: 0 20px;
-  background: linear-gradient(135deg, #e7bf71 0%, #c8963e 100%);
-  color: #151109;
-  border-color: #f3d28e;
+  background-image: var(--btn-primary-bg);
+  color: #093b39;
+  border-color: var(--accent-light);
   font-size: 14.5px;
   font-weight: 800;
+  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.62);
 }
 
 .chaos-btn-primary:hover:not(:disabled) {
-  filter: brightness(1.07);
+  filter: brightness(1.06);
   transform: translateY(-1px);
 }
 
 .chaos-btn-gold {
-  background: var(--gold-dim);
-  border-color: var(--gold);
-  color: var(--gold);
+  background-image: var(--btn-primary-bg);
+  border-color: var(--accent-light);
+  color: #093b39;
+  font-weight: 800;
 }
 
 .chaos-btn-gold:hover:not(:disabled) {
-  background: rgba(217, 174, 95, 0.24);
+  filter: brightness(1.06);
 }
 
 .chaos-btn-gold-outline {
   height: 44px;
-  background: rgba(217, 174, 95, 0.1);
-  border-color: rgba(217, 174, 95, 0.55);
-  color: #f5d896;
+  background-image: var(--btn-accent-bg);
+  border-color: var(--primary-border);
+  color: var(--primary);
 }
 
 .chaos-btn-gold-outline:hover:not(:disabled) {
-  background: rgba(217, 174, 95, 0.2);
+  filter: brightness(1.12);
 }
 
 .chaos-btn-ghost {
   height: 44px;
-  background: var(--bg-card);
-  border-color: var(--border-strong);
-  color: var(--text-soft);
+  background-image: var(--btn-accent-bg);
+  border-color: var(--accent-border);
+  color: var(--primary);
 }
 
 .setup-actions .chaos-btn-ghost {

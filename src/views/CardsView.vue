@@ -61,23 +61,23 @@ useCardsUrlSync();
 </script>
 
 <template>
-  <div class="cards-page">
-    <AppTopbar
-      :search="search"
-      :active-filter-count="activeFilterCount"
-      :only-fav="onlyFav"
-      :fav-count="favCount"
-      :hide-icons="hideIcons"
-      :hide-icon-text="hideIconText"
-      @update:search="search = $event"
-      @clear-search="clearSearch"
-      @toggle-filters="toggleFiltersOpen"
-      @toggle-only-fav="toggleOnlyFav"
-      @toggle-hide-icons="toggleHideIcons"
-      @toggle-hide-icon-text="toggleHideIconText"
-    />
+  <div class="cards-page tool-page-shell">
+    <main class="tool-page-container cards-page-main">
+      <AppTopbar
+        :search="search"
+        :active-filter-count="activeFilterCount"
+        :only-fav="onlyFav"
+        :fav-count="favCount"
+        :hide-icons="hideIcons"
+        :hide-icon-text="hideIconText"
+        @update:search="search = $event"
+        @clear-search="clearSearch"
+        @toggle-filters="toggleFiltersOpen"
+        @toggle-only-fav="toggleOnlyFav"
+        @toggle-hide-icons="toggleHideIcons"
+        @toggle-hide-icon-text="toggleHideIconText"
+      />
 
-    <main class="container cards-page-main">
       <ActiveFilterChips
         :filters="activeFilters"
         @remove="clearSingleFilter"
@@ -117,8 +117,7 @@ useCardsUrlSync();
 </template>
 
 <style scoped>
-/* 預留固定頂部導覽列 SiteNavbar（56px + 劉海安全距離） */
-.cards-page {
-  padding-top: calc(56px + env(safe-area-inset-top, 0px));
+.cards-page-main {
+  padding: 0;
 }
 </style>

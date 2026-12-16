@@ -701,8 +701,15 @@ onUnmounted(() => {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 5px;
+  width: 8px;
   background-color: var(--neutral);
+  background-image: var(--wood-bar-tex-img);
+  background-size: 96px auto;
+  background-repeat: repeat-y;
+  background-position: center top;
+  box-shadow:
+    inset -1px 0 0 rgba(0, 0, 0, 0.52),
+    inset 1px 0 0 rgba(255, 248, 226, 0.24);
 }
 
 .expansion-card.faction-guardian::before { background-color: var(--guardian); }
