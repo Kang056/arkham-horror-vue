@@ -55,7 +55,7 @@
 - **線索標記（`.ah-icon-clue` / `icons/clue.svg`）**：移除舊版單色規則 `.ah-icon-clue { color: #7dd3fc; }`，升級為圓形實物標記風格（深森綠底 `#3e6326`、外框 `#1e3312`、淺米白 `#ede5cd` 垂直放大鏡框與手把、鏡面內嵌八角星芒與兩側對稱捲曲觸手紋樣）。
 - **毀滅標記（`.ah-icon-doom` / `icons/doom.svg`）**：新增圓形暗紅黑底實物標記（暗血紅底 `#7f1d1d`、深紅外環 `#3b0707`、上半部杏仁形亮紅 `#ef4444` 邪惡之眼與深黑 `#09090b` 圓形瞳孔及微弧眉紋、下半部對稱黑色觸手漩渦）。
 - **混亂袋與圓形實體混亂標記（`.ah-icon-chaos-bag` / `.ah-icon-chaos-token`）**：參照 `AHC100 Rulebook _TW_small.pdf` 第 3、7、48 頁設計，新增黑絨抽繩綠紋「混亂袋（`chaosBag`）」、通用圓形米白八角星框「混亂標記（`chaosToken`）」，以及預先為未來混亂袋模擬器準備的全套 16 個圓形實體標記（`+1`、`0`、`-1`～`-8` 向量數字標記，與遠古印記藍底、大失敗暗紅底、骷髏暗紅星框、異教徒深綠星框、碑匾深藍星框、古老者深紫星框）；同時保留原 6 種卡面單色符號不變。
-- **8 種官方裝備槽位圖示（`.ah-icon-slot`）**：參照規則書第 12 頁與實體支援卡右下角徽章，設計圓形淺灰米白底 `#e2ddd0`＋深炭框 `#2a2c30` 的 8 種槽位圖示（`slotAccessory` 項鍊、`slotHead` 費多拉帽、`slotBody` 外套、`slotAlly` 盟友人影、`slotHand` 單手、`slotTwoHands` 雙手相對、`slotArcane` 單五芒星、`slotTwoArcane` 雙重疊五芒星），全面套用於篩選列 `#slotPills`、卡片徽章、詳情規格格及所有卡牌白話敘述／步驟／小提醒。
+- **8 種官方裝備槽位圖示（`.ah-icon-slot`）**：參照規則書第 12 頁與實體支援卡右下角徽章，設計純白背景 `#ffffff`、深灰色圖樣 `#4b5563` / `#374151`、灰色邊線 `#8b929e` 的高對比亮色 8 種槽位圖示（`slotAccessory` 項鍊、`slotHead` 費多拉帽、`slotBody` 外套、`slotAlly` 盟友人影、`slotHand` 單手、`slotTwoHands` 雙手相對、`slotArcane` 單五芒星、`slotTwoArcane` 雙重疊五芒星），且不使用 `<radialGradient>` ID，徹底避免手機版隱藏篩選列導致的漸層失效變暗問題，全面套用於篩選列 `#slotPills`、卡片徽章、詳情規格格及所有卡牌白話敘述／步驟／小提醒。
 - **行內尺寸與高對比保障**：上述實物圓形圖示統一採用 `1.18em–1.22em` 與深色外框描邊及固定 hex 填色，於暗色卡片（`#1d212d`）、羊皮紙底（`#26221b`）及金色選中膠囊（`.pill.active`）上皆保有清晰輪廓與對比度，不受 `currentColor` 覆蓋。
 
 ---
@@ -72,13 +72,14 @@
 | **CardDetailModal（`#cardModal`）** | `80` | `position: fixed; inset: 0` | 可從主清單開啟，亦可從 `DeckBuilderModal` 之上疊加開啟 |
 | **SymbolGuideModal（`#symbolModal`）** | `80` | `position: fixed; inset: 0` | 常用符號與遭遇組說明視窗 |
 | **ImageLightbox（`#lightbox`）** | `100` | `position: fixed; inset: 0` | 全螢幕大圖放大檢視（關閉鈕 `.lightbox-close` 為 `z-index: 102`） |
+| **SymbolZoomOverlay（`#symbolZoomOverlay`）** | `120` | `position: fixed; inset: 0` | 符號速查單一區塊放大檢視層（支援滑鼠／觸控左右拖曳切換與方向鍵導覽，`Escape` 優先關閉此層） |
 
 ### 2.2 圖示／文字雙切換顯示模式
 系統提供頂部兩個互斥的輔助切換按鈕（持久化至 `ah_card_guide_display_v1`）：
 1. **`隱藏 Icon`（`body.hide-icons`）**：隱藏所有 `.ah-icon` 向量 SVG，並顯示 `.ah-icon-fallback`（如 `[線索]`、`[毀滅標記]`、`[毀滅]`、`⏩` 等純文字標記），適合偏好純文字或螢幕閱讀器的情境。
 2. **`隱藏文字`（`body.hide-icon-text`）**：保留向量 SVG 圖示，隱藏 `.ah-icon-label` 文字標籤並歸零膠囊/徽章右側間距（`margin-right: 0`），讓老玩家以純圖示緊湊閱覽；`戰鬥攻擊`、`力量攻擊`、`敏捷躲避`、`生命值`、`資源標記`、`毀滅標記`、`毀滅閾值`、`線索標記`、`線索閾值` 皆以完整詞彙包入 `.ah-icon-label`，而 `趁亂攻擊` 僅隱藏 `攻擊` 文字並保留「趁亂」修飾詞以維持語意。
 3. **互斥規則**：開啟 `隱藏 Icon` 時自動關閉 `隱藏文字`，反之亦然。
-4. **常用符號速查擴充**：`#symbolModal` 共提供 **19 張**說明卡，保留原 6 種卡面混亂符號於第 7、8 張說明卡，新增第 18 張 `chaos-bag-tokens` 展示混亂袋與全套 16 個圓形實體混亂標記，以及第 19 張 `equipment-slots` 完整呈現 8 種官方裝備槽位圖示。
+4. **常用符號速查擴充與放大互動**：`#symbolModal` 共提供 **19 張**說明卡（舊印標記標題僅顯示單次 icon；混亂標記與裝備槽位標題精簡不重複塞入多餘 icon；混亂標記與第 18 張 `chaos-bag-tokens` 統一符號順序為遠古印記→骷髏→異教徒→石板/碑匾→古神/古老者→自動失敗/大失敗；第 19 張 `equipment-slots` 呈現亮色白底 8 種裝備槽位圖示），點擊任意區塊可放大顯示並支援左右拖曳或按鈕／方向鍵切換查看。
 
 ---
 
