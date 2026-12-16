@@ -390,7 +390,7 @@ onUnmounted(() => {
   min-height: clamp(24px, 6vh, 72px);
 }
 
-/* Hero 下半部敘事與互動區（恢復沉穩深色卡片樣式，套用 Primary/Accent 配色） */
+/* Hero 下半部敘事與互動區（深青墨仿舊木紋羊皮紙質感） */
 .hero-lower {
   width: 100%;
   max-width: 820px;
@@ -400,8 +400,13 @@ onUnmounted(() => {
   gap: 15px;
   padding: 18px 20px 14px;
   border-radius: 16px;
-  background: linear-gradient(180deg, rgba(13, 18, 22, 0.76) 0%, rgba(11, 15, 19, 0.92) 100%);
-  border: 1px solid var(--accent-border, rgba(34, 134, 128, 0.56));
+  background-image: var(--card-parchment-bg);
+  background-color: rgba(12, 20, 21, 0.88);
+  border: 1.5px solid var(--accent-border, rgba(34, 134, 128, 0.65));
+  box-shadow:
+    inset 0 1px 0 rgba(235, 224, 198, 0.14),
+    inset 0 0 26px rgba(4, 14, 14, 0.62),
+    0 14px 32px rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   text-align: center;
@@ -480,17 +485,14 @@ onUnmounted(() => {
 }
 
 .cta-primary {
-  background-color: #dfd2b2;
   background-image: var(--btn-primary-bg);
-  background-size: cover;
-  background-position: center;
   color: #093b39;
-  border: 2px solid var(--accent-light, #1f7d78);
-  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.78);
+  border: 1.5px solid var(--accent-light, #1f7d78);
+  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.68);
   box-shadow:
-    inset 0 0 0 1.5px rgba(15, 76, 74, 0.42),
-    inset 0 1px 0 rgba(255, 252, 240, 0.78),
-    0 8px 22px rgba(0, 0, 0, 0.48);
+    inset 0 0 0 1.5px rgba(15, 76, 74, 0.36),
+    inset 0 1px 0 rgba(255, 252, 240, 0.74),
+    0 8px 22px rgba(0, 0, 0, 0.44);
 }
 
 .cta-primary:hover {
@@ -498,17 +500,13 @@ onUnmounted(() => {
 }
 
 .cta-secondary {
-  background-color: #0f4b49;
   background-image: var(--btn-accent-bg);
-  background-size: cover;
-  background-position: center;
   color: var(--primary, #e5d8b8);
-  border: 2px solid var(--primary-border, rgba(203, 184, 142, 0.62));
-  text-shadow: 0 1px 2px rgba(4, 16, 16, 0.75);
+  border: 1.5px solid var(--primary-border, rgba(203, 184, 142, 0.62));
   box-shadow:
-    inset 0 0 0 1.5px rgba(235, 224, 198, 0.14),
-    inset 0 1px 0 rgba(235, 224, 198, 0.22),
-    0 8px 20px rgba(0, 0, 0, 0.48);
+    inset 0 1px 0 rgba(235, 224, 198, 0.18),
+    inset 0 -1px 0 rgba(4, 18, 18, 0.56),
+    0 8px 20px rgba(0, 0, 0, 0.44);
 }
 
 .cta-secondary:hover {
@@ -592,7 +590,6 @@ onUnmounted(() => {
   gap: 14px;
 }
 
-/* 四大實戰核心工具卡片：恢復沉穩深色卡片樣式，套用更新後的 Primary / Accent 配色 */
 .feature-card {
   display: flex;
   flex-direction: column;
@@ -600,16 +597,20 @@ onUnmounted(() => {
   padding: 20px;
   border-radius: 16px;
   border: 1px solid var(--border);
-  background: var(--bg-elevated);
+  background-image: var(--card-parchment-bg);
+  box-shadow:
+    inset 0 1px 0 rgba(235, 224, 198, 0.12),
+    inset 0 0 22px rgba(4, 14, 14, 0.55),
+    0 8px 20px rgba(0, 0, 0, 0.36);
   text-decoration: none;
   color: inherit;
-  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+  transition: transform 0.16s ease, border-color 0.16s ease, filter 0.16s ease;
 }
 
 .feature-card:hover {
   transform: translateY(-2px);
-  border-color: var(--primary);
-  background: var(--bg-card);
+  border-color: var(--primary-border);
+  background-image: var(--card-parchment-hover);
 }
 
 .feature-top {
@@ -675,28 +676,23 @@ onUnmounted(() => {
   gap: 12px;
 }
 
-/* 首頁目前收錄產品與調查員擴充卡片：採用與主標題銘牌一致的官方仿舊羊皮紙木紋底 + 職業仿舊木紋外框 */
 .expansion-card {
-  --exp-frame-color: var(--accent);
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 7px;
   padding: 18px 18px 16px 24px;
   border-radius: 14px;
-  border: 4px solid var(--exp-frame-color);
-  background-color: #dfd2b2;
-  background-image: var(--parchment-wood-img);
-  background-size: cover;
-  background-position: center;
+  border: 1px solid var(--border);
+  background-image: var(--card-parchment-bg);
   box-shadow:
-    inset 0 0 0 1.5px rgba(18, 12, 6, 0.58),
-    inset 0 0 18px rgba(72, 52, 24, 0.34),
-    0 8px 20px rgba(0, 0, 0, 0.44);
+    inset 0 1px 0 rgba(235, 224, 198, 0.12),
+    inset 0 0 22px rgba(4, 14, 14, 0.55),
+    0 8px 20px rgba(0, 0, 0, 0.36);
   text-decoration: none;
-  color: #1e1810;
+  color: inherit;
   overflow: hidden;
-  transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+  transition: transform 0.16s ease, border-color 0.16s ease, filter 0.16s ease;
 }
 
 .expansion-card::before {
@@ -706,63 +702,67 @@ onUnmounted(() => {
   top: 0;
   bottom: 0;
   width: 7px;
-  background-color: var(--exp-frame-color);
+  background-color: var(--neutral);
   background-image:
     repeating-linear-gradient(
       180deg,
-      rgba(255, 248, 226, 0.22) 0px,
-      rgba(255, 248, 226, 0.22) 2px,
-      rgba(0, 0, 0, 0.28) 2px,
-      rgba(0, 0, 0, 0.28) 6px
+      rgba(255, 248, 226, 0.18) 0px,
+      rgba(255, 248, 226, 0.18) 2px,
+      rgba(0, 0, 0, 0.25) 2px,
+      rgba(0, 0, 0, 0.25) 6px
     );
-  box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.55);
+  box-shadow:
+    inset -1px 0 0 rgba(0, 0, 0, 0.52),
+    inset 1px 0 0 rgba(255, 248, 226, 0.28);
 }
 
-.expansion-card.faction-guardian { --exp-frame-color: #245c96; }
-.expansion-card.faction-seeker { --exp-frame-color: #a86b18; }
-.expansion-card.faction-rogue { --exp-frame-color: #166e51; }
-.expansion-card.faction-mystic { --exp-frame-color: #6b369c; }
-.expansion-card.faction-survivor { --exp-frame-color: #9e2d38; }
-.expansion-card.faction-neutral { --exp-frame-color: #145e5b; }
+.expansion-card.faction-guardian::before { background-color: var(--guardian); }
+.expansion-card.faction-seeker::before { background-color: var(--seeker); }
+.expansion-card.faction-rogue::before { background-color: var(--rogue); }
+.expansion-card.faction-mystic::before { background-color: var(--mystic); }
+.expansion-card.faction-survivor::before { background-color: var(--survivor); }
+.expansion-card.faction-neutral::before { background-color: var(--primary-mid); }
 
 .expansion-card:hover {
   transform: translateY(-2px);
-  filter: brightness(1.04);
-  box-shadow:
-    inset 0 0 0 1.5px rgba(18, 12, 6, 0.65),
-    inset 0 0 14px rgba(72, 52, 24, 0.24),
-    0 12px 26px rgba(0, 0, 0, 0.55);
+  border-color: var(--primary-border);
+  background-image: var(--card-parchment-hover);
+}
+
+.expansion-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .expansion-code {
   font-size: 12px;
-  font-weight: 900;
+  font-weight: 800;
   letter-spacing: 0.06em;
-  color: #0b4a48;
+  color: var(--gold);
 }
 
 .expansion-count {
   font-size: 11.5px;
   font-weight: 700;
-  padding: 2px 9px;
+  padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(14, 38, 38, 0.88);
-  color: #f3ead4;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-soft);
 }
 
 .expansion-title {
   margin: 2px 0 0;
   font-size: 16.5px;
-  font-weight: 900;
-  color: #093b39;
-  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.75);
+  font-weight: 800;
+  color: var(--text);
 }
 
 .expansion-subtitle {
   margin: 0;
   font-size: 13px;
-  color: #2b2216;
-  font-weight: 500;
+  color: var(--text-muted);
   line-height: 1.55;
   flex: 1;
 }
@@ -770,7 +770,7 @@ onUnmounted(() => {
 .expansion-foot {
   margin-top: 6px;
   padding-top: 8px;
-  border-top: 1px dashed rgba(66, 48, 24, 0.35);
+  border-top: 1px dashed rgba(255, 255, 255, 0.09);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -778,13 +778,13 @@ onUnmounted(() => {
 }
 
 .expansion-faction {
-  color: #4a3922;
-  font-weight: 700;
+  color: var(--text-soft);
+  font-weight: 600;
 }
 
 .expansion-link {
-  color: #0b4a48;
-  font-weight: 900;
+  color: var(--gold);
+  font-weight: 800;
 }
 
 .home-footer {

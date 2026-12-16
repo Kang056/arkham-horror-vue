@@ -464,10 +464,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
               v-for="inv in props.investigators"
               :key="inv.id"
               class="deck-inv-card"
-              :class="[
-                `faction-${inv.factionKey}`,
-                { selected: inv.id === props.activeDeck.investigatorId },
-              ]"
+              :class="{ selected: inv.id === props.activeDeck.investigatorId }"
               :data-inv-id="inv.id"
               role="button"
               tabindex="0"
@@ -744,13 +741,10 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                   v-for="card in displayedLegalCards"
                   :key="card.id"
                   class="deck-pick-card"
-                  :class="[
-                    `faction-${card.factionKey}`,
-                    {
-                      selected: Number(props.activeDeck.cards[card.id] || 0) > 0,
-                      'is-locked-card': isLockedSig(card),
-                    },
-                  ]"
+                  :class="{
+                    selected: Number(props.activeDeck.cards[card.id] || 0) > 0,
+                    'is-locked-card': isLockedSig(card),
+                  }"
                   :data-pick-id="card.id"
                   role="button"
                   tabindex="0"

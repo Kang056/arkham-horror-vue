@@ -71,7 +71,7 @@
    - **`prefers-reduced-motion: reduce` 即時偵測**：`HeroScene.vue` 與 `HomeView.vue` 同時於 CSS `@media` 與 JS `window.matchMedia('(prefers-reduced-motion: reduce)')` 監聽 `'change'` 事件，一旦啟用即刻停用飛行動畫、呼吸光暈、流光與滑鼠視差。
 2. **主標題銘牌與敘事導流區**：
    - 全頁唯一 `<h1>`：「**詭鎮奇談：卡牌速查手冊**」（副標：「2026 新版主遊戲與調查員牌組擴充」），採用去字還原之官方 `FFG_AHC100_Logo` 仿舊木紋羊皮紙銘牌底圖（`public/img/hero/logo-plaque.png`），搭配深青綠漸層襯線字體、呼吸光暈與固定輪廓遮罩容器（`.plaque-shimmer-clip`）內的斜向金屬流光；桌面版置於圓月下方偏左中景完全避開人物，手機尺寸（`max-width: 767px`）時隱藏銘牌與英文副標改由頂部 `<nav>` 顯示「詭鎮奇談．卡牌速查手冊」。
-   - **全站克蘇魯仿舊木紋羊皮紙主題系統**：全系統移除與克蘇魯／桌遊無關之通用 Emoji；**Primary 主題色**為主標題銘牌中央高還原官方仿舊羊皮紙木紋（`#e5d8b8` / `#cbb88e` + `parchment-wood-tex.jpg`），**Accent 強調色**為主標題銘牌邊框深青綠仿舊木紋（`#145e5b` / `#0a3837` + `teal-wood-tex.jpg`）。卡牌速查手冊（`.card-item`）、調查員組牌器（`.deck-inv-card` / `.deck-pick-card` / `.deck-chosen-chip`）與首頁「目前收錄產品與調查員擴充」（`.expansion-card`）統一採用官方仿舊羊皮紙木紋底圖與職業主題色仿舊木紋外框；其餘卡片區塊（四大核心工具、彈窗、抽屜等）維持沉穩深色樣式並套用更新後的 Primary / Accent 主題配色；Hero 舞台並升級為雙層無縫捲曲霧氣（`hero-fog.png`）繚繞緩慢移動與外擴月光光暈緩慢微光閃爍。
+   - **全站克蘇魯仿舊木紋羊皮紙主題系統**：全系統移除與克蘇魯／桌遊無關之通用 Emoji；**Primary 主題色**為主標題銘牌中央仿舊羊皮紙木紋（`#e5d8b8` / `#cbb88e`），**Accent 強調色**為主標題銘牌邊框深青綠仿舊木紋（`#145e5b` / `#0a3837`），全站卡片維持深青墨仿舊木紋羊皮紙底色與左側職業陣營木紋邊條，並全面套用對調後的 Primary / Accent 按鈕配色；Hero 舞台保留雙層無縫捲曲霧氣（`hero-fog.png`）繚繞緩慢移動與外擴月光光暈緩慢微光閃爍。
    - **Hero 下半部（不遮擋人物主體）**：克蘇魯世界觀短引言、即時狀態徽章（`359` 收錄卡牌、`AHC100–AHC105` 收錄範圍、`10` 位調查員、本地已存牌組數、已收藏卡數）、2 顆主要 CTA（「進入卡牌速查手冊」導向 `/cards`、「開啟調查員組牌器」導向 `/deck`）與向下捲動導引鈕。
    - **向下捲動延伸區**：`#homeFeatures`（四大核心工具簡介卡片，點擊直達各頁面）與 `#homeExpansions`（`AHC100`–`AHC105` 收錄擴充清單，點擊直達 `/cards?product=AHC10X`）。
 

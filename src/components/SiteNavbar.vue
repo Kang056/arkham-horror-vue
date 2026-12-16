@@ -138,11 +138,8 @@ onUnmounted(() => {
   height: 36px;
   padding: 0 12px;
   border-radius: 10px;
-  border: 1.5px solid var(--accent-border, rgba(34, 134, 128, 0.65));
-  background-color: #0f4b49;
-  background-image: var(--btn-accent-bg);
-  background-size: cover;
-  background-position: center;
+  border: 1px solid var(--accent-border, rgba(34, 134, 128, 0.65));
+  background: var(--btn-accent-bg, linear-gradient(180deg, #165e5b 0%, #0d3e3d 100%));
   color: var(--primary, #e5d8b8);
   font-size: 13px;
   font-weight: 700;
