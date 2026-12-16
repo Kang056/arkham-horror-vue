@@ -14,26 +14,75 @@ html {
   }
 }
 
-/* 全站通用工具頁面容器安全距離（避免被固定頂部導覽列 SiteNavbar 遮擋） */
+/* 全站通用工具頁面容器與背景（四大工具頁統一 Layout 骨架） */
 .tool-page-shell {
   min-height: 100vh;
   min-height: 100dvh;
   padding-top: calc(70px + env(safe-area-inset-top, 0px));
-  padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px));
   padding-left: max(14px, env(safe-area-inset-left, 0px));
   padding-right: max(14px, env(safe-area-inset-right, 0px));
+  background: radial-gradient(circle at 50% 0%, rgba(20, 94, 91, 0.22) 0%, var(--bg) 42%);
 }
 
 .tool-page-container {
-  max-width: 1220px;
+  max-width: 1240px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-/* 共通工具面板與互動卡片邊框提升 */
+/* 共通工具面板（四大工具頁統一深青墨質感與圓角陰影） */
 .tool-surface-panel {
-  background: var(--surface, var(--bg-elevated));
+  background-color: var(--bg-elevated);
+  background-image: var(--card-parchment-bg);
   border: 1px solid var(--border);
   border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(235, 224, 198, 0.11),
+    inset 0 0 22px rgba(4, 14, 14, 0.52),
+    0 8px 20px rgba(0, 0, 0, 0.34);
+}
+
+/* 共通工具頁標頭排版（統一 eyebrow / h1 / 副標 / 右側操作鈕層級） */
+.tool-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tool-page-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tool-page-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.tool-page-title {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.tool-page-subtitle {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--text-soft);
+  line-height: 1.5;
 }
 
 /* 全站統一鍵盤焦點可及性（:focus-visible）外框 */

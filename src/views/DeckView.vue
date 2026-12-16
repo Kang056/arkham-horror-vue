@@ -76,18 +76,32 @@ const {
 </script>
 
 <template>
-  <main class="container deck-page-main">
-    <!-- 分享牌組連結格式錯誤提示 -->
-    <section
-      v-if="shareError"
-      class="share-banner share-banner-error"
-      id="sharedDeckErrorBanner"
-      role="alert"
-    >
-      <div class="share-banner-info">
-        <strong>⚠️ 無法載入分享牌組</strong>
-        <p>{{ shareError }}</p>
-      </div>
+  <main class="deck-page tool-page-shell">
+    <div class="tool-page-container deck-page-main">
+      <!-- 統一工具頁標頭卡 -->
+      <section class="tool-surface-panel tool-page-header" aria-labelledby="deckPageHeading">
+        <div class="tool-page-head-row">
+          <div>
+            <span class="tool-page-eyebrow">DECK BUILDER · 調查員牌庫建構</span>
+            <h1 id="deckPageHeading" class="tool-page-title">調查員組牌器</h1>
+            <p class="tool-page-subtitle">
+              起始 Lv.0 與劇本升級雙模式・專屬卡自動鎖定・卓越／永久規則校驗・統計曲線與起手模擬
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 分享牌組連結格式錯誤提示 -->
+      <section
+        v-if="shareError"
+        class="share-banner share-banner-error"
+        id="sharedDeckErrorBanner"
+        role="alert"
+      >
+        <div class="share-banner-info">
+          <strong>無法載入分享牌組</strong>
+          <p>{{ shareError }}</p>
+        </div>
       <div class="share-banner-actions">
         <button
           type="button"
@@ -182,16 +196,13 @@ const {
       @update:card-filter="cardFilter = $event"
       @inspect-card="openCardModal"
     />
+    </div>
   </main>
 </template>
 
 <style scoped>
 .deck-page-main {
-  padding-top: calc(70px + env(safe-area-inset-top, 0px));
-  padding-bottom: 48px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  padding: 0;
 }
 
 .share-banner {

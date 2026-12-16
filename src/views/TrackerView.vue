@@ -92,6 +92,9 @@ const investigatorThumbUrl = computed<string>(() => {
           <div>
             <span class="tracker-eyebrow">GAMEPLAY TRACKER · DESKTOP COMPANION</span>
             <h1 id="trackerHeading" class="tracker-title">桌面實戰計數器</h1>
+            <p class="tool-page-subtitle">
+              一輪四階段導引・行動／資源／線索／血腦連動調查員上限與瀕危提示
+            </p>
           </div>
 
           <div class="tracker-top-actions">
@@ -565,15 +568,16 @@ const investigatorThumbUrl = computed<string>(() => {
 <style scoped>
 .tracker-page {
   min-height: 100vh;
+  min-height: 100dvh;
   padding-top: calc(70px + env(safe-area-inset-top, 0px));
-  padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px));
   padding-left: max(14px, env(safe-area-inset-left, 0px));
   padding-right: max(14px, env(safe-area-inset-right, 0px));
-  background: radial-gradient(circle at 50% 0%, #181c29 0%, #0f1117 45%);
+  background: radial-gradient(circle at 50% 0%, rgba(20, 94, 91, 0.22) 0%, var(--bg) 42%);
 }
 
 .tracker-container {
-  max-width: 1180px;
+  max-width: 1240px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -581,10 +585,15 @@ const investigatorThumbUrl = computed<string>(() => {
 }
 
 .tracker-panel {
-  background: var(--bg-elevated);
+  background-color: var(--bg-elevated);
+  background-image: var(--card-parchment-bg);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 16px;
+  padding: 18px 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(235, 224, 198, 0.11),
+    inset 0 0 22px rgba(4, 14, 14, 0.52),
+    0 8px 20px rgba(0, 0, 0, 0.34);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -624,9 +633,9 @@ const investigatorThumbUrl = computed<string>(() => {
   height: 38px;
   padding: 0 13px;
   border-radius: 10px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-card);
-  color: var(--text-soft);
+  border: 1px solid var(--accent-border);
+  background-image: var(--btn-accent-bg);
+  color: var(--primary);
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
@@ -637,23 +646,16 @@ const investigatorThumbUrl = computed<string>(() => {
   transition: all 0.14s ease;
 }
 
-.trk-btn-gold {
-  border-color: rgba(217, 174, 95, 0.55);
-  background: var(--gold-dim);
-  color: var(--gold);
-}
-
-.trk-btn-gold:hover {
-  background: rgba(217, 174, 95, 0.25);
-}
-
+.trk-btn-gold,
 .trk-btn-primary {
-  border-color: #f0cf8e;
-  background: linear-gradient(135deg, #e5be73 0%, #c8963e 100%);
-  color: #141109;
+  border-color: var(--accent-light);
+  background-image: var(--btn-primary-bg);
+  color: #093b39;
   font-weight: 800;
+  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.62);
 }
 
+.trk-btn-gold:hover,
 .trk-btn-primary:hover {
   filter: brightness(1.06);
 }
