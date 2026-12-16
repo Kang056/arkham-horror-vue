@@ -522,15 +522,15 @@ button, input, select {
   background: var(--neutral);
 }
 
-.card-item.faction-seeker::before { background: var(--seeker); }
-.card-item.faction-guardian::before { background: var(--guardian); }
-.card-item.faction-survivor::before { background: var(--survivor); }
-.card-item.faction-rogue::before { background: var(--rogue); }
-.card-item.faction-mystic::before { background: var(--mystic); }
-.card-item.faction-neutral::before { background: var(--neutral); }
-.card-item.faction-weakness::before { background: var(--weakness); }
-.card-item.faction-encounter::before { background: var(--encounter); }
-.card-item.faction-reference::before { background: var(--reference); }
+.card-item.faction-seeker::before { background-color: var(--seeker); }
+.card-item.faction-guardian::before { background-color: var(--guardian); }
+.card-item.faction-survivor::before { background-color: var(--survivor); }
+.card-item.faction-rogue::before { background-color: var(--rogue); }
+.card-item.faction-mystic::before { background-color: var(--mystic); }
+.card-item.faction-neutral::before { background-color: var(--neutral); }
+.card-item.faction-weakness::before { background-color: var(--weakness); }
+.card-item.faction-encounter::before { background-color: var(--encounter); }
+.card-item.faction-reference::before { background-color: var(--reference); }
 
 .card-thumb-wrap {
   width: 82px;
