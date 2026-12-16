@@ -14,6 +14,10 @@ const { savedDeckCount } = useDeckBuilder();
 const totalCardCount = CARDS.length;
 const totalInvestigatorCount = CARDS.filter((c) => c.type === '調查員').length;
 
+// 相容 GitHub Pages 子路徑的 FFG 仿舊銘牌底圖
+const baseUrl = import.meta.env.BASE_URL || '/';
+const logoPlaqueSrc = `${baseUrl}img/hero/logo-plaque.png`;
+
 // 監聽系統動態減弱動作偏好，停用銘牌呼吸光暈與斜向流光
 const prefersReducedMotion = ref(false);
 let motionQuery: MediaQueryList | null = null;
@@ -53,12 +57,15 @@ onUnmounted(() => {
       <HeroScene />
 
       <div class="hero-content">
-        <!-- 上半部：仿舊羊皮紙銘牌主標題（全頁唯一 h1） -->
+        <!-- 上半部：FFG_AHC100_Logo 風格仿舊木紋羊皮紙銘牌主標題（全頁唯一 h1） -->
         <header class="hero-header">
           <div class="hero-edition-kicker">ARKHAM HORROR · THE CARD GAME · AHC100–AHC105</div>
-          <div class="plaque-frame">
-            <h1 class="plaque-title">詭鎮奇談：卡牌速查手冊</h1>
-            <p class="plaque-subtitle">2026 新版核心盒《灰燼兄弟會》與五大調查員擴充全指南</p>
+          <div class="plaque-frame" :style="{ '--plaque-mask': `url('${logoPlaqueSrc}')` }">
+            <img :src="logoPlaqueSrc" alt="" class="plaque-bg-img" aria-hidden="true" />
+            <div class="plaque-text-overlay">
+              <h1 class="plaque-title">詭鎮奇談：卡牌速查手冊</h1>
+              <p class="plaque-subtitle">2026 新版核心盒《灰燼兄弟會》與五大擴充全指南</p>
+            </div>
           </div>
         </header>
 
@@ -242,86 +249,113 @@ onUnmounted(() => {
   text-transform: uppercase;
 }
 
-/* 仿舊羊皮紙銘牌主標題 */
+/* FFG_AHC100_Logo 風格仿舊木紋羊皮紙銘牌主標題 */
 .plaque-frame {
   position: relative;
-  max-width: 720px;
+  max-width: 780px;
   width: 100%;
-  padding: 18px 28px 16px;
-  border-radius: 14px;
-  border: 1.5px solid rgba(203, 165, 92, 0.78);
-  background:
-    radial-gradient(ellipse at 50% 25%, #f3e6cb 0%, #dfd0ad 58%, #c7b187 100%);
-  box-shadow:
-    0 18px 42px rgba(0, 0, 0, 0.62),
-    inset 0 0 0 3px rgba(96, 72, 34, 0.28),
-    inset 0 0 24px rgba(105, 76, 36, 0.26);
-  overflow: hidden;
+  aspect-ratio: 1294 / 320;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.72));
+}
+
+.plaque-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 0;
 }
 
 /* 呼吸光暈偽元素（僅動畫 opacity 與 transform） */
 .plaque-frame::before {
   content: '';
   position: absolute;
-  inset: -6px;
-  border-radius: 18px;
-  background: radial-gradient(ellipse at 50% 50%, rgba(217, 174, 95, 0.42) 0%, transparent 72%);
-  opacity: 0.55;
+  inset: -10px -16px;
+  border-radius: 28px;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(24, 140, 134, 0.36) 0%,
+    rgba(217, 174, 95, 0.28) 44%,
+    transparent 74%
+  );
+  opacity: 0.6;
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
   animation: plaqueBreath 4.6s ease-in-out infinite;
 }
 
-/* 斜向金屬流光掃過偽元素（僅動畫 transform 與 opacity） */
+/* 斜向金屬流光掃過偽元素（僅動畫 transform 與 opacity，並以銘牌輪廓遮罩不溢出） */
 .plaque-frame::after {
   content: '';
   position: absolute;
-  top: -20%;
-  left: -35%;
-  width: 42%;
-  height: 140%;
+  inset: 0;
   background: linear-gradient(
-    105deg,
-    transparent 0%,
-    rgba(255, 248, 224, 0.08) 32%,
-    rgba(255, 249, 232, 0.52) 50%,
-    rgba(255, 248, 224, 0.08) 68%,
-    transparent 100%
+    108deg,
+    transparent 24%,
+    rgba(255, 250, 232, 0.08) 40%,
+    rgba(255, 252, 238, 0.54) 50%,
+    rgba(255, 250, 232, 0.08) 60%,
+    transparent 76%
   );
-  transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  -webkit-mask-image: var(--plaque-mask);
+  mask-image: var(--plaque-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transform: translate3d(-120%, 0, 0) skewX(-14deg);
   opacity: 0.85;
   pointer-events: none;
-  z-index: 1;
+  z-index: 3;
   animation: plaqueSheen 6.5s ease-in-out infinite;
 }
 
-.plaque-title {
+.plaque-text-overlay {
   position: relative;
   z-index: 2;
+  width: 100%;
+  padding: 0 7% 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.plaque-title {
   margin: 0;
-  font-family: "Noto Serif TC", "PMingLiU", "MingLiU", Georgia, "Times New Roman", serif;
-  font-size: clamp(26px, 4.4vw, 44px);
+  font-family: "Noto Serif TC", "Source Han Serif TC", "PMingLiU", "MingLiU", Georgia, "Times New Roman", serif;
+  font-size: clamp(20px, 4.1vw, 44px);
   font-weight: 900;
-  letter-spacing: 0.06em;
-  line-height: 1.24;
-  color: #103836;
-  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.72);
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  background: linear-gradient(180deg, #1b7f7c 0%, #0d5a58 48%, #073837 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.8px #052222;
+  filter: drop-shadow(0 1px 0 rgba(255, 250, 234, 0.78)) drop-shadow(0 2px 3px rgba(5, 24, 24, 0.42));
 }
 
 .plaque-subtitle {
-  position: relative;
-  z-index: 2;
-  margin: 6px 0 0;
-  font-size: clamp(12.5px, 1.7vw, 15px);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: #3d3120;
+  margin: 4px 0 0;
+  font-family: "Noto Serif TC", "PMingLiU", Georgia, serif;
+  font-size: clamp(9.5px, 1.45vw, 14px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #0b4a48;
+  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.72);
 }
 
-/* 中央空間保留，呈現背後調查員立姿與月光焦點 */
+/* 中央空間保留，讓背後圓月、上下晃動怪物與逃生梯調查員清晰露出 */
 .hero-spacer {
-  flex: 1 1 120px;
-  min-height: clamp(72px, 18vh, 210px);
+  flex: 1 1 130px;
+  min-height: clamp(84px, 20vh, 220px);
 }
 
 /* Hero 下半部敘事與互動區 */
@@ -767,8 +801,18 @@ onUnmounted(() => {
 }
 
 @media (max-width: 480px) {
-  .plaque-frame {
-    padding: 14px 16px 12px;
+  .plaque-text-overlay {
+    padding: 0 6% 7%;
+  }
+
+  .plaque-title {
+    font-size: clamp(17px, 5.2vw, 24px);
+    letter-spacing: 0.04em;
+  }
+
+  .plaque-subtitle {
+    margin-top: 2px;
+    font-size: 9px;
   }
 
   .hero-lower {
