@@ -34,6 +34,7 @@ interface ProbeSession {
 async function openProbeSession(
   browser: Browser,
   storageSeed?: Record<string, string>,
+  vuePath = './#/cards',
 ): Promise<ProbeSession> {
   const vueContext = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const baseContext = await browser.newContext({ viewport: { width: 1280, height: 800 } });
@@ -70,8 +71,10 @@ async function openProbeSession(
     }
   });
 
-  await Promise.all([vuePage.goto('./'), basePage.goto(baselineUrl)]);
-  await expect(vuePage.locator('#totalCount')).toHaveText('359');
+  await Promise.all([vuePage.goto(vuePath), basePage.goto(baselineUrl)]);
+  if (vuePath.includes('/cards')) {
+    await expect(vuePage.locator('#totalCount')).toHaveText('359');
+  }
   await expect(basePage.locator('#totalCount')).toHaveText('359');
 
   return {
@@ -83,6 +86,13 @@ async function openProbeSession(
     pageErrors,
     failedRequests,
   };
+}
+
+/** 透過全站右側漢堡抽屜選單開啟常用符號速查彈窗 */
+async function openSymbolGuideViaDrawer(page: Page): Promise<void> {
+  await page.locator('#navDrawerToggleBtn').click();
+  await expect(page.locator('#navDrawer')).toHaveClass(/\bopen\b/);
+  await page.locator('#drawerSymbolGuideBtn').click();
 }
 
 async function closeProbeSession(s: ProbeSession): Promise<void> {
@@ -162,10 +172,9 @@ test.describe('Gate 2 邊界與實證挑戰套件', () => {
         expect(s.consoleErrors, `${c.label} 不應有 console.error`).toEqual([]);
         await expect(s.vuePage.locator('#cardGrid .card-item')).toHaveCount(359);
 
-        await s.vuePage.locator('#deckBuilderBtn').click();
-        await expect(s.vuePage.locator('#deckModal')).toHaveClass(/\bopen\b/);
+        await s.vuePage.goto('./#/deck');
+        await expect(s.vuePage.locator('#deckModal')).toBeVisible();
         await expect(s.vuePage.locator('#deckSavedBar .deck-chip')).toHaveCount(1);
-        await s.vuePage.keyboard.press('Escape');
       } finally {
         await closeProbeSession(s);
       }
@@ -207,12 +216,13 @@ test.describe('Gate 2 邊界與實證挑戰套件', () => {
       await expect(s.vuePage.locator('#shownCount')).toHaveText('0');
       await s.vuePage.locator('#favFilterBtn').click();
 
-      await s.vuePage.locator('#deckBuilderBtn').click();
+      await s.vuePage.goto('./#/deck');
       await expect(s.vuePage.locator('#deckCardGrid')).toContainText('尚未選擇調查員');
 
       await s.vuePage.locator('#deckSavedBar .deck-chip[data-deck-id="dirty-unknown-card"]').click();
       await expect(s.vuePage.locator('#deckRuleBanner')).toContainText('主牌庫 0 / 30 張');
-      await expect(s.vuePage.locator('#deckRuleBanner')).toContainText('專屬／弱點 0 張');
+      // R1 舊存檔相容：選有調查員之牌組會自動補齊並鎖定專屬卡與弱點（2 張）
+      await expect(s.vuePage.locator('#deckRuleBanner')).toContainText('專屬／弱點 2 張');
 
       // 在髒資料恢復後的牌組中仍能正常選取卡牌
       await s.vuePage.locator('.deck-pick-card[data-pick-id="ahc101-5-m1911-pistol"]').click();
@@ -286,7 +296,7 @@ test.describe('Gate 2 邊界與實證挑戰套件', () => {
 
       // 同步驗證牌組建構器內 #deckCardSearch 的特殊字元搜尋一致性
       await Promise.all([
-        s.vuePage.locator('#deckBuilderBtn').click(),
+        s.vuePage.goto('./#/deck'),
         s.basePage.locator('#deckBuilderBtn').click(),
       ]);
       await Promise.all([
@@ -439,7 +449,7 @@ test.describe('Gate 2 邊界與實證挑戰套件', () => {
         ]);
       }
 
-      await s.vuePage.locator('#symbolGuideBtn').click();
+      await openSymbolGuideViaDrawer(s.vuePage);
       await expect(s.vuePage.locator('#symbolGrid .symbol-card')).toHaveCount(18);
       await expect(s.vuePage.locator('#symbolGrid .ah-icon-clue svg').first()).toBeVisible();
       await expect(s.vuePage.locator('#symbolGrid .ah-icon-doom svg').first()).toBeVisible();
@@ -462,12 +472,12 @@ test.describe('Gate 2 邊界與實證挑戰套件', () => {
   test('4. 牌組建構器極限互動、僅限 1 張卡規則、刪至剩 1 組與鍵盤連按壓力測試', async ({
     browser,
   }) => {
-    const s = await openProbeSession(browser);
+    const s = await openProbeSession(browser, undefined, './#/deck');
     try {
-      await s.vuePage.locator('#deckBuilderBtn').click();
       await s.basePage.locator('#deckBuilderBtn').click();
 
-      // 4A. 德克斯特 + 「每個牌庫僅限1張」卡（秘法歷練 player-137）
+      // 4A. 德克斯特 + 永久卡／「每個牌庫僅限1張」（秘法歷練 player-137）
+      // 依 R1 規則：永久卡上限 1 張、不計入 30 張主牌庫上限（主牌庫 0 / 30 張，永久卡 1 張，總經驗 3 XP）
       await Promise.all([
         s.vuePage.locator('#deckInvGrid .deck-inv-card[data-inv-id="dexter-drake"]').click(),
         s.basePage.locator('#deckInvGrid .deck-inv-card[data-inv-id="dexter-drake"]').click(),
@@ -477,7 +487,9 @@ test.describe('Gate 2 邊界與實證挑戰套件', () => {
       const limitCardVue = s.vuePage.locator('.deck-pick-card[data-pick-id="player-137"]');
       await limitCardVue.click();
       await expect(limitCardVue.locator('button[data-qty-delta="1"]')).toBeDisabled();
-      await expect(s.vuePage.locator('#deckRuleBanner')).toContainText('主牌庫 1 / 30 張');
+      await expect(s.vuePage.locator('#deckRuleBanner')).toContainText('主牌庫 0 / 30 張');
+      await expect(s.vuePage.locator('#deckRuleBanner')).toContainText('永久卡 1 張');
+      await expect(s.vuePage.locator('#deckRuleBanner')).toContainText('總經驗 3 XP');
 
       // 4B. 連續切換全 10 位調查員，驗證保留 cardSearch 且不合法卡被移除
       await s.vuePage.locator('#deckCardSearch').fill('力量');
@@ -504,7 +516,7 @@ test.describe('Gate 2 邊界與實證挑戰套件', () => {
       await expect(s.basePage.locator('#deckCardSearch')).toHaveValue('力量');
       await s.vuePage.locator('#deckCardSearch').fill('');
 
-      // 4C. 一般 2 張上限卡 vs 專屬卡 1 張上限
+      // 4C. 一般 2 張上限卡 vs 專屬卡 1 張自動鎖定
       const m1911Card = s.vuePage.locator('.deck-pick-card[data-pick-id="ahc101-5-m1911-pistol"]');
       await m1911Card.click();
       await expect(s.vuePage.locator('#deckRuleBanner')).toContainText('主牌庫 1 / 30 張');
@@ -512,9 +524,11 @@ test.describe('Gate 2 邊界與實證挑戰套件', () => {
       await expect(s.vuePage.locator('#deckRuleBanner')).toContainText('主牌庫 2 / 30 張');
       await expect(m1911Card.locator('button[data-qty-delta="1"]')).toBeDisabled();
 
-      await s.vuePage.locator('#deckAddSigBtn').click();
       await expect(
         s.vuePage.locator('.deck-pick-card[data-pick-id="danielas-wrench"] button[data-qty-delta="1"]'),
+      ).toBeDisabled();
+      await expect(
+        s.vuePage.locator('.deck-pick-card[data-pick-id="danielas-wrench"] button[data-qty-delta="-1"]'),
       ).toBeDisabled();
 
       // 4D. 建立至 3 組後刪除當前使用中的牌組，最終刪至剩 1 組（無刪除鈕）
@@ -547,15 +561,11 @@ test.describe('Gate 2 邊界與實證挑戰套件', () => {
 
       await s.vuePage.keyboard.press('Escape');
       await expect(s.vuePage.locator('#cardModal')).not.toHaveClass(/\bopen\b/);
-      await expect(s.vuePage.locator('#deckModal')).toHaveClass(/\bopen\b/);
-      expect(await s.vuePage.evaluate(() => document.body.style.overflow)).toBe('hidden');
-
-      await s.vuePage.keyboard.press('Escape');
-      await expect(s.vuePage.locator('#deckModal')).not.toHaveClass(/\bopen\b/);
+      await expect(s.vuePage.locator('#deckModal')).toBeVisible();
       expect(await s.vuePage.evaluate(() => document.body.style.overflow)).toBe('');
 
-      // 4F. SymbolModal 開啟時按 ArrowLeft/Right 不會誤開 CardModal，且 Escape 恢復 overflow
-      await s.vuePage.locator('#symbolGuideBtn').click();
+      // 4F. 透過漢堡選單開啟 SymbolModal，按 ArrowLeft/Right 不會誤開 CardModal，且 Escape 恢復 overflow
+      await openSymbolGuideViaDrawer(s.vuePage);
       await expect(s.vuePage.locator('#symbolModal')).toHaveClass(/\bopen\b/);
       expect(await s.vuePage.evaluate(() => document.body.style.overflow)).toBe('hidden');
       await s.vuePage.keyboard.press('ArrowRight');
@@ -564,7 +574,9 @@ test.describe('Gate 2 邊界與實證挑戰套件', () => {
       await expect(s.vuePage.locator('#symbolModal')).not.toHaveClass(/\bopen\b/);
       expect(await s.vuePage.evaluate(() => document.body.style.overflow)).toBe('');
 
-      // 4G. 快速連按 ArrowRight / ArrowLeft 撞左右邊界壓力測試
+      // 4G. 前往 #/cards 快速連按 ArrowRight / ArrowLeft 撞左右邊界壓力測試
+      await s.vuePage.goto('./#/cards');
+      await expect(s.vuePage.locator('#totalCount')).toHaveText('359');
       await s.vuePage.locator('.card-item[data-card-id="daniela-reyes"]').click();
       for (let i = 0; i < 15; i++) {
         await s.vuePage.keyboard.press('ArrowRight');
@@ -609,7 +621,7 @@ test.describe('Gate 2 邊界與實證挑戰套件', () => {
       await s.vuePage.locator('#searchClear').click();
 
       // 5B. 驗證新版 clue 與 doom SVG 具有實際非零渲染尺寸與多幾何元素
-      await s.vuePage.locator('#symbolGuideBtn').click();
+      await openSymbolGuideViaDrawer(s.vuePage);
       const clueDoomCard = s.vuePage.locator('#symbolGrid .symbol-card').nth(16);
       await clueDoomCard.scrollIntoViewIfNeeded();
       for (const cls of ['ah-icon-clue', 'ah-icon-doom']) {
@@ -626,7 +638,7 @@ test.describe('Gate 2 邊界與實證挑戰套件', () => {
       // 5C. 開啟「隱藏文字」時，「趁亂攻擊」於真實 DOM 保留「趁亂」而隱藏「攻擊」label
       await s.vuePage.locator('#closeSymbolBtn').click();
       await s.vuePage.locator('#hideIconTextBtn').click();
-      await s.vuePage.locator('#symbolGuideBtn').click();
+      await openSymbolGuideViaDrawer(s.vuePage);
       const actionDesc = s.vuePage.locator('#symbolGrid .symbol-card').nth(0).locator('p');
       const renderedText = await actionDesc.innerText();
       expect(renderedText).toContain('趁亂');

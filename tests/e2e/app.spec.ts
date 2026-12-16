@@ -26,6 +26,7 @@ interface DualSession {
 async function openDualSession(
   browser: Browser,
   viewport: { width: number; height: number } = { width: 1280, height: 800 },
+  vuePath = './#/cards',
 ): Promise<DualSession> {
   const vueContext = await browser.newContext({ viewport });
   const baseContext = await browser.newContext({ viewport });
@@ -50,11 +51,11 @@ async function openDualSession(
     }
   });
 
-  await Promise.all([vuePage.goto('./'), basePage.goto(baselineUrl)]);
-  await Promise.all([
-    expect(vuePage.locator('#totalCount')).toHaveText('359'),
-    expect(basePage.locator('#totalCount')).toHaveText('359'),
-  ]);
+  await Promise.all([vuePage.goto(vuePath), basePage.goto(baselineUrl)]);
+  if (vuePath.includes('/cards')) {
+    await expect(vuePage.locator('#totalCount')).toHaveText('359');
+  }
+  await expect(basePage.locator('#totalCount')).toHaveText('359');
 
   return {
     vueContext,
@@ -65,6 +66,13 @@ async function openDualSession(
     pageErrors,
     failedRequests,
   };
+}
+
+/** 透過全站右側漢堡抽屜選單開啟常用符號速查彈窗 */
+async function openSymbolGuideViaDrawer(page: Page): Promise<void> {
+  await page.locator('#navDrawerToggleBtn').click();
+  await expect(page.locator('#navDrawer')).toHaveClass(/\bopen\b/);
+  await page.locator('#drawerSymbolGuideBtn').click();
 }
 
 async function closeDualSession(session: DualSession): Promise<void> {
@@ -520,7 +528,7 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
       const { vuePage, basePage } = session;
 
       await Promise.all([
-        vuePage.locator('#symbolGuideBtn').click(),
+        openSymbolGuideViaDrawer(vuePage),
         basePage.locator('#symbolGuideBtn').click(),
       ]);
       await expect(vuePage.locator('#symbolModal')).toHaveClass(/\bopen\b/);
@@ -647,12 +655,14 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
     try {
       const { vuePage, basePage } = session;
 
-      // 8a. 開啟牌組建構器
-      await Promise.all([
-        vuePage.locator('#deckBuilderBtn').click(),
-        basePage.locator('#deckBuilderBtn').click(),
-      ]);
-      await expect(vuePage.locator('#deckModal')).toHaveClass(/\bopen\b/);
+      // 8a. 透過漢堡抽屜選單導覽至 #/deck 組牌器（新版為嵌入式獨立頁面；基準為彈窗）
+      await vuePage.locator('#navDrawerToggleBtn').click();
+      await expect(vuePage.locator('#navDrawer')).toHaveClass(/\bopen\b/);
+      await vuePage.locator('#navDrawer .nav-drawer-link', { hasText: '調查員組牌器' }).click();
+      await basePage.locator('#deckBuilderBtn').click();
+
+      await expect(vuePage).toHaveURL(/#\/deck/);
+      await expect(vuePage.locator('#deckModal')).toBeVisible();
       await expect(basePage.locator('#deckModal')).toHaveClass(/\bopen\b/);
       await expect(vuePage.locator('#deckInvGrid .deck-inv-card')).toHaveCount(10);
 
@@ -718,21 +728,28 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
         basePage.locator('#deckCardSearch').fill(''),
       ]);
 
-      // 8e. 一鍵加入專屬卡，驗證主牌庫 0 / 30、專屬／弱點 2 張
-      await Promise.all([
-        vuePage.locator('#deckAddSigBtn').click(),
-        basePage.locator('#deckAddSigBtn').click(),
-      ]);
+      // 8e. R1：新版選取調查員即自動納入並鎖定專屬卡／弱點（無移除鈕且不可減至 0）；基準需按 #deckAddSigBtn
+      await basePage.locator('#deckAddSigBtn').click();
+      await expect(vuePage.locator('#deckAddSigBtn')).toContainText('專屬卡／弱點已自動納入鎖定（2 張）');
       await expect(vuePage.locator('#deckRuleBanner')).toContainText('主牌庫 0 / 30 張');
       await expect(vuePage.locator('#deckRuleBanner')).toContainText('專屬／弱點 2 張');
       await expect(basePage.locator('#deckRuleBanner')).toContainText('專屬／弱點 2 張');
 
-      // 驗證專屬卡 + 按鈕為 disabled（上限 1 張）
+      // 驗證專屬卡 + 與 − 按鈕皆為 disabled（鎖定 1 張不可增減移除），且摘要區呈現 🔒 專屬鎖定
       await expect(
         vuePage.locator('.deck-pick-card[data-pick-id="danielas-wrench"] button[data-qty-delta="1"]'),
       ).toBeDisabled();
+      await expect(
+        vuePage.locator('.deck-pick-card[data-pick-id="danielas-wrench"] button[data-qty-delta="-1"]'),
+      ).toBeDisabled();
+      await expect(
+        vuePage.locator('#deckSummaryList .deck-chosen-pill.is-locked', { hasText: '丹妮拉的扳手' }),
+      ).toContainText('🔒 專屬鎖定');
+      await expect(
+        vuePage.locator('#deckSummaryList button.deck-chosen-rm[data-remove-card="danielas-wrench"]'),
+      ).toHaveCount(0);
 
-      // 8f. 選取一般守衛者卡（M1911 手槍）測試 + / − 增減張數、摘要區點名看詳情與 .deck-chosen-rm 移除
+      // 8f. 選取一般守衛者卡（M1911 手槍）測試 + / − 增減張數、摘要區點名看詳情與清除非專屬卡
       const normalCardId = 'ahc101-5-m1911-pistol';
       await Promise.all([
         vuePage.locator(`.deck-pick-card[data-pick-id="${normalCardId}"]`).click(),
@@ -773,19 +790,18 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
       ]);
       await expect(vuePage.locator('#deckRuleBanner')).toContainText('主牌庫 2 / 30 張');
 
-      // 點擊摘要清單內已選卡名開啟詳情彈窗疊加，驗證 Escape 依序關閉與 body overflow 鎖定
+      // 點擊摘要清單內已選卡名開啟詳情彈窗，驗證 body overflow 鎖定與 Escape 關閉恢復
       await vuePage.locator(`#deckSummaryList [data-inspect-id="${normalCardId}"]`).click();
       await expect(vuePage.locator('#cardModal')).toHaveClass(/\bopen\b/);
       await expect(vuePage.locator('#modalCardTitle')).toContainText('M1911手槍');
-      await expect(vuePage.locator('#deckModal')).toHaveClass(/\bopen\b/);
       expect(await vuePage.evaluate(() => document.body.style.overflow)).toBe('hidden');
 
       await vuePage.keyboard.press('Escape');
       await expect(vuePage.locator('#cardModal')).not.toHaveClass(/\bopen\b/);
-      await expect(vuePage.locator('#deckModal')).toHaveClass(/\bopen\b/);
-      expect(await vuePage.evaluate(() => document.body.style.overflow)).toBe('hidden');
+      await expect(vuePage.locator('#deckModal')).toBeVisible();
+      expect(await vuePage.evaluate(() => document.body.style.overflow)).toBe('');
 
-      // 點擊摘要清單中的 .deck-chosen-rm 移除單張卡，再驗證 #deckClearCardsBtn 清空
+      // 點擊摘要清單中的 .deck-chosen-rm 移除單張卡，再驗證 #deckClearCardsBtn 清空非專屬卡但保留專屬鎖定
       await Promise.all([
         vuePage.locator(`#deckSummaryList button.deck-chosen-rm[data-remove-card="${normalCardId}"]`).click(),
         basePage.locator(`#deckSummaryList button.deck-chosen-rm[data-remove-card="${normalCardId}"]`).click(),
@@ -797,14 +813,13 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
         vuePage.locator('#deckClearCardsBtn').click(),
         basePage.locator('#deckClearCardsBtn').click(),
       ]);
-      await expect(vuePage.locator('#deckRuleBanner')).toContainText('專屬／弱點 0 張');
-      await expect(vuePage.locator('#deckSummaryBox')).toBeHidden();
+      await expect(vuePage.locator('#deckRuleBanner')).toContainText('專屬／弱點 2 張');
+      await expect(vuePage.locator('#deckSummaryBox')).toBeVisible();
+      await expect(vuePage.locator('#deckSummaryList')).toContainText('丹妮拉的扳手');
+      await expect(basePage.locator('#deckRuleBanner')).toContainText('專屬／弱點 0 張');
 
-      // 重新加入專屬卡 + M1911 ×2，準備驗證切換調查員自動過濾規則
-      await Promise.all([
-        vuePage.locator('#deckAddSigBtn').click(),
-        basePage.locator('#deckAddSigBtn').click(),
-      ]);
+      // 基準補回專屬卡 + 雙版本加入 M1911 ×2，準備驗證切換調查員規則
+      await basePage.locator('#deckAddSigBtn').click();
       await Promise.all([
         vuePage.locator(`.deck-pick-card[data-pick-id="${normalCardId}"]`).click(),
         basePage.locator(`.deck-pick-card[data-pick-id="${normalCardId}"]`).click(),
@@ -818,7 +833,7 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
           .click(),
       ]);
 
-      // 8g. 切換調查員為「喬·戴蒙德」，驗證丹妮拉專屬卡自動過濾移除，而守衛者 Lv.0 M1911 手槍仍保留
+      // 8g. 切換調查員為「喬·戴蒙德」，新版自動替換為喬的專屬卡（2 張）並保留合法的守衛者 Lv.0 M1911 手槍
       await Promise.all([
         vuePage.locator('#deckInvGrid .deck-inv-card[data-inv-id="joe-diamond"]').click(),
         basePage.locator('#deckInvGrid .deck-inv-card[data-inv-id="joe-diamond"]').click(),
@@ -829,7 +844,7 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
       ]);
       expect(vueLegalJoe).toEqual(baseLegalJoe);
       await expect(vuePage.locator('#deckRuleBanner')).toContainText('主牌庫 2 / 30 張');
-      await expect(vuePage.locator('#deckRuleBanner')).toContainText('專屬／弱點 0 張');
+      await expect(vuePage.locator('#deckRuleBanner')).toContainText('專屬／弱點 2 張');
 
       // 8h. 新增第二組牌組、切換 .deck-chip 並測試在 .deck-chip-del 上鍵盤 Enter 刪除不誤觸外層切換
       await Promise.all([
@@ -860,12 +875,7 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
       await expect(vuePage.locator('#deckNameInput')).toHaveValue('丹妮拉測試牌組');
       await expect(vuePage.locator('#deckRuleBanner')).toContainText('主牌庫 2 / 30 張');
 
-      // Escape 關閉牌組建構器並確認 body overflow 恢復
-      await vuePage.keyboard.press('Escape');
-      await expect(vuePage.locator('#deckModal')).not.toHaveClass(/\bopen\b/);
-      expect(await vuePage.evaluate(() => document.body.style.overflow)).toBe('');
-
-      // 確認 localStorage ah_card_guide_decks_v1 持久化並重整驗證
+      // 確認 localStorage ah_card_guide_decks_v1 持久化並重整驗證（於 #/deck 頁面保留，抽屜顯示 (1)）
       const savedDecksRaw = await vuePage.evaluate((k) => localStorage.getItem(k), STORAGE_DECKS_KEY);
       const parsedDecks = JSON.parse(savedDecksRaw || '[]');
       expect(parsedDecks).toHaveLength(1);
@@ -874,7 +884,12 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
       expect(parsedDecks[0].cards[normalCardId]).toBe(2);
 
       await vuePage.reload();
-      await expect(vuePage.locator('#deckBuilderBtn')).toContainText('🃏 牌組 (1)');
+      await expect(vuePage.locator('#deckNameInput')).toHaveValue('丹妮拉測試牌組');
+      await vuePage.locator('#navDrawerToggleBtn').click();
+      await expect(
+        vuePage.locator('#navDrawer .nav-drawer-link', { hasText: '調查員組牌器' }),
+      ).toContainText('(1)');
+      await vuePage.keyboard.press('Escape');
 
       assertNoRuntimeErrors(session);
     } finally {
@@ -978,7 +993,7 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
       await vuePage.keyboard.press('Escape');
 
       // 驗證「趁亂攻擊」於隱藏文字模式保留「趁亂」修飾詞與單一拳頭圖示
-      await vuePage.locator('#symbolGuideBtn').click();
+      await openSymbolGuideViaDrawer(vuePage);
       const actionCard = vuePage.locator('#symbolGrid .symbol-card').nth(0);
       await expect(actionCard.locator('.ah-icon-combat').first()).toBeVisible();
       const visibleText = await actionCard.locator('p').innerText();

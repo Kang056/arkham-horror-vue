@@ -1,0 +1,54 @@
+/* ==========================================================================
+   全站 Hero 美術層與沉浸式首頁補充樣式（hero.css）
+   涵蓋跨元件字體渲染、神話光暈層次、捲動提示與動態減弱防護
+   ========================================================================== */
+
+/* Hero 區域文字與合成層優化 */
+.hero-section {
+  isolation: isolate;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 跨元件古典襯線標題與銘牌質感強化 */
+.plaque-title,
+.hero-serif-heading {
+  font-feature-settings: "palt" 1, "kern" 1;
+  text-rendering: optimizeLegibility;
+}
+
+.plaque-frame {
+  transform: translateZ(0);
+}
+
+/* 神話光暈輔助層（供首頁卡片與銘牌維持深邃對比） */
+.hero-glow-accent {
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.5),
+    0 0 28px rgba(217, 174, 95, 0.14);
+}
+
+/* 向下捲動導引提示按鈕補強 */
+.scroll-cue {
+  min-height: 36px;
+  padding-inline: 14px;
+}
+
+.scroll-cue:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* 全域動態減弱支援（確保跨元件動畫與轉場於無障礙模式下靜止） */
+@media (prefers-reduced-motion: reduce) {
+  .hero-section *,
+  .home-page * {
+    scroll-behavior: auto !important;
+  }
+
+  .scroll-cue-arrow,
+  .plaque-frame::before,
+  .plaque-frame::after {
+    animation: none !important;
+  }
+}

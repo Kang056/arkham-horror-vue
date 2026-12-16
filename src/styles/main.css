@@ -3,9 +3,13 @@
   --bg-elevated: #171a23;
   --bg-card: #1d212d;
   --bg-card-hover: #242938;
+  --bg-panel: #171c28;
+  --surface: #171a23;
+  --surface-elevated: #1d212d;
   --border: #2c3244;
   --border-strong: #3d455c;
   --text: #f1f3f8;
+  --text-main: #edf2f7;
   --text-muted: #9aa3b8;
   --text-soft: #cbd2e1;
   --gold: #d9ae5f;
@@ -57,10 +61,10 @@ button, input, select {
   color: inherit;
 }
 
-/* Sticky Header */
+/* Sticky Header（預留固定導覽列 SiteNavbar 下方空間） */
 .topbar {
   position: sticky;
-  top: 0;
+  top: calc(56px + env(safe-area-inset-top, 0px));
   z-index: 40;
   background: rgba(15, 17, 23, 0.92);
   backdrop-filter: blur(12px);
@@ -71,7 +75,7 @@ button, input, select {
 .topbar-inner {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 12px 14px 10px;
+  padding: 12px max(14px, env(safe-area-inset-left, 0px)) 10px max(14px, env(safe-area-inset-right, 0px));
 }
 
 .title-row {
@@ -256,7 +260,11 @@ button, input, select {
 .container {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 12px 14px 40px;
+  padding: 12px max(14px, env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+}
+
+.cards-page-main {
+  padding-top: 14px;
 }
 
 /* Filter Panel */
@@ -1237,11 +1245,11 @@ button, input, select {
 /* Responsive Breakpoints (Tablet & Desktop) */
 @media (min-width: 640px) {
   .topbar-inner {
-    padding: 14px 20px 12px;
+    padding: 14px max(20px, env(safe-area-inset-right, 0px)) 12px max(20px, env(safe-area-inset-left, 0px));
   }
 
   .container {
-    padding: 16px 20px 48px;
+    padding: 16px max(20px, env(safe-area-inset-right, 0px)) calc(48px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
   }
 
   .card-grid {
@@ -1381,8 +1389,11 @@ body.hide-icon-text .badge .ah-icon,
 body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
 
 /* Deck Builder Modal & Components */
-#deckModal {
+#deckModal.modal-backdrop {
   z-index: 75;
+}
+#deckModal.deck-workspace {
+  z-index: auto;
 }
 .deck-sheet {
   max-width: 1120px;

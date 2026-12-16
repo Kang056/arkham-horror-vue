@@ -1,0 +1,813 @@
+<script setup lang="ts">
+import { onMounted, onUnmounted, ref } from 'vue';
+import { RouterLink } from 'vue-router';
+import HeroScene from '../components/HeroScene.vue';
+import { useDeckBuilder } from '../composables/useDeckBuilder';
+import { useFavorites } from '../composables/useFavorites';
+import { CARDS } from '../data/cards';
+import { HOME_EXPANSIONS, HOME_FEATURES } from '../data/homeMeta';
+
+// 取得即時全站狀態數據（與導覽抽屜、圖鑑及組牌器同步）
+const { favCount } = useFavorites();
+const { savedDeckCount } = useDeckBuilder();
+
+const totalCardCount = CARDS.length;
+const totalInvestigatorCount = CARDS.filter((c) => c.type === '調查員').length;
+
+// 監聽系統動態減弱動作偏好，停用銘牌呼吸光暈與斜向流光
+const prefersReducedMotion = ref(false);
+let motionQuery: MediaQueryList | null = null;
+
+function handleMotionChange(): void {
+  prefersReducedMotion.value = Boolean(motionQuery?.matches);
+}
+
+/** 捲動至四大核心工具區 */
+function scrollToFeatures(): void {
+  const el = document.getElementById('homeFeatures');
+  if (el) {
+    el.scrollIntoView({
+      behavior: prefersReducedMotion.value ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  }
+}
+
+onMounted(() => {
+  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+    motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    handleMotionChange();
+    motionQuery.addEventListener('change', handleMotionChange);
+  }
+});
+
+onUnmounted(() => {
+  motionQuery?.removeEventListener('change', handleMotionChange);
+});
+</script>
+
+<template>
+  <div class="home-page" :class="{ 'reduced-motion': prefersReducedMotion }">
+    <!-- 1. 100dvh 沉浸式神話 Hero 舞台 -->
+    <section class="hero-section" aria-label="首頁主視覺">
+      <HeroScene />
+
+      <div class="hero-content">
+        <!-- 上半部：仿舊羊皮紙銘牌主標題（全頁唯一 h1） -->
+        <header class="hero-header">
+          <div class="hero-edition-kicker">ARKHAM HORROR · THE CARD GAME · AHC100–AHC105</div>
+          <div class="plaque-frame">
+            <h1 class="plaque-title">詭鎮奇談：卡牌速查手冊</h1>
+            <p class="plaque-subtitle">2026 新版核心盒《灰燼兄弟會》與五大調查員擴充全指南</p>
+          </div>
+        </header>
+
+        <!-- 中央透空留白區：避免遮擋 HeroScene 中央調查員與血月立姿 -->
+        <div class="hero-spacer" aria-hidden="true"></div>
+
+        <!-- 下半部：世界觀短引言、即時狀態徽章、雙主 CTA 與向下導引 -->
+        <div class="hero-lower">
+          <p class="hero-lore">
+            「阿卡姆的燈火在濃霧與灰燼間明滅不定；翻開這本調查員手冊，檢索每一件遺物、校驗每一副牌庫，並在深淵降臨前直面混亂袋的審判。」
+          </p>
+
+          <!-- 即時狀態徽章列 -->
+          <ul class="status-badges" aria-label="收錄與本地進度統計">
+            <li class="status-badge">
+              <span class="status-val">{{ totalCardCount }}</span>
+              <span class="status-label">收錄卡牌</span>
+            </li>
+            <li class="status-badge">
+              <span class="status-val">AHC100–AHC105</span>
+              <span class="status-label">收錄編號</span>
+            </li>
+            <li class="status-badge">
+              <span class="status-val">{{ totalInvestigatorCount }}</span>
+              <span class="status-label">位調查員</span>
+            </li>
+            <li class="status-badge status-badge-accent">
+              <span class="status-val">{{ savedDeckCount }}</span>
+              <span class="status-label">已存牌組</span>
+            </li>
+            <li class="status-badge status-badge-accent">
+              <span class="status-val">{{ favCount }}</span>
+              <span class="status-label">已收藏卡牌</span>
+            </li>
+          </ul>
+
+          <!-- 2 顆主要 CTA 按鈕 -->
+          <div class="hero-cta-row">
+            <RouterLink to="/cards" class="cta-btn cta-primary">
+              <span class="cta-icon" aria-hidden="true">🔍</span>
+              <span>進入卡牌速查手冊</span>
+            </RouterLink>
+            <RouterLink to="/deck" class="cta-btn cta-secondary">
+              <span class="cta-icon" aria-hidden="true">🃏</span>
+              <span>開啟調查員組牌器</span>
+            </RouterLink>
+          </div>
+
+          <button
+            type="button"
+            class="scroll-cue"
+            aria-label="向下瀏覽四大工具與收錄擴充"
+            @click="scrollToFeatures"
+          >
+            <span>探索核心工具與擴充清單</span>
+            <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 向下捲動延伸區：四大核心工具簡介 -->
+    <section id="homeFeatures" class="home-section" aria-labelledby="homeFeaturesHeading">
+      <div class="home-container">
+        <div class="section-intro">
+          <span class="section-eyebrow">CORE INVESTIGATOR TOOLS</span>
+          <h2 id="homeFeaturesHeading" class="section-title">四大實戰核心工具</h2>
+          <p class="section-desc">
+            從桌面前的組牌校驗、開局起手測試，到跑團當下的混亂袋機率檢定與回合行動追蹤，一站整合所有調查員工具。
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <RouterLink
+            v-for="feat in HOME_FEATURES"
+            :key="feat.id"
+            :to="feat.route"
+            class="feature-card"
+          >
+            <div class="feature-top">
+              <span class="feature-badge">{{ feat.badge }}</span>
+              <span class="feature-arrow" aria-hidden="true">→</span>
+            </div>
+            <h3 class="feature-title">{{ feat.title }}</h3>
+            <p class="feature-subtitle">{{ feat.subtitle }}</p>
+            <p class="feature-desc">{{ feat.description }}</p>
+            <span class="feature-cta">{{ feat.ctaLabel }}</span>
+          </RouterLink>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 向下捲動延伸區：目前收錄擴充清單（點擊直達對應篩選） -->
+    <section id="homeExpansions" class="home-section home-section-alt" aria-labelledby="homeExpansionsHeading">
+      <div class="home-container">
+        <div class="section-intro">
+          <span class="section-eyebrow">ARCHIVE CATALOG · AHC100–AHC105</span>
+          <h2 id="homeExpansionsHeading" class="section-title">目前收錄產品與調查員擴充</h2>
+          <p class="section-desc">
+            點擊任一產品系列，立即開啟卡牌速查手冊並自動篩選該擴充完整收錄卡牌。
+          </p>
+        </div>
+
+        <div class="expansions-grid">
+          <RouterLink
+            v-for="item in HOME_EXPANSIONS"
+            :key="item.productCode"
+            :to="{ path: '/cards', query: { product: item.productCode } }"
+            class="expansion-card"
+            :class="item.accentClass"
+          >
+            <div class="expansion-head">
+              <span class="expansion-code">{{ item.productCode }}</span>
+              <span class="expansion-count">{{ item.cardCount }} 張卡牌</span>
+            </div>
+            <h3 class="expansion-title">{{ item.title }}</h3>
+            <p class="expansion-subtitle">{{ item.subtitle }}</p>
+            <div class="expansion-foot">
+              <span class="expansion-faction">{{ item.factionHint }}</span>
+              <span class="expansion-link">查看收錄 →</span>
+            </div>
+          </RouterLink>
+        </div>
+      </div>
+    </section>
+
+    <footer class="home-footer">
+      <div class="home-container home-footer-inner">
+        <p>詭鎮奇談：卡牌版（Arkham Horror: The Card Game）玩家速查與輔助工具｜收錄 {{ totalCardCount }} 張雙面與玩家卡牌</p>
+      </div>
+    </footer>
+  </div>
+</template>
+
+<style scoped>
+.home-page {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* 100dvh 滿版 Hero 舞台 */
+.hero-section {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(217, 174, 95, 0.22);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: calc(74px + env(safe-area-inset-top, 0px)) 18px calc(24px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.hero-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  width: 100%;
+}
+
+.hero-edition-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: rgba(235, 206, 148, 0.85);
+  text-transform: uppercase;
+}
+
+/* 仿舊羊皮紙銘牌主標題 */
+.plaque-frame {
+  position: relative;
+  max-width: 720px;
+  width: 100%;
+  padding: 18px 28px 16px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(203, 165, 92, 0.78);
+  background:
+    radial-gradient(ellipse at 50% 25%, #f3e6cb 0%, #dfd0ad 58%, #c7b187 100%);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.62),
+    inset 0 0 0 3px rgba(96, 72, 34, 0.28),
+    inset 0 0 24px rgba(105, 76, 36, 0.26);
+  overflow: hidden;
+}
+
+/* 呼吸光暈偽元素（僅動畫 opacity 與 transform） */
+.plaque-frame::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(217, 174, 95, 0.42) 0%, transparent 72%);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 0;
+  animation: plaqueBreath 4.6s ease-in-out infinite;
+}
+
+/* 斜向金屬流光掃過偽元素（僅動畫 transform 與 opacity） */
+.plaque-frame::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -35%;
+  width: 42%;
+  height: 140%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 248, 224, 0.08) 32%,
+    rgba(255, 249, 232, 0.52) 50%,
+    rgba(255, 248, 224, 0.08) 68%,
+    transparent 100%
+  );
+  transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 1;
+  animation: plaqueSheen 6.5s ease-in-out infinite;
+}
+
+.plaque-title {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-family: "Noto Serif TC", "PMingLiU", "MingLiU", Georgia, "Times New Roman", serif;
+  font-size: clamp(26px, 4.4vw, 44px);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1.24;
+  color: #103836;
+  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.72);
+}
+
+.plaque-subtitle {
+  position: relative;
+  z-index: 2;
+  margin: 6px 0 0;
+  font-size: clamp(12.5px, 1.7vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #3d3120;
+}
+
+/* 中央空間保留，呈現背後調查員立姿與月光焦點 */
+.hero-spacer {
+  flex: 1 1 120px;
+  min-height: clamp(72px, 18vh, 210px);
+}
+
+/* Hero 下半部敘事與互動區 */
+.hero-lower {
+  width: 100%;
+  max-width: 820px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 20px 14px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(10, 13, 20, 0.66) 0%, rgba(11, 14, 21, 0.88) 100%);
+  border: 1px solid rgba(217, 174, 95, 0.24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  text-align: center;
+}
+
+.hero-lore {
+  margin: 0;
+  max-width: 660px;
+  font-size: clamp(13.5px, 1.8vw, 15.5px);
+  line-height: 1.72;
+  color: #e6decd;
+}
+
+.status-badges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(22, 26, 36, 0.82);
+  font-size: 12px;
+}
+
+.status-badge-accent {
+  border-color: rgba(217, 174, 95, 0.45);
+  background: rgba(217, 174, 95, 0.12);
+}
+
+.status-val {
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.status-label {
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+/* 雙主 CTA */
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 210px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-size: 14.5px;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: transform 0.16s ease, filter 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px);
+}
+
+.cta-primary {
+  background: linear-gradient(135deg, #e5be73 0%, #c8963e 100%);
+  color: #14110a;
+  border: 1px solid #f0cf8e;
+  box-shadow: 0 8px 22px rgba(217, 174, 95, 0.28);
+}
+
+.cta-primary:hover {
+  filter: brightness(1.07);
+}
+
+.cta-secondary {
+  background: rgba(24, 30, 42, 0.9);
+  color: #f4ebd8;
+  border: 1px solid rgba(217, 174, 95, 0.56);
+}
+
+.cta-secondary:hover {
+  background: rgba(217, 174, 95, 0.14);
+  border-color: var(--gold);
+}
+
+.scroll-cue {
+  margin-top: 2px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 999px;
+  transition: color 0.16s ease;
+}
+
+.scroll-cue:hover {
+  color: var(--gold);
+}
+
+.scroll-cue-arrow {
+  display: inline-block;
+  animation: cueBounce 2.2s ease-in-out infinite;
+}
+
+/* 向下捲動延伸區 */
+.home-section {
+  padding: 58px 18px;
+  background: var(--bg);
+}
+
+.home-section-alt {
+  background: linear-gradient(180deg, #131722 0%, #0f1117 100%);
+  border-top: 1px solid var(--border);
+}
+
+.home-container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.section-intro {
+  max-width: 680px;
+  margin-bottom: 28px;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.section-title {
+  margin: 0 0 8px;
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 800;
+  color: var(--text);
+}
+
+.section-desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* 四大核心工具卡片 */
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  background: var(--bg-card);
+}
+
+.feature-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.feature-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--gold-dim);
+  border: 1px solid rgba(217, 174, 95, 0.42);
+  color: var(--gold);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.feature-arrow {
+  color: var(--text-muted);
+  font-weight: 800;
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+
+.feature-card:hover .feature-arrow {
+  color: var(--gold);
+  transform: translate3d(3px, 0, 0);
+}
+
+.feature-title {
+  margin: 4px 0 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.feature-subtitle {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #dfc184;
+}
+
+.feature-desc {
+  margin: 2px 0 6px;
+  font-size: 13.5px;
+  color: var(--text-soft);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.feature-cta {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+/* 擴充清單 */
+.expansions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.expansion-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 18px 18px 16px 22px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.expansion-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--neutral);
+}
+
+.expansion-card.faction-guardian::before { background: var(--guardian); }
+.expansion-card.faction-seeker::before { background: var(--seeker); }
+.expansion-card.faction-rogue::before { background: var(--rogue); }
+.expansion-card.faction-mystic::before { background: var(--mystic); }
+.expansion-card.faction-survivor::before { background: var(--survivor); }
+.expansion-card.faction-neutral::before { background: var(--gold); }
+
+.expansion-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  background: var(--bg-card-hover);
+}
+
+.expansion-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.expansion-code {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+
+.expansion-count {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-soft);
+}
+
+.expansion-title {
+  margin: 2px 0 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.expansion-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.expansion-foot {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.expansion-faction {
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+.expansion-link {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.home-footer {
+  border-top: 1px solid var(--border);
+  background: #0b0d12;
+  padding: 22px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+}
+
+.home-footer-inner p {
+  margin: 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.cta-btn:focus-visible,
+.scroll-cue:focus-visible,
+.feature-card:focus-visible,
+.expansion-card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Keyframes：嚴格限定 transform 與 opacity */
+@keyframes plaqueBreath {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.99);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.015);
+  }
+}
+
+@keyframes plaqueSheen {
+  0%, 58% {
+    opacity: 0;
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  }
+  68% {
+    opacity: 0.9;
+  }
+  88% {
+    opacity: 0.75;
+    transform: translate3d(380%, 0, 0) skewX(-18deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(380%, 0, 0) skewX(-18deg);
+  }
+}
+
+@keyframes cueBounce {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 4px, 0);
+  }
+}
+
+/* 響應式斷點 */
+@media (min-width: 640px) {
+  .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .expansions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 980px) {
+  .expansions-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .plaque-frame {
+    padding: 14px 16px 12px;
+  }
+
+  .hero-lower {
+    padding: 14px;
+  }
+
+  .cta-btn {
+    width: 100%;
+  }
+}
+
+/* 無障礙動態減弱 */
+.home-page.reduced-motion .plaque-frame::before,
+.home-page.reduced-motion .plaque-frame::after,
+.home-page.reduced-motion .scroll-cue-arrow,
+.home-page.reduced-motion .cta-btn,
+.home-page.reduced-motion .feature-card,
+.home-page.reduced-motion .expansion-card {
+  animation: none !important;
+  transition: none !important;
+}
+
+.home-page.reduced-motion .plaque-frame::after {
+  opacity: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plaque-frame::before,
+  .plaque-frame::after,
+  .scroll-cue-arrow,
+  .cta-btn,
+  .feature-card,
+  .expansion-card {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .plaque-frame::after {
+    opacity: 0 !important;
+  }
+}
+</style>
