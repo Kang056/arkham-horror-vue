@@ -572,7 +572,7 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
         'ah-icon-chaos-token-autofail',
       ]);
 
-      // 驗證第 19 張（equipment-slots）標題無 icon 且內文呈現全部 8 個亮色白底裝備槽位圖示
+      // 驗證第 19 張（equipment-slots）標題無 icon，內文呈現全部 8 個原配色裝備槽位圖示，且 SVG 漸層 ID 全域唯一不與隱藏篩選列衝突
       const slotGuideCard = vuePage.locator('#symbolGrid .symbol-card').nth(18);
       await expect(slotGuideCard.locator('h4 .ah-icon')).toHaveCount(0);
       for (const cls of [
@@ -587,7 +587,11 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
       ]) {
         const slotSvg = slotGuideCard.locator(`.${cls} svg`).first();
         await expect(slotSvg).toBeVisible();
-        await expect(slotSvg.locator('circle').first()).toHaveAttribute('fill', '#ffffff');
+        const gradId = await slotSvg.locator('radialGradient').first().getAttribute('id');
+        expect(gradId).toBeTruthy();
+        await expect(slotSvg.locator('circle').first()).toHaveAttribute('fill', `url(#${gradId})`);
+        // 確認整份文件僅存在 1 個同名漸層 ID，確保手機版 display:none 容器不會搶走 Paint Server
+        await expect(vuePage.locator(`[id="${gradId}"]`)).toHaveCount(1);
       }
       await slotGuideCard.scrollIntoViewIfNeeded();
       await vuePage.screenshot({ path: 'test-results/screenshots/02-symbol-guide-19-items.png' });

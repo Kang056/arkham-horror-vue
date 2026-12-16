@@ -12,13 +12,35 @@ export function escapeHtml(str: string | null | undefined): string {
     .replace(/"/g, '&quot;');
 }
 
+/** 遞增計數器：確保每個內嵌 SVG 內的 <defs> 漸層／濾鏡 ID 在整份 DOM 中全域唯一 */
+let svgIdSeed = 0;
+
+/**
+ * 將 SVG 字串內的 id="..." 與對應的 url(#...) 加上唯一流水號後綴，
+ * 避免手機版收合隱藏容器（display: none）內的同名漸層 ID 導致可見圖示填色失效變黑。
+ */
+export function uniquifySvgIds(svg: string): string {
+  if (!svg.includes('id="')) return svg;
+  svgIdSeed += 1;
+  const suffix = `-${svgIdSeed}`;
+  const ids: string[] = [];
+  let result = svg.replace(/\bid="([^"]+)"/g, (_match, id: string) => {
+    ids.push(id);
+    return `id="${id}${suffix}"`;
+  });
+  for (const id of ids) {
+    result = result.replaceAll(`url(#${id})`, `url(#${id}${suffix})`);
+  }
+  return result;
+}
+
 /**
  * 產生單一向量 SVG 圖示之 HTML 片段
  */
 export function iconHtml(key: string): string {
   const def = AH_ICONS[key];
   if (!def) return '';
-  return `<span class="ah-icon ${def.cls}" title="${def.label}" aria-label="${def.label}">${def.svg}</span>`;
+  return `<span class="ah-icon ${def.cls}" title="${def.label}" aria-label="${def.label}">${uniquifySvgIds(def.svg)}</span>`;
 }
 
 /**

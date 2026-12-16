@@ -53,7 +53,7 @@
 - `src/data/icons.ts`：79 個 `AH_ICONS` 圖示鍵值、CSS class、無障礙標籤與無損 SVG 字串（含 51 個基準圖示、`clue` 升級、`doom`、18 個混亂袋／圓形實體混亂標記與 8 個官方裝備槽位圖示）。
 - `src/data/symbolGuide.ts`：19 張符號與遭遇組說明資料（舊印標記標題單次 icon、混亂標記與裝備槽位標題精簡、混亂標記與第 18 張 `chaos-bag-tokens` 符號順序統一），並於 `SymbolGuideModal.vue` 支援點擊區塊開啟放大檢視覆蓋層與 Pointer Events 左右拖曳切換。
 - `src/utils/assets.ts`：跨環境靜態圖片 URL 解析函式 `resolveCardImageUrl`。
-- `src/utils/iconRenderer.ts`：`iconHtml`、`renderGameIcons`、`renderOriginalIcons`、`renderStatIcons`、`renderSlotFilterLabel`、`costLabel`、`getImageOrientClass`、`escapeHtml`。
+- `src/utils/iconRenderer.ts`：`uniquifySvgIds`（全域唯一化內嵌 SVG `<defs>` 漸層 ID，防止 `display: none` 隱藏容器造成手機版漸層填色失效）、`iconHtml`、`renderGameIcons`、`renderOriginalIcons`、`renderStatIcons`、`renderSlotFilterLabel`、`costLabel`、`getImageOrientClass`、`escapeHtml`。
 - `src/utils/deckRules.ts`：`DeckValidationInfo`、`createEmptyDeck`、`getInvestigatorRule`、`isDeckSignatureOrWeakness`、`isCardLegalForInvestigator`、`getMaxCopiesForCard`、`getDeckStats`、`getDeckValidationInfo`。
 - `src/composables/`：5 個單一職責狀態模組（詳見第 4 節）。
 - `src/components/`：9 個模組化 UI 元件與 `App.vue` 根元件組合。

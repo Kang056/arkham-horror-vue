@@ -526,7 +526,7 @@ describe('客觀資料完整性比對（對照 baseline-v1:index.html）', () =>
     expect(slotCard.descriptionHtml).toContain('2 個手部槽位');
     expect(slotCard.descriptionHtml).toContain('2 個法術槽位');
 
-    // 驗證 8 個裝備槽位 SVG 均採純白背景（#ffffff）、灰色邊線（#8b929e）且無 radialGradient id 衝突
+    // 驗證 8 個裝備槽位維持原版米白金屬漸層配色
     for (const key of [
       'slotAccessory',
       'slotHead',
@@ -537,9 +537,8 @@ describe('客觀資料完整性比對（對照 baseline-v1:index.html）', () =>
       'slotArcane',
       'slotTwoArcane',
     ]) {
-      expect(AH_ICONS[key].svg).toContain('fill="#ffffff"');
-      expect(AH_ICONS[key].svg).toContain('stroke="#8b929e"');
-      expect(AH_ICONS[key].svg).not.toContain('radialGradient');
+      expect(AH_ICONS[key].svg).toContain('radialGradient');
+      expect(AH_ICONS[key].svg).toContain('#ebe7de');
     }
   });
 });
