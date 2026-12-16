@@ -298,7 +298,7 @@ onUnmounted(() => {
   animation: monsterBob 4.8s ease-in-out infinite;
 }
 
-/* 三層立體詭譎雲霧緩慢左右來回蔓延系統（單張超寬幅無接縫，僅使用 transform / opacity） */
+/* 三層立體詭譎雲霧緩慢左右來回蔓延系統（單張超寬幅無接縫＋上下遮罩羽化，僅使用 transform / opacity） */
 .fog-track {
   position: absolute;
   left: -24%;
@@ -306,12 +306,32 @@ onUnmounted(() => {
   pointer-events: none;
   mix-blend-mode: screen;
   will-change: transform, opacity;
+  /* 強制上下邊緣平滑羽化至完全透明，杜絕任何螢幕比例下出現水平橫線 */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 16%,
+    #000 32%,
+    #000 68%,
+    rgba(0, 0, 0, 0.45) 84%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 16%,
+    #000 32%,
+    #000 68%,
+    rgba(0, 0, 0, 0.45) 84%,
+    transparent 100%
+  );
 }
 
 .fog-tile {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  /* 改用 fill 完整保留圖片上下透明羽化區，避免 cover 裁切產生水平硬邊 */
+  object-fit: fill;
   display: block;
 }
 
@@ -319,31 +339,55 @@ onUnmounted(() => {
   transform: scaleY(-1);
 }
 
-/* 遠景高空幽青冷霧：極緩慢左右來回翻湧 */
+/* 遠景高空幽青冷霧：極緩慢左右來回翻湧（柔和淡霧） */
 .fog-track-back {
-  top: 2%;
-  height: 60%;
-  opacity: 0.65;
-  filter: saturate(1.18) brightness(0.95);
+  top: 0%;
+  height: 62%;
+  opacity: 0.24;
+  filter: saturate(1.12) brightness(0.92);
   animation: fogSwayBack 42s ease-in-out infinite;
 }
 
 /* 中景城鎮翻湧濃霧：反向緩慢左右交錯纏繞蔓延 */
 .fog-track-mid {
-  top: 24%;
-  height: 62%;
-  opacity: 0.76;
-  filter: saturate(1.24) brightness(1.04);
+  top: 22%;
+  height: 64%;
+  opacity: 0.28;
+  filter: saturate(1.16) brightness(0.96);
   animation: fogSwayMid 34s ease-in-out infinite;
 }
 
 /* 前景低空逼近霧幕：掠過怪物與建築前方，緩慢來回蔓延聚散 */
 .fog-track-fore {
-  bottom: -6%;
-  height: 58%;
-  opacity: 0.7;
-  filter: saturate(1.28) brightness(1.08);
+  bottom: -8%;
+  height: 62%;
+  opacity: 0.22;
+  filter: saturate(1.18) brightness(0.98);
   animation: fogSwayFore 28s ease-in-out infinite;
+}
+
+/* 手機版專屬雲霧比例與可視高度適配（確保直立螢幕不變形且不被下方引言卡遮蔽） */
+@media (max-width: 767px) {
+  .fog-track {
+    left: -60%;
+    width: 220%;
+  }
+
+  .fog-track-back {
+    top: 4%;
+    height: 46%;
+  }
+
+  .fog-track-mid {
+    top: 20%;
+    height: 50%;
+  }
+
+  .fog-track-fore {
+    top: 34%;
+    bottom: auto;
+    height: 48%;
+  }
 }
 
 /* 微光餘燼粒子 */
@@ -444,61 +488,61 @@ onUnmounted(() => {
   }
 }
 
-/* 三層詭譎雲霧緩慢左右來回蔓延動畫（單張超寬幅，邊界永不進入畫面，嚴格限定 transform 與 opacity） */
+/* 三層詭譎雲霧緩慢左右來回蔓延動畫（單張超寬幅＋柔和透明度，邊界永不進入畫面，嚴格限定 transform 與 opacity） */
 @keyframes fogSwayBack {
   0%, 100% {
-    opacity: 0.48;
+    opacity: 0.16;
     transform: translate3d(-10%, 0, 0) scale(1);
   }
   25% {
-    opacity: 0.78;
-    transform: translate3d(0%, -12px, 0) scale(1.04);
+    opacity: 0.3;
+    transform: translate3d(0%, -10px, 0) scale(1.04);
   }
   50% {
-    opacity: 0.58;
+    opacity: 0.2;
     transform: translate3d(10%, 6px, 0) scale(1.01);
   }
   75% {
-    opacity: 0.82;
+    opacity: 0.32;
     transform: translate3d(0%, -8px, 0) scale(1.05);
   }
 }
 
 @keyframes fogSwayMid {
   0%, 100% {
-    opacity: 0.56;
+    opacity: 0.2;
     transform: translate3d(11%, 4px, 0) scale(1.02);
   }
   25% {
-    opacity: 0.88;
-    transform: translate3d(0%, -14px, 0) scale(1.06);
+    opacity: 0.36;
+    transform: translate3d(0%, -12px, 0) scale(1.05);
   }
   50% {
-    opacity: 0.64;
-    transform: translate3d(-11%, 10px, 0) scale(1.01);
+    opacity: 0.24;
+    transform: translate3d(-11%, 8px, 0) scale(1.01);
   }
   75% {
-    opacity: 0.9;
-    transform: translate3d(0%, -10px, 0) scale(1.05);
+    opacity: 0.38;
+    transform: translate3d(0%, -8px, 0) scale(1.04);
   }
 }
 
 @keyframes fogSwayFore {
   0%, 100% {
-    opacity: 0.44;
-    transform: translate3d(-11%, 10px, 0) scale(1);
+    opacity: 0.14;
+    transform: translate3d(-11%, 8px, 0) scale(1);
   }
   25% {
-    opacity: 0.84;
-    transform: translate3d(0%, -12px, 0) scale(1.06);
+    opacity: 0.28;
+    transform: translate3d(0%, -10px, 0) scale(1.05);
   }
   50% {
-    opacity: 0.56;
+    opacity: 0.18;
     transform: translate3d(11%, 6px, 0) scale(1.02);
   }
   75% {
-    opacity: 0.82;
-    transform: translate3d(0%, -10px, 0) scale(1.07);
+    opacity: 0.26;
+    transform: translate3d(0%, -8px, 0) scale(1.06);
   }
 }
 
