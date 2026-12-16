@@ -480,13 +480,19 @@ describe('客觀資料完整性比對（對照 baseline-v1:index.html）', () =>
     }
   });
 
-  it('SYMBOL_GUIDE_ITEMS 擴充為 19 張（前 16 張除 combat-agility 外與基準一致，後 3 張涵蓋線索/毀滅、混亂袋實體標記與裝備槽位）', () => {
+  it('SYMBOL_GUIDE_ITEMS 擴充為 19 張（符合標題精簡、混亂符號順序統一與裝備槽位亮色規範）', () => {
     expect(baseline.symbolCards).toHaveLength(16);
     expect(SYMBOL_GUIDE_ITEMS).toHaveLength(19);
 
     for (let i = 0; i < 16; i += 1) {
       const item = SYMBOL_GUIDE_ITEMS[i];
-      if (item.id === 'combat-agility') {
+      if (item.id === 'elder-sign') {
+        expect(item.titleHtml).toBe('舊印標記');
+        expect(item.descriptionHtml).toBe(baseline.symbolCards[i].descriptionHtml);
+      } else if (item.id === 'chaos-tokens') {
+        expect(item.titleHtml).toBe('混亂標記');
+        expect(item.descriptionHtml).toContain('💀 [異教徒] [石板] [古神] [自動失敗]');
+      } else if (item.id === 'combat-agility') {
         expect(item.titleHtml).toContain('戰鬥');
         expect(item.titleHtml).toContain('攻擊');
         expect(item.titleHtml).toContain('躲避');
@@ -508,14 +514,32 @@ describe('客觀資料完整性比對（對照 baseline-v1:index.html）', () =>
     expect(chaosBagCard.titleHtml).toContain('混亂袋');
     expect(chaosBagCard.descriptionHtml).toContain('[混亂+1]');
     expect(chaosBagCard.descriptionHtml).toContain('[混亂-8]');
-    expect(chaosBagCard.descriptionHtml).toContain('[混亂遠古印記]');
-    expect(chaosBagCard.descriptionHtml).toContain('[混亂古老者]');
+    expect(chaosBagCard.descriptionHtml).toContain(
+      '[混亂遠古印記] [混亂骷髏] [混亂異教徒] [混亂碑匾] [混亂古老者] [混亂大失敗]',
+    );
+    expect(chaosBagCard.descriptionHtml).toContain('☆ 💀 [異教徒] [石板] [古神] [自動失敗]');
 
     const slotCard = SYMBOL_GUIDE_ITEMS[18];
     expect(slotCard.id).toBe('equipment-slots');
-    expect(slotCard.titleHtml).toContain('裝備槽位');
+    expect(slotCard.titleHtml).toBe('裝備槽位');
     expect(slotCard.descriptionHtml).toContain('1 個飾品槽位');
     expect(slotCard.descriptionHtml).toContain('2 個手部槽位');
     expect(slotCard.descriptionHtml).toContain('2 個法術槽位');
+
+    // 驗證 8 個裝備槽位 SVG 均採純白背景（#ffffff）、灰色邊線（#8b929e）且無 radialGradient id 衝突
+    for (const key of [
+      'slotAccessory',
+      'slotHead',
+      'slotBody',
+      'slotAlly',
+      'slotHand',
+      'slotTwoHands',
+      'slotArcane',
+      'slotTwoArcane',
+    ]) {
+      expect(AH_ICONS[key].svg).toContain('fill="#ffffff"');
+      expect(AH_ICONS[key].svg).toContain('stroke="#8b929e"');
+      expect(AH_ICONS[key].svg).not.toContain('radialGradient');
+    }
   });
 });

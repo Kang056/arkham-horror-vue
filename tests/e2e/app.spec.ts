@@ -529,11 +529,15 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
       await expect(vuePage.locator('#symbolGrid .symbol-card')).toHaveCount(19);
       await expect(basePage.locator('#symbolGrid .symbol-card')).toHaveCount(16);
 
-      // 驗證原 6 種混亂符號仍完整保留於符號速查第 7、8 張說明卡
-      await expect(vuePage.locator('#symbolGrid .symbol-card').nth(6).locator('.ah-icon-elder-sign svg').first()).toBeVisible();
+      // 驗證舊印標記標題僅顯示 1 次 icon、混亂標記標題不含 5 個符號 icon 且內文符號順序統一
+      const elderSignCard = vuePage.locator('#symbolGrid .symbol-card').nth(6);
+      await expect(elderSignCard.locator('h4 .ah-icon-elder-sign')).toHaveCount(1);
+
       const origChaosCard = vuePage.locator('#symbolGrid .symbol-card').nth(7);
+      await expect(origChaosCard.locator('h4 .ah-icon-chaos-token')).toHaveCount(1);
+      await expect(origChaosCard.locator('h4 .ah-icon-skull')).toHaveCount(0);
       for (const cls of ['ah-icon-skull', 'ah-icon-cultist', 'ah-icon-tablet', 'ah-icon-elder-thing', 'ah-icon-autofail']) {
-        await expect(origChaosCard.locator(`.${cls} svg`).first()).toBeVisible();
+        await expect(origChaosCard.locator(`p .${cls} svg`).first()).toBeVisible();
       }
 
       // 驗證第 12 張（combat-agility）納入「攻擊」與對應圖示
@@ -549,16 +553,28 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
       await expect(clueDoomCard.locator('.ah-icon-clue svg').first()).toBeVisible();
       await expect(clueDoomCard.locator('.ah-icon-doom svg').first()).toBeVisible();
 
-      // 驗證第 18 張（chaos-bag-tokens）呈現混亂袋與全套 16 個實體混亂標記
+      // 驗證第 18 張（chaos-bag-tokens）呈現混亂袋與全套 16 個實體混亂標記（符號順序與混亂標記統一）
       const chaosBagCard = vuePage.locator('#symbolGrid .symbol-card').nth(17);
       await expect(chaosBagCard.locator('.ah-icon-chaos-bag svg').first()).toBeVisible();
       await expect(chaosBagCard.locator('.ah-icon-chaos-token-plus1 svg').first()).toBeVisible();
       await expect(chaosBagCard.locator('.ah-icon-chaos-token-minus8 svg').first()).toBeVisible();
       await expect(chaosBagCard.locator('.ah-icon-chaos-token-elder-sign svg').first()).toBeVisible();
       await expect(chaosBagCard.locator('.ah-icon-chaos-token-elder-thing svg').first()).toBeVisible();
+      const chaosTokenOrder = await chaosBagCard.locator('p .ah-icon').evaluateAll((els) =>
+        els.map((el) => el.className).filter((c) => c.includes('ah-icon-chaos-token-') && !c.includes('plus') && !c.includes('minus') && !c.includes('token-0')),
+      );
+      expect(chaosTokenOrder.map((c) => c.split(' ').pop())).toEqual([
+        'ah-icon-chaos-token-elder-sign',
+        'ah-icon-chaos-token-skull',
+        'ah-icon-chaos-token-cultist',
+        'ah-icon-chaos-token-tablet',
+        'ah-icon-chaos-token-elder-thing',
+        'ah-icon-chaos-token-autofail',
+      ]);
 
-      // 驗證第 19 張（equipment-slots）呈現全部 8 個裝備槽位圖示
+      // 驗證第 19 張（equipment-slots）標題無 icon 且內文呈現全部 8 個亮色白底裝備槽位圖示
       const slotGuideCard = vuePage.locator('#symbolGrid .symbol-card').nth(18);
+      await expect(slotGuideCard.locator('h4 .ah-icon')).toHaveCount(0);
       for (const cls of [
         'ah-icon-slot-accessory',
         'ah-icon-slot-head',
@@ -569,10 +585,45 @@ test.describe('詭鎮奇談：卡牌速查手冊 E2E 與雙版本行為一致驗
         'ah-icon-slot-arcane',
         'ah-icon-slot-two-arcane',
       ]) {
-        await expect(slotGuideCard.locator(`.${cls} svg`).first()).toBeVisible();
+        const slotSvg = slotGuideCard.locator(`.${cls} svg`).first();
+        await expect(slotSvg).toBeVisible();
+        await expect(slotSvg.locator('circle').first()).toHaveAttribute('fill', '#ffffff');
       }
       await slotGuideCard.scrollIntoViewIfNeeded();
       await vuePage.screenshot({ path: 'test-results/screenshots/02-symbol-guide-19-items.png' });
+
+      // 驗證點擊速查資訊區塊可放大顯示，並支援左右拖曳切換與 Escape 優先關閉放大層
+      await origChaosCard.scrollIntoViewIfNeeded();
+      await origChaosCard.click();
+      const zoomOverlay = vuePage.locator('#symbolZoomOverlay');
+      const zoomCard = vuePage.locator('#symbolZoomCard');
+      await expect(zoomOverlay).toBeVisible();
+      await expect(zoomCard).toHaveAttribute('data-symbol-id', 'chaos-tokens');
+      await expect(vuePage.locator('#symbolZoomCounter')).toHaveText('8 / 19');
+
+      // 模擬滑鼠向左拖曳切換至下一個區塊（第 9 張 damage-horror）
+      const box = await zoomCard.boundingBox();
+      if (!box) throw new Error('symbolZoomCard boundingBox is null');
+      const startX = box.x + box.width * 0.75;
+      const midY = box.y + box.height * 0.5;
+      await vuePage.mouse.move(startX, midY);
+      await vuePage.mouse.down();
+      await vuePage.mouse.move(startX - 120, midY, { steps: 6 });
+      await vuePage.mouse.up();
+      await expect(zoomCard).toHaveAttribute('data-symbol-id', 'damage-horror');
+      await expect(vuePage.locator('#symbolZoomCounter')).toHaveText('9 / 19');
+
+      // 模擬滑鼠向右拖曳切回上一個區塊（第 8 張 chaos-tokens）
+      await vuePage.mouse.move(box.x + box.width * 0.25, midY);
+      await vuePage.mouse.down();
+      await vuePage.mouse.move(box.x + box.width * 0.25 + 120, midY, { steps: 6 });
+      await vuePage.mouse.up();
+      await expect(zoomCard).toHaveAttribute('data-symbol-id', 'chaos-tokens');
+
+      // 按 Escape 僅關閉放大層，外層符號速查彈窗維持開啟
+      await vuePage.keyboard.press('Escape');
+      await expect(zoomOverlay).toHaveCount(0);
+      await expect(vuePage.locator('#symbolModal')).toHaveClass(/\bopen\b/);
 
       // 驗證 SVG 圖示已正確渲染
       const svgCount = await vuePage.locator('#symbolGrid svg').count();
