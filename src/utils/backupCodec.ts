@@ -351,96 +351,142 @@ function base64UrlToUint8Array(base64Url: string): Uint8Array {
   return bytes;
 }
 
-interface CompactSharePayloadV1 {
+interface CompactSharePayloadV2 {
   n: string;
-  i: number;
+  i: string | null;
   m: 0 | 1;
-  c: Array<[number, number]>;
+  c: Array<[string, number]>;
 }
 
-const SHARE_PREFIX = 'v1.';
+const SHARE_PREFIX_V1 = 'v1.';
+const SHARE_PREFIX_V2 = 'v2.';
 
 /**
- * 將單副牌組壓縮編碼為簡短 URL 分享字串（v1.<Base64URL>）
+ * 將單副牌組壓縮編碼為穩定 URL 分享字串（v2.<Base64URL>，以 card.id 編碼避免日後擴充錯位）
  */
 export function encodeDeckShareParam(deck: DeckItem, allCards: Card[] = CARDS): string {
-  const indexMap = new Map<string, number>();
-  allCards.forEach((c, idx) => {
-    indexMap.set(c.id, idx);
+  const cardMap = new Map<string, Card>();
+  allCards.forEach((c) => {
+    cardMap.set(c.id, c);
   });
 
-  const invIndex =
-    deck.investigatorId && indexMap.has(deck.investigatorId)
-      ? indexMap.get(deck.investigatorId)!
-      : -1;
+  const invId =
+    deck.investigatorId && cardMap.get(deck.investigatorId)?.type === '調查員'
+      ? deck.investigatorId
+      : null;
 
-  const cardsCompact: Array<[number, number]> = [];
+  const cardsCompact: Array<[string, number]> = [];
   for (const [cid, rawQty] of Object.entries(deck.cards || {})) {
     const qty = Math.floor(Number(rawQty || 0));
     if (qty <= 0) continue;
-    const cardIdx = indexMap.get(cid);
-    if (cardIdx === undefined) continue;
-    cardsCompact.push([cardIdx, qty]);
+    if (!cardMap.has(cid)) continue;
+    cardsCompact.push([cid, qty]);
   }
-  cardsCompact.sort((a, b) => a[0] - b[0]);
+  cardsCompact.sort((a, b) => a[0].localeCompare(b[0]));
 
-  const compact: CompactSharePayloadV1 = {
+  const compact: CompactSharePayloadV2 = {
     n: deck.name || '',
-    i: invIndex,
+    i: invId,
     m: deck.mode === 'starter' ? 1 : 0,
     c: cardsCompact,
   };
 
   const utf8 = new TextEncoder().encode(JSON.stringify(compact));
-  return `${SHARE_PREFIX}${uint8ArrayToBase64Url(utf8)}`;
+  return `${SHARE_PREFIX_V2}${uint8ArrayToBase64Url(utf8)}`;
 }
 
 /**
- * 解碼 URL 分享參數並回傳驗證與自動補齊專屬卡後之 DeckItem（格式損毀時回傳 null）
+ * 解碼 URL 分享參數並回傳驗證與自動補齊專屬卡後之 DeckItem（同時支援 v2 穩定 ID 與 v1 舊版索引向下相容）
  */
 export function decodeDeckShareParam(
   param: string,
   allCards: Card[] = CARDS,
 ): DeckItem | null {
-  if (typeof param !== 'string' || !param.startsWith(SHARE_PREFIX)) {
+  if (typeof param !== 'string') {
+    return null;
+  }
+
+  const isV2 = param.startsWith(SHARE_PREFIX_V2);
+  const isV1 = !isV2 && param.startsWith(SHARE_PREFIX_V1);
+  if (!isV2 && !isV1) {
     return null;
   }
 
   try {
-    const encodedBody = param.slice(SHARE_PREFIX.length);
+    const prefixLen = isV2 ? SHARE_PREFIX_V2.length : SHARE_PREFIX_V1.length;
+    const encodedBody = param.slice(prefixLen);
     if (!encodedBody) return null;
     const bytes = base64UrlToUint8Array(encodedBody);
     const jsonText = new TextDecoder().decode(bytes);
-    const parsed = JSON.parse(jsonText) as Partial<CompactSharePayloadV1>;
+    const parsed = JSON.parse(jsonText) as {
+      n?: unknown;
+      i?: unknown;
+      m?: unknown;
+      c?: unknown;
+    };
 
     if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.c)) {
       return null;
     }
 
     let inv: Card | null = null;
-    if (typeof parsed.i === 'number' && parsed.i >= 0) {
-      const candidate = allCards[parsed.i];
-      if (!candidate || candidate.type !== '調查員') {
+    const cards: Record<string, number> = {};
+
+    if (isV2) {
+      const cardMap = new Map<string, Card>();
+      allCards.forEach((c) => {
+        cardMap.set(c.id, c);
+      });
+
+      if (typeof parsed.i === 'string' && parsed.i.length > 0) {
+        const candidate = cardMap.get(parsed.i);
+        if (!candidate || candidate.type !== '調查員') {
+          return null;
+        }
+        inv = candidate;
+      } else if (parsed.i !== null) {
         return null;
       }
-      inv = candidate;
-    } else if (parsed.i !== -1) {
-      return null;
-    }
 
-    const cards: Record<string, number> = {};
-    for (const pair of parsed.c) {
-      if (!Array.isArray(pair) || pair.length < 2) return null;
-      const cardIdx = Number(pair[0]);
-      const qty = Math.floor(Number(pair[1]));
-      if (!Number.isInteger(cardIdx) || cardIdx < 0 || cardIdx >= allCards.length) continue;
-      if (!Number.isFinite(qty) || qty <= 0) continue;
-      const card = allCards[cardIdx];
-      if (inv && !isCardLegalForInvestigator(card, inv)) continue;
-      if (!inv && (card.type === '調查員' || card.faction === '遭遇／劇本' || card.faction === '規則速查')) {
-        continue;
+      for (const pair of parsed.c) {
+        if (!Array.isArray(pair) || pair.length < 2) return null;
+        const cid = pair[0];
+        const qty = Math.floor(Number(pair[1]));
+        if (typeof cid !== 'string' || !cid) continue;
+        if (!Number.isFinite(qty) || qty <= 0) continue;
+        const card = cardMap.get(cid);
+        if (!card) continue;
+        if (inv && !isCardLegalForInvestigator(card, inv)) continue;
+        if (!inv && (card.type === '調查員' || card.faction === '遭遇／劇本' || card.faction === '規則速查')) {
+          continue;
+        }
+        cards[card.id] = Math.min(getMaxCopiesForCard(card, inv), qty);
       }
-      cards[card.id] = Math.min(getMaxCopiesForCard(card, inv), qty);
+    } else {
+      // v1 舊版向下相容：以 CARDS 陣列索引解析
+      if (typeof parsed.i === 'number' && parsed.i >= 0) {
+        const candidate = allCards[parsed.i];
+        if (!candidate || candidate.type !== '調查員') {
+          return null;
+        }
+        inv = candidate;
+      } else if (parsed.i !== -1) {
+        return null;
+      }
+
+      for (const pair of parsed.c) {
+        if (!Array.isArray(pair) || pair.length < 2) return null;
+        const cardIdx = Number(pair[0]);
+        const qty = Math.floor(Number(pair[1]));
+        if (!Number.isInteger(cardIdx) || cardIdx < 0 || cardIdx >= allCards.length) continue;
+        if (!Number.isFinite(qty) || qty <= 0) continue;
+        const card = allCards[cardIdx];
+        if (inv && !isCardLegalForInvestigator(card, inv)) continue;
+        if (!inv && (card.type === '調查員' || card.faction === '遭遇／劇本' || card.faction === '規則速查')) {
+          continue;
+        }
+        cards[card.id] = Math.min(getMaxCopiesForCard(card, inv), qty);
+      }
     }
 
     const mode: DeckBuildMode = parsed.m === 1 ? 'starter' : 'campaign';
