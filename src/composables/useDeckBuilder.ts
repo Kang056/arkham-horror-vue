@@ -66,6 +66,7 @@ export interface DeckBuilderStore {
   createNewDeck: () => void;
   switchDeck: (deckId: string) => void;
   deleteDeck: (deckId: string) => void;
+  deleteAllDecks: () => void;
   selectInvestigatorForDeck: (invId: string) => void;
   addSignatureCards: () => void;
   clearActiveDeckCards: () => void;
@@ -141,20 +142,34 @@ function loadDecks(allCards: Card[]): DeckItem[] {
   }
 }
 
-/** 建立牌組建構器狀態管理實例 */
+/** 深拷貝牌組物件，隔離編輯中草稿與已存檔紀錄 */
+function cloneDeckItem(deck: DeckItem): DeckItem {
+  return {
+    id: deck.id,
+    name: deck.name,
+    investigatorId: deck.investigatorId,
+    cards: { ...(deck.cards || {}) },
+    updatedAt: deck.updatedAt,
+    mode: deck.mode === 'starter' ? 'starter' : 'campaign',
+    ...(deck.baselineCards ? { baselineCards: { ...deck.baselineCards } } : {}),
+  };
+}
+
+/** 建立牌組建構器狀態管理實例（編輯中牌組為草稿，僅手動點擊儲存或匯入才持久化） */
 function createDeckBuilderStore(
   allCards: Card[],
   isIsolated: boolean,
 ): DeckBuilderStore {
   const investigators = allCards.filter((c) => c.type === '調查員');
 
+  // 僅讀取真正已儲存於 localStorage 的牌組（不再自動產生未儲存的空牌組）
   const initialDecks = loadDecks(allCards);
-  if (initialDecks.length === 0) {
-    initialDecks.push(createEmptyDeck('campaign'));
-  }
+  const initialDraft =
+    initialDecks.length > 0 ? cloneDeckItem(initialDecks[0]) : createEmptyDeck('campaign');
 
   const decks = ref<DeckItem[]>(initialDecks);
-  const activeDeckId = ref<string>(initialDecks[0].id);
+  const draftDeck = ref<DeckItem>(initialDraft);
+  const activeDeckId = ref<string>(initialDraft.id);
   const cardSearch = ref<string>('');
   const cardFilter = ref<string>('全部');
   const saveStatus = ref<string>('');
@@ -185,34 +200,16 @@ function createDeckBuilderStore(
     }
   }
 
-  /** 目前編輯中的牌組 */
-  const activeDeck = computed<DeckItem>(() => {
-    let found = decks.value.find((d) => d.id === activeDeckId.value);
-    if (!found) {
-      if (decks.value.length === 0) {
-        const empty = createEmptyDeck('campaign');
-        decks.value = [empty];
-      }
-      found = decks.value[0];
-      activeDeckId.value = found.id;
-    }
-    return found;
-  });
+  /** 目前編輯中的牌組（獨立草稿，未點擊儲存前不寫入 localStorage） */
+  const activeDeck = computed<DeckItem>(() => draftDeck.value);
 
   /** 目前組牌模式（向下相容缺 mode 視為 'campaign'） */
   const activeDeckMode = computed<DeckBuildMode>(() => {
     return activeDeck.value.mode === 'starter' ? 'starter' : 'campaign';
   });
 
-  /** 有內容或已命名的已存牌組數量（顯示於頂部／抽屜導覽計數） */
-  const savedDeckCount = computed<number>(() => {
-    return decks.value.filter(
-      (d) =>
-        d.name.trim().length > 0 ||
-        Boolean(d.investigatorId) ||
-        Object.keys(d.cards || {}).length > 0,
-    ).length;
-  });
+  /** 已正式儲存於本地端的牌組數量（顯示於首頁／抽屜導覽計數） */
+  const savedDeckCount = computed<number>(() => decks.value.length);
 
   /** 目前選取的調查員卡片 */
   const selectedInvestigator = computed<Card | null>(() => {
@@ -367,71 +364,93 @@ function createDeckBuilderStore(
     return deck.name.trim() || (st.inv ? `${st.inv.name} 牌組` : `未命名牌組 ${index + 1}`);
   }
 
-  /** 更新目前牌組名稱（即時儲存） */
+  /** 更新目前牌組名稱（僅更新草稿，點擊「儲存牌組」才持久化） */
   function updateActiveDeckName(name: string): void {
     activeDeck.value.name = name;
     activeDeck.value.updatedAt = Date.now();
-    persistDecks();
   }
 
-  /** 設定目前牌組之組牌模式（'starter' | 'campaign'） */
+  /** 設定目前牌組之組牌模式（'starter' | 'campaign'，僅更新草稿） */
   function setActiveDeckMode(mode: DeckBuildMode): void {
     activeDeck.value.mode = mode;
     if (mode === 'starter' && cardFilter.value === '升級卡') {
       cardFilter.value = '全部';
     }
     activeDeck.value.updatedAt = Date.now();
-    persistDecks();
     flashSaveStatus(mode === 'starter' ? '已切換為起始牌組模式 (Lv.0)' : '已切換為劇本升級模式');
   }
 
-  /** 點擊手動儲存按鈕 */
+  /** 點擊手動儲存按鈕：正式寫入已存牌組列表並持久化至 localStorage */
   function saveActiveDeck(): void {
     const trimmed = activeDeck.value.name.trim();
     if (trimmed) {
       activeDeck.value.name = trimmed;
     }
     activeDeck.value.updatedAt = Date.now();
+    const snapshot = cloneDeckItem(activeDeck.value);
+    const idx = decks.value.findIndex((d) => d.id === snapshot.id);
+    if (idx >= 0) {
+      decks.value[idx] = snapshot;
+    } else {
+      decks.value.unshift(snapshot);
+    }
     persistDecks();
     flashSaveStatus('✓ 已儲存至本地端');
   }
 
-  /** 建立新空白牌組並切換過去（同時清空搜尋與篩選） */
+  /** 建立新空白草稿並切換過去（未點擊儲存前不寫入已存列表） */
   function createNewDeck(): void {
     const nd = createEmptyDeck('campaign');
-    decks.value.unshift(nd);
+    draftDeck.value = nd;
     activeDeckId.value = nd.id;
     cardSearch.value = '';
     cardFilter.value = '全部';
-    persistDecks();
-    flashSaveStatus('已建立新牌組');
+    flashSaveStatus('已建立新牌組草稿（點擊「儲存牌組」即可保存）');
   }
 
-  /** 切換已存牌組（同時清空搜尋與篩選） */
+  /** 切換至指定已存牌組（載入獨立草稿副本） */
   function switchDeck(deckId: string): void {
-    if (!decks.value.some((d) => d.id === deckId)) return;
-    activeDeckId.value = deckId;
+    const target = decks.value.find((d) => d.id === deckId);
+    if (!target) return;
+    draftDeck.value = cloneDeckItem(target);
+    activeDeckId.value = target.id;
     cardSearch.value = '';
     cardFilter.value = '全部';
   }
 
-  /** 刪除指定牌組（至少保留 1 組空白牌組） */
+  /** 移除指定已存牌組（可移除所有牌組至 0 副） */
   function deleteDeck(deckId: string): void {
-    let remaining = decks.value.filter((d) => d.id !== deckId);
-    if (remaining.length === 0) {
-      remaining = [createEmptyDeck('campaign')];
-    }
+    const remaining = decks.value.filter((d) => d.id !== deckId);
     decks.value = remaining;
     if (activeDeckId.value === deckId) {
-      activeDeckId.value = remaining[0].id;
+      if (remaining.length > 0) {
+        draftDeck.value = cloneDeckItem(remaining[0]);
+        activeDeckId.value = remaining[0].id;
+      } else {
+        const empty = createEmptyDeck('campaign');
+        draftDeck.value = empty;
+        activeDeckId.value = empty.id;
+      }
     }
     persistDecks();
-    flashSaveStatus('已刪除牌組');
+    flashSaveStatus('已移除牌組');
+  }
+
+  /** 移除全部已存牌組並重置為空白草稿 */
+  function deleteAllDecks(): void {
+    decks.value = [];
+    const empty = createEmptyDeck('campaign');
+    draftDeck.value = empty;
+    activeDeckId.value = empty.id;
+    cardSearch.value = '';
+    cardFilter.value = '全部';
+    persistDecks();
+    flashSaveStatus('已移除全部已存牌組');
   }
 
   /**
    * 選擇調查員（自動清洗不合法卡牌、截斷張數並自動納入鎖定專屬卡與弱點，
-   * 重置 cardFilter 為「全部」並保留 cardSearch）
+   * 僅更新草稿不自動儲存）
    */
   function selectInvestigatorForDeck(invId: string): void {
     const inv = investigators.find((i) => i.id === invId);
@@ -451,7 +470,6 @@ function createDeckBuilderStore(
     deck.cards = ensured.cards;
     deck.updatedAt = Date.now();
     cardFilter.value = '全部';
-    persistDecks();
     flashSaveStatus(`已選擇 ${inv.name} 並自動鎖定專屬卡`);
   }
 
@@ -462,7 +480,6 @@ function createDeckBuilderStore(
     const ensured = ensureSignatureCardsInDeck(activeDeck.value, allCards);
     activeDeck.value.cards = ensured.cards;
     activeDeck.value.updatedAt = Date.now();
-    persistDecks();
     flashSaveStatus(`已確認納入 ${inv.name} 的全部專屬卡與弱點`);
   }
 
@@ -480,7 +497,6 @@ function createDeckBuilderStore(
       activeDeck.value.cards = ensured.cards;
     }
     activeDeck.value.updatedAt = Date.now();
-    persistDecks();
     flashSaveStatus('已清空一般卡牌（專屬卡與弱點維持鎖定）');
   }
 
@@ -503,25 +519,22 @@ function createDeckBuilderStore(
 
     activeDeck.value.cards = nextCards;
     activeDeck.value.updatedAt = Date.now();
-    persistDecks();
     if (removedCount > 0) {
       flashSaveStatus(`已移除 ${removedCount} 種 Lv.1+ 高階卡`);
     }
   }
 
-  /** 將目前牌組卡牌複製為劇本基準快照 */
+  /** 將目前牌組卡牌複製為劇本基準快照（僅更新草稿） */
   function snapshotBaseline(): void {
     activeDeck.value.baselineCards = { ...activeDeck.value.cards };
     activeDeck.value.updatedAt = Date.now();
-    persistDecks();
-    flashSaveStatus('✓ 已儲存劇本基準快照');
+    flashSaveStatus('✓ 已設定劇本基準快照（請記得儲存牌組）');
   }
 
-  /** 清除劇本基準快照 */
+  /** 清除劇本基準快照（僅更新草稿） */
   function clearBaseline(): void {
     delete activeDeck.value.baselineCards;
     activeDeck.value.updatedAt = Date.now();
-    persistDecks();
     flashSaveStatus('已清除劇本基準快照');
   }
 
@@ -535,7 +548,6 @@ function createDeckBuilderStore(
     }
     delete activeDeck.value.cards[cardId];
     activeDeck.value.updatedAt = Date.now();
-    persistDecks();
   }
 
   /** 點擊合法卡牌卡片切換選取狀態（鎖定專屬卡已選時不可取消） */
@@ -553,7 +565,6 @@ function createDeckBuilderStore(
       activeDeck.value.cards[cardId] = 1;
     }
     activeDeck.value.updatedAt = Date.now();
-    persistDecks();
   }
 
   /** 增減牌組內單張卡牌的張數（受限於單卡張數上限與專屬卡不可低於 1 之鎖定） */
@@ -567,7 +578,6 @@ function createDeckBuilderStore(
     if (isLockedSignatureCard(card, inv)) {
       activeDeck.value.cards[cardId] = 1;
       activeDeck.value.updatedAt = Date.now();
-      persistDecks();
       return;
     }
 
@@ -577,7 +587,6 @@ function createDeckBuilderStore(
       activeDeck.value.cards[cardId] = Math.min(maxQty, nextQty);
     }
     activeDeck.value.updatedAt = Date.now();
-    persistDecks();
   }
 
   /** 批次匯入已驗證牌組（支援 'merge' 合併或 'replace' 完整覆蓋，自動補齊專屬卡） */
@@ -598,10 +607,15 @@ function createDeckBuilderStore(
     );
 
     if (strategy === 'replace') {
-      const next =
-        normalizedIncoming.length > 0 ? normalizedIncoming : [createEmptyDeck('campaign')];
-      decks.value = next;
-      activeDeckId.value = next[0].id;
+      decks.value = normalizedIncoming;
+      if (normalizedIncoming.length > 0) {
+        draftDeck.value = cloneDeckItem(normalizedIncoming[0]);
+        activeDeckId.value = normalizedIncoming[0].id;
+      } else {
+        const empty = createEmptyDeck('campaign');
+        draftDeck.value = empty;
+        activeDeckId.value = empty.id;
+      }
       cardSearch.value = '';
       cardFilter.value = '全部';
       persistDecks();
@@ -623,6 +637,7 @@ function createDeckBuilderStore(
 
     if (mergedAdded.length > 0) {
       decks.value = [...mergedAdded, ...decks.value];
+      draftDeck.value = cloneDeckItem(mergedAdded[0]);
       activeDeckId.value = mergedAdded[0].id;
       persistDecks();
       flashSaveStatus(`已合併匯入 ${mergedAdded.length} 副牌組`);
@@ -651,6 +666,7 @@ function createDeckBuilderStore(
     );
 
     decks.value.unshift(ensured);
+    draftDeck.value = cloneDeckItem(ensured);
     activeDeckId.value = ensured.id;
     cardSearch.value = '';
     cardFilter.value = '全部';
@@ -687,6 +703,7 @@ function createDeckBuilderStore(
     createNewDeck,
     switchDeck,
     deleteDeck,
+    deleteAllDecks,
     selectInvestigatorForDeck,
     addSignatureCards,
     clearActiveDeckCards,

@@ -1988,7 +1988,7 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
 /* 調查員組牌器卡片網格與樣式：全面對齊卡牌速查手冊 .card-grid / .card-item 尺寸、邊框與資訊排版 */
 .deck-inv-grid,
 .deck-pick-grid {
-  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
   gap: 14px;
 }
 
@@ -2001,6 +2001,15 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   gap: 13px;
   border-radius: 14px;
   padding: 13px 14px 13px 22px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.deck-inv-card .card-body,
+.deck-pick-card .card-body {
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .deck-thumb-clickable {
@@ -2075,7 +2084,6 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
 .icon-btn,
 .modal-btn,
 .reset-btn,
-.view-btn,
 .symbol-zoom-nav-btn,
 .deck-new-btn,
 .deck-mini-btn,
@@ -2094,7 +2102,6 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
 .icon-btn:hover:not(:disabled),
 .modal-btn:hover:not(:disabled),
 .reset-btn:hover:not(:disabled),
-.view-btn:hover:not(:disabled),
 .symbol-zoom-nav-btn:hover:not(:disabled),
 .deck-new-btn:hover:not(:disabled),
 .deck-mini-btn:hover:not(:disabled),
@@ -2109,7 +2116,6 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
 /* 選中／主要操作按鈕：Primary 主題色（暖金羊皮紙漸層）＋深青綠字體 */
 .pill.active,
 .icon-btn.active,
-.view-btn.active,
 .deck-save-btn {
   background-image: var(--btn-primary-bg);
   border-color: var(--accent-light);
@@ -2124,45 +2130,52 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
 
 .pill.active:hover:not(:disabled),
 .icon-btn.active:hover:not(:disabled),
-.view-btn.active:hover:not(:disabled),
 .deck-save-btn:hover:not(:disabled) {
   color: #062b2a;
   filter: brightness(1.04);
 }
 
-/* 詳情彈窗「正面（能力）／背面（組牌）」切換按鈕：配色對調，以 Accent 深青綠強調色代表已點選正在查看 */
+/* 全系統切換按鈕（Tab / Segmented Control：檢視切換、正背面切換）統一風格：
+   未選取為深黑色、選取為系統 Accent 深青綠強調色 */
+.view-toggle,
+.side-switch {
+  border: 1px solid var(--accent-border);
+  background: #0a0f10;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.view-btn,
 .side-btn {
-  background-image: var(--btn-primary-bg);
-  border-color: var(--primary-border);
-  color: #093b39;
-  font-weight: 800;
-  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.62);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 252, 240, 0.72),
-    0 2px 6px rgba(0, 0, 0, 0.3);
+  background: #0c1213;
+  background-image: none;
+  border: none;
+  color: var(--text-soft);
+  font-weight: 700;
+  text-shadow: none;
+  box-shadow: none;
+  transition: background 0.14s ease, color 0.14s ease;
 }
 
-.side-btn:hover:not(:disabled) {
-  color: #062b2a;
-  filter: brightness(1.05);
+.view-btn:hover:not(:disabled):not(.active),
+.side-btn:hover:not(:disabled):not(.active) {
+  background: #131c1e;
+  color: var(--text);
 }
 
+.view-btn.active,
 .side-btn.active {
   background-image: var(--btn-accent-bg);
-  border-color: var(--accent-light);
   color: var(--primary);
   font-weight: 800;
   text-shadow: 0 1px 2px rgba(4, 16, 16, 0.75);
-  box-shadow:
-    inset 0 0 0 1.5px rgba(229, 216, 184, 0.25),
-    inset 0 1px 0 rgba(235, 224, 198, 0.22),
-    0 4px 12px rgba(0, 0, 0, 0.42);
+  box-shadow: inset 0 1px 0 rgba(235, 224, 198, 0.22);
 }
 
+.view-btn.active:hover:not(:disabled),
 .side-btn.active:hover:not(:disabled) {
-  border-color: var(--primary);
   color: #fff8e7;
-  filter: brightness(1.1);
+  filter: brightness(1.08);
 }
 
 .topbar {

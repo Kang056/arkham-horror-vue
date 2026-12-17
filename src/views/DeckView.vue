@@ -30,6 +30,7 @@ const {
   createNewDeck,
   switchDeck,
   deleteDeck,
+  deleteAllDecks,
   selectInvestigatorForDeck,
   setActiveDeckMode,
   removeStarterViolations,
@@ -78,8 +79,8 @@ const {
 <template>
   <main class="deck-page tool-page-shell">
     <div class="tool-page-container deck-page-main">
-      <!-- 統一工具頁標頭卡 -->
-      <section class="tool-surface-panel tool-page-header" aria-labelledby="deckPageHeading">
+      <!-- 統一扁平化工具頁標頭（無多餘外盒） -->
+      <section class="tool-page-header" aria-labelledby="deckPageHeading">
         <div class="tool-page-head-row">
           <div>
             <span class="tool-page-eyebrow">DECK BUILDER · 調查員牌庫建構</span>
@@ -181,6 +182,7 @@ const {
       @create-new-deck="createNewDeck"
       @switch-deck="switchDeck"
       @delete-deck="deleteDeck"
+      @delete-all-decks="deleteAllDecks"
       @update-deck-name="updateActiveDeckName"
       @save-deck="saveActiveDeck"
       @select-investigator="selectInvestigatorForDeck"
@@ -206,7 +208,7 @@ const {
 }
 
 /* 隱藏嵌入式組牌器內重複的主標題文字，保留右側匯出／分享工具鈕 */
-.deck-page-main :deep(.deck-embedded-sheet > .modal-header > .modal-title) {
+.deck-page-main :deep(.deck-workspace-header > .modal-title) {
   visibility: hidden;
   width: 0;
   overflow: hidden;

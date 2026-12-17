@@ -35,7 +35,7 @@ function onClearClick(): void {
 </script>
 
 <template>
-  <header class="topbar tool-surface-panel tool-page-header">
+  <header class="topbar tool-page-header">
     <div class="topbar-inner">
       <div class="title-row tool-page-head-row">
         <div class="topbar-context">

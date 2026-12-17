@@ -1325,9 +1325,47 @@ describe('R1 & R2 & R4 調查員牌組建構器狀態管理（useDeckBuilder.ts 
       expect(mergedDeck.cards[sc.id]).toBe(1);
     }
 
-    // 3. importDecks('replace')：完整覆蓋且空陣列時仍至少保留 1 組空白牌組
+    // 3. importDecks('replace')：完整覆蓋空陣列時清空已存清單並重置為空白草稿
     store.importDecks([], 'replace');
+    expect(store.decks.value).toHaveLength(0);
+    expect(store.activeDeck.value.investigatorId).toBeNull();
+    expect(store.activeDeckId.value).toBe(store.activeDeck.value.id);
+  });
+
+  it('未點擊儲存前不自動寫入已存牌組，並支援單副刪至 0 副與一鍵移除全部牌組', () => {
+    const store = useDeckBuilder(CARDS, { isolated: true });
+    // 初始無存檔時已存清單為空
+    expect(store.decks.value).toHaveLength(0);
+    expect(store.savedDeckCount.value).toBe(0);
+
+    // 僅編輯草稿（未點擊儲存）不應寫入已存清單
+    store.updateActiveDeckName('未儲存測試草稿');
+    store.selectInvestigatorForDeck('AHC100_1');
+    expect(store.decks.value).toHaveLength(0);
+    expect(store.savedDeckCount.value).toBe(0);
+
+    // 手動點擊儲存才正式入庫
+    store.saveActiveDeck();
     expect(store.decks.value).toHaveLength(1);
-    expect(store.activeDeckId.value).toBe(store.decks.value[0].id);
+    expect(store.savedDeckCount.value).toBe(1);
+    const savedId = store.decks.value[0].id;
+
+    // 單副刪除可移除最後一副至 0 副
+    store.deleteDeck(savedId);
+    expect(store.decks.value).toHaveLength(0);
+    expect(store.savedDeckCount.value).toBe(0);
+
+    // 建立並儲存兩副後，一鍵移除全部牌組可全數清空
+    store.updateActiveDeckName('牌組 A');
+    store.saveActiveDeck();
+    store.createNewDeck();
+    store.updateActiveDeckName('牌組 B');
+    store.saveActiveDeck();
+    expect(store.decks.value).toHaveLength(2);
+
+    store.deleteAllDecks();
+    expect(store.decks.value).toHaveLength(0);
+    expect(store.savedDeckCount.value).toBe(0);
+    expect(store.activeDeck.value.name).toBe('');
   });
 });

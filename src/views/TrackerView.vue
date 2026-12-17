@@ -599,6 +599,17 @@ const investigatorThumbUrl = computed<string>(() => {
   gap: 12px;
 }
 
+/* 頁首區扁平化（移除外盒邊框與陰影，與其他三頁一致減少層數） */
+.tracker-hero-panel {
+  background: transparent;
+  background-image: none;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 0 0 18px;
+  box-shadow: none;
+}
+
 .tracker-head {
   display: flex;
   flex-wrap: wrap;
@@ -812,9 +823,9 @@ const investigatorThumbUrl = computed<string>(() => {
 .phase-step-btn {
   padding: 10px 8px;
   border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--bg-card);
-  color: var(--text-muted);
+  border: 1px solid var(--accent-border);
+  background: #0c1213;
+  color: var(--text-soft);
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
@@ -825,16 +836,16 @@ const investigatorThumbUrl = computed<string>(() => {
   transition: all 0.14s ease;
 }
 
-.phase-step-btn:hover {
-  border-color: var(--gold);
+.phase-step-btn:hover:not(.active) {
+  background: #131c1e;
   color: var(--text);
 }
 
 .phase-step-btn.active {
-  border-color: var(--gold);
-  background: rgba(217, 174, 95, 0.16);
-  color: var(--gold);
-  box-shadow: 0 0 0 1px rgba(217, 174, 95, 0.35);
+  border-color: var(--accent-light);
+  background-image: var(--btn-accent-bg);
+  color: var(--primary);
+  box-shadow: inset 0 1px 0 rgba(235, 224, 198, 0.22);
 }
 
 .phase-step-order {
@@ -848,8 +859,8 @@ const investigatorThumbUrl = computed<string>(() => {
 }
 
 .phase-step-btn.active .phase-step-order {
-  background: var(--gold);
-  color: #141109;
+  background: var(--primary);
+  color: #093b39;
 }
 
 .phase-guide-box {

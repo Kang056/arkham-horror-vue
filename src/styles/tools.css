@@ -46,11 +46,18 @@ html {
     0 8px 20px rgba(0, 0, 0, 0.34);
 }
 
-/* 共通工具頁標頭排版（統一 eyebrow / h1 / 副標 / 右側操作鈕層級） */
+/* 共通工具頁標頭排版（扁平化無外框，僅以底部細線分隔，減少頁面層數） */
 .tool-page-header {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  background: transparent;
+  background-image: none;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 0 0 16px;
+  box-shadow: none;
 }
 
 .tool-page-head-row {
