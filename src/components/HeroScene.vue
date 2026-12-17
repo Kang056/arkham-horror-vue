@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 
-// 相容 GitHub Pages 子路徑的 Hero 素材網址
+// 相容 GitHub Pages 子路徑的 Hero 素材網址（全數壓縮為 WebP）
 const baseUrl = import.meta.env.BASE_URL || '/';
-const heroBgSrc = `${baseUrl}img/hero/hero-bg.jpg`;
-const heroMoonSrc = `${baseUrl}img/hero/hero-moon.png`;
-const heroMuzzleSrc = `${baseUrl}img/hero/hero-muzzle-flash.png`;
-const heroAxeSrc = `${baseUrl}img/hero/hero-axe.png`;
-const heroAxeGlintSrc = `${baseUrl}img/hero/hero-axe-glint.png`;
-const heroFogSrc = `${baseUrl}img/hero/hero-fog.png`;
-const heroMonsterSrc = `${baseUrl}img/hero/hero-monster.png`;
+const heroBgSrc = `${baseUrl}img/hero/hero-bg.webp`;
+const heroMoonSrc = `${baseUrl}img/hero/hero-moon.webp`;
+const heroMuzzleSrc = `${baseUrl}img/hero/hero-muzzle-flash.webp`;
+const heroAxeSrc = `${baseUrl}img/hero/hero-axe.webp`;
+const heroAxeGlintSrc = `${baseUrl}img/hero/hero-axe-glint.webp`;
+const heroFogSrc = `${baseUrl}img/hero/hero-fog.webp`;
+const heroMonsterSrc = `${baseUrl}img/hero/hero-monster.webp`;
 
 // 系統動態減弱動作偏好狀態
 const prefersReducedMotion = ref(false);
