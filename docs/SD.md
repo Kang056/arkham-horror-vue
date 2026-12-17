@@ -124,3 +124,15 @@
 
 - **建置驗證閘門**：`npm ci` → `npm run typecheck`（`vue-tsc --noEmit`） → `npm run test:unit`（47 項全數通過） → `npm run build` → `actions/upload-pages-artifact` → `actions/deploy-pages`。
 - **基準標籤檢出**：`actions/checkout@v4` 維持 `fetch-depth: 0` 以保留 `baseline-v1` 標籤供 CI 執行基準資料比對。
+
+
+---
+
+## 9. 系統優化與架構演進紀錄（v2.2）
+
+- **混亂袋 URL 同步防覆寫（`src/composables/useUrlSync.ts`）**：`useChaosBagUrlSync()` 於初始載入或路由查詢變動時，先比對 `scenario` / `diff` 是否與目前本地 `localStorage` 狀態不同；若相同則直接略過，避免 F5 重新整理覆蓋自訂標記數量、封印狀態與已抽紀錄。
+- **牌組分享連結穩定編碼（`src/utils/backupCodec.ts`）**：升級為 `v2.<Base64URL>` 格式，改以穩定的 `card.id` 儲存調查員與卡牌張數（防止日後擴充或重排 `CARDS` 造成錯位），並於 `decodeDeckShareParam()` 完整保留舊版 `v1.`（陣列索引）之向下相容解碼。
+- **打包分包與資源最佳化**：
+  - `vite.config.ts` 設定 `manualChunks` 拆分 `vendor-vue`（Vue / Vue Router）、`data-cards`（359 張卡牌）與 `data-icons`（79 個 SVG），主入口 `index-*.js` 由 ~1.25 MB 降至 ~87 KB。
+  - `public/img/hero/` 9 張首頁與木紋圖檔全面轉換為 `.webp` 格式（總體積由 3.52 MB 降至 783 KB，節省 78.3%），同步更新 `tests/data-integrity.spec.ts` 白名單。
+  - `index.html` 改為非阻塞載入 Google Fonts `Noto Serif TC`（`media="print" onload="this.media='all'"` + `<noscript>` fallback）。
