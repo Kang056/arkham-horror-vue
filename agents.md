@@ -94,6 +94,7 @@ types/ ◀── data/ ◀── utils/（純函式） ◀── composables/（
 3. **Hero 動畫效能與無障礙硬性檢核（Playwright E2E 會強制掃描）**
    - `tests/e2e/advanced-features.spec.ts` 會掃描所有 CSS `@keyframes`，**嚴禁**在動畫中使用 `top`/`left`/`right`/`bottom`/`width`/`height`/`margin`/`padding`/`box-shadow`/`background-position`；僅允許 `transform` 與 `opacity`。
    - 所有新增動效皆須同時於 `.reduced-motion` class 與 `@media (prefers-reduced-motion: reduce)` 中完整停用。
+   - 捲動與滑鼠互動動效統一使用 GSAP：區塊動效以 `data-motion` / `data-parallax` / `data-scrub` / `data-countup` 宣告並由 `useScrollMotion.ts` 驅動；全站游標／磁吸／3D 傾斜／進度條由 `App.vue` 掛載的 `useInteractiveEffects.ts` 以事件委派處理。**不可**將 GSAP 動畫套在已有 Vue `:style` transform 綁定的元素上（會互相覆寫），請改套於其子元素。
    - `HeroScene.vue` 內所有 1920×1080 圖層必須放在 `.hero-stage-16x9` 內，確保桌機／平板／直立手機的百分比 `transform-origin` 零偏移。
 4. **CSS 權重與 `background` Shorthand 覆蓋陷阱**
    - 全域樣式位於 `src/styles/main.css`（超過 2,200 行），與各 `.vue` 元件的 `<style scoped>` 並存。
