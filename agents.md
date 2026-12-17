@@ -115,7 +115,7 @@ types/ ◀── data/ ◀── utils/（純函式） ◀── composables/（
 ## 6. 開發規範與 AI 角色分工
 
 ### 開發規模分級（務必優先啟用 `.agents/skills/dev-task-triage/SKILL.md`）
-- **小需求**（單純文案／樣式微調、單點 Bugfix、不跨模組）：直接於 `main` 快速實作 → 針對異動處簡易驗證（`typecheck` + `test:unit` + `build`）→ commit + push。
+- **小需求**（單純文案／樣式微調、單點 Bugfix、不跨模組）：自 `main` 開立功能分支 `feat/...` → 精簡規劃與小步 commit → 同步更新 `docs/UI_UX.md` 或 `SD.md` → 針對異動處簡易驗證（`typecheck` + `test:unit` + `build`）→ commit + push。
 - **中需求**（跨 2–5 檔案、局部 UI/互動改版、新增單一視覺素材）：自 `main` 開立功能分支 `feat/...` → 精簡規劃與小步 commit → 同步更新 `docs/UI_UX.md` 或 `SD.md` → 驗證通過後 `--no-ff` 合併回 `main` 並推送。
 - **大需求**（新功能模組、資料結構變動、多頁架構改版）：開立功能分支 → 依序完成 SA / UI_UX / SD 規格同步 → 小步前進開發 → 全套單元測試＋Playwright E2E 驗收 → 合併回 `main` 並推送。
 
