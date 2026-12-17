@@ -27,7 +27,6 @@ const {
   unsealToken,
   adjustTokenCount,
   setTokenCount,
-  resetBagToPreset,
 } = useChaosBag();
 
 useChaosBagUrlSync();
@@ -36,6 +35,11 @@ useChaosBagUrlSync();
 const selectedScenario = ref<ChaosScenarioId>(state.value.scenarioId);
 const selectedDifficulty = ref<ChaosDifficulty>(state.value.difficulty);
 const showAllReference = ref(false);
+
+// 頂部進階區塊預設全部收合，聚焦於技能檢定抽取區
+const showScenarioPanel = ref(false);
+const showOddsPanel = ref(false);
+const showPoolPanel = ref(false);
 
 watch(
   () => [state.value.scenarioId, state.value.difficulty] as const,
@@ -59,9 +63,12 @@ function handleSelectDifficulty(difficulty: ChaosDifficulty): void {
   applyPreset(selectedScenario.value, difficulty);
 }
 
-/** 點擊「套用劇本預設」按鈕 */
-function handleApplyPreset(): void {
-  applyPreset(selectedScenario.value, selectedDifficulty.value);
+/** 單次抽取標記：若已有已抽標記則先自動放回袋中（保留封印），再抽新的一枚 */
+function handleSingleDraw(): void {
+  if (state.value.drawnTokens.length > 0) {
+    finishCheck();
+  }
+  drawToken();
 }
 
 /** 預先渲染 16 種圓形實體混亂標記 SVG（確保內嵌漸層 ID 唯一） */
@@ -104,6 +111,9 @@ const totalPoolCount = computed<number>(() => {
     0,
   );
 });
+
+/** 是否可開始新一次單抽（放回已抽標記後至少有 1 枚未封印標記） */
+const canStartNewDraw = computed<boolean>(() => totalPoolCount.value - totalSealed.value > 0);
 
 /** 查詢當前劇本之官方參考卡資料 */
 const activeReferenceCard = computed(() => {
@@ -224,96 +234,116 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
             </p>
           </div>
 
-          <div class="setup-actions">
+          <div class="setup-actions" role="group" aria-label="混亂袋設定與輔助面板開關">
             <button
-              id="chaosApplyPresetBtn"
+              id="chaosToggleScenarioBtn"
               type="button"
-              class="chaos-btn chaos-btn-gold"
-              @click="handleApplyPreset"
+              class="chaos-toggle-btn"
+              :class="{ active: showScenarioPanel }"
+              :aria-expanded="showScenarioPanel"
+              @click="showScenarioPanel = !showScenarioPanel"
             >
-              套用劇本預設
+              <span>劇本與參考卡</span>
+              <span class="toggle-caret" aria-hidden="true">{{ showScenarioPanel ? '▴' : '▾' }}</span>
             </button>
             <button
-              id="chaosResetBagBtn"
+              id="chaosToggleOddsBtn"
               type="button"
-              class="chaos-btn chaos-btn-ghost"
-              @click="resetBagToPreset"
+              class="chaos-toggle-btn"
+              :class="{ active: showOddsPanel }"
+              :aria-expanded="showOddsPanel"
+              @click="showOddsPanel = !showOddsPanel"
             >
-              重設預設袋
+              <span>即時抽出機率</span>
+              <span class="toggle-caret" aria-hidden="true">{{ showOddsPanel ? '▴' : '▾' }}</span>
+            </button>
+            <button
+              id="chaosTogglePoolBtn"
+              type="button"
+              class="chaos-toggle-btn"
+              :class="{ active: showPoolPanel }"
+              :aria-expanded="showPoolPanel"
+              @click="showPoolPanel = !showPoolPanel"
+            >
+              <span>標記管理與封印{{ totalSealed > 0 ? `（${totalSealed}）` : '' }}</span>
+              <span class="toggle-caret" aria-hidden="true">{{ showPoolPanel ? '▴' : '▾' }}</span>
             </button>
           </div>
         </div>
 
-        <!-- 劇本與難度選擇控制列 -->
-        <div class="preset-controls">
-          <div class="preset-group">
-            <span class="preset-label">劇本預設</span>
-            <div class="pill-group" role="group" aria-label="劇本選擇">
+        <!-- 劇本、難度與官方劇本參考卡（預設收合） -->
+        <div v-show="showScenarioPanel" class="chaos-collapsible-setup">
+          <!-- 劇本與難度選擇控制列 -->
+          <div class="preset-controls">
+            <div class="preset-group">
+              <span class="preset-label">劇本預設</span>
+              <div class="pill-group" role="group" aria-label="劇本選擇">
+                <button
+                  v-for="sc in CHAOS_SCENARIO_LIST"
+                  :key="sc.id"
+                  type="button"
+                  class="chaos-pill"
+                  :class="{ active: state.scenarioId === sc.id }"
+                  @click="handleSelectScenario(sc.id)"
+                >
+                  {{ sc.name }}
+                </button>
+              </div>
+            </div>
+
+            <div class="preset-group">
+              <span class="preset-label">難度等級</span>
+              <div class="pill-group" role="group" aria-label="難度切換">
+                <button
+                  v-for="diff in difficultyOptions"
+                  :key="diff"
+                  type="button"
+                  class="chaos-pill"
+                  :class="{ active: state.difficulty === diff }"
+                  @click="handleSelectDifficulty(diff)"
+                >
+                  {{ CHAOS_DIFFICULTY_LABELS[diff] }}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 劇本官方參考卡特殊符號懲罰效果 -->
+          <div v-if="activeReferenceCard" class="reference-card-box">
+            <div class="reference-head">
+              <div class="reference-title-wrap">
+                <span class="reference-badge">官方劇本參考卡</span>
+                <strong class="reference-card-name">
+                  《{{ activeReferenceCard.name }}》· {{ isHardOrExpert ? '困難／專家' : '簡單／普通' }}效果
+                </strong>
+              </div>
               <button
-                v-for="sc in CHAOS_SCENARIO_LIST"
-                :key="sc.id"
+                v-if="referenceSecondaryHtml"
                 type="button"
-                class="chaos-pill"
-                :class="{ active: state.scenarioId === sc.id }"
-                @click="handleSelectScenario(sc.id)"
+                class="reference-toggle-btn"
+                @click="showAllReference = !showAllReference"
               >
-                {{ sc.name }}
+                {{ showAllReference ? '收合另一難度' : '對照另一難度' }}
               </button>
             </div>
-          </div>
 
-          <div class="preset-group">
-            <span class="preset-label">難度等級</span>
-            <div class="pill-group" role="group" aria-label="難度切換">
-              <button
-                v-for="diff in difficultyOptions"
-                :key="diff"
-                type="button"
-                class="chaos-pill"
-                :class="{ active: state.difficulty === diff }"
-                @click="handleSelectDifficulty(diff)"
-              >
-                {{ CHAOS_DIFFICULTY_LABELS[diff] }}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 劇本官方參考卡特殊符號懲罰效果 -->
-        <div v-if="activeReferenceCard" class="reference-card-box">
-          <div class="reference-head">
-            <div class="reference-title-wrap">
-              <span class="reference-badge">官方劇本參考卡</span>
-              <strong class="reference-card-name">
-                《{{ activeReferenceCard.name }}》· {{ isHardOrExpert ? '困難／專家' : '簡單／普通' }}效果
-              </strong>
-            </div>
-            <button
-              v-if="referenceSecondaryHtml"
-              type="button"
-              class="reference-toggle-btn"
-              @click="showAllReference = !showAllReference"
-            >
-              {{ showAllReference ? '收合另一難度' : '對照另一難度' }}
-            </button>
-          </div>
-
-          <!-- eslint-disable-next-line vue/no-v-html -->
-          <div class="reference-effect-body" v-html="referenceActiveHtml"></div>
-
-          <div v-if="showAllReference && referenceSecondaryHtml" class="reference-secondary">
-            <span class="reference-secondary-label">
-              {{ isHardOrExpert ? '簡單／普通對照：' : '困難／專家對照：' }}
-            </span>
             <!-- eslint-disable-next-line vue/no-v-html -->
-            <span v-html="referenceSecondaryHtml"></span>
-          </div>
+            <div class="reference-effect-body" v-html="referenceActiveHtml"></div>
 
-          <p v-if="referenceTipHtml" class="reference-tip">
-            <strong>實戰提示：</strong>
-            <!-- eslint-disable-next-line vue/no-v-html -->
-            <span v-html="referenceTipHtml"></span>
-          </p>
+            <div v-if="showAllReference && referenceSecondaryHtml" class="reference-secondary">
+              <span class="reference-secondary-label">
+                {{ isHardOrExpert ? '簡單／普通對照：' : '困難／專家對照：' }}
+              </span>
+              <!-- eslint-disable-next-line vue/no-v-html -->
+              <span v-html="referenceSecondaryHtml"></span>
+            </div>
+
+            <p v-if="referenceTipHtml" class="reference-tip">
+              <strong>實戰提示：</strong>
+              <!-- eslint-disable-next-line vue/no-v-html -->
+              <span v-html="referenceTipHtml"></span>
+            </p>
+          </div>
         </div>
       </section>
 
@@ -331,8 +361,8 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
             id="chaosDrawBtn"
             type="button"
             class="chaos-btn chaos-btn-primary"
-            :disabled="totalRemaining === 0"
-            @click="drawToken"
+            :disabled="!canStartNewDraw"
+            @click="handleSingleDraw"
           >
             抽取標記
           </button>
@@ -344,17 +374,7 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
             :disabled="state.drawnTokens.length === 0 || totalRemaining === 0"
             @click="drawToken"
           >
-            ➕ 再揭示一個（連續抽）
-          </button>
-
-          <button
-            id="chaosFinishCheckBtn"
-            type="button"
-            class="chaos-btn chaos-btn-ghost"
-            :disabled="state.drawnTokens.length === 0"
-            @click="finishCheck"
-          >
-            ↩ 結束檢定（放回已抽標記，保留封印）
+            + 再揭示一個（連續抽）
           </button>
         </div>
 
@@ -363,7 +383,7 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
           <div v-if="state.drawnTokens.length === 0" class="drawn-empty">
             <p class="drawn-empty-title">尚未抽取標記</p>
             <p class="drawn-empty-sub">
-              點擊「抽取標記」開始本次技能檢定；若遇符號要求「再揭示一個」，可連續抽出多枚比較結果。
+              點擊「抽取標記」將自動放回前次已抽標記（保留封印）並抽出一枚新標記；若遇符號要求「再揭示一個」，請點擊右側按鈕連續抽取。
             </p>
           </div>
 
@@ -383,8 +403,8 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
         </div>
       </section>
 
-      <!-- 3. 即時機率統計面板 -->
-      <section class="chaos-panel chaos-odds-panel" aria-labelledby="chaosOddsHeading">
+      <!-- 3. 即時機率統計面板（預設收合） -->
+      <section v-show="showOddsPanel" class="chaos-panel chaos-odds-panel" aria-labelledby="chaosOddsHeading">
         <div class="panel-head-row">
           <h2 id="chaosOddsHeading" class="panel-title">即時抽出機率統計</h2>
           <span class="odds-meta">依目前袋內剩餘 {{ odds.totalRemaining }} 枚標記即時計算</span>
@@ -447,8 +467,8 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
         </div>
       </section>
 
-      <!-- 4. 全部 16 種標記管理面板（含手動增減與封印） -->
-      <section class="chaos-panel chaos-pool-panel" aria-labelledby="chaosPoolHeading">
+      <!-- 4. 全部 16 種標記管理面板（含手動增減與封印，預設收合） -->
+      <section v-show="showPoolPanel" class="chaos-panel chaos-pool-panel" aria-labelledby="chaosPoolHeading">
         <div class="panel-head-row">
           <h2 id="chaosPoolHeading" class="panel-title">全部 16 種標記管理與封印</h2>
           <span class="pool-hint">
@@ -485,7 +505,7 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
                 class="token-status-badge"
                 :class="{ active: state.sealedCounts[key] > 0 }"
               >
-                🔒 封印：{{ state.sealedCounts[key] }}
+                封印：{{ state.sealedCounts[key] }}
               </span>
               <span
                 v-if="drawnCountsMap[key] > 0"
@@ -537,7 +557,7 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
                 :disabled="remainingCounts[key] <= 0"
                 @click="sealToken(key)"
               >
-                🔒 封印
+                封印
               </button>
               <button
                 type="button"
@@ -545,7 +565,7 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
                 :disabled="state.sealedCounts[key] <= 0"
                 @click="unsealToken(key)"
               >
-                🔓 解封
+                解封
               </button>
             </div>
           </article>
@@ -643,6 +663,54 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.chaos-collapsible-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(203, 184, 142, 0.22);
+}
+
+/* 獨立 TAB 收合按鈕（未點擊 Primary 暖金、展開 Accent 深青綠） */
+.chaos-toggle-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-image: var(--btn-primary-bg);
+  color: #093b39;
+  border: 1px solid var(--accent-light);
+  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.55);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.26);
+  transition: transform 0.14s ease, filter 0.14s ease, border-color 0.14s ease;
+}
+
+.chaos-toggle-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.chaos-toggle-btn.active {
+  background-image: var(--btn-accent-bg);
+  color: var(--primary);
+  border-color: var(--primary-border);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.34),
+    0 0 0 1px rgba(229, 216, 184, 0.22);
+}
+
+.toggle-caret {
+  font-size: 11px;
+  line-height: 1;
 }
 
 .chaos-btn {
