@@ -147,14 +147,18 @@ onUnmounted(() => {
 <template>
   <div ref="homeMotionRef" class="home-page" :class="{ 'reduced-motion': prefersReducedMotion }">
     <!-- 1. 100dvh 沉浸式神話 Hero 舞台 -->
-    <section class="hero-section" aria-label="首頁主視覺">
-      <HeroScene />
+    <section class="hero-section" aria-label="首頁主視覺" data-cursor-embers>
+      <HeroScene data-scrub="hero-zoom" />
 
       <div class="hero-content">
         <!-- 上半部：FFG_AHC100_Logo 風格仿舊木紋羊皮紙銘牌主標題（全頁唯一 h1，附差異化左右視差） -->
         <header class="hero-header" :style="plaqueParallaxStyle">
-          <div class="hero-edition-kicker">ARKHAM HORROR · THE CARD GAME · AHC100–AHC105</div>
-          <div class="plaque-frame" :style="{ '--plaque-mask': `url('${logoPlaqueSrc}')` }">
+          <div class="hero-edition-kicker" data-scrub="hero-rise">ARKHAM HORROR · THE CARD GAME · AHC100–AHC105</div>
+          <div
+            class="plaque-frame"
+            data-scrub="hero-rise"
+            :style="{ '--plaque-mask': `url('${logoPlaqueSrc}')` }"
+          >
             <img :src="logoPlaqueSrc" alt="" class="plaque-bg-img" aria-hidden="true" />
             <!-- 靜止的銘牌輪廓遮罩容器：確保斜向金屬流光僅於銘牌內流動，絕不穿透背景圖 -->
             <div class="plaque-shimmer-clip" aria-hidden="true">
@@ -179,7 +183,7 @@ onUnmounted(() => {
           <!-- 即時狀態徽章列（獨立視差倍率） -->
           <ul class="status-badges" :style="badgesParallaxStyle" aria-label="收錄與本地進度統計">
             <li class="status-badge">
-              <span class="status-val">{{ totalCardCount }}</span>
+              <span class="status-val" data-countup>{{ totalCardCount }}</span>
               <span class="status-label">收錄卡牌</span>
             </li>
             <li class="status-badge">
@@ -187,15 +191,15 @@ onUnmounted(() => {
               <span class="status-label">收錄編號</span>
             </li>
             <li class="status-badge">
-              <span class="status-val">{{ totalInvestigatorCount }}</span>
+              <span class="status-val" data-countup>{{ totalInvestigatorCount }}</span>
               <span class="status-label">位調查員</span>
             </li>
             <li class="status-badge status-badge-accent">
-              <span class="status-val">{{ savedDeckCount }}</span>
+              <span class="status-val" data-countup>{{ savedDeckCount }}</span>
               <span class="status-label">已存牌組</span>
             </li>
             <li class="status-badge status-badge-accent">
-              <span class="status-val">{{ favCount }}</span>
+              <span class="status-val" data-countup>{{ favCount }}</span>
               <span class="status-label">已收藏卡牌</span>
             </li>
           </ul>
@@ -213,6 +217,7 @@ onUnmounted(() => {
           <button
             type="button"
             class="scroll-cue"
+            data-scrub="hero-sink"
             aria-label="向下瀏覽四大工具與收錄擴充"
             @click="scrollToFeatures"
           >
@@ -226,9 +231,9 @@ onUnmounted(() => {
     <!-- 2. 向下捲動延伸區：四大核心工具簡介 -->
     <section id="homeFeatures" class="home-section" aria-labelledby="homeFeaturesHeading">
       <div class="home-container">
-        <div class="section-intro" data-motion="text-group">
+        <div class="section-intro" data-motion="text-group" data-parallax="26">
           <span class="section-eyebrow" data-motion="text-line">CORE INVESTIGATOR TOOLS</span>
-          <h2 id="homeFeaturesHeading" class="section-title" data-motion="text-line">四大實戰核心工具</h2>
+          <h2 id="homeFeaturesHeading" class="section-title" data-motion="split-chars">四大實戰核心工具</h2>
           <p class="section-desc" data-motion="text-line">
             從桌面前的組牌校驗、開局起手測試，到跑團當下的混亂袋機率檢定與回合行動追蹤，一站整合所有調查員工具。
           </p>
@@ -258,22 +263,22 @@ onUnmounted(() => {
     <!-- 3. 向下捲動延伸區：目前收錄擴充清單（點擊直達對應篩選） -->
     <section id="homeExpansions" class="home-section home-section-alt" aria-labelledby="homeExpansionsHeading">
       <div class="home-container">
-        <div class="section-intro" data-motion="text-group">
+        <div class="section-intro" data-motion="text-group" data-parallax="26">
           <span class="section-eyebrow" data-motion="text-line">ARCHIVE CATALOG · AHC100–AHC105</span>
-          <h2 id="homeExpansionsHeading" class="section-title" data-motion="text-line">目前收錄產品與調查員擴充</h2>
+          <h2 id="homeExpansionsHeading" class="section-title" data-motion="split-chars">目前收錄產品與調查員擴充</h2>
           <p class="section-desc" data-motion="text-line">
             點擊任一產品系列，立即開啟卡牌速查手冊並自動篩選該擴充完整收錄卡牌。
           </p>
         </div>
 
-        <div class="expansions-grid" data-motion="card-fly-group">
+        <div class="expansions-grid" data-motion="deal-group">
           <RouterLink
             v-for="item in HOME_EXPANSIONS"
             :key="item.productCode"
             :to="{ path: '/cards', query: { product: item.productCode } }"
             class="expansion-card"
             :class="item.accentClass"
-            data-motion="card-fly"
+            data-motion="deal-card"
           >
             <div class="expansion-head">
               <span class="expansion-code">{{ item.productCode }}</span>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useChaosBag } from '../composables/useChaosBag';
-import { useScrollMotion } from '../composables/useScrollMotion';
+import { motionFx, useScrollMotion } from '../composables/useScrollMotion';
 import { useChaosBagUrlSync } from '../composables/useUrlSync';
 import { CARDS } from '../data/cards';
 import {
@@ -34,6 +34,27 @@ useChaosBagUrlSync();
 
 const chaosMotionRef = ref<HTMLElement | null>(null);
 useScrollMotion(chaosMotionRef);
+
+// 抽出混亂標記即時動效：翻轉彈出；自動失敗震動舞台；舊印光暈脈衝
+const drawnStageRef = ref<HTMLElement | null>(null);
+watch(
+  () => state.value.drawnTokens.length,
+  async (len, prevLen) => {
+    if (len === 0 || len === prevLen) return;
+    await nextTick();
+    const stage = drawnStageRef.value;
+    if (!stage) return;
+    const cards = stage.querySelectorAll<HTMLElement>('.drawn-token-card');
+    const latest = cards[cards.length - 1];
+    motionFx.tokenReveal(latest);
+    const key = state.value.drawnTokens[len - 1];
+    if (key === 'autofail') {
+      window.setTimeout(() => motionFx.shake(stage, 10), 420);
+    } else if (key === 'elderSign') {
+      window.setTimeout(() => motionFx.glowPulse(latest), 650);
+    }
+  },
+);
 
 // 本地劇本與難度選擇器（與混亂袋狀態保持同步）
 const selectedScenario = ref<ChaosScenarioId>(state.value.scenarioId);
@@ -263,7 +284,7 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
         <div class="chaos-page-head">
           <div data-motion="text-group">
             <span class="chaos-eyebrow" data-motion="text-line">CHAOS BAG SIMULATOR · 《灰燼兄弟會》</span>
-            <h1 id="chaosHeading" class="chaos-title" data-motion="text-line">混亂袋模擬器</h1>
+            <h1 id="chaosHeading" class="chaos-title" data-motion="split-chars">混亂袋模擬器</h1>
             <p class="chaos-subtitle" data-motion="text-line">
               {{ activeScenarioPreset.name }}（{{ CHAOS_DIFFICULTY_LABELS[state.difficulty] }}難度）·
               袋內可抽 <strong>{{ totalRemaining }}</strong> / 設定總數 <strong>{{ totalPoolCount }}</strong> 枚
@@ -271,7 +292,7 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
             </p>
           </div>
 
-          <div class="setup-actions" role="group" aria-label="混亂袋設定與輔助滿版彈窗">
+          <div class="setup-actions" data-motion="slide-right" role="group" aria-label="混亂袋設定與輔助滿版彈窗">
             <button
               id="chaosToggleScenarioBtn"
               type="button"
@@ -337,7 +358,7 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
         </div>
 
         <!-- 本次檢定已抽出之標記序列 -->
-        <div class="drawn-stage" aria-live="polite">
+        <div ref="drawnStageRef" class="drawn-stage" aria-live="polite">
           <div v-if="state.drawnTokens.length === 0" class="drawn-empty">
             <p class="drawn-empty-title">尚未抽取標記</p>
             <p class="drawn-empty-sub">

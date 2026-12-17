@@ -40,13 +40,13 @@ function onClearClick(): void {
       <div class="title-row tool-page-head-row">
         <div class="topbar-context" data-motion="text-group">
           <span class="tool-page-eyebrow" data-motion="text-line">CARD COMPENDIUM · AHC100–AHC105</span>
-          <h1 class="tool-page-title" data-motion="text-line">卡牌速查手冊</h1>
+          <h1 class="tool-page-title" data-motion="split-chars">卡牌速查手冊</h1>
           <p class="tool-page-subtitle" data-motion="text-line">
             全角色・升級卡・劇本總覽｜原圖・原文・實戰步驟與白話速查
           </p>
         </div>
 
-        <div class="header-actions">
+        <div class="header-actions" data-motion="slide-right">
           <button
             type="button"
             class="icon-btn"
@@ -83,7 +83,7 @@ function onClearClick(): void {
         </div>
       </div>
 
-      <div class="search-row">
+      <div class="search-row" data-motion="slide-left">
         <div class="search-wrap">
           <input
             ref="searchInputRef"

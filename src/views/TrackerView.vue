@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useGameTracker } from '../composables/useGameTracker';
-import { useScrollMotion } from '../composables/useScrollMotion';
+import { motionFx, useScrollMotion } from '../composables/useScrollMotion';
 import { useTrackerUrlSync } from '../composables/useUrlSync';
 import { resolveCardImageUrl } from '../utils/assets';
 
@@ -33,6 +33,21 @@ useTrackerUrlSync();
 
 const trackerMotionRef = ref<HTMLElement | null>(null);
 useScrollMotion(trackerMotionRef);
+
+// 數值變動即時回饋：資源／線索彈跳；受傷／受恐震動卡片、治療彈跳
+const byId = (id: string): HTMLElement | null =>
+  typeof document === 'undefined' ? null : document.getElementById(id);
+
+watch(() => state.value.resources, () => motionFx.bump(byId('trackerResourcesVal')));
+watch(() => state.value.clues, () => motionFx.bump(byId('trackerCluesVal')));
+watch(
+  () => state.value.damage,
+  (v, prev) => (v > prev ? motionFx.shake(byId('trackerHealthCard')) : motionFx.bump(byId('trackerHealthCard'), 1.04)),
+);
+watch(
+  () => state.value.horror,
+  (v, prev) => (v > prev ? motionFx.shake(byId('trackerSanityCard')) : motionFx.bump(byId('trackerSanityCard'), 1.04)),
+);
 
 /** 下拉選單切換調查員 */
 function handleInvestigatorChange(event: Event): void {
@@ -66,13 +81,13 @@ const investigatorThumbUrl = computed<string>(() => {
         <div class="tracker-head">
           <div data-motion="text-group">
             <span class="tracker-eyebrow" data-motion="text-line">GAMEPLAY TRACKER · DESKTOP COMPANION</span>
-            <h1 id="trackerHeading" class="tracker-title" data-motion="text-line">桌面實戰計數器</h1>
+            <h1 id="trackerHeading" class="tracker-title" data-motion="split-chars">桌面實戰計數器</h1>
             <p class="tool-page-subtitle" data-motion="text-line">
               資源／線索／生命與神智追蹤・連動調查員上限與瀕危提示
             </p>
           </div>
 
-          <div class="tracker-top-actions">
+          <div class="tracker-top-actions" data-motion="slide-right">
             <button
               id="trackerSyncDeckBtn"
               type="button"
@@ -92,7 +107,7 @@ const investigatorThumbUrl = computed<string>(() => {
           </div>
         </div>
 
-        <div class="inv-selector-row">
+        <div class="inv-selector-row" data-motion="slide-left">
           <label for="trackerInvestigatorSelect" class="inv-select-label">追蹤調查員</label>
           <select
             id="trackerInvestigatorSelect"
@@ -108,7 +123,7 @@ const investigatorThumbUrl = computed<string>(() => {
         </div>
 
         <!-- 目前調查員狀態卡片 -->
-        <div v-if="selectedInvestigator" class="inv-profile-card">
+        <div v-if="selectedInvestigator" class="inv-profile-card" data-motion="zoom-in">
           <img
             v-if="investigatorThumbUrl"
             :src="investigatorThumbUrl"
@@ -210,12 +225,12 @@ const investigatorThumbUrl = computed<string>(() => {
       <section class="tracker-panel tracker-vitals-panel" data-motion="panel-rise" aria-labelledby="vitalsHeading">
         <h2 id="vitalsHeading" class="panel-heading">生命與神智追蹤</h2>
 
-        <div class="vitals-grid" data-motion="card-fly-group">
+        <div class="vitals-grid" data-motion="flip-group">
           <!-- 生命值卡片 -->
           <article
             id="trackerHealthCard"
             class="vital-card vital-health"
-            data-motion="card-fly"
+            data-motion="flip-card"
             :class="{
               'is-critical': isHealthCritical && !isDefeatedByDamage,
               'is-defeated': isDefeatedByDamage,
@@ -302,7 +317,7 @@ const investigatorThumbUrl = computed<string>(() => {
           <article
             id="trackerSanityCard"
             class="vital-card vital-sanity"
-            data-motion="card-fly"
+            data-motion="flip-card"
             :class="{
               'is-critical': isSanityCritical && !isDefeatedByHorror,
               'is-defeated': isDefeatedByHorror,

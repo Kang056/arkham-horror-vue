@@ -89,7 +89,7 @@ useScrollMotion(deckMotionRef);
         <div class="tool-page-head-row">
           <div data-motion="text-group">
             <span class="tool-page-eyebrow" data-motion="text-line">DECK BUILDER · 調查員牌庫建構</span>
-            <h1 id="deckPageHeading" class="tool-page-title" data-motion="text-line">調查員組牌器</h1>
+            <h1 id="deckPageHeading" class="tool-page-title" data-motion="split-chars">調查員組牌器</h1>
             <p class="tool-page-subtitle" data-motion="text-line">
               起始 Lv.0 與劇本升級雙模式・專屬卡自動鎖定・卓越／永久規則校驗・統計曲線與起手模擬
             </p>

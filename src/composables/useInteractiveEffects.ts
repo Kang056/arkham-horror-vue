@@ -157,6 +157,54 @@ export function useInteractiveEffects(): void {
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
     cleanups.push(() => window.removeEventListener('pointerdown', onPointerDown));
 
+    // 8. 滿版彈窗開啟動效：標題列下滑、內容區塊依序交錯浮現（桌機與手機皆套用）
+    const MODAL_SELECTOR = '.ui-fullscreen-modal, .modal-backdrop.open, .symbol-zoom-overlay';
+    let modalRaf: number | null = null;
+
+    function animateModal(modal: HTMLElement): void {
+      const header = modal.querySelector<HTMLElement>('.ui-fs-header, .modal-header, .symbol-zoom-topbar');
+      const footer = modal.querySelector<HTMLElement>('.ui-fs-footer');
+      const blocks = Array.from(
+        modal.querySelectorAll<HTMLElement>(
+          '.ui-fs-body-inner > section > *, .ui-fs-body-inner > *:not(section), .modal-body > *, .backup-body > *, .symbol-zoom-stage, .symbol-zoom-nav',
+        ),
+      ).slice(0, 24);
+      const tl = gsap.timeline();
+      if (header) {
+        tl.fromTo(header, { y: -26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out', clearProps: 'transform,opacity' }, 0);
+      }
+      if (blocks.length > 0) {
+        tl.fromTo(
+          blocks,
+          { y: 34, opacity: 0, scale: 0.985 },
+          { y: 0, opacity: 1, scale: 1, duration: 0.55, stagger: 0.06, ease: 'power3.out', clearProps: 'transform,opacity' },
+          0.08,
+        );
+      }
+      if (footer) {
+        tl.fromTo(footer, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out', clearProps: 'transform,opacity' }, 0.15);
+      }
+    }
+
+    function scanModals(): void {
+      modalRaf = null;
+      // 已關閉的常駐彈窗清除旗標，下次開啟可再次播放
+      document.querySelectorAll<HTMLElement>('.modal-backdrop[data-motion-shown]:not(.open)').forEach((el) => {
+        delete el.dataset.motionShown;
+      });
+      document.querySelectorAll<HTMLElement>(MODAL_SELECTOR).forEach((modal) => {
+        if (modal.dataset.motionShown === '1') return;
+        modal.dataset.motionShown = '1';
+        animateModal(modal);
+      });
+    }
+
+    const modalObserver = new MutationObserver(() => {
+      if (modalRaf === null) modalRaf = requestAnimationFrame(scanModals);
+    });
+    modalObserver.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    cleanups.push(() => modalObserver.disconnect());
+
     // 以下為桌機精細指標專屬特效
     let cursorRing: HTMLDivElement | null = null;
     let ringScale = 1;

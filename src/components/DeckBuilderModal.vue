@@ -405,7 +405,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
         <!-- 步驟 1：輸入牌組名稱與組牌模式切換 -->
         <section class="deck-section" data-motion="panel-rise">
           <div class="deck-section-head">
-            <h3 class="deck-section-title">1. 牌組名稱與構築模式</h3>
+            <h3 class="deck-section-title" data-motion="split-chars">1. 牌組名稱與構築模式</h3>
             <span class="deck-save-status" id="deckSaveStatus">{{ props.saveStatus }}</span>
           </div>
           <div class="deck-name-row">
@@ -467,7 +467,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
         <!-- 步驟 2：選擇調查員（單選） -->
         <section class="deck-section" data-motion="panel-rise">
           <div class="deck-section-head">
-            <h3 class="deck-section-title">2. 選擇調查員（單選）</h3>
+            <h3 class="deck-section-title" data-motion="split-chars">2. 選擇調查員（單選）</h3>
             <span class="deck-inv-rule" id="deckSelectedInvHint">
               <template v-if="props.selectedInvestigator && props.activeInvestigatorRule">
                 已選擇：<strong>{{ props.selectedInvestigator.name }}</strong>（<span
@@ -478,11 +478,12 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
             </span>
           </div>
 
-          <div class="deck-inv-grid" id="deckInvGrid">
+          <div class="deck-inv-grid" id="deckInvGrid" data-motion="deal-group">
             <article
               v-for="inv in props.investigators"
               :key="inv.id"
               class="deck-inv-card"
+              data-motion="deal-card"
               :class="[
                 `faction-${inv.factionKey}`,
                 { selected: inv.id === props.activeDeck.investigatorId },
@@ -559,7 +560,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
         <!-- 步驟 3：選擇合法卡牌 / 統計分析 / 起手模擬 -->
         <section class="deck-section" data-motion="panel-rise">
           <div class="deck-section-head">
-            <h3 class="deck-section-title">3. 構築工作區（選卡・統計・起手模擬）</h3>
+            <h3 class="deck-section-title" data-motion="split-chars">3. 構築工作區（選卡・統計・起手模擬）</h3>
             <div
               class="deck-stats-pills"
               id="deckActionBtns"
