@@ -166,48 +166,52 @@ onUnmounted(() => {
     :class="{ 'reduced-motion': prefersReducedMotion }"
     aria-hidden="true"
   >
-    <!-- 1. 底層背景：1920x1080 高解析 FFG_AHC100_Hero-Slider 原畫、去背滿月呼吸微光與極緩慢薄霧流動 -->
+    <!-- 1. 底層背景：嚴格 16:9 舞台確保任何螢幕比例（含直立手機）下所有特效座標與軸心 100% 像素級對齊 -->
     <div class="hero-layer hero-layer-mid" :style="midParallaxStyle">
-      <img
-        :src="heroBgSrc"
-        alt=""
-        class="hero-art-img hero-art-bg"
-        decoding="async"
-        fetchpriority="high"
-      />
-      <!-- 去背滿月本體與外擴月光光暈緩慢微光閃爍層（雙層疊加增強暗夜對比） -->
-      <img
-        :src="heroMoonSrc"
-        alt=""
-        class="hero-art-img hero-moon-halo"
-        decoding="async"
-      />
-      <img
-        :src="heroMoonSrc"
-        alt=""
-        class="hero-art-img hero-moon-glow"
-        decoding="async"
-      />
-      <!-- 伊莎貝拉・巴恩斯開槍槍口火光動態層（每 7.6 秒於槍口處發出強光模擬射擊） -->
-      <img
-        :src="heroMuzzleSrc"
-        alt=""
-        class="hero-art-img hero-muzzle-flash"
-        decoding="async"
-      />
-      <!-- 丹妮拉・雷耶絲去背扳手斧微晃層＋斧刃刀光劍影發光層（每 5.9 秒錯開／交會攻擊） -->
-      <img
-        :src="heroAxeSrc"
-        alt=""
-        class="hero-art-img hero-axe-sprite"
-        decoding="async"
-      />
-      <img
-        :src="heroAxeGlintSrc"
-        alt=""
-        class="hero-art-img hero-axe-glint"
-        decoding="async"
-      />
+      <div class="hero-stage-16x9">
+        <img
+          :src="heroBgSrc"
+          alt=""
+          class="hero-art-img hero-art-bg"
+          decoding="async"
+          fetchpriority="high"
+        />
+        <!-- 去背滿月本體與外擴月光光暈緩慢微光閃爍層（雙層疊加增強暗夜對比） -->
+        <img
+          :src="heroMoonSrc"
+          alt=""
+          class="hero-art-img hero-moon-halo"
+          decoding="async"
+        />
+        <img
+          :src="heroMoonSrc"
+          alt=""
+          class="hero-art-img hero-moon-glow"
+          decoding="async"
+        />
+        <!-- 伊莎貝拉・巴恩斯開槍槍口火光動態層（每 7.6 秒於槍口處發出強光模擬射擊） -->
+        <img
+          :src="heroMuzzleSrc"
+          alt=""
+          class="hero-art-img hero-muzzle-flash"
+          decoding="async"
+        />
+        <!-- 丹妮拉・雷耶絲扳手斧與斧刃刀光群組：共用同一個手握軸心同步微晃，閃光 100% 固定於斧刃上 -->
+        <div class="hero-axe-group">
+          <img
+            :src="heroAxeSrc"
+            alt=""
+            class="hero-art-img hero-axe-sprite"
+            decoding="async"
+          />
+          <img
+            :src="heroAxeGlintSrc"
+            alt=""
+            class="hero-art-img hero-axe-glint"
+            decoding="async"
+          />
+        </div>
+      </div>
       <!-- 遠景與中景單張超寬捲曲霧氣：緩慢左右來回交錯翻湧，徹底消除中縫線（僅動畫 transform / opacity） -->
       <div class="fog-track fog-track-back">
         <img :src="heroFogSrc" alt="" class="fog-tile" decoding="async" />
@@ -229,14 +233,16 @@ onUnmounted(() => {
       ></span>
     </div>
 
-    <!-- 2. 前景動態層：透明去背怪物素材＋前景低空詭譎蔓延霧幕 -->
+    <!-- 2. 前景動態層：透明去背怪物素材（共用 16:9 舞台對齊）＋前景低空詭譎蔓延霧幕 -->
     <div class="hero-layer hero-layer-fg" :style="fgParallaxStyle">
-      <img
-        :src="heroMonsterSrc"
-        alt=""
-        class="hero-art-img hero-monster-sprite winged-horror winged-horror-left"
-        decoding="async"
-      />
+      <div class="hero-stage-16x9">
+        <img
+          :src="heroMonsterSrc"
+          alt=""
+          class="hero-art-img hero-monster-sprite winged-horror winged-horror-left"
+          decoding="async"
+        />
+      </div>
       <div class="fog-track fog-track-fore">
         <img :src="heroFogSrc" alt="" class="fog-tile" decoding="async" />
       </div>
@@ -264,14 +270,26 @@ onUnmounted(() => {
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 背景圖與透明怪物圖共用完全一致的滿版定位，確保任何螢幕比例下像素級重疊 */
+/* 嚴格 16:9 等比例覆蓋舞台（數學等價於 object-fit: cover; object-position: center 18%，
+   確保桌機、平板與直立手機上所有百分比 transform-origin 100% 像素級鎖定不偏移） */
+.hero-stage-16x9 {
+  position: absolute;
+  left: 50%;
+  top: 18%;
+  width: max(100%, calc((100dvh + 32px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  min-height: 100%;
+  transform: translate3d(-50%, -18%, 0);
+  pointer-events: none;
+}
+
+/* 舞台內所有 1920x1080 圖層皆 100% 滿版貼合，零裁切偏移 */
 .hero-art-img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 18%;
+  object-fit: fill;
   display: block;
 }
 
@@ -306,14 +324,21 @@ onUnmounted(() => {
   animation: muzzleFlash 7.6s linear infinite;
 }
 
-/* 丹妮拉・雷耶絲扳手斧去背微晃動態層（以手握處為軸心微幅蓄力晃動） */
-.hero-axe-sprite {
-  transform-origin: 58.2% 19.5%;
+/* 丹妮拉・雷耶絲扳手斧＋斧刃閃光同步微晃群組（以手握處 58.23% 19.54% 為軸心） */
+.hero-axe-group {
+  position: absolute;
+  inset: 0;
+  transform-origin: 58.23% 19.54%;
   will-change: transform;
   animation: axeSway 3.8s ease-in-out infinite;
+  pointer-events: none;
 }
 
-/* 丹妮拉・雷耶絲斧刃刀光劍影發光動態層（每 5.9 秒發光一次，與 7.6 秒開槍錯開與交會） */
+.hero-axe-sprite {
+  pointer-events: none;
+}
+
+/* 丹妮拉・雷耶絲斧刃刀光劍影發光動態層（固定於斧刃 60.0% 16.7% 並跟隨父層同步微晃，每 5.9 秒發光一次） */
 .hero-axe-glint {
   mix-blend-mode: screen;
   transform-origin: 60.0% 16.7%;
@@ -633,6 +658,7 @@ onUnmounted(() => {
 .hero-scene.reduced-motion .hero-moon-halo,
 .hero-scene.reduced-motion .hero-moon-glow,
 .hero-scene.reduced-motion .hero-muzzle-flash,
+.hero-scene.reduced-motion .hero-axe-group,
 .hero-scene.reduced-motion .hero-axe-sprite,
 .hero-scene.reduced-motion .hero-axe-glint,
 .hero-scene.reduced-motion .hero-monster-sprite,
@@ -646,6 +672,7 @@ onUnmounted(() => {
 .hero-scene.reduced-motion .hero-moon-halo,
 .hero-scene.reduced-motion .hero-moon-glow,
 .hero-scene.reduced-motion .hero-muzzle-flash,
+.hero-scene.reduced-motion .hero-axe-group,
 .hero-scene.reduced-motion .hero-axe-sprite,
 .hero-scene.reduced-motion .hero-axe-glint,
 .hero-scene.reduced-motion .hero-monster-sprite,
@@ -676,6 +703,7 @@ onUnmounted(() => {
   .hero-moon-halo,
   .hero-moon-glow,
   .hero-muzzle-flash,
+  .hero-axe-group,
   .hero-axe-sprite,
   .hero-axe-glint,
   .hero-monster-sprite,
@@ -689,6 +717,7 @@ onUnmounted(() => {
   .hero-moon-halo,
   .hero-moon-glow,
   .hero-muzzle-flash,
+  .hero-axe-group,
   .hero-axe-sprite,
   .hero-axe-glint,
   .hero-monster-sprite,
