@@ -745,27 +745,38 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
   gap: 6px;
 }
 
+/* 獨立 TAB 膠囊（劇本預設、難度等級）：與全站一致，未點擊為 Primary 主題色、點擊後為 Accent 深青綠強調色 */
 .chaos-pill {
-  padding: 6px 13px;
+  padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-card);
-  color: var(--text-soft);
+  border: 1.5px solid var(--primary-border);
+  background-image: var(--btn-primary-bg);
+  color: #093b39;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
+  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 240, 0.72),
+    0 2px 6px rgba(0, 0, 0, 0.28);
   cursor: pointer;
-  transition: all 0.14s ease;
+  transition: filter 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
 
-.chaos-pill:hover {
-  border-color: var(--gold);
-  color: var(--text);
+.chaos-pill:hover:not(.active) {
+  border-color: var(--accent-light);
+  color: #062b2a;
+  filter: brightness(1.05);
 }
 
 .chaos-pill.active {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: #14110a;
+  background-image: var(--btn-accent-bg);
+  border-color: var(--accent-light);
+  color: var(--primary);
+  text-shadow: 0 1px 2px rgba(4, 16, 16, 0.76);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(229, 216, 184, 0.22),
+    inset 0 1px 0 rgba(235, 224, 198, 0.22),
+    0 4px 12px rgba(0, 0, 0, 0.42);
 }
 
 /* 劇本參考卡 */
