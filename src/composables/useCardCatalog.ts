@@ -45,6 +45,7 @@ export interface CardCatalogStore {
   totalCount: ComputedRef<number>;
   shownCount: ComputedRef<number>;
   toggleFiltersOpen: () => void;
+  closeFilters: () => void;
   toggleOnlyFav: () => void;
   clearSearch: () => void;
   setFilter: (
@@ -143,9 +144,8 @@ function createCardCatalogStore(options: UseCardCatalogOptions = {}): CardCatalo
   const onlyFav = ref<boolean>(false);
   const sort = ref<SortOption>('number');
   const view = ref<ViewMode>('card');
-  const filtersOpen = ref<boolean>(
-    typeof window !== 'undefined' ? window.innerWidth >= 640 : true,
-  );
+  // 篩選改為滿版彈窗，預設皆為關閉狀態，由頂部「篩選條件」按鈕開啟
+  const filtersOpen = ref<boolean>(false);
 
   /** 目前啟用中的篩選條件清單（供 ActiveFilterChips 渲染） */
   const activeFilters = computed<ActiveFilterChipItem[]>(() => {
@@ -208,9 +208,14 @@ function createCardCatalogStore(options: UseCardCatalogOptions = {}): CardCatalo
   /** 目前顯示卡牌張數 */
   const shownCount = computed<number>(() => filteredCards.value.length);
 
-  /** 切換篩選面板展開／收合 */
+  /** 切換篩選滿版彈窗開啟／關閉 */
   function toggleFiltersOpen(): void {
     filtersOpen.value = !filtersOpen.value;
+  }
+
+  /** 關閉篩選滿版彈窗 */
+  function closeFilters(): void {
+    filtersOpen.value = false;
   }
 
   /** 切換只看收藏篩選 */
@@ -280,6 +285,7 @@ function createCardCatalogStore(options: UseCardCatalogOptions = {}): CardCatalo
     totalCount,
     shownCount,
     toggleFiltersOpen,
+    closeFilters,
     toggleOnlyFav,
     clearSearch,
     setFilter,
