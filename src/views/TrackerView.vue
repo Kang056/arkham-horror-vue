@@ -700,12 +700,16 @@ const investigatorThumbUrl = computed<string>(() => {
   height: 40px;
   padding: 0 12px;
   border-radius: 10px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-card);
+  border: 1px solid var(--border);
+  background: #0c1213;
   color: var(--text);
   font-size: 13.5px;
   font-weight: 600;
   outline: none;
+}
+
+.inv-select:focus {
+  border-color: var(--primary);
 }
 
 .inv-select:focus {
