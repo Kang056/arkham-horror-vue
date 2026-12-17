@@ -190,3 +190,40 @@
   - **長列表分批浮入（`card-batch`）**：卡牌速查手冊 359 張卡牌採 `ScrollTrigger.batch()` 隨捲動分批交錯滑入，並於篩選／切換檢視後自動重新綁定。
   - **面板立體浮現（`panel-rise`）**：組牌器各步驟面板、混亂袋抽取區與計數器區塊隨捲動立體浮現。
   - **效能與無障礙防線**：全程僅動畫 GPU 加速的 `transform` 與 `opacity`，完成後 `clearProps`，並於 `prefers-reduced-motion: reduce` 自動停用確保內容立即可見。
+
+
+---
+
+## 13. 全站區塊級滾輪／滑鼠互動特效升級（v2.5，參考 Apple、GSAP、Block Studio）
+
+### 13.1 全站滑鼠與畫面觸發特效（`src/composables/useInteractiveEffects.ts`、`src/styles/motion.css`）
+| 特效 | 觸發 | 裝置 |
+| :--- | :--- | :--- |
+| 頂部捲動進度條（深青綠 → 暖金漸層 `scaleX`） | 滾輪／手指捲動 | 全部 |
+| 導覽列往下捲隱藏、往上捲浮現 | 捲動方向 | 全部 |
+| 克蘇魯提燈光暈（560px 柔光跟隨游標，`screen` 混色） | 滑鼠移動 | 桌機 |
+| 游標光圈（懸停連結／按鈕放大並轉深青綠） | 滑鼠移動 | 桌機 |
+| 磁吸按鈕（`.ui-btn`、`.ui-modal-trigger-btn`、`.cta-btn` 等被游標吸引，離開彈性回彈） | 滑鼠移動 | 桌機 |
+| 卡片 3D 傾斜＋提燈反光（卡牌、首頁卡片、調查員卡、標記管理、機率、生命神智、資源線索、符號速查） | 滑鼠移動 | 桌機 |
+| Hero 游標餘燼拖尾（`[data-cursor-embers]`） | 滑鼠移動 | 桌機 |
+| 古神印記擴散波紋 | 點擊／觸控 | 全部 |
+| 滿版彈窗開啟動效（標題列下滑、內容交錯浮現、底部列上滑） | 開啟彈窗 | 全部 |
+| 頁尾區塊依序浮現 | 捲動至頁尾 | 全部 |
+
+### 13.2 各頁區塊捲動動效配置（`src/composables/useScrollMotion.ts`）
+| 頁面／區塊 | 動效 |
+| :--- | :--- |
+| 首頁 Hero 背景 | `hero-zoom`：捲動時慢速推近並淡出 |
+| 首頁銘牌與眉標 | `hero-rise`：捲動時上浮縮小淡出 |
+| 首頁向下導引 | `hero-sink`：捲動時下沉淡出 |
+| 首頁狀態徽章數字 | `countup`：自 0 跳動計數 |
+| 首頁區段標題 | `split-chars`：逐字 3D 翻起；介紹文字 `text-line` 逐行淡入；整組 `parallax` 速度差 |
+| 首頁四大核心工具 | `card-fly`：左／下／右畫面外錯落飛入 |
+| 首頁收錄產品 | `deal`：自牌堆中央旋轉「發牌」散開至定位 |
+| 四大工具頁頁首標題 | `split-chars`；眉標／副標 `text-line`；操作列 `slide-left` / `slide-right` |
+| 卡牌速查手冊卡牌格線 | `card-batch`：首屏交錯浮入、其餘隨捲動分批攤牌（微旋轉） |
+| 組牌器步驟面板 | `panel-rise`：面板 3D 浮現後子元素依序上浮；步驟標題逐字翻起；調查員卡 `deal` 發牌 |
+| 混亂袋抽取 | 抽出標記 3D 翻轉彈出；抽到自動失敗震動舞台；抽到舊印光暈脈衝 |
+| 計數器 | 調查員資訊 `zoom-in`；資源線索 `card-fly`；生命神智 `flip` 3D 翻落；數值變動彈跳、受傷／受恐震動 |
+
+> 全程僅動畫 `transform` 與 `opacity`（`motion.css` 不含 `@keyframes`），並於 `prefers-reduced-motion: reduce` 時完全停用；觸控裝置不建立游標專屬圖層。
