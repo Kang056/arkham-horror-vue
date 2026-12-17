@@ -42,6 +42,7 @@ const {
   totalCount,
   shownCount,
   toggleFiltersOpen,
+  closeFilters,
   toggleOnlyFav,
   clearSearch,
   setFilter,
@@ -91,7 +92,12 @@ useCardsUrlSync();
         :type="type"
         :slot="slot"
         :func="func"
+        :shown-count="shownCount"
+        :total-count="totalCount"
+        :active-filter-count="activeFilterCount"
         @select-filter="setFilter"
+        @close="closeFilters"
+        @reset-filters="resetAllFilters"
       />
 
       <CatalogToolbar

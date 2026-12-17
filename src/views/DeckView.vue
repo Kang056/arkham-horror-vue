@@ -265,31 +265,33 @@ const {
 }
 
 .share-btn-primary {
-  height: 36px;
-  padding: 0 14px;
-  border-radius: 9px;
-  border: 1px solid var(--gold);
-  background: var(--gold);
-  color: #14120c;
-  font-size: 13px;
-  font-weight: 700;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--accent-light);
+  background-image: var(--btn-primary-bg);
+  color: #093b39;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.62);
   cursor: pointer;
 }
 
 .share-btn-secondary {
-  height: 36px;
-  padding: 0 12px;
-  border-radius: 9px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-elevated);
-  color: var(--text-soft);
-  font-size: 13px;
-  font-weight: 600;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--primary-border);
+  background-image: var(--btn-accent-bg);
+  color: var(--primary);
+  font-size: 13.5px;
+  font-weight: 800;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
   cursor: pointer;
 }
 
+.share-btn-primary:hover,
 .share-btn-secondary:hover {
-  border-color: var(--gold);
-  color: var(--text);
+  filter: brightness(1.07);
 }
 </style>

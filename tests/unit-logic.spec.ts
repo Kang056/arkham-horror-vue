@@ -494,14 +494,19 @@ describe('useCardCatalog.ts 16 欄位搜尋、六維篩選、槽位邊界與排�
     vi.unstubAllGlobals();
   });
 
-  it('依據 window.innerWidth 決定 filtersOpen 預設展開或收合', () => {
+  it('篩選改為滿版彈窗後，手機與桌機預設 filtersOpen 皆為 false 並可正確開關', () => {
     vi.stubGlobal('window', { innerWidth: 375 });
     const mobileCatalog = useCardCatalog({ favorites: ref(new Set<string>()) });
     expect(mobileCatalog.filtersOpen.value).toBe(false);
 
     vi.stubGlobal('window', { innerWidth: 1280 });
     const desktopCatalog = useCardCatalog({ favorites: ref(new Set<string>()) });
+    expect(desktopCatalog.filtersOpen.value).toBe(false);
+
+    desktopCatalog.toggleFiltersOpen();
     expect(desktopCatalog.filtersOpen.value).toBe(true);
+    desktopCatalog.closeFilters();
+    expect(desktopCatalog.filtersOpen.value).toBe(false);
   });
 
   it('16 欄位全文搜尋涵蓋等級（lv.X / X級）、遭遇組、卡號與提示文字', () => {

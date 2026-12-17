@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useChaosBag } from '../composables/useChaosBag';
 import { useChaosBagUrlSync } from '../composables/useUrlSync';
 import { CARDS } from '../data/cards';
@@ -36,10 +36,43 @@ const selectedScenario = ref<ChaosScenarioId>(state.value.scenarioId);
 const selectedDifficulty = ref<ChaosDifficulty>(state.value.difficulty);
 const showAllReference = ref(false);
 
-// 頂部進階區塊預設全部收合，聚焦於技能檢定抽取區
-const showScenarioPanel = ref(false);
-const showOddsPanel = ref(false);
-const showPoolPanel = ref(false);
+// 滿版彈窗狀態（劇本與參考卡／即時抽出機率／標記管理與封印）
+type ChaosModalType = 'scenario' | 'odds' | 'pool' | null;
+const activeModal = ref<ChaosModalType>(null);
+
+function openModal(type: Exclude<ChaosModalType, null>): void {
+  activeModal.value = type;
+}
+
+function closeModal(): void {
+  activeModal.value = null;
+}
+
+watch(activeModal, (modal) => {
+  if (typeof document === 'undefined') return;
+  document.body.style.overflow = modal ? 'hidden' : '';
+});
+
+function handleKeydown(e: KeyboardEvent): void {
+  if (activeModal.value && e.key === 'Escape') {
+    closeModal();
+  }
+}
+
+onMounted(() => {
+  if (typeof window !== 'undefined') {
+    window.addEventListener('keydown', handleKeydown);
+  }
+});
+
+onUnmounted(() => {
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('keydown', handleKeydown);
+  }
+  if (typeof document !== 'undefined' && activeModal.value) {
+    document.body.style.overflow = '';
+  }
+});
 
 watch(
   () => [state.value.scenarioId, state.value.difficulty] as const,
@@ -234,115 +267,36 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
             </p>
           </div>
 
-          <div class="setup-actions" role="group" aria-label="混亂袋設定與輔助面板開關">
+          <div class="setup-actions" role="group" aria-label="混亂袋設定與輔助滿版彈窗">
             <button
               id="chaosToggleScenarioBtn"
               type="button"
-              class="chaos-toggle-btn"
-              :class="{ active: showScenarioPanel }"
-              :aria-expanded="showScenarioPanel"
-              @click="showScenarioPanel = !showScenarioPanel"
+              class="ui-modal-trigger-btn"
+              aria-haspopup="dialog"
+              @click="openModal('scenario')"
             >
               <span>劇本與參考卡</span>
-              <span class="toggle-caret" aria-hidden="true">{{ showScenarioPanel ? '▴' : '▾' }}</span>
             </button>
             <button
               id="chaosToggleOddsBtn"
               type="button"
-              class="chaos-toggle-btn"
-              :class="{ active: showOddsPanel }"
-              :aria-expanded="showOddsPanel"
-              @click="showOddsPanel = !showOddsPanel"
+              class="ui-modal-trigger-btn"
+              aria-haspopup="dialog"
+              @click="openModal('odds')"
             >
               <span>即時抽出機率</span>
-              <span class="toggle-caret" aria-hidden="true">{{ showOddsPanel ? '▴' : '▾' }}</span>
             </button>
             <button
               id="chaosTogglePoolBtn"
               type="button"
-              class="chaos-toggle-btn"
-              :class="{ active: showPoolPanel }"
-              :aria-expanded="showPoolPanel"
-              @click="showPoolPanel = !showPoolPanel"
+              class="ui-modal-trigger-btn"
+              :class="{ 'has-badge': totalSealed > 0 }"
+              aria-haspopup="dialog"
+              @click="openModal('pool')"
             >
-              <span>標記管理與封印{{ totalSealed > 0 ? `（${totalSealed}）` : '' }}</span>
-              <span class="toggle-caret" aria-hidden="true">{{ showPoolPanel ? '▴' : '▾' }}</span>
+              <span>標記管理與封印</span>
+              <span v-if="totalSealed > 0" class="ui-trigger-badge">{{ totalSealed }}</span>
             </button>
-          </div>
-        </div>
-
-        <!-- 劇本、難度與官方劇本參考卡（預設收合） -->
-        <div v-show="showScenarioPanel" class="chaos-collapsible-setup">
-          <!-- 劇本與難度選擇控制列 -->
-          <div class="preset-controls">
-            <div class="preset-group">
-              <span class="preset-label">劇本預設</span>
-              <div class="pill-group" role="group" aria-label="劇本選擇">
-                <button
-                  v-for="sc in CHAOS_SCENARIO_LIST"
-                  :key="sc.id"
-                  type="button"
-                  class="chaos-pill"
-                  :class="{ active: state.scenarioId === sc.id }"
-                  @click="handleSelectScenario(sc.id)"
-                >
-                  {{ sc.name }}
-                </button>
-              </div>
-            </div>
-
-            <div class="preset-group">
-              <span class="preset-label">難度等級</span>
-              <div class="pill-group" role="group" aria-label="難度切換">
-                <button
-                  v-for="diff in difficultyOptions"
-                  :key="diff"
-                  type="button"
-                  class="chaos-pill"
-                  :class="{ active: state.difficulty === diff }"
-                  @click="handleSelectDifficulty(diff)"
-                >
-                  {{ CHAOS_DIFFICULTY_LABELS[diff] }}
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 劇本官方參考卡特殊符號懲罰效果 -->
-          <div v-if="activeReferenceCard" class="reference-card-box">
-            <div class="reference-head">
-              <div class="reference-title-wrap">
-                <span class="reference-badge">官方劇本參考卡</span>
-                <strong class="reference-card-name">
-                  《{{ activeReferenceCard.name }}》· {{ isHardOrExpert ? '困難／專家' : '簡單／普通' }}效果
-                </strong>
-              </div>
-              <button
-                v-if="referenceSecondaryHtml"
-                type="button"
-                class="reference-toggle-btn"
-                @click="showAllReference = !showAllReference"
-              >
-                {{ showAllReference ? '收合另一難度' : '對照另一難度' }}
-              </button>
-            </div>
-
-            <!-- eslint-disable-next-line vue/no-v-html -->
-            <div class="reference-effect-body" v-html="referenceActiveHtml"></div>
-
-            <div v-if="showAllReference && referenceSecondaryHtml" class="reference-secondary">
-              <span class="reference-secondary-label">
-                {{ isHardOrExpert ? '簡單／普通對照：' : '困難／專家對照：' }}
-              </span>
-              <!-- eslint-disable-next-line vue/no-v-html -->
-              <span v-html="referenceSecondaryHtml"></span>
-            </div>
-
-            <p v-if="referenceTipHtml" class="reference-tip">
-              <strong>實戰提示：</strong>
-              <!-- eslint-disable-next-line vue/no-v-html -->
-              <span v-html="referenceTipHtml"></span>
-            </p>
           </div>
         </div>
       </section>
@@ -360,7 +314,7 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
           <button
             id="chaosDrawBtn"
             type="button"
-            class="chaos-btn chaos-btn-primary"
+            class="ui-btn ui-btn-primary chaos-draw-primary"
             :disabled="!canStartNewDraw"
             @click="handleSingleDraw"
           >
@@ -370,7 +324,7 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
           <button
             id="chaosRevealAnotherBtn"
             type="button"
-            class="chaos-btn chaos-btn-gold-outline"
+            class="ui-btn ui-btn-accent chaos-draw-secondary"
             :disabled="state.drawnTokens.length === 0 || totalRemaining === 0"
             @click="drawToken"
           >
@@ -402,176 +356,370 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
           </div>
         </div>
       </section>
+    </div>
 
-      <!-- 3. 即時機率統計面板（預設收合） -->
-      <section v-show="showOddsPanel" class="chaos-panel chaos-odds-panel" aria-labelledby="chaosOddsHeading">
-        <div class="panel-head-row">
-          <h2 id="chaosOddsHeading" class="panel-title">即時抽出機率統計</h2>
-          <span class="odds-meta">依目前袋內剩餘 {{ odds.totalRemaining }} 枚標記即時計算</span>
-        </div>
-
-        <div class="odds-grid">
-          <!-- 數值區間機率 -->
-          <div class="odds-subpanel">
-            <h3 class="odds-subtitle">數值修正區間</h3>
-            <div class="bucket-list">
-              <div
-                v-for="b in bucketStats"
-                :key="b.key"
-                class="bucket-card"
-                :class="b.tone"
-              >
-                <div class="bucket-top">
-                  <span class="bucket-label">{{ b.label }}</span>
-                  <span class="bucket-pct">{{ b.pct.toFixed(1) }}%</span>
-                </div>
-                <div class="bucket-bar-track" aria-hidden="true">
-                  <div class="bucket-bar-fill" :style="{ width: `${Math.min(100, b.pct)}%` }"></div>
-                </div>
-                <div class="bucket-foot">
-                  <span>{{ b.hint }}</span>
-                  <span>{{ b.count }} 枚</span>
-                </div>
-              </div>
-            </div>
+    <!-- 滿版彈窗 A：劇本預設、難度等級與官方劇本參考卡 -->
+    <Teleport to="body">
+      <div
+        v-if="activeModal === 'scenario'"
+        id="chaosScenarioModal"
+        class="ui-fullscreen-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="chaosScenarioModalTitle"
+      >
+        <header class="ui-fs-header">
+          <div class="ui-fs-title-wrap">
+            <span class="ui-fs-eyebrow">CHAOS BAG · SCENARIO &amp; REFERENCE</span>
+            <h2 id="chaosScenarioModalTitle" class="ui-fs-title">劇本預設與官方參考卡</h2>
+            <p class="ui-fs-subtitle">
+              目前：{{ activeScenarioPreset.name }}（{{ CHAOS_DIFFICULTY_LABELS[state.difficulty] }}難度）
+            </p>
           </div>
-
-          <!-- 6 個特殊符號機率 -->
-          <div class="odds-subpanel">
-            <h3 class="odds-subtitle">特殊符號機率</h3>
-            <div class="symbol-odds-grid">
-              <div
-                v-for="sym in symbolStats"
-                :key="sym.key"
-                class="symbol-odds-card"
-                :class="{ 'is-zero': sym.count === 0 }"
-              >
-                <!-- eslint-disable-next-line vue/no-v-html -->
-                <span class="symbol-odds-svg" v-html="sym.svg"></span>
-                <div class="symbol-odds-info">
-                  <div class="symbol-odds-head">
-                    <span class="symbol-odds-name">{{ sym.meta.label }}</span>
-                    <strong class="symbol-odds-pct">{{ sym.pct.toFixed(1) }}%</strong>
-                  </div>
-                  <div class="symbol-odds-bar-track" aria-hidden="true">
-                    <div
-                      class="symbol-odds-bar-fill"
-                      :style="{ width: `${Math.min(100, sym.pct)}%` }"
-                    ></div>
-                  </div>
-                  <span class="symbol-odds-count">剩餘 {{ sym.count }} 枚</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. 全部 16 種標記管理面板（含手動增減與封印，預設收合） -->
-      <section v-show="showPoolPanel" class="chaos-panel chaos-pool-panel" aria-labelledby="chaosPoolHeading">
-        <div class="panel-head-row">
-          <h2 id="chaosPoolHeading" class="panel-title">全部 16 種標記管理與封印</h2>
-          <span class="pool-hint">
-            「封印」可將標記暫時移出混亂袋（結束檢定後仍保留封印）；「−1」不可低於已封印與已抽出總數。
-          </span>
-        </div>
-
-        <div class="token-manager-grid">
-          <article
-            v-for="key in CHAOS_TOKEN_ORDER"
-            :key="key"
-            class="token-manage-card"
-            :class="{
-              'has-sealed': state.sealedCounts[key] > 0,
-              'is-empty': state.poolCounts[key] === 0,
-            }"
-            :data-token-key="key"
+          <button
+            type="button"
+            class="ui-fs-close"
+            aria-label="關閉劇本與參考卡彈窗"
+            @click="closeModal"
           >
-            <div class="token-manage-head">
-              <!-- eslint-disable-next-line vue/no-v-html -->
-              <span class="token-manage-svg" v-html="tokenSvgMap[key]"></span>
-              <div class="token-manage-meta">
-                <h3 class="token-manage-name">{{ CHAOS_TOKEN_META[key].label }}</h3>
-                <p class="token-manage-ratio">
-                  剩餘 <strong>{{ remainingCounts[key] }}</strong> / 總數
-                  <strong>{{ state.poolCounts[key] }}</strong>
+            ✕
+          </button>
+        </header>
+
+        <div class="ui-fs-body">
+          <div class="ui-fs-body-inner">
+            <section class="chaos-panel">
+              <div class="preset-controls">
+                <div class="preset-group">
+                  <span class="preset-label">劇本預設</span>
+                  <div class="pill-group" role="group" aria-label="劇本選擇">
+                    <button
+                      v-for="sc in CHAOS_SCENARIO_LIST"
+                      :key="sc.id"
+                      type="button"
+                      class="chaos-pill"
+                      :class="{ active: state.scenarioId === sc.id }"
+                      @click="handleSelectScenario(sc.id)"
+                    >
+                      {{ sc.name }}
+                    </button>
+                  </div>
+                </div>
+
+                <div class="preset-group">
+                  <span class="preset-label">難度等級</span>
+                  <div class="pill-group" role="group" aria-label="難度切換">
+                    <button
+                      v-for="diff in difficultyOptions"
+                      :key="diff"
+                      type="button"
+                      class="chaos-pill"
+                      :class="{ active: state.difficulty === diff }"
+                      @click="handleSelectDifficulty(diff)"
+                    >
+                      {{ CHAOS_DIFFICULTY_LABELS[diff] }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div v-if="activeReferenceCard" class="reference-card-box">
+                <div class="reference-head">
+                  <div class="reference-title-wrap">
+                    <span class="reference-badge">官方劇本參考卡</span>
+                    <strong class="reference-card-name">
+                      《{{ activeReferenceCard.name }}》· {{ isHardOrExpert ? '困難／專家' : '簡單／普通' }}效果
+                    </strong>
+                  </div>
+                  <button
+                    v-if="referenceSecondaryHtml"
+                    type="button"
+                    class="ui-btn ui-btn-accent reference-toggle-btn"
+                    @click="showAllReference = !showAllReference"
+                  >
+                    {{ showAllReference ? '收合另一難度' : '對照另一難度' }}
+                  </button>
+                </div>
+
+                <!-- eslint-disable-next-line vue/no-v-html -->
+                <div class="reference-effect-body" v-html="referenceActiveHtml"></div>
+
+                <div v-if="showAllReference && referenceSecondaryHtml" class="reference-secondary">
+                  <span class="reference-secondary-label">
+                    {{ isHardOrExpert ? '簡單／普通對照：' : '困難／專家對照：' }}
+                  </span>
+                  <!-- eslint-disable-next-line vue/no-v-html -->
+                  <span v-html="referenceSecondaryHtml"></span>
+                </div>
+
+                <p v-if="referenceTipHtml" class="reference-tip">
+                  <strong>實戰提示：</strong>
+                  <!-- eslint-disable-next-line vue/no-v-html -->
+                  <span v-html="referenceTipHtml"></span>
                 </p>
               </div>
-            </div>
-
-            <!-- 狀態標籤（已封印／已抽出） -->
-            <div class="token-status-row">
-              <span
-                class="token-status-badge"
-                :class="{ active: state.sealedCounts[key] > 0 }"
-              >
-                封印：{{ state.sealedCounts[key] }}
-              </span>
-              <span
-                v-if="drawnCountsMap[key] > 0"
-                class="token-status-badge drawn"
-              >
-                已抽出：{{ drawnCountsMap[key] }}
-              </span>
-            </div>
-
-            <!-- 總池顆數手動調整 -->
-            <div class="token-ctrl-row">
-              <span class="ctrl-label">袋中總數</span>
-              <div class="qty-stepper">
-                <button
-                  type="button"
-                  class="stepper-btn"
-                  :aria-label="`減少 ${CHAOS_TOKEN_META[key].label} 數量`"
-                  :disabled="isDecreaseDisabled(key)"
-                  @click="adjustTokenCount(key, -1)"
-                >
-                  −1
-                </button>
-                <input
-                  type="number"
-                  class="stepper-input"
-                  :aria-label="`${CHAOS_TOKEN_META[key].label} 總數`"
-                  :min="state.sealedCounts[key] + drawnCountsMap[key]"
-                  :max="20"
-                  :value="state.poolCounts[key]"
-                  @change="handleTokenInputChange(key, $event)"
-                />
-                <button
-                  type="button"
-                  class="stepper-btn"
-                  :aria-label="`增加 ${CHAOS_TOKEN_META[key].label} 數量`"
-                  :disabled="state.poolCounts[key] >= 20"
-                  @click="adjustTokenCount(key, 1)"
-                >
-                  +1
-                </button>
-              </div>
-            </div>
-
-            <!-- 封印／解封操作 -->
-            <div class="token-seal-row">
-              <button
-                type="button"
-                class="seal-btn seal-btn-lock"
-                :disabled="remainingCounts[key] <= 0"
-                @click="sealToken(key)"
-              >
-                封印
-              </button>
-              <button
-                type="button"
-                class="seal-btn seal-btn-unlock"
-                :disabled="state.sealedCounts[key] <= 0"
-                @click="unsealToken(key)"
-              >
-                解封
-              </button>
-            </div>
-          </article>
+            </section>
+          </div>
         </div>
-      </section>
-    </div>
+
+        <footer class="ui-fs-footer">
+          <span class="ui-fs-footer-meta">
+            袋內可抽 <strong>{{ totalRemaining }}</strong> / 設定總數 <strong>{{ totalPoolCount }}</strong> 枚
+          </span>
+          <div class="ui-fs-footer-actions">
+            <button type="button" class="ui-btn ui-btn-primary" @click="closeModal">
+              完成返回抽取區
+            </button>
+          </div>
+        </footer>
+      </div>
+    </Teleport>
+
+    <!-- 滿版彈窗 B：即時抽出機率統計 -->
+    <Teleport to="body">
+      <div
+        v-if="activeModal === 'odds'"
+        id="chaosOddsModal"
+        class="ui-fullscreen-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="chaosOddsHeading"
+      >
+        <header class="ui-fs-header">
+          <div class="ui-fs-title-wrap">
+            <span class="ui-fs-eyebrow">CHAOS BAG · LIVE PROBABILITY</span>
+            <h2 id="chaosOddsHeading" class="ui-fs-title">即時抽出機率統計</h2>
+            <p class="ui-fs-subtitle">
+              依目前袋內剩餘 {{ odds.totalRemaining }} 枚未封印／未抽出標記即時計算
+            </p>
+          </div>
+          <button
+            type="button"
+            class="ui-fs-close"
+            aria-label="關閉即時抽出機率彈窗"
+            @click="closeModal"
+          >
+            ✕
+          </button>
+        </header>
+
+        <div class="ui-fs-body">
+          <div class="ui-fs-body-inner">
+            <section class="chaos-panel chaos-odds-panel">
+              <div class="odds-grid">
+                <!-- 數值區間機率 -->
+                <div class="odds-subpanel">
+                  <h3 class="odds-subtitle">數值修正區間</h3>
+                  <div class="bucket-list">
+                    <div
+                      v-for="b in bucketStats"
+                      :key="b.key"
+                      class="bucket-card"
+                      :class="b.tone"
+                    >
+                      <div class="bucket-top">
+                        <span class="bucket-label">{{ b.label }}</span>
+                        <span class="bucket-pct">{{ b.pct.toFixed(1) }}%</span>
+                      </div>
+                      <div class="bucket-bar-track" aria-hidden="true">
+                        <div class="bucket-bar-fill" :style="{ width: `${Math.min(100, b.pct)}%` }"></div>
+                      </div>
+                      <div class="bucket-foot">
+                        <span>{{ b.hint }}</span>
+                        <span>{{ b.count }} 枚</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 6 個特殊符號機率 -->
+                <div class="odds-subpanel">
+                  <h3 class="odds-subtitle">特殊符號機率</h3>
+                  <div class="symbol-odds-grid">
+                    <div
+                      v-for="sym in symbolStats"
+                      :key="sym.key"
+                      class="symbol-odds-card"
+                      :class="{ 'is-zero': sym.count === 0 }"
+                    >
+                      <!-- eslint-disable-next-line vue/no-v-html -->
+                      <span class="symbol-odds-svg" v-html="sym.svg"></span>
+                      <div class="symbol-odds-info">
+                        <div class="symbol-odds-head">
+                          <span class="symbol-odds-name">{{ sym.meta.label }}</span>
+                          <strong class="symbol-odds-pct">{{ sym.pct.toFixed(1) }}%</strong>
+                        </div>
+                        <div class="symbol-odds-bar-track" aria-hidden="true">
+                          <div
+                            class="symbol-odds-bar-fill"
+                            :style="{ width: `${Math.min(100, sym.pct)}%` }"
+                          ></div>
+                        </div>
+                        <span class="symbol-odds-count">剩餘 {{ sym.count }} 枚</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <footer class="ui-fs-footer">
+          <span class="ui-fs-footer-meta">
+            袋內剩餘 <strong>{{ odds.totalRemaining }}</strong> 枚可抽標記
+          </span>
+          <div class="ui-fs-footer-actions">
+            <button type="button" class="ui-btn ui-btn-primary" @click="closeModal">
+              完成返回抽取區
+            </button>
+          </div>
+        </footer>
+      </div>
+    </Teleport>
+
+    <!-- 滿版彈窗 C：全部 16 種標記管理與封印 -->
+    <Teleport to="body">
+      <div
+        v-if="activeModal === 'pool'"
+        id="chaosPoolModal"
+        class="ui-fullscreen-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="chaosPoolHeading"
+      >
+        <header class="ui-fs-header">
+          <div class="ui-fs-title-wrap">
+            <span class="ui-fs-eyebrow">CHAOS BAG · TOKEN POOL &amp; SEAL</span>
+            <h2 id="chaosPoolHeading" class="ui-fs-title">全部 16 種標記管理與封印</h2>
+            <p class="ui-fs-subtitle">
+              「封印」可將標記暫時移出混亂袋（重新抽取時仍保留封印）；「−1」不可低於已封印與已抽出總數。
+            </p>
+          </div>
+          <button
+            type="button"
+            class="ui-fs-close"
+            aria-label="關閉標記管理與封印彈窗"
+            @click="closeModal"
+          >
+            ✕
+          </button>
+        </header>
+
+        <div class="ui-fs-body">
+          <div class="ui-fs-body-inner">
+            <section class="chaos-panel chaos-pool-panel">
+              <div class="token-manager-grid">
+                <article
+                  v-for="key in CHAOS_TOKEN_ORDER"
+                  :key="key"
+                  class="token-manage-card"
+                  :class="{
+                    'has-sealed': state.sealedCounts[key] > 0,
+                    'is-empty': state.poolCounts[key] === 0,
+                  }"
+                  :data-token-key="key"
+                >
+                  <div class="token-manage-head">
+                    <!-- eslint-disable-next-line vue/no-v-html -->
+                    <span class="token-manage-svg" v-html="tokenSvgMap[key]"></span>
+                    <div class="token-manage-meta">
+                      <h3 class="token-manage-name">{{ CHAOS_TOKEN_META[key].label }}</h3>
+                      <p class="token-manage-ratio">
+                        剩餘 <strong>{{ remainingCounts[key] }}</strong> / 總數
+                        <strong>{{ state.poolCounts[key] }}</strong>
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- 狀態標籤（已封印／已抽出） -->
+                  <div class="token-status-row">
+                    <span
+                      class="token-status-badge"
+                      :class="{ active: state.sealedCounts[key] > 0 }"
+                    >
+                      封印：{{ state.sealedCounts[key] }}
+                    </span>
+                    <span
+                      v-if="drawnCountsMap[key] > 0"
+                      class="token-status-badge drawn"
+                    >
+                      已抽出：{{ drawnCountsMap[key] }}
+                    </span>
+                  </div>
+
+                  <!-- 總池顆數手動調整 -->
+                  <div class="token-ctrl-row">
+                    <span class="ctrl-label">袋中總數</span>
+                    <div class="qty-stepper">
+                      <button
+                        type="button"
+                        class="stepper-btn"
+                        :aria-label="`減少 ${CHAOS_TOKEN_META[key].label} 數量`"
+                        :disabled="isDecreaseDisabled(key)"
+                        @click="adjustTokenCount(key, -1)"
+                      >
+                        −1
+                      </button>
+                      <input
+                        type="number"
+                        class="stepper-input"
+                        :aria-label="`${CHAOS_TOKEN_META[key].label} 總數`"
+                        :min="state.sealedCounts[key] + drawnCountsMap[key]"
+                        :max="20"
+                        :value="state.poolCounts[key]"
+                        @change="handleTokenInputChange(key, $event)"
+                      />
+                      <button
+                        type="button"
+                        class="stepper-btn"
+                        :aria-label="`增加 ${CHAOS_TOKEN_META[key].label} 數量`"
+                        :disabled="state.poolCounts[key] >= 20"
+                        @click="adjustTokenCount(key, 1)"
+                      >
+                        +1
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- 封印／解封操作 -->
+                  <div class="token-seal-row">
+                    <button
+                      type="button"
+                      class="seal-btn seal-btn-lock"
+                      :disabled="remainingCounts[key] <= 0"
+                      @click="sealToken(key)"
+                    >
+                      封印
+                    </button>
+                    <button
+                      type="button"
+                      class="seal-btn seal-btn-unlock"
+                      :disabled="state.sealedCounts[key] <= 0"
+                      @click="unsealToken(key)"
+                    >
+                      解封
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <footer class="ui-fs-footer">
+          <span class="ui-fs-footer-meta">
+            袋內可抽 <strong>{{ totalRemaining }}</strong> / 總數 <strong>{{ totalPoolCount }}</strong> 枚
+            <span v-if="totalSealed > 0">（已封印 {{ totalSealed }} 枚）</span>
+          </span>
+          <div class="ui-fs-footer-actions">
+            <button type="button" class="ui-btn ui-btn-primary" @click="closeModal">
+              完成返回抽取區
+            </button>
+          </div>
+        </footer>
+      </div>
+    </Teleport>
   </main>
 </template>
 
@@ -665,52 +813,10 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
   gap: 8px;
 }
 
-.chaos-collapsible-setup {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding-top: 10px;
-  border-top: 1px dashed rgba(203, 184, 142, 0.22);
-}
-
-/* 獨立 TAB 收合按鈕（未點擊 Primary 暖金、展開 Accent 深青綠） */
-.chaos-toggle-btn {
-  height: 36px;
-  padding: 0 14px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 800;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  background-image: var(--btn-primary-bg);
-  color: #093b39;
-  border: 1px solid var(--accent-light);
-  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.55);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.26);
-  transition: transform 0.14s ease, filter 0.14s ease, border-color 0.14s ease;
-}
-
-.chaos-toggle-btn:hover {
-  filter: brightness(1.06);
-  transform: translateY(-1px);
-}
-
-.chaos-toggle-btn.active {
-  background-image: var(--btn-accent-bg);
-  color: var(--primary);
-  border-color: var(--primary-border);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
-  box-shadow:
-    0 4px 12px rgba(0, 0, 0, 0.34),
-    0 0 0 1px rgba(229, 216, 184, 0.22);
-}
-
-.toggle-caret {
-  font-size: 11px;
-  line-height: 1;
+.chaos-draw-primary,
+.chaos-draw-secondary {
+  min-height: 44px;
+  padding: 0 20px;
 }
 
 .chaos-btn {
@@ -810,41 +916,7 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
 .pill-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-}
-
-/* 獨立 TAB 膠囊（劇本預設、難度等級）：與全站一致，未點擊為 Primary 主題色、點擊後為 Accent 深青綠強調色 */
-.chaos-pill {
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1.5px solid var(--primary-border);
-  background-image: var(--btn-primary-bg);
-  color: #093b39;
-  font-size: 13px;
-  font-weight: 800;
-  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.65);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 252, 240, 0.72),
-    0 2px 6px rgba(0, 0, 0, 0.28);
-  cursor: pointer;
-  transition: filter 0.14s ease, border-color 0.14s ease, color 0.14s ease;
-}
-
-.chaos-pill:hover:not(.active) {
-  border-color: var(--accent-light);
-  color: #062b2a;
-  filter: brightness(1.05);
-}
-
-.chaos-pill.active {
-  background-image: var(--btn-accent-bg);
-  border-color: var(--accent-light);
-  color: var(--primary);
-  text-shadow: 0 1px 2px rgba(4, 16, 16, 0.76);
-  box-shadow:
-    inset 0 0 0 1.5px rgba(229, 216, 184, 0.22),
-    inset 0 1px 0 rgba(235, 224, 198, 0.22),
-    0 4px 12px rgba(0, 0, 0, 0.42);
+  gap: 8px;
 }
 
 /* 劇本參考卡 */

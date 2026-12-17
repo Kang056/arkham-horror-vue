@@ -109,12 +109,15 @@ function onClearClick(): void {
         <button
           type="button"
           id="filterToggleBtn"
-          class="filter-toggle-btn"
-          :class="{ 'has-filters': props.activeFilterCount > 0 }"
+          class="ui-modal-trigger-btn"
+          :class="{ 'has-badge': props.activeFilterCount > 0 }"
+          aria-haspopup="dialog"
           @click="emit('toggleFilters')"
         >
-          <span>篩選</span>
-          <span id="filterBadge">{{ props.activeFilterCount > 0 ? `(${props.activeFilterCount})` : '' }}</span>
+          <span>篩選條件</span>
+          <span v-if="props.activeFilterCount > 0" id="filterBadge" class="ui-trigger-badge">
+            {{ props.activeFilterCount }}
+          </span>
         </button>
       </div>
     </div>

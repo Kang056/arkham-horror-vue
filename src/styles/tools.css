@@ -139,3 +139,407 @@ img {
     padding-right: max(20px, env(safe-area-inset-right, 0px));
   }
 }
+
+/* ==========================================================================
+   全站統一按鈕、開啟彈窗按鈕、TAB 按鈕、TAB 切換鈕與滿版彈窗系統
+   - 桌機與手機一致設計語言（Primary 暖金 / Accent 深青綠 / 黑底分段切換）
+   - 手機版（< 768px）全面放大觸控熱區至 ≥ 44px–48px 提升操作便利性
+   ========================================================================== */
+
+/* 1. 統一操作按鈕（Primary / Accent / Danger / 開啟滿版彈窗按鈕） */
+.ui-btn,
+.ui-modal-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    transform 0.14s ease,
+    filter 0.14s ease,
+    border-color 0.14s ease,
+    box-shadow 0.14s ease,
+    background-color 0.14s ease;
+}
+
+.ui-btn:disabled,
+.ui-modal-trigger-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ui-btn:hover:not(:disabled),
+.ui-modal-trigger-btn:hover:not(:disabled) {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+/* Primary 主題按鈕（暖金羊皮紙） */
+.ui-btn-primary {
+  background-image: var(--btn-primary-bg);
+  color: #093b39;
+  border-color: var(--accent-light);
+  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.62);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+/* Accent 強調按鈕 & 統一滿版彈窗開啟按鈕（深青綠漸層＋暖金字） */
+.ui-btn-accent,
+.ui-modal-trigger-btn {
+  background-image: var(--btn-accent-bg);
+  color: var(--primary);
+  border-color: var(--primary-border);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(229, 216, 184, 0.14);
+}
+
+/* 滿版彈窗開啟按鈕：具有啟用條件／提示狀態時加強暖金描邊 */
+.ui-modal-trigger-btn.has-badge {
+  border-color: var(--primary);
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.36),
+    0 0 0 1px rgba(229, 216, 184, 0.32);
+}
+
+.ui-trigger-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #093b39;
+  font-size: 11.5px;
+  font-weight: 900;
+  text-shadow: none;
+  line-height: 1;
+}
+
+/* Danger 危險／清除按鈕 */
+.ui-btn-danger {
+  background: linear-gradient(180deg, rgba(127, 29, 29, 0.56) 0%, rgba(76, 15, 18, 0.72) 100%);
+  border-color: rgba(248, 113, 113, 0.5);
+  color: #fecaca;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+.ui-btn-danger:hover:not(:disabled) {
+  border-color: rgba(248, 113, 113, 0.8);
+  color: #ffffff;
+}
+
+/* 2. 全站統一滿版彈窗（卡牌篩選／混亂袋設定・機率・標記管理共用） */
+.ui-fullscreen-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle at 50% 0%, rgba(20, 94, 91, 0.28) 0%, var(--bg) 48%);
+  color: var(--text);
+  overflow: hidden;
+}
+
+.ui-fs-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) 14px max(18px, env(safe-area-inset-left, 0px));
+  background: rgba(8, 18, 18, 0.94);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.36);
+}
+
+.ui-fs-title-wrap {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ui-fs-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--primary);
+}
+
+.ui-fs-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(19px, 3vw, 24px);
+  font-weight: 900;
+  color: var(--primary);
+  line-height: 1.25;
+}
+
+.ui-fs-subtitle {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+.ui-fs-close {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid var(--primary-border);
+  background-image: var(--btn-accent-bg);
+  color: var(--primary);
+  font-size: 18px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.ui-fs-close:hover {
+  filter: brightness(1.1);
+  transform: scale(1.04);
+}
+
+.ui-fs-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 18px max(18px, env(safe-area-inset-right, 0px)) 24px max(18px, env(safe-area-inset-left, 0px));
+}
+
+.ui-fs-body-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ui-fs-footer {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px max(18px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px));
+  background: rgba(8, 18, 18, 0.96);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.34);
+}
+
+.ui-fs-footer-meta {
+  font-size: 13.5px;
+  color: var(--text-soft);
+}
+
+.ui-fs-footer-meta strong {
+  color: var(--primary);
+}
+
+.ui-fs-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+/* 3. 全站統一 TAB 按鈕（獨立膠囊：未點擊 Primary 暖金、已點擊 Accent 深青綠） */
+.pill,
+.chaos-pill,
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  background-image: var(--btn-primary-bg);
+  background-color: var(--primary);
+  color: #093b39;
+  border: 1px solid var(--accent-light);
+  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.55);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.pill:hover,
+.chaos-pill:hover,
+.icon-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.pill.active,
+.chaos-pill.active,
+.icon-btn.active {
+  background-image: var(--btn-accent-bg);
+  background-color: var(--accent);
+  color: var(--primary);
+  border-color: var(--primary-border);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.68);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.34),
+    0 0 0 1px rgba(229, 216, 184, 0.28);
+}
+
+/* 4. 全站統一分段式 TAB 切換鈕（未選取深黑底、已選取 Accent 深青綠） */
+.view-toggle,
+.deck-mode-toggle,
+.workspace-tabs,
+.face-toggle {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #0b1011;
+  border: 1px solid var(--accent-border);
+}
+
+.view-btn,
+.deck-mode-btn,
+.workspace-tab-btn,
+.face-btn {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: #0c1213;
+  color: var(--text-soft);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, filter 0.14s ease;
+}
+
+.view-btn:hover:not(.active),
+.deck-mode-btn:hover:not(.active),
+.workspace-tab-btn:hover:not(.active),
+.face-btn:hover:not(.active) {
+  background: #131d1f;
+  color: var(--text);
+}
+
+.view-btn.active,
+.deck-mode-btn.active,
+.workspace-tab-btn.active,
+.face-btn.active {
+  background-image: var(--btn-accent-bg);
+  background-color: var(--accent);
+  color: var(--primary);
+  border-color: var(--primary-border);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.68);
+  box-shadow: inset 0 1px 0 rgba(229, 216, 184, 0.22);
+}
+
+/* 5. 全站手機版操作便利性優化（< 768px 放大按鈕、TAB 按鈕與 TAB 切換鈕觸控熱區） */
+@media (max-width: 767px) {
+  .ui-btn,
+  .ui-modal-trigger-btn,
+  .chaos-btn,
+  .trk-btn,
+  .trk-step-btn,
+  .mini-step-btn,
+  .mini-reset-btn,
+  .stepper-btn,
+  .seal-btn,
+  .reset-btn,
+  .share-btn-primary,
+  .share-btn-secondary,
+  .mulligan-primary-btn,
+  .mulligan-exec-btn,
+  .deck-action-btn,
+  .deck-save-btn,
+  .deck-add-btn,
+  .deck-clear-all-btn,
+  .deck-export-btn,
+  .hero-cta-primary,
+  .hero-cta-secondary,
+  .nav-tool-btn,
+  .backup-action-btn {
+    min-height: 46px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 16px;
+    padding-right: 16px;
+    font-size: 14.5px;
+  }
+
+  .deck-tab {
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  .ui-fs-close {
+    width: 46px;
+    height: 46px;
+    font-size: 20px;
+  }
+
+  .pill,
+  .chaos-pill,
+  .icon-btn {
+    min-height: 44px;
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  .view-toggle,
+  .deck-mode-toggle,
+  .workspace-tabs,
+  .face-toggle {
+    width: 100%;
+  }
+
+  .view-btn,
+  .deck-mode-btn,
+  .workspace-tab-btn,
+  .face-btn {
+    flex: 1 1 0;
+    min-height: 46px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .ui-fs-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ui-fs-footer-actions {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .ui-fs-footer-actions > button {
+    flex: 1 1 auto;
+  }
+}

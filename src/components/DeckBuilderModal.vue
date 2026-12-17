@@ -1034,33 +1034,51 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
 .deck-mode-switch {
   display: inline-flex;
   flex-wrap: wrap;
+  gap: 3px;
+  padding: 3px;
   border: 1px solid var(--accent-border);
   border-radius: 10px;
-  overflow: hidden;
-  background: #0a0f10;
+  background: #0b1011;
 }
 
 .deck-mode-btn {
-  padding: 7px 14px;
-  border: none;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 7px;
   background: #0c1213;
   color: var(--text-soft);
-  font-size: 12.5px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 800;
   cursor: pointer;
-  transition: background 0.14s ease, color 0.14s ease;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 
 .deck-mode-btn:hover:not(.active) {
   color: var(--text);
-  background: #131c1e;
+  background: #131d1f;
 }
 
 .deck-mode-btn.active {
   background-image: var(--btn-accent-bg);
+  background-color: var(--accent);
   color: var(--primary);
+  border-color: var(--primary-border);
   text-shadow: 0 1px 2px rgba(4, 16, 16, 0.72);
-  box-shadow: inset 0 1px 0 rgba(235, 224, 198, 0.2);
+  box-shadow: inset 0 1px 0 rgba(235, 224, 198, 0.22);
+}
+
+@media (max-width: 767px) {
+  .deck-mode-toggle {
+    width: 100%;
+  }
+
+  .deck-mode-btn {
+    flex: 1 1 0;
+    min-height: 46px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
 }
 
 .deck-mode-hint {
@@ -1126,34 +1144,52 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
 .deck-workspace-tabs {
   display: inline-flex;
   flex-wrap: wrap;
+  gap: 3px;
+  padding: 3px;
   border: 1px solid var(--accent-border);
   border-radius: 10px;
-  overflow: hidden;
-  background: #0a0f10;
+  background: #0b1011;
   align-self: flex-start;
 }
 
 .workspace-tab-btn {
-  padding: 7px 14px;
-  border: none;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 7px;
   background: #0c1213;
   color: var(--text-soft);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
-  transition: all 0.14s ease;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 
 .workspace-tab-btn:hover:not(.active) {
-  background: #131c1e;
+  background: #131d1f;
   color: var(--text);
 }
 
 .workspace-tab-btn.active {
   background-image: var(--btn-accent-bg);
+  background-color: var(--accent);
   color: var(--primary);
+  border-color: var(--primary-border);
   text-shadow: 0 1px 2px rgba(4, 16, 16, 0.72);
-  box-shadow: inset 0 1px 0 rgba(235, 224, 198, 0.2);
+  box-shadow: inset 0 1px 0 rgba(235, 224, 198, 0.22);
+}
+
+@media (max-width: 767px) {
+  .deck-workspace-tabs {
+    width: 100%;
+  }
+
+  .workspace-tab-btn {
+    flex: 1 1 0;
+    min-height: 46px;
+    padding: 10px 10px;
+    font-size: 14px;
+  }
 }
 
 /* 特殊關鍵字與鎖定徽章 */
