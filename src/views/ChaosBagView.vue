@@ -589,6 +589,17 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
   gap: 14px;
 }
 
+/* 頁首區扁平化（移除外盒邊框與陰影，與其他三頁一致減少層數） */
+.chaos-setup-panel {
+  background: transparent;
+  background-image: none;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 0 0 18px;
+  box-shadow: none;
+}
+
 .chaos-page-head {
   display: flex;
   flex-wrap: wrap;

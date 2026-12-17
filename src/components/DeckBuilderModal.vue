@@ -948,25 +948,53 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
 </template>
 
 <style scoped>
-/* 嵌入式頁面工作區外觀 */
+/* 嵌入式頁面工作區外觀（移除多餘外盒與內距，徹底扁平化並避免卡片過窄跑版） */
 .deck-workspace {
   width: 100%;
 }
 
 .deck-workspace-sheet {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  box-shadow: var(--shadow);
-  overflow: hidden;
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible;
 }
 
 .deck-workspace-header {
-  border-radius: 18px 18px 0 0;
+  background: transparent;
+  border: none;
+  padding: 0 0 10px;
 }
 
 .deck-workspace-body {
   overflow: visible;
+  padding: 0 !important;
+  gap: 16px;
+}
+
+.deck-saved-empty {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.deck-delete-all-btn {
+  padding: 5px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  background: rgba(239, 68, 68, 0.14);
+  color: #fca5a5;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.deck-delete-all-btn:hover {
+  background: rgba(239, 68, 68, 0.28);
+  border-color: #f87171;
+  color: #ffffff;
 }
 
 .deck-header-tools {
@@ -1004,16 +1032,16 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
 .deck-mode-switch {
   display: inline-flex;
   flex-wrap: wrap;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--accent-border);
   border-radius: 10px;
   overflow: hidden;
-  background: var(--bg-elevated);
+  background: #0a0f10;
 }
 
 .deck-mode-btn {
-  padding: 6px 12px;
+  padding: 7px 14px;
   border: none;
-  background: transparent;
+  background: #0c1213;
   color: var(--text-soft);
   font-size: 12.5px;
   font-weight: 700;
@@ -1021,9 +1049,16 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   transition: background 0.14s ease, color 0.14s ease;
 }
 
+.deck-mode-btn:hover:not(.active) {
+  color: var(--text);
+  background: #131c1e;
+}
+
 .deck-mode-btn.active {
-  background: var(--gold);
-  color: #14120c;
+  background-image: var(--btn-accent-bg);
+  color: var(--primary);
+  text-shadow: 0 1px 2px rgba(4, 16, 16, 0.72);
+  box-shadow: inset 0 1px 0 rgba(235, 224, 198, 0.2);
 }
 
 .deck-mode-hint {
@@ -1085,20 +1120,21 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   background: rgba(239, 68, 68, 0.4);
 }
 
-/* 工作區分頁籤 */
+/* 工作區分頁籤（統一全站黑底未選取 + Accent 深青綠強調色選取） */
 .deck-workspace-tabs {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 6px;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 10px;
+  border: 1px solid var(--accent-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0a0f10;
+  align-self: flex-start;
 }
 
 .workspace-tab-btn {
   padding: 7px 14px;
-  border-radius: 9px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-elevated);
+  border: none;
+  background: #0c1213;
   color: var(--text-soft);
   font-size: 13px;
   font-weight: 700;
@@ -1106,15 +1142,16 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   transition: all 0.14s ease;
 }
 
-.workspace-tab-btn:hover {
-  border-color: var(--gold);
+.workspace-tab-btn:hover:not(.active) {
+  background: #131c1e;
   color: var(--text);
 }
 
 .workspace-tab-btn.active {
-  background: var(--gold-dim);
-  border-color: var(--gold);
-  color: var(--gold);
+  background-image: var(--btn-accent-bg);
+  color: var(--primary);
+  text-shadow: 0 1px 2px rgba(4, 16, 16, 0.72);
+  box-shadow: inset 0 1px 0 rgba(235, 224, 198, 0.2);
 }
 
 /* 特殊關鍵字與鎖定徽章 */

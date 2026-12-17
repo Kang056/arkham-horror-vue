@@ -79,8 +79,8 @@ const {
 <template>
   <main class="deck-page tool-page-shell">
     <div class="tool-page-container deck-page-main">
-      <!-- 統一工具頁標頭卡 -->
-      <section class="tool-surface-panel tool-page-header" aria-labelledby="deckPageHeading">
+      <!-- 統一扁平化工具頁標頭（無多餘外盒） -->
+      <section class="tool-page-header" aria-labelledby="deckPageHeading">
         <div class="tool-page-head-row">
           <div>
             <span class="tool-page-eyebrow">DECK BUILDER · 調查員牌庫建構</span>
