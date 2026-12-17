@@ -38,10 +38,10 @@ function onClearClick(): void {
   <header class="topbar tool-page-header">
     <div class="topbar-inner">
       <div class="title-row tool-page-head-row">
-        <div class="topbar-context">
-          <span class="tool-page-eyebrow">CARD COMPENDIUM · AHC100–AHC105</span>
-          <h1 class="tool-page-title">卡牌速查手冊</h1>
-          <p class="tool-page-subtitle">
+        <div class="topbar-context" data-motion="text-group">
+          <span class="tool-page-eyebrow" data-motion="text-line">CARD COMPENDIUM · AHC100–AHC105</span>
+          <h1 class="tool-page-title" data-motion="text-line">卡牌速查手冊</h1>
+          <p class="tool-page-subtitle" data-motion="text-line">
             全角色・升級卡・劇本總覽｜原圖・原文・實戰步驟與白話速查
           </p>
         </div>

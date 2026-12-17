@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useChaosBag } from '../composables/useChaosBag';
+import { useScrollMotion } from '../composables/useScrollMotion';
 import { useChaosBagUrlSync } from '../composables/useUrlSync';
 import { CARDS } from '../data/cards';
 import {
@@ -30,6 +31,9 @@ const {
 } = useChaosBag();
 
 useChaosBagUrlSync();
+
+const chaosMotionRef = ref<HTMLElement | null>(null);
+useScrollMotion(chaosMotionRef);
 
 // 本地劇本與難度選擇器（與混亂袋狀態保持同步）
 const selectedScenario = ref<ChaosScenarioId>(state.value.scenarioId);
@@ -252,15 +256,15 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
 </script>
 
 <template>
-  <main id="chaosBagPage" class="chaos-page">
+  <main id="chaosBagPage" ref="chaosMotionRef" class="chaos-page">
     <div class="chaos-container">
       <!-- 1. 頁首與劇本難度預設列 -->
       <section class="chaos-panel chaos-setup-panel" aria-labelledby="chaosHeading">
         <div class="chaos-page-head">
-          <div>
-            <span class="chaos-eyebrow">CHAOS BAG SIMULATOR · 《灰燼兄弟會》</span>
-            <h1 id="chaosHeading" class="chaos-title">混亂袋模擬器</h1>
-            <p class="chaos-subtitle">
+          <div data-motion="text-group">
+            <span class="chaos-eyebrow" data-motion="text-line">CHAOS BAG SIMULATOR · 《灰燼兄弟會》</span>
+            <h1 id="chaosHeading" class="chaos-title" data-motion="text-line">混亂袋模擬器</h1>
+            <p class="chaos-subtitle" data-motion="text-line">
               {{ activeScenarioPreset.name }}（{{ CHAOS_DIFFICULTY_LABELS[state.difficulty] }}難度）·
               袋內可抽 <strong>{{ totalRemaining }}</strong> / 設定總數 <strong>{{ totalPoolCount }}</strong> 枚
               <span v-if="totalSealed > 0" class="sealed-summary-tag">（已封印 {{ totalSealed }} 枚）</span>
@@ -302,7 +306,7 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
       </section>
 
       <!-- 2. 抽取操作舞台與已抽標記序列 -->
-      <section class="chaos-panel chaos-draw-panel" aria-labelledby="chaosDrawHeading">
+      <section class="chaos-panel chaos-draw-panel" data-motion="panel-rise" aria-labelledby="chaosDrawHeading">
         <div class="panel-head-row">
           <h2 id="chaosDrawHeading" class="panel-title">技能檢定抽取區</h2>
           <span class="remaining-counter">
@@ -727,6 +731,7 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
 .chaos-page {
   min-height: 100vh;
   min-height: 100dvh;
+  overflow-x: clip;
   padding-top: calc(70px + env(safe-area-inset-top, 0px));
   padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px));
   padding-left: max(14px, env(safe-area-inset-left, 0px));

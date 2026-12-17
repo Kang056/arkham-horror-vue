@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useGameTracker } from '../composables/useGameTracker';
+import { useScrollMotion } from '../composables/useScrollMotion';
 import { useTrackerUrlSync } from '../composables/useUrlSync';
 import { resolveCardImageUrl } from '../utils/assets';
 
@@ -30,6 +31,9 @@ const {
 
 useTrackerUrlSync();
 
+const trackerMotionRef = ref<HTMLElement | null>(null);
+useScrollMotion(trackerMotionRef);
+
 /** 下拉選單切換調查員 */
 function handleInvestigatorChange(event: Event): void {
   const select = event.target as HTMLSelectElement;
@@ -55,15 +59,15 @@ const investigatorThumbUrl = computed<string>(() => {
 </script>
 
 <template>
-  <main id="trackerPage" class="tracker-page">
+  <main id="trackerPage" ref="trackerMotionRef" class="tracker-page">
     <div class="tracker-container">
       <!-- 1. 頁首與調查員選擇／連動列 -->
       <section class="tracker-panel tracker-hero-panel" aria-labelledby="trackerHeading">
         <div class="tracker-head">
-          <div>
-            <span class="tracker-eyebrow">GAMEPLAY TRACKER · DESKTOP COMPANION</span>
-            <h1 id="trackerHeading" class="tracker-title">桌面實戰計數器</h1>
-            <p class="tool-page-subtitle">
+          <div data-motion="text-group">
+            <span class="tracker-eyebrow" data-motion="text-line">GAMEPLAY TRACKER · DESKTOP COMPANION</span>
+            <h1 id="trackerHeading" class="tracker-title" data-motion="text-line">桌面實戰計數器</h1>
+            <p class="tool-page-subtitle" data-motion="text-line">
               資源／線索／生命與神智追蹤・連動調查員上限與瀕危提示
             </p>
           </div>
@@ -126,12 +130,12 @@ const investigatorThumbUrl = computed<string>(() => {
       </section>
 
       <!-- 2. 資源與線索計數器 -->
-      <section class="tracker-panel tracker-economy-panel" aria-labelledby="economyHeading">
+      <section class="tracker-panel tracker-economy-panel" data-motion="panel-rise" aria-labelledby="economyHeading">
         <h2 id="economyHeading" class="panel-heading">資源與線索</h2>
 
-        <div class="economy-cards">
+        <div class="economy-cards" data-motion="card-fly-group">
           <!-- 資源 -->
-          <div class="economy-box economy-resource">
+          <div class="economy-box economy-resource" data-motion="card-fly">
             <div class="economy-head">
               <span class="economy-title">資源（Resources）</span>
               <strong id="trackerResourcesVal" class="economy-val">{{ state.resources }}</strong>
@@ -166,7 +170,7 @@ const investigatorThumbUrl = computed<string>(() => {
           </div>
 
           <!-- 線索 -->
-          <div class="economy-box economy-clue">
+          <div class="economy-box economy-clue" data-motion="card-fly">
             <div class="economy-head">
               <span class="economy-title">線索（Clues）</span>
               <strong id="trackerCluesVal" class="economy-val">{{ state.clues }}</strong>
@@ -203,14 +207,15 @@ const investigatorThumbUrl = computed<string>(() => {
       </section>
 
       <!-- 3. 生命與神智追蹤面板 -->
-      <section class="tracker-panel tracker-vitals-panel" aria-labelledby="vitalsHeading">
+      <section class="tracker-panel tracker-vitals-panel" data-motion="panel-rise" aria-labelledby="vitalsHeading">
         <h2 id="vitalsHeading" class="panel-heading">生命與神智追蹤</h2>
 
-        <div class="vitals-grid">
+        <div class="vitals-grid" data-motion="card-fly-group">
           <!-- 生命值卡片 -->
           <article
             id="trackerHealthCard"
             class="vital-card vital-health"
+            data-motion="card-fly"
             :class="{
               'is-critical': isHealthCritical && !isDefeatedByDamage,
               'is-defeated': isDefeatedByDamage,
@@ -297,6 +302,7 @@ const investigatorThumbUrl = computed<string>(() => {
           <article
             id="trackerSanityCard"
             class="vital-card vital-sanity"
+            data-motion="card-fly"
             :class="{
               'is-critical': isSanityCritical && !isDefeatedByHorror,
               'is-defeated': isDefeatedByHorror,
@@ -388,6 +394,7 @@ const investigatorThumbUrl = computed<string>(() => {
 .tracker-page {
   min-height: 100vh;
   min-height: 100dvh;
+  overflow-x: clip;
   padding-top: calc(70px + env(safe-area-inset-top, 0px));
   padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px));
   padding-left: max(14px, env(safe-area-inset-left, 0px));

@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import DeckBuilderModal from '../components/DeckBuilderModal.vue';
 import { useDeckBuilder } from '../composables/useDeckBuilder';
 import { useModals } from '../composables/useModals';
+import { useScrollMotion } from '../composables/useScrollMotion';
 import { useDeckUrlSync } from '../composables/useUrlSync';
 
 // 1. 調查員牌組建構器狀態（模組單例）
@@ -74,18 +75,22 @@ const {
   confirmImportSharedDeck,
   dismissSharedPreview,
 } = useDeckUrlSync();
+
+// 4. GSAP 捲動進場動效
+const deckMotionRef = ref<HTMLElement | null>(null);
+useScrollMotion(deckMotionRef);
 </script>
 
 <template>
-  <main class="deck-page tool-page-shell">
+  <main ref="deckMotionRef" class="deck-page tool-page-shell">
     <div class="tool-page-container deck-page-main">
       <!-- 統一扁平化工具頁標頭（無多餘外盒） -->
       <section class="tool-page-header" aria-labelledby="deckPageHeading">
         <div class="tool-page-head-row">
-          <div>
-            <span class="tool-page-eyebrow">DECK BUILDER · 調查員牌庫建構</span>
-            <h1 id="deckPageHeading" class="tool-page-title">調查員組牌器</h1>
-            <p class="tool-page-subtitle">
+          <div data-motion="text-group">
+            <span class="tool-page-eyebrow" data-motion="text-line">DECK BUILDER · 調查員牌庫建構</span>
+            <h1 id="deckPageHeading" class="tool-page-title" data-motion="text-line">調查員組牌器</h1>
+            <p class="tool-page-subtitle" data-motion="text-line">
               起始 Lv.0 與劇本升級雙模式・專屬卡自動鎖定・卓越／永久規則校驗・統計曲線與起手模擬
             </p>
           </div>
