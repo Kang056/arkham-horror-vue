@@ -2184,7 +2184,8 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   border-color: var(--primary);
 }
 
-/* 4. 全系統段落標題、頁面主標、彈窗標題與手機導覽列統一採用主標題銘牌襯線字體 */
+/* 4. 全系統區塊標題、頁面主標、純文字彈窗標題與手機 NAV 標題：
+      統一採用與首頁主標題銘牌 (.plaque-title) 相同之古典粗襯線字體、三段青綠立體漸層、復古描邊與浮雕陰影 */
 .section-title,
 .tool-page-title,
 .chaos-title,
@@ -2193,11 +2194,40 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
 .panel-heading,
 .odds-subtitle,
 .deck-section-title,
-.modal-title,
 .nav-drawer-title,
-.site-brand-title {
+.site-brand-title,
+#symbolModalTitle,
+#backupModalTitle,
+#deckModalTitle {
+  font-family: var(--font-heading-serif) !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.07em !important;
+  background-image: linear-gradient(180deg, #7be6dc 0%, #2fb6ad 52%, #177c78 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-stroke: 0.4px rgba(4, 24, 24, 0.78);
+  filter:
+    drop-shadow(0 1px 0 rgba(235, 224, 198, 0.42))
+    drop-shadow(0 2px 4px rgba(2, 10, 10, 0.9));
+}
+
+/* 含內嵌徽章之卡牌詳情標題：保留字型與銘牌立體陰影，僅針對標題文字套用漸層避免徽章透明 */
+.modal-title {
   font-family: var(--font-heading-serif);
-  letter-spacing: 0.04em;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
+#modalCardTitle > span:first-child {
+  background-image: linear-gradient(180deg, #7be6dc 0%, #2fb6ad 52%, #177c78 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.4px rgba(4, 24, 24, 0.78);
+  filter:
+    drop-shadow(0 1px 0 rgba(235, 224, 198, 0.42))
+    drop-shadow(0 2px 4px rgba(2, 10, 10, 0.9));
 }
 
 

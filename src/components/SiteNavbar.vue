@@ -141,13 +141,17 @@ onUnmounted(() => {
 
 .site-brand-title {
   font-family: var(--font-heading-serif, "Noto Serif TC", "Source Han Serif TC", "PMingLiU", "MingLiU", Georgia, "Times New Roman", serif);
-  font-size: 16px;
+  font-size: 16.5px;
   font-weight: 900;
   letter-spacing: 0.07em;
-  color: var(--accent-light, #1f7d78);
-  text-shadow:
-    0 1px 0 rgba(229, 216, 184, 0.28),
-    0 1px 8px rgba(4, 16, 16, 0.92);
+  background: linear-gradient(180deg, #7be6dc 0%, #2fb6ad 52%, #177c78 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.4px rgba(4, 24, 24, 0.78);
+  filter:
+    drop-shadow(0 1px 0 rgba(235, 224, 198, 0.42))
+    drop-shadow(0 2px 4px rgba(2, 10, 10, 0.9));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
