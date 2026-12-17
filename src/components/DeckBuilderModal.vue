@@ -305,12 +305,12 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
     id="deckModal"
     :role="props.embedded ? 'region' : 'dialog'"
     :aria-modal="props.embedded ? undefined : 'true'"
-    aria-labelledby="deckModalTitle"
+    :aria-labelledby="props.embedded ? 'deckPageHeading' : 'deckModalTitle'"
     @click="onBackdropClick"
   >
     <div :class="props.embedded ? 'deck-workspace-sheet' : 'modal-sheet deck-sheet'">
       <div class="modal-header" :class="{ 'deck-workspace-header': props.embedded }">
-        <h2 class="modal-title" id="deckModalTitle">調查員組牌器</h2>
+        <h2 v-if="!props.embedded" class="modal-title" id="deckModalTitle">調查員組牌器</h2>
 
         <div class="deck-header-tools">
           <button
@@ -965,7 +965,9 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
 .deck-workspace-header {
   background: transparent;
   border: none;
-  padding: 0 0 10px;
+  padding: 0 0 8px;
+  min-height: 0;
+  justify-content: flex-end;
 }
 
 .deck-workspace-body {
