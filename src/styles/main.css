@@ -2184,20 +2184,12 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   border-color: var(--primary);
 }
 
-/* 4. 全系統區塊標題、頁面主標與純文字彈窗標題：
-      保留主標題銘牌古典粗襯線字體與立體浮雕樣式，顏色採用 Primary 暖金羊皮紙主題色三段漸層 */
+/* 4. 首頁區塊標題與各頁面主標題：
+      保留主標題銘牌古典粗襯線字體與立體浮雕樣式（Primary 暖金羊皮紙三段漸層） */
 .section-title,
 .tool-page-title,
 .chaos-title,
-.tracker-title,
-.panel-title,
-.panel-heading,
-.odds-subtitle,
-.deck-section-title,
-.nav-drawer-title,
-#symbolModalTitle,
-#backupModalTitle,
-#deckModalTitle {
+.tracker-title {
   font-family: var(--font-heading-serif) !important;
   font-weight: 900 !important;
   letter-spacing: 0.07em !important;
@@ -2211,22 +2203,16 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
     drop-shadow(0 2px 4px rgba(2, 10, 10, 0.9));
 }
 
-/* 含內嵌徽章之卡牌詳情標題：保留字型與銘牌立體陰影，僅針對標題文字套用 Primary 暖金漸層避免徽章透明 */
+/* 5. 各頁面內次級區塊標題與彈窗／抽屜標題：
+      僅統一套用古典襯線字體，移除複雜描邊、漸層與浮雕線條樣式 */
+.panel-title,
+.panel-heading,
+.odds-subtitle,
+.deck-section-title,
+.nav-drawer-title,
 .modal-title {
   font-family: var(--font-heading-serif);
-  font-weight: 900;
-  letter-spacing: 0.06em;
-}
-
-#modalCardTitle > span:first-child {
-  background-image: linear-gradient(180deg, #f6eed9 0%, #e5d8b8 50%, #bda472 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-stroke: 0.45px rgba(10, 24, 24, 0.85);
-  filter:
-    drop-shadow(0 1px 0 rgba(255, 250, 236, 0.32))
-    drop-shadow(0 2px 4px rgba(2, 10, 10, 0.9));
+  letter-spacing: 0.04em;
 }
 
 
