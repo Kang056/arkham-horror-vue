@@ -14,6 +14,9 @@ export default defineConfig({
           if (normalized.includes('/node_modules/vue') || normalized.includes('/node_modules/@vue')) {
             return 'vendor-vue';
           }
+          if (normalized.includes('/node_modules/gsap')) {
+            return 'vendor-gsap';
+          }
           if (normalized.includes('/src/data/cards.ts')) {
             return 'data-cards';
           }

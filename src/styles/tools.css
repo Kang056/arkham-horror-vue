@@ -18,6 +18,7 @@ html {
 .tool-page-shell {
   min-height: 100vh;
   min-height: 100dvh;
+  overflow-x: clip;
   padding-top: calc(70px + env(safe-area-inset-top, 0px));
   padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px));
   padding-left: max(14px, env(safe-area-inset-left, 0px));

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import ActiveFilterChips from '../components/ActiveFilterChips.vue';
 import AppTopbar from '../components/AppTopbar.vue';
 import CardGrid from '../components/CardGrid.vue';
@@ -9,6 +9,7 @@ import { useCardCatalog } from '../composables/useCardCatalog';
 import { useDisplayPreferences } from '../composables/useDisplayPreferences';
 import { useFavorites } from '../composables/useFavorites';
 import { useModals } from '../composables/useModals';
+import { useScrollMotion } from '../composables/useScrollMotion';
 import { useCardsUrlSync } from '../composables/useUrlSync';
 
 // 1. 顯示偏好（隱藏 Icon / 隱藏文字）
@@ -57,12 +58,19 @@ onMounted(() => {
   setFilteredIdsSource(filteredIds);
 });
 
-// 5. /cards 路由 Query 雙向同步
+// 5. /cards 路由 Query 雙向同步與 GSAP 捲動進場動效
 useCardsUrlSync();
+
+const cardsMotionRef = ref<HTMLElement | null>(null);
+const { refreshMotion } = useScrollMotion(cardsMotionRef);
+
+watch([filteredIds, view], () => {
+  void refreshMotion();
+});
 </script>
 
 <template>
-  <div class="cards-page tool-page-shell">
+  <div ref="cardsMotionRef" class="cards-page tool-page-shell">
     <main class="tool-page-container cards-page-main">
       <AppTopbar
         :search="search"

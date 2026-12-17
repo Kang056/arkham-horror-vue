@@ -175,3 +175,18 @@
   - 獨立 TAB 按鈕（`.pill`、`.chaos-pill`、`.icon-btn`）：未選取為 Primary 暖金、選取為 Accent 深青綠（移除舊職業純色覆寫）。
   - 分段式 TAB 切換鈕（`.view-toggle`、`.deck-mode-toggle`、`.deck-workspace-tabs`、`.face-toggle`）：未選取為深黑底 `#0c1213`、選取為 Accent 深青綠。
 - **行動端觸控熱區放大（`< 768px`）**：全站按鈕最小高度提升至 `46px`、獨立 TAB 按鈕提升至 `44px`、分段式 TAB 切換鈕滿寬均分且高度 `46px`，大幅提升手機點擊便利性。
+
+
+---
+
+## 12. 全站所有彈窗滿版化與 GSAP 捲動動效系統（v2.4）
+
+- **全站所有點擊跳出彈窗統一滿版（桌機＋手機）**：
+  - `CardDetailModal`（卡牌詳情）、`SymbolGuideModal`（常用符號速查＋點擊放大檢視層 `.symbol-zoom-overlay`）、`BackupModal`（資料備份匯出／匯入）、`DeckBuilderModal`（彈窗模式）、`FilterPanel`（卡牌篩選）、`ChaosBagView` 三座輔助彈窗與 `ImageLightbox` 全數採 `100vw × 100dvh` 滿版呈現並預留 `safe-area-inset` 安全區。
+- **全站 GSAP + ScrollTrigger 捲動進場動效（`src/composables/useScrollMotion.ts`）**：
+  - 獨立拆分 `vendor-gsap` chunk，不膨脹主入口。
+  - **文字逐行淡入（`text-group` / `text-line`）**：首頁延伸區與四大工具頁眉標、大標題、副標隨滾輪／手指捲動逐行上浮淡入。
+  - **卡片自畫面外錯落飛入（`card-fly-group` / `card-fly`）**：首頁「四大實戰核心工具」、「目前收錄產品與調查員擴充」與計數器卡片，桌機採左／下／右交錯飛入定位，手機採流暢由下上浮且全頁 `overflow-x: clip` 零水平溢位。
+  - **長列表分批浮入（`card-batch`）**：卡牌速查手冊 359 張卡牌採 `ScrollTrigger.batch()` 隨捲動分批交錯滑入，並於篩選／切換檢視後自動重新綁定。
+  - **面板立體浮現（`panel-rise`）**：組牌器各步驟面板、混亂袋抽取區與計數器區塊隨捲動立體浮現。
+  - **效能與無障礙防線**：全程僅動畫 GPU 加速的 `transform` 與 `opacity`，完成後 `clearProps`，並於 `prefers-reduced-motion: reduce` 自動停用確保內容立即可見。

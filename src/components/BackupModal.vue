@@ -346,14 +346,12 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
 .backup-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 80;
-  background: rgba(6, 8, 12, 0.78);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  z-index: 1200;
+  background: var(--bg);
   display: none;
-  align-items: flex-end;
-  justify-content: center;
-  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
 }
 
 .backup-backdrop.open {
@@ -361,29 +359,18 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
 }
 
 .backup-sheet {
-  width: 100%;
-  max-width: 720px;
-  max-height: 90vh;
-  max-height: 90dvh;
+  width: 100vw;
+  max-width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
   background: var(--surface, var(--bg-elevated));
-  border: 1px solid var(--border-strong, var(--border));
-  border-radius: 20px 20px 0 0;
-  box-shadow: var(--shadow, 0 12px 32px rgba(0, 0, 0, 0.5));
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-}
-
-@media (min-width: 720px) {
-  .backup-backdrop {
-    align-items: center;
-    padding: 20px;
-  }
-
-  .backup-sheet {
-    border-radius: 18px;
-    max-height: 86dvh;
-  }
 }
 
 .modal-header {
@@ -391,7 +378,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 13px 16px;
+  padding: calc(13px + env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) 13px max(18px, env(safe-area-inset-left, 0px));
   border-bottom: 1px solid var(--border);
   background: var(--bg-card);
   flex-shrink: 0;

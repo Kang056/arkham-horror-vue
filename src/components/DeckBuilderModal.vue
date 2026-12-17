@@ -403,7 +403,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
         </div>
 
         <!-- 步驟 1：輸入牌組名稱與組牌模式切換 -->
-        <section class="deck-section">
+        <section class="deck-section" data-motion="panel-rise">
           <div class="deck-section-head">
             <h3 class="deck-section-title">1. 牌組名稱與構築模式</h3>
             <span class="deck-save-status" id="deckSaveStatus">{{ props.saveStatus }}</span>
@@ -465,7 +465,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
         </section>
 
         <!-- 步驟 2：選擇調查員（單選） -->
-        <section class="deck-section">
+        <section class="deck-section" data-motion="panel-rise">
           <div class="deck-section-head">
             <h3 class="deck-section-title">2. 選擇調查員（單選）</h3>
             <span class="deck-inv-rule" id="deckSelectedInvHint">
@@ -557,7 +557,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
         </section>
 
         <!-- 步驟 3：選擇合法卡牌 / 統計分析 / 起手模擬 -->
-        <section class="deck-section">
+        <section class="deck-section" data-motion="panel-rise">
           <div class="deck-section-head">
             <h3 class="deck-section-title">3. 構築工作區（選卡・統計・起手模擬）</h3>
             <div

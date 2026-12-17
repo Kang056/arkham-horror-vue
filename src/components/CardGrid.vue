@@ -33,6 +33,7 @@ const emit = defineEmits<{
     <CardItem
       v-for="card in props.cards"
       :key="card.id"
+      data-motion="card-batch"
       :card="card"
       :is-fav="props.favorites.has(card.id)"
       @open-card="emit('openCard', $event)"

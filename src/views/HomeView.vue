@@ -4,8 +4,13 @@ import { RouterLink } from 'vue-router';
 import HeroScene from '../components/HeroScene.vue';
 import { useDeckBuilder } from '../composables/useDeckBuilder';
 import { useFavorites } from '../composables/useFavorites';
+import { useScrollMotion } from '../composables/useScrollMotion';
 import { CARDS } from '../data/cards';
 import { HOME_EXPANSIONS, HOME_FEATURES } from '../data/homeMeta';
+
+// 捲動進場動效容器（套用於 HeroScene 之後的兩大延伸區塊）
+const homeMotionRef = ref<HTMLElement | null>(null);
+useScrollMotion(homeMotionRef);
 
 // 取得即時全站狀態數據（與導覽抽屜、圖鑑及組牌器同步）
 const { favCount } = useFavorites();
@@ -140,7 +145,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="home-page" :class="{ 'reduced-motion': prefersReducedMotion }">
+  <div ref="homeMotionRef" class="home-page" :class="{ 'reduced-motion': prefersReducedMotion }">
     <!-- 1. 100dvh 沉浸式神話 Hero 舞台 -->
     <section class="hero-section" aria-label="首頁主視覺">
       <HeroScene />
@@ -221,20 +226,21 @@ onUnmounted(() => {
     <!-- 2. 向下捲動延伸區：四大核心工具簡介 -->
     <section id="homeFeatures" class="home-section" aria-labelledby="homeFeaturesHeading">
       <div class="home-container">
-        <div class="section-intro">
-          <span class="section-eyebrow">CORE INVESTIGATOR TOOLS</span>
-          <h2 id="homeFeaturesHeading" class="section-title">四大實戰核心工具</h2>
-          <p class="section-desc">
+        <div class="section-intro" data-motion="text-group">
+          <span class="section-eyebrow" data-motion="text-line">CORE INVESTIGATOR TOOLS</span>
+          <h2 id="homeFeaturesHeading" class="section-title" data-motion="text-line">四大實戰核心工具</h2>
+          <p class="section-desc" data-motion="text-line">
             從桌面前的組牌校驗、開局起手測試，到跑團當下的混亂袋機率檢定與回合行動追蹤，一站整合所有調查員工具。
           </p>
         </div>
 
-        <div class="features-grid">
+        <div class="features-grid" data-motion="card-fly-group">
           <RouterLink
             v-for="feat in HOME_FEATURES"
             :key="feat.id"
             :to="feat.route"
             class="feature-card"
+            data-motion="card-fly"
           >
             <div class="feature-top">
               <span class="feature-badge">{{ feat.badge }}</span>
@@ -252,21 +258,22 @@ onUnmounted(() => {
     <!-- 3. 向下捲動延伸區：目前收錄擴充清單（點擊直達對應篩選） -->
     <section id="homeExpansions" class="home-section home-section-alt" aria-labelledby="homeExpansionsHeading">
       <div class="home-container">
-        <div class="section-intro">
-          <span class="section-eyebrow">ARCHIVE CATALOG · AHC100–AHC105</span>
-          <h2 id="homeExpansionsHeading" class="section-title">目前收錄產品與調查員擴充</h2>
-          <p class="section-desc">
+        <div class="section-intro" data-motion="text-group">
+          <span class="section-eyebrow" data-motion="text-line">ARCHIVE CATALOG · AHC100–AHC105</span>
+          <h2 id="homeExpansionsHeading" class="section-title" data-motion="text-line">目前收錄產品與調查員擴充</h2>
+          <p class="section-desc" data-motion="text-line">
             點擊任一產品系列，立即開啟卡牌速查手冊並自動篩選該擴充完整收錄卡牌。
           </p>
         </div>
 
-        <div class="expansions-grid">
+        <div class="expansions-grid" data-motion="card-fly-group">
           <RouterLink
             v-for="item in HOME_EXPANSIONS"
             :key="item.productCode"
             :to="{ path: '/cards', query: { product: item.productCode } }"
             class="expansion-card"
             :class="item.accentClass"
+            data-motion="card-fly"
           >
             <div class="expansion-head">
               <span class="expansion-code">{{ item.productCode }}</span>
@@ -290,6 +297,7 @@ onUnmounted(() => {
   min-height: 100vh;
   background: var(--bg);
   color: var(--text);
+  overflow-x: clip;
 }
 
 /* 100dvh 滿版 Hero 舞台 */
