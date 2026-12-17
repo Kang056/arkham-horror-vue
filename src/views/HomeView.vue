@@ -70,10 +70,32 @@ function handleHeroMouseLeave(): void {
   }
 }
 
+// 不同元素採差異化左右視差倍率，營造豐富立體景深層次而不呆板（僅動畫 transform）
+const plaqueParallaxStyle = computed(() => {
+  if (prefersReducedMotion.value) return {};
+  return {
+    transform: `translate3d(${(loreParallaxX.value * 1.15).toFixed(2)}px, 0, 0)`,
+  };
+});
+
 const loreParallaxStyle = computed(() => {
   if (prefersReducedMotion.value) return {};
   return {
-    transform: `translate3d(${loreParallaxX.value.toFixed(2)}px, 0, 0)`,
+    transform: `translate3d(${(loreParallaxX.value * 0.9).toFixed(2)}px, 0, 0)`,
+  };
+});
+
+const badgesParallaxStyle = computed(() => {
+  if (prefersReducedMotion.value) return {};
+  return {
+    transform: `translate3d(${(loreParallaxX.value * 0.65).toFixed(2)}px, 0, 0)`,
+  };
+});
+
+const ctaParallaxStyle = computed(() => {
+  if (prefersReducedMotion.value) return {};
+  return {
+    transform: `translate3d(${(loreParallaxX.value * 0.45).toFixed(2)}px, 0, 0)`,
   };
 });
 
@@ -124,8 +146,8 @@ onUnmounted(() => {
       <HeroScene />
 
       <div class="hero-content">
-        <!-- 上半部：FFG_AHC100_Logo 風格仿舊木紋羊皮紙銘牌主標題（全頁唯一 h1） -->
-        <header class="hero-header">
+        <!-- 上半部：FFG_AHC100_Logo 風格仿舊木紋羊皮紙銘牌主標題（全頁唯一 h1，附差異化左右視差） -->
+        <header class="hero-header" :style="plaqueParallaxStyle">
           <div class="hero-edition-kicker">ARKHAM HORROR · THE CARD GAME · AHC100–AHC105</div>
           <div class="plaque-frame" :style="{ '--plaque-mask': `url('${logoPlaqueSrc}')` }">
             <img :src="logoPlaqueSrc" alt="" class="plaque-bg-img" aria-hidden="true" />
@@ -149,8 +171,8 @@ onUnmounted(() => {
             「人類最古老而強烈的情感是恐懼，而最古老最強烈的恐懼是對未知的恐懼。」
           </p>
 
-          <!-- 即時狀態徽章列 -->
-          <ul class="status-badges" aria-label="收錄與本地進度統計">
+          <!-- 即時狀態徽章列（獨立視差倍率） -->
+          <ul class="status-badges" :style="badgesParallaxStyle" aria-label="收錄與本地進度統計">
             <li class="status-badge">
               <span class="status-val">{{ totalCardCount }}</span>
               <span class="status-label">收錄卡牌</span>
@@ -173,8 +195,8 @@ onUnmounted(() => {
             </li>
           </ul>
 
-          <!-- 2 顆主要 CTA 按鈕（套用 Primary / Accent 主題配色） -->
-          <div class="hero-cta-row">
+          <!-- 2 顆主要 CTA 按鈕（獨立視差倍率，柔和移動兼顧點擊體驗） -->
+          <div class="hero-cta-row" :style="ctaParallaxStyle">
             <RouterLink to="/cards" class="cta-btn cta-primary">
               <span>進入卡牌速查手冊</span>
             </RouterLink>
@@ -308,6 +330,8 @@ onUnmounted(() => {
   gap: 10px;
   text-align: center;
   width: 100%;
+  will-change: transform;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero-edition-kicker {
@@ -494,6 +518,8 @@ onUnmounted(() => {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
+  will-change: transform;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .status-badge {
@@ -529,6 +555,8 @@ onUnmounted(() => {
   justify-content: center;
   gap: 12px;
   width: 100%;
+  will-change: transform;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cta-btn {
