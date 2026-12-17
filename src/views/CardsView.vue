@@ -109,6 +109,7 @@ watch([filteredIds, view], () => {
       />
 
       <CatalogToolbar
+        data-motion="fade-up"
         :shown-count="shownCount"
         :total-count="totalCount"
         :active-filter-count="activeFilterCount"

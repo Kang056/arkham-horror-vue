@@ -1,0 +1,171 @@
+/* ==========================================================================
+   全站滑鼠互動與捲動動效樣式（motion.css）
+   - 所有動畫皆由 GSAP 以 transform / opacity 驅動（本檔不含任何 @keyframes）
+   - prefers-reduced-motion 時 JS 不會建立任何特效圖層
+   ========================================================================== */
+
+/* 1. 頂部捲動進度條（暖金 → 深青綠漸層） */
+.motion-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1400;
+  width: 100%;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #145e5b 0%, #cbb88e 55%, #e5d8b8 100%);
+  box-shadow: 0 0 10px rgba(229, 216, 184, 0.55);
+  pointer-events: none;
+}
+
+/* 2. 克蘇魯提燈光暈（游標跟隨柔光） */
+.motion-lantern {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1300;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(229, 216, 184, 0.13) 0%,
+    rgba(203, 184, 142, 0.07) 28%,
+    rgba(20, 94, 91, 0.06) 52%,
+    rgba(20, 94, 91, 0) 70%
+  );
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+/* 3. 游標光圈（懸停互動元素時放大並轉為深青綠） */
+.motion-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1450;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(229, 216, 184, 0.75);
+  box-shadow: 0 0 12px rgba(229, 216, 184, 0.3);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.motion-cursor-ring.is-hovering {
+  border-color: rgba(42, 160, 154, 0.95);
+  background-color: rgba(20, 94, 91, 0.16);
+}
+
+/* 4. 點擊／觸控古神印記擴散波紋 */
+.motion-sigil-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1460;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px dashed rgba(229, 216, 184, 0.85);
+  box-shadow:
+    0 0 18px rgba(229, 216, 184, 0.35),
+    inset 0 0 14px rgba(20, 94, 91, 0.45);
+  pointer-events: none;
+}
+
+/* 5. Hero 游標餘燼拖尾 */
+.motion-ember-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1290;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.motion-ember {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3cf 0%, #f2b65a 45%, rgba(214, 102, 36, 0) 75%);
+  box-shadow: 0 0 10px rgba(242, 182, 90, 0.85);
+  will-change: transform, opacity;
+}
+
+/* 6. 卡片 3D 傾斜＋提燈反光 */
+:where(
+  .feature-card,
+  .expansion-card,
+  .deck-inv-card,
+  .token-manage-card,
+  .symbol-odds-card,
+  .bucket-card,
+  .vital-card,
+  .economy-box,
+  .symbol-card,
+  .drawn-token-card,
+  [data-tilt]
+) {
+  position: relative;
+}
+
+.tilt-active,
+.magnet-active {
+  /* 由 GSAP 接管 transform，移除 CSS transform 過渡避免雙重緩動抖動 */
+  transition-property: border-color, background-color, background-image, box-shadow, filter, color !important;
+  will-change: transform;
+}
+
+.motion-tilt-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 246, 222, 0.2) 0%,
+    rgba(229, 216, 184, 0.08) 26%,
+    rgba(229, 216, 184, 0) 58%
+  );
+  mix-blend-mode: screen;
+}
+
+/* 7. 標題逐字拆分動效 */
+.motion-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.motion-char-space {
+  display: inline-block;
+  width: 0.3em;
+}
+
+/* 8. 手機版與觸控裝置：不顯示游標專屬圖層 */
+@media (hover: none), (pointer: coarse) {
+  .motion-lantern,
+  .motion-cursor-ring,
+  .motion-ember-layer {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-progress,
+  .motion-lantern,
+  .motion-cursor-ring,
+  .motion-sigil-ring,
+  .motion-ember-layer,
+  .motion-tilt-glare {
+    display: none !important;
+  }
+}

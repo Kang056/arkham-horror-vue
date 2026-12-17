@@ -9,7 +9,11 @@ import SiteNavbar from './components/SiteNavbar.vue';
 import SymbolGuideModal from './components/SymbolGuideModal.vue';
 import { useDisplayPreferences } from './composables/useDisplayPreferences';
 import { useFavorites } from './composables/useFavorites';
+import { useInteractiveEffects } from './composables/useInteractiveEffects';
 import { useModals } from './composables/useModals';
+
+// 0. 全站滑鼠互動與畫面觸發特效（提燈光暈、磁吸按鈕、卡片 3D 傾斜、捲動進度條等）
+useInteractiveEffects();
 
 // 1. 初始化全站顯示偏好（自動套用 body.hide-icons / body.hide-icon-text）
 useDisplayPreferences();
