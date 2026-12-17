@@ -457,13 +457,28 @@ onUnmounted(() => {
   animation: emberFloat 10s linear infinite;
 }
 
-/* 四週暗角漸層遮罩（輕柔壓暗四周、大幅保留下方視線，清楚呈現伊莎貝拉對下方邪教徒與觸手怪物開槍） */
+/* 四週暗角漸層遮罩（左右與上方維持原本深暗氛圍，僅調淡正下方使下方邪教徒與觸手怪物清晰可辨） */
 .hero-vignette {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 88% 84% at 50% 48%, transparent 54%, rgba(7, 9, 14, 0.32) 86%, rgba(6, 8, 12, 0.62) 100%),
-    linear-gradient(180deg, rgba(8, 10, 16, 0.36) 0%, transparent 16%, transparent 82%, rgba(11, 17, 18, 0.52) 100%);
+    linear-gradient(
+      90deg,
+      rgba(6, 8, 12, 0.86) 0%,
+      rgba(7, 9, 14, 0.38) 16%,
+      transparent 32%,
+      transparent 68%,
+      rgba(7, 9, 14, 0.38) 84%,
+      rgba(6, 8, 12, 0.86) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(8, 10, 16, 0.64) 0%,
+      rgba(7, 9, 14, 0.24) 14%,
+      transparent 26%,
+      transparent 84%,
+      rgba(11, 17, 18, 0.46) 100%
+    );
 }
 
 /* 外擴月光光暈緩慢微光閃爍（嚴格限定 transform 與 opacity） */

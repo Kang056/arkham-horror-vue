@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // 權利人聯繫／下架通知信箱（可依需要替換為專用信箱）
-const contactEmail = 'your-contact@example.com';
+const contactEmail = 'kanghoward886@gmail.com';
 </script>
 
 <template>
