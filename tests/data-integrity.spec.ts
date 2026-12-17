@@ -347,8 +347,10 @@ describe('客觀資料完整性比對（對照 baseline-v1:index.html）', () =>
     const heroAssetFiles = filesOnDisk.filter((f) => f.startsWith('img/hero/'));
     const cardFilesOnDisk = filesOnDisk.filter((f) => !f.startsWith('img/hero/'));
 
-    // 首頁 Hero 視覺、無縫捲曲雲霧與職業邊條仿舊木紋貼圖固定為 7 張
+    // 首頁 Hero 視覺、無縫捲曲雲霧、斧頭／刀光與職業邊條仿舊木紋貼圖固定為 9 張
     expect(heroAssetFiles).toEqual([
+      'img/hero/hero-axe-glint.png',
+      'img/hero/hero-axe.png',
       'img/hero/hero-bg.jpg',
       'img/hero/hero-fog.png',
       'img/hero/hero-monster.png',
