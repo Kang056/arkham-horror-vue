@@ -30,6 +30,7 @@ const {
   createNewDeck,
   switchDeck,
   deleteDeck,
+  deleteAllDecks,
   selectInvestigatorForDeck,
   setActiveDeckMode,
   removeStarterViolations,
@@ -181,6 +182,7 @@ const {
       @create-new-deck="createNewDeck"
       @switch-deck="switchDeck"
       @delete-deck="deleteDeck"
+      @delete-all-decks="deleteAllDecks"
       @update-deck-name="updateActiveDeckName"
       @save-deck="saveActiveDeck"
       @select-investigator="selectInvestigatorForDeck"

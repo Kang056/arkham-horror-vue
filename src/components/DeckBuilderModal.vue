@@ -74,6 +74,7 @@ const emit = defineEmits<{
   createNewDeck: [];
   switchDeck: [deckId: string];
   deleteDeck: [deckId: string];
+  deleteAllDecks: [];
   updateDeckName: [name: string];
   saveDeck: [];
   selectInvestigator: [invId: string];
@@ -351,6 +352,9 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
         <!-- 本地已存牌組切換列 -->
         <div class="deck-saved-bar" id="deckSavedBar">
           <span class="deck-saved-label">本地已存牌組：</span>
+          <span v-if="props.decks.length === 0" class="deck-saved-empty" id="deckSavedEmptyHint">
+            尚未儲存任何牌組（點擊「儲存牌組」才會記錄）
+          </span>
           <div
             v-for="(d, idx) in props.decks"
             :key="d.id"
@@ -366,12 +370,11 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
             <span>{{ props.getDeckDisplayTitle(d, idx) }}</span>
             <span class="deck-chip-count">({{ getChipMainCount(d) }}張)</span>
             <button
-              v-if="props.decks.length > 1"
               type="button"
               class="deck-chip-del"
               :data-del-deck="d.id"
-              title="刪除此牌組"
-              aria-label="刪除此牌組"
+              title="移除此牌組"
+              aria-label="移除此牌組"
               @click.stop="emit('deleteDeck', d.id)"
               @keydown.enter.stop
               @keydown.space.stop
@@ -386,6 +389,16 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
             @click="onNewDeckClick"
           >
             ＋ 新增牌組
+          </button>
+          <button
+            v-if="props.decks.length > 0"
+            type="button"
+            class="deck-delete-all-btn"
+            id="deckDeleteAllBtn"
+            title="移除全部本地已存牌組"
+            @click="emit('deleteAllDecks')"
+          >
+            移除全部牌組
           </button>
         </div>
 
