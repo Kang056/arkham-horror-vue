@@ -206,7 +206,7 @@ onUnmounted(() => {
     aria-labelledby="symbolModalTitle"
     @click="onBackdropClick"
   >
-    <div class="modal-sheet" style="max-width: 680px;">
+    <div class="modal-sheet">
       <div class="modal-header">
         <h2 class="modal-title" id="symbolModalTitle">常用符號與操作速查</h2>
         <button

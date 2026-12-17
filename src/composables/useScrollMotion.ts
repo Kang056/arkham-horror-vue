@@ -132,26 +132,57 @@ export function useScrollMotion(containerRef: Ref<HTMLElement | null>) {
         );
       }
 
-      // 4. 長列表卡片（如 359 張卡牌圖鑑）採 ScrollTrigger.batch 隨捲動分批插入
+      // 4. 長列表卡片（如 359 張卡牌圖鑑）採首屏立即交錯浮入 + 視窗外 ScrollTrigger.batch 隨捲動分批插入
       const batchCards = Array.from(root.querySelectorAll<HTMLElement>('[data-motion="card-batch"]'));
       if (batchCards.length > 0) {
-        gsap.set(batchCards, { y: 32, scale: 0.96, opacity: 0 });
-        ScrollTrigger.batch(batchCards, {
-          start: 'top 94%',
-          once: true,
-          onEnter: (batch) => {
-            gsap.to(batch, {
+        const foldY = (typeof window !== 'undefined' ? window.innerHeight : 900) * 0.96;
+        const inViewCards: HTMLElement[] = [];
+        const belowFoldCards: HTMLElement[] = [];
+
+        for (const card of batchCards) {
+          const rect = card.getBoundingClientRect();
+          if (rect.top < foldY) {
+            inViewCards.push(card);
+          } else {
+            belowFoldCards.push(card);
+          }
+        }
+
+        if (inViewCards.length > 0) {
+          gsap.fromTo(
+            inViewCards,
+            { y: 28, scale: 0.96, opacity: 0 },
+            {
               y: 0,
               scale: 1,
               opacity: 1,
               duration: 0.52,
-              stagger: 0.045,
+              stagger: 0.04,
               ease: 'power3.out',
-              overwrite: true,
               clearProps: 'transform,opacity',
-            });
-          },
-        });
+            },
+          );
+        }
+
+        if (belowFoldCards.length > 0) {
+          gsap.set(belowFoldCards, { y: 36, scale: 0.96, opacity: 0 });
+          ScrollTrigger.batch(belowFoldCards, {
+            start: 'top 95%',
+            once: true,
+            onEnter: (batch) => {
+              gsap.to(batch, {
+                y: 0,
+                scale: 1,
+                opacity: 1,
+                duration: 0.55,
+                stagger: 0.045,
+                ease: 'power3.out',
+                overwrite: true,
+                clearProps: 'transform,opacity',
+              });
+            },
+          });
+        }
       }
     }, root);
 
