@@ -6,6 +6,8 @@ const baseUrl = import.meta.env.BASE_URL || '/';
 const heroBgSrc = `${baseUrl}img/hero/hero-bg.jpg`;
 const heroMoonSrc = `${baseUrl}img/hero/hero-moon.png`;
 const heroMuzzleSrc = `${baseUrl}img/hero/hero-muzzle-flash.png`;
+const heroAxeSrc = `${baseUrl}img/hero/hero-axe.png`;
+const heroAxeGlintSrc = `${baseUrl}img/hero/hero-axe-glint.png`;
 const heroFogSrc = `${baseUrl}img/hero/hero-fog.png`;
 const heroMonsterSrc = `${baseUrl}img/hero/hero-monster.png`;
 
@@ -99,18 +101,18 @@ function handleMouseLeave(): void {
   }
 }
 
-// 背景與怪物圖層共用相同微幅視差偏移，確保怪物始終精準重疊於原位
+// 中景與前景採用差異化視差倍率（中景 0.35 / 0.25、前景 0.85 / 0.6），營造立體景深層次
 const midParallaxStyle = computed(() => {
   if (prefersReducedMotion.value) return {};
   return {
-    transform: `translate3d(${(parallaxX.value * 0.55).toFixed(2)}px, ${(parallaxY.value * 0.4).toFixed(2)}px, 0)`,
+    transform: `translate3d(${(parallaxX.value * 0.35).toFixed(2)}px, ${(parallaxY.value * 0.25).toFixed(2)}px, 0)`,
   };
 });
 
 const fgParallaxStyle = computed(() => {
   if (prefersReducedMotion.value) return {};
   return {
-    transform: `translate3d(${(parallaxX.value * 0.55).toFixed(2)}px, ${(parallaxY.value * 0.4).toFixed(2)}px, 0)`,
+    transform: `translate3d(${(parallaxX.value * 0.85).toFixed(2)}px, ${(parallaxY.value * 0.6).toFixed(2)}px, 0)`,
   };
 });
 
@@ -186,11 +188,24 @@ onUnmounted(() => {
         class="hero-art-img hero-moon-glow"
         decoding="async"
       />
-      <!-- 伊莎貝拉・巴恩斯開槍槍口火光動態層（每 ~7.6 秒於槍口處發出強光模擬射擊） -->
+      <!-- 伊莎貝拉・巴恩斯開槍槍口火光動態層（每 7.6 秒於槍口處發出強光模擬射擊） -->
       <img
         :src="heroMuzzleSrc"
         alt=""
         class="hero-art-img hero-muzzle-flash"
+        decoding="async"
+      />
+      <!-- 丹妮拉・雷耶絲去背扳手斧微晃層＋斧刃刀光劍影發光層（每 5.9 秒錯開／交會攻擊） -->
+      <img
+        :src="heroAxeSrc"
+        alt=""
+        class="hero-art-img hero-axe-sprite"
+        decoding="async"
+      />
+      <img
+        :src="heroAxeGlintSrc"
+        alt=""
+        class="hero-art-img hero-axe-glint"
         decoding="async"
       />
       <!-- 遠景與中景單張超寬捲曲霧氣：緩慢左右來回交錯翻湧，徹底消除中縫線（僅動畫 transform / opacity） -->
@@ -289,6 +304,22 @@ onUnmounted(() => {
   filter: brightness(1.35) drop-shadow(0 0 24px rgba(255, 196, 88, 0.92));
   will-change: transform, opacity;
   animation: muzzleFlash 7.6s linear infinite;
+}
+
+/* 丹妮拉・雷耶絲扳手斧去背微晃動態層（以手握處為軸心微幅蓄力晃動） */
+.hero-axe-sprite {
+  transform-origin: 58.2% 19.5%;
+  will-change: transform;
+  animation: axeSway 3.8s ease-in-out infinite;
+}
+
+/* 丹妮拉・雷耶絲斧刃刀光劍影發光動態層（每 5.9 秒發光一次，與 7.6 秒開槍錯開與交會） */
+.hero-axe-glint {
+  mix-blend-mode: screen;
+  transform-origin: 60.0% 16.7%;
+  filter: brightness(1.35) drop-shadow(0 0 18px rgba(155, 238, 255, 0.92));
+  will-change: transform, opacity;
+  animation: axeBladeGlint 5.9s linear infinite;
 }
 
 /* 去背怪物上下晃動 CSS3 動畫（僅使用 GPU 加速之 transform） */
@@ -478,6 +509,40 @@ onUnmounted(() => {
   }
 }
 
+/* 丹妮拉斧頭微晃動效（嚴格限定 transform） */
+@keyframes axeSway {
+  0%, 100% {
+    transform: rotate(-2.2deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(2.8deg) translate3d(1px, -1.5px, 0);
+  }
+}
+
+/* 丹妮拉斧刃刀光劍影週期發光（5.9s 週期，與 7.6s 開槍自然錯開或同步攻擊，嚴格限定 transform 與 opacity） */
+@keyframes axeBladeGlint {
+  0%, 44%, 56%, 100% {
+    opacity: 0;
+    transform: scale(0.72) rotate(-10deg);
+  }
+  47% {
+    opacity: 0.98;
+    transform: scale(1.16) rotate(2deg);
+  }
+  49.5% {
+    opacity: 0.42;
+    transform: scale(0.94) rotate(7deg);
+  }
+  51.5% {
+    opacity: 0.88;
+    transform: scale(1.1) rotate(11deg);
+  }
+  54% {
+    opacity: 0.16;
+    transform: scale(0.86) rotate(14deg);
+  }
+}
+
 /* 怪物上下晃動與微幅懸浮傾斜（嚴格限定 transform） */
 @keyframes monsterBob {
   0%, 100% {
@@ -568,6 +633,8 @@ onUnmounted(() => {
 .hero-scene.reduced-motion .hero-moon-halo,
 .hero-scene.reduced-motion .hero-moon-glow,
 .hero-scene.reduced-motion .hero-muzzle-flash,
+.hero-scene.reduced-motion .hero-axe-sprite,
+.hero-scene.reduced-motion .hero-axe-glint,
 .hero-scene.reduced-motion .hero-monster-sprite,
 .hero-scene.reduced-motion .fog-track,
 .hero-scene.reduced-motion .ember-particle {
@@ -579,12 +646,15 @@ onUnmounted(() => {
 .hero-scene.reduced-motion .hero-moon-halo,
 .hero-scene.reduced-motion .hero-moon-glow,
 .hero-scene.reduced-motion .hero-muzzle-flash,
+.hero-scene.reduced-motion .hero-axe-sprite,
+.hero-scene.reduced-motion .hero-axe-glint,
 .hero-scene.reduced-motion .hero-monster-sprite,
 .hero-scene.reduced-motion .fog-track {
   transform: none !important;
 }
 
-.hero-scene.reduced-motion .hero-muzzle-flash {
+.hero-scene.reduced-motion .hero-muzzle-flash,
+.hero-scene.reduced-motion .hero-axe-glint {
   opacity: 0 !important;
 }
 
@@ -606,6 +676,8 @@ onUnmounted(() => {
   .hero-moon-halo,
   .hero-moon-glow,
   .hero-muzzle-flash,
+  .hero-axe-sprite,
+  .hero-axe-glint,
   .hero-monster-sprite,
   .fog-track,
   .ember-particle {
@@ -617,12 +689,15 @@ onUnmounted(() => {
   .hero-moon-halo,
   .hero-moon-glow,
   .hero-muzzle-flash,
+  .hero-axe-sprite,
+  .hero-axe-glint,
   .hero-monster-sprite,
   .fog-track {
     transform: none !important;
   }
 
-  .hero-muzzle-flash {
+  .hero-muzzle-flash,
+  .hero-axe-glint {
     opacity: 0 !important;
   }
 
