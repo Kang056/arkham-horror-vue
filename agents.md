@@ -106,7 +106,7 @@ types/ ◀── data/ ◀── utils/（純函式） ◀── composables/（
    - 全站禁止使用與克蘇魯／桌遊無關的通用 Emoji。
    - 仿舊木紋羊皮紙材質僅限「首頁主標題光亮動效銘牌」與「三大卡片區左側 12px 職業主題色邊條」。
 7. **已知技術債（後續優化參考）**
-   - 主進入點 chunk（`index-*.js` 約 1.25 MB）包含全部 359 張卡牌與 79 個 SVG 定義，尚未做動態分包拆分。
+   - `vite.config.ts` 已將 `vendor-vue`、`data-cards`、`data-icons` 拆分獨立 chunk（主入口 `index-*.js` 約 87 KB），後續若需進一步按路由延遲載入 359 張卡牌，可改採動態 `import()` 或 `public/data/cards.json`。
    - `src/styles/main.css` 體積龐大，後續新增功能樣式建議依模組拆分或置於元件 scoped / 獨立樣式檔。
    - `DeckBuilderModal.vue` 同時承擔彈窗與嵌入頁面兩種模式（超過 1,100 行），後續若擴充組牌功能建議拆分子元件。
 
