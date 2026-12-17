@@ -208,7 +208,7 @@ const {
 }
 
 /* 隱藏嵌入式組牌器內重複的主標題文字，保留右側匯出／分享工具鈕 */
-.deck-page-main :deep(.deck-embedded-sheet > .modal-header > .modal-title) {
+.deck-page-main :deep(.deck-workspace-header > .modal-title) {
   visibility: hidden;
   width: 0;
   overflow: hidden;
