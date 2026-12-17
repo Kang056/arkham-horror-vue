@@ -370,12 +370,12 @@ onUnmounted(() => {
   transform: scaleY(-1);
 }
 
-/* 遠景高空幽青冷霧：極緩慢左右來回翻湧（柔和淡霧） */
+/* 遠景高空幽青冷霧：極緩慢左右來回翻湧（約 45% 濃淡度） */
 .fog-track-back {
   top: 0%;
   height: 62%;
-  opacity: 0.24;
-  filter: saturate(1.12) brightness(0.92);
+  opacity: 0.36;
+  filter: saturate(1.14) brightness(0.95);
   animation: fogSwayBack 42s ease-in-out infinite;
 }
 
@@ -383,8 +383,8 @@ onUnmounted(() => {
 .fog-track-mid {
   top: 22%;
   height: 64%;
-  opacity: 0.28;
-  filter: saturate(1.16) brightness(0.96);
+  opacity: 0.42;
+  filter: saturate(1.18) brightness(0.98);
   animation: fogSwayMid 34s ease-in-out infinite;
 }
 
@@ -392,8 +392,8 @@ onUnmounted(() => {
 .fog-track-fore {
   bottom: -8%;
   height: 62%;
-  opacity: 0.22;
-  filter: saturate(1.18) brightness(0.98);
+  opacity: 0.34;
+  filter: saturate(1.2) brightness(1);
   animation: fogSwayFore 28s ease-in-out infinite;
 }
 
@@ -553,60 +553,60 @@ onUnmounted(() => {
   }
 }
 
-/* 三層詭譎雲霧緩慢左右來回蔓延動畫（單張超寬幅＋柔和透明度，邊界永不進入畫面，嚴格限定 transform 與 opacity） */
+/* 三層詭譎雲霧緩慢左右來回蔓延動畫（單張超寬幅＋約 45% 中濃霧氣，邊界永不進入畫面，嚴格限定 transform 與 opacity） */
 @keyframes fogSwayBack {
   0%, 100% {
-    opacity: 0.16;
+    opacity: 0.24;
     transform: translate3d(-10%, 0, 0) scale(1);
   }
   25% {
-    opacity: 0.3;
+    opacity: 0.45;
     transform: translate3d(0%, -10px, 0) scale(1.04);
   }
   50% {
-    opacity: 0.2;
+    opacity: 0.3;
     transform: translate3d(10%, 6px, 0) scale(1.01);
   }
   75% {
-    opacity: 0.32;
+    opacity: 0.48;
     transform: translate3d(0%, -8px, 0) scale(1.05);
   }
 }
 
 @keyframes fogSwayMid {
   0%, 100% {
-    opacity: 0.2;
+    opacity: 0.3;
     transform: translate3d(11%, 4px, 0) scale(1.02);
   }
   25% {
-    opacity: 0.36;
+    opacity: 0.54;
     transform: translate3d(0%, -12px, 0) scale(1.05);
   }
   50% {
-    opacity: 0.24;
+    opacity: 0.36;
     transform: translate3d(-11%, 8px, 0) scale(1.01);
   }
   75% {
-    opacity: 0.38;
+    opacity: 0.56;
     transform: translate3d(0%, -8px, 0) scale(1.04);
   }
 }
 
 @keyframes fogSwayFore {
   0%, 100% {
-    opacity: 0.14;
+    opacity: 0.22;
     transform: translate3d(-11%, 8px, 0) scale(1);
   }
   25% {
-    opacity: 0.28;
+    opacity: 0.42;
     transform: translate3d(0%, -10px, 0) scale(1.05);
   }
   50% {
-    opacity: 0.18;
+    opacity: 0.28;
     transform: translate3d(11%, 6px, 0) scale(1.02);
   }
   75% {
-    opacity: 0.26;
+    opacity: 0.4;
     transform: translate3d(0%, -8px, 0) scale(1.06);
   }
 }
@@ -664,7 +664,7 @@ onUnmounted(() => {
 }
 
 .hero-scene.reduced-motion .fog-track {
-  opacity: 0.22;
+  opacity: 0.3;
 }
 
 .hero-scene.reduced-motion .ember-particle {
@@ -707,7 +707,7 @@ onUnmounted(() => {
   }
 
   .fog-track {
-    opacity: 0.22;
+    opacity: 0.3;
   }
 
   .ember-particle {
