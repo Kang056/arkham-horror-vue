@@ -4,6 +4,7 @@ import BackupModal from './components/BackupModal.vue';
 import CardDetailModal from './components/CardDetailModal.vue';
 import ImageLightbox from './components/ImageLightbox.vue';
 import NavDrawer from './components/NavDrawer.vue';
+import SiteFooter from './components/SiteFooter.vue';
 import SiteNavbar from './components/SiteNavbar.vue';
 import SymbolGuideModal from './components/SymbolGuideModal.vue';
 import { useDisplayPreferences } from './composables/useDisplayPreferences';
@@ -45,6 +46,9 @@ const {
 
   <!-- 各功能頁面路由視圖 -->
   <RouterView />
+
+  <!-- 全站共用頁尾與非官方免責聲明 -->
+  <SiteFooter />
 
   <!-- 全域彈窗層：卡牌詳情、符號速查、資料備份、大圖燈箱 -->
   <CardDetailModal

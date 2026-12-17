@@ -282,12 +282,6 @@ onUnmounted(() => {
         </div>
       </div>
     </section>
-
-    <footer class="home-footer">
-      <div class="home-container home-footer-inner">
-        <p>詭鎮奇談：卡牌版（Arkham Horror: The Card Game）玩家速查與輔助工具｜收錄 {{ totalCardCount }} 張雙面與玩家卡牌</p>
-      </div>
-    </footer>
   </div>
 </template>
 
