@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { RouterLink } from 'vue-router';
 import HeroScene from '../components/HeroScene.vue';
 import { useDeckBuilder } from '../composables/useDeckBuilder';
@@ -18,13 +18,64 @@ const totalInvestigatorCount = CARDS.filter((c) => c.type === '調查員').lengt
 const baseUrl = import.meta.env.BASE_URL || '/';
 const logoPlaqueSrc = `${baseUrl}img/hero/logo-plaque.png`;
 
-// 監聽系統動態減弱動作偏好，停用銘牌呼吸光暈與斜向流光
+// 監聽系統動態減弱動作偏好，停用銘牌呼吸光暈、斜向流光與滑鼠左右視差
 const prefersReducedMotion = ref(false);
+const isFinePointer = ref(false);
+const loreParallaxX = ref(0);
 let motionQuery: MediaQueryList | null = null;
+let pointerQuery: MediaQueryList | null = null;
+let loreRafId: number | null = null;
+let loreTargetX = 0;
 
 function handleMotionChange(): void {
   prefersReducedMotion.value = Boolean(motionQuery?.matches);
+  if (prefersReducedMotion.value) {
+    loreTargetX = 0;
+    loreParallaxX.value = 0;
+  }
 }
+
+function handlePointerChange(): void {
+  isFinePointer.value = Boolean(pointerQuery?.matches);
+  if (!isFinePointer.value) {
+    loreTargetX = 0;
+    loreParallaxX.value = 0;
+  }
+}
+
+function applyLoreParallax(): void {
+  loreRafId = null;
+  if (prefersReducedMotion.value || !isFinePointer.value) {
+    loreParallaxX.value = 0;
+    return;
+  }
+  loreParallaxX.value = loreTargetX;
+}
+
+/** 與背景圖同步的引言滑鼠左右視差移動（僅動畫 transform） */
+function handleHeroMouseMove(e: MouseEvent): void {
+  if (prefersReducedMotion.value || !isFinePointer.value) return;
+  const vw = window.innerWidth || 1;
+  const normX = (e.clientX / vw - 0.5) * 2;
+  loreTargetX = Math.max(-10, Math.min(10, Number((normX * 10).toFixed(2))));
+  if (loreRafId === null) {
+    loreRafId = requestAnimationFrame(applyLoreParallax);
+  }
+}
+
+function handleHeroMouseLeave(): void {
+  loreTargetX = 0;
+  if (loreRafId === null) {
+    loreRafId = requestAnimationFrame(applyLoreParallax);
+  }
+}
+
+const loreParallaxStyle = computed(() => {
+  if (prefersReducedMotion.value) return {};
+  return {
+    transform: `translate3d(${loreParallaxX.value.toFixed(2)}px, 0, 0)`,
+  };
+});
 
 /** 捲動至四大核心工具區 */
 function scrollToFeatures(): void {
@@ -40,13 +91,29 @@ function scrollToFeatures(): void {
 onMounted(() => {
   if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
     motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    pointerQuery = window.matchMedia('(pointer: fine)');
     handleMotionChange();
+    handlePointerChange();
     motionQuery.addEventListener('change', handleMotionChange);
+    pointerQuery.addEventListener('change', handlePointerChange);
+  }
+  if (typeof window !== 'undefined') {
+    window.addEventListener('mousemove', handleHeroMouseMove, { passive: true });
+    window.addEventListener('mouseleave', handleHeroMouseLeave, { passive: true });
   }
 });
 
 onUnmounted(() => {
   motionQuery?.removeEventListener('change', handleMotionChange);
+  pointerQuery?.removeEventListener('change', handlePointerChange);
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('mousemove', handleHeroMouseMove);
+    window.removeEventListener('mouseleave', handleHeroMouseLeave);
+  }
+  if (loreRafId !== null) {
+    cancelAnimationFrame(loreRafId);
+    loreRafId = null;
+  }
 });
 </script>
 
@@ -76,10 +143,10 @@ onUnmounted(() => {
         <!-- 中央透空留白區：避免遮擋 HeroScene 中央調查員與血月立姿 -->
         <div class="hero-spacer" aria-hidden="true"></div>
 
-        <!-- 下半部：世界觀短引言、即時狀態徽章、雙主 CTA 與向下導引 -->
+        <!-- 下半部：世界觀短引言（透明無框＋滑鼠左右視差）、即時狀態徽章、雙主 CTA 與向下導引 -->
         <div class="hero-lower">
-          <p class="hero-lore">
-            「阿卡姆的燈火在濃霧與灰燼間明滅不定；翻開這本調查員手冊，檢索每一件遺物、校驗每一副牌庫，並在深淵降臨前直面混亂袋的審判。」
+          <p class="hero-lore" :style="loreParallaxStyle">
+            「人類最古老而強烈的情感是恐懼，而最古老最強烈的恐懼是對未知的恐懼。」
           </p>
 
           <!-- 即時狀態徽章列 -->
@@ -390,7 +457,7 @@ onUnmounted(() => {
   min-height: clamp(24px, 6vh, 72px);
 }
 
-/* Hero 下半部敘事與互動區（深青墨毛玻璃質感） */
+/* Hero 下半部敘事與互動區（移除背景色與邊框，完整透出主視覺美術圖與開槍動效） */
 .hero-lower {
   width: 100%;
   max-width: 820px;
@@ -398,26 +465,25 @@ onUnmounted(() => {
   flex-direction: column;
   align-items: center;
   gap: 15px;
-  padding: 18px 20px 14px;
-  border-radius: 16px;
-  background-image: var(--card-parchment-bg);
-  background-color: rgba(12, 20, 21, 0.88);
-  border: 1.5px solid var(--accent-border, rgba(34, 134, 128, 0.65));
-  box-shadow:
-    inset 0 1px 0 rgba(235, 224, 198, 0.14),
-    inset 0 0 26px rgba(4, 14, 14, 0.62),
-    0 14px 32px rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  padding: 10px 14px 8px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
   text-align: center;
 }
 
 .hero-lore {
   margin: 0;
-  max-width: 660px;
-  font-size: clamp(13.5px, 1.8vw, 15.5px);
+  max-width: 680px;
+  font-size: clamp(14px, 1.85vw, 16px);
+  font-weight: 600;
   line-height: 1.72;
-  color: #e6decd;
+  color: #f3ead4;
+  text-shadow:
+    0 2px 10px rgba(4, 10, 12, 0.95),
+    0 1px 3px rgba(0, 0, 0, 0.92);
+  will-change: transform;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .status-badges {
