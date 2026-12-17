@@ -428,7 +428,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                 :aria-pressed="resolvedMode === 'starter'"
                 @click="emit('setMode', 'starter')"
               >
-                🌱 起始牌組模式（限 Lv.0）
+                起始牌組模式（限 Lv.0）
               </button>
               <button
                 type="button"
