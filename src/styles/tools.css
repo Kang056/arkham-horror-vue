@@ -466,6 +466,8 @@ img {
   .chaos-btn,
   .trk-btn,
   .trk-step-btn,
+  .mini-step-btn,
+  .mini-reset-btn,
   .stepper-btn,
   .seal-btn,
   .reset-btn,
@@ -474,6 +476,10 @@ img {
   .mulligan-primary-btn,
   .mulligan-exec-btn,
   .deck-action-btn,
+  .deck-save-btn,
+  .deck-add-btn,
+  .deck-clear-all-btn,
+  .deck-export-btn,
   .hero-cta-primary,
   .hero-cta-secondary,
   .nav-tool-btn,
@@ -484,6 +490,12 @@ img {
     padding-left: 16px;
     padding-right: 16px;
     font-size: 14.5px;
+  }
+
+  .deck-tab {
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 14px;
   }
 
   .ui-fs-close {

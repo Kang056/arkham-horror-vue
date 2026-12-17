@@ -72,7 +72,7 @@ const investigatorThumbUrl = computed<string>(() => {
             <button
               id="trackerSyncDeckBtn"
               type="button"
-              class="trk-btn trk-btn-gold"
+              class="ui-btn ui-btn-accent"
               @click="syncFromDeckBuilder"
             >
               帶入組牌器調查員
@@ -80,10 +80,10 @@ const investigatorThumbUrl = computed<string>(() => {
             <button
               id="trackerResetAllBtn"
               type="button"
-              class="trk-btn trk-btn-danger-ghost"
+              class="ui-btn ui-btn-danger"
               @click="resetAllTracker"
             >
-              ↺ 一鍵重置全部
+              一鍵重置全部
             </button>
           </div>
         </div>

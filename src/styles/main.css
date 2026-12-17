@@ -359,59 +359,7 @@ button, input, select {
   color: #14120c;
 }
 
-.pill.faction-seeker.active {
-  background: var(--seeker);
-  border-color: var(--seeker);
-  color: #141008;
-}
-
-.pill.faction-guardian.active {
-  background: var(--guardian);
-  border-color: var(--guardian);
-  color: #ffffff;
-}
-
-.pill.faction-survivor.active {
-  background: var(--survivor);
-  border-color: var(--survivor);
-  color: #ffffff;
-}
-
-.pill.faction-rogue.active {
-  background: var(--rogue);
-  border-color: var(--rogue);
-  color: #052e16;
-}
-
-.pill.faction-mystic.active {
-  background: var(--mystic);
-  border-color: var(--mystic);
-  color: #ffffff;
-}
-
-.pill.faction-neutral.active {
-  background: var(--neutral);
-  border-color: var(--neutral);
-  color: #0f172a;
-}
-
-.pill.faction-weakness.active {
-  background: var(--weakness);
-  border-color: var(--weakness);
-  color: #ffffff;
-}
-
-.pill.faction-encounter.active {
-  background: var(--encounter);
-  border-color: var(--encounter);
-  color: #ffffff;
-}
-
-.pill.faction-reference.active {
-  background: var(--reference);
-  border-color: var(--reference);
-  color: #ffffff;
-}
+/* 職業篩選膠囊統一沿用 tools.css 的 Primary / Accent 全站 TAB 設計系統 */
 
 /* Status & Sort Bar */
 .toolbar-row {
@@ -1249,17 +1197,6 @@ button, input, select {
 @media (max-width: 480px) {
   .brand-text h1 {
     font-size: 15.5px;
-  }
-
-  .icon-btn {
-    height: 32px;
-    padding: 0 9px;
-    font-size: 12px;
-  }
-
-  .pill {
-    padding: 5px 10px;
-    font-size: 12px;
   }
 
   .sort-controls {
