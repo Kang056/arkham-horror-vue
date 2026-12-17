@@ -14,9 +14,9 @@ const { savedDeckCount } = useDeckBuilder();
 const totalCardCount = CARDS.length;
 const totalInvestigatorCount = CARDS.filter((c) => c.type === '調查員').length;
 
-// 相容 GitHub Pages 子路徑的 FFG 仿舊銘牌底圖
+// 相容 GitHub Pages 子路徑的 FFG 仿舊銘牌底圖（WebP 壓縮版）
 const baseUrl = import.meta.env.BASE_URL || '/';
-const logoPlaqueSrc = `${baseUrl}img/hero/logo-plaque.png`;
+const logoPlaqueSrc = `${baseUrl}img/hero/logo-plaque.webp`;
 
 // 監聽系統動態減弱動作偏好，停用銘牌呼吸光暈、斜向流光與滑鼠左右視差
 const prefersReducedMotion = ref(false);

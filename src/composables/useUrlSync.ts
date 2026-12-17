@@ -366,6 +366,13 @@ export function useChaosBagUrlSync(): void {
       VALID_CHAOS_SCENARIOS.has(scenarioParam) &&
       VALID_CHAOS_DIFFICULTIES.has(diffParam)
     ) {
+      // 若 URL 參數與目前本地儲存的劇本／難度相同，直接略過以避免 F5 重整覆蓋自訂標記、封印與已抽狀態
+      if (
+        scenarioParam === chaosBag.state.value.scenarioId &&
+        diffParam === chaosBag.state.value.difficulty
+      ) {
+        return;
+      }
       isApplyingFromRoute = true;
       try {
         chaosBag.applyPreset(

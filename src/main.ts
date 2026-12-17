@@ -5,12 +5,12 @@ import './styles/main.css';
 import './styles/hero.css';
 import './styles/tools.css';
 
-// 依 Vite BASE_URL 動態注入卡片左側職業邊條之仿舊木紋羊皮紙疊加貼圖路徑
+// 依 Vite BASE_URL 動態注入卡片左側職業邊條之仿舊木紋羊皮紙疊加貼圖路徑（WebP 壓縮版）
 if (typeof document !== 'undefined') {
   const baseUrl = import.meta.env.BASE_URL || '/';
   document.documentElement.style.setProperty(
     '--wood-bar-tex-img',
-    `url("${baseUrl}img/hero/wood-bar-tex.png")`,
+    `url("${baseUrl}img/hero/wood-bar-tex.webp")`,
   );
 }
 

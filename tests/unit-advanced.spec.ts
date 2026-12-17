@@ -549,9 +549,9 @@ describe('R2 備份編解碼、純文字牌表與 URL 分享驗證（backupCodec
     };
 
     const encoded = encodeDeckShareParam(sourceDeck);
-    expect(encoded.startsWith('v1.')).toBe(true);
+    expect(encoded.startsWith('v2.')).toBe(true);
     expect(encoded).not.toMatch(/[+/=]/);
-    expect(encoded.length).toBeLessThan(350);
+    expect(encoded.length).toBeLessThan(650);
 
     const decoded = decodeDeckShareParam(encoded);
     expect(decoded).not.toBeNull();
@@ -566,6 +566,34 @@ describe('R2 備份編解碼、純文字牌表與 URL 分享驗證（backupCodec
     for (const sc of andreSigs) {
       expect(decoded!.cards[sc.id]).toBe(1);
     }
+
+    // 即使日後擴充卡牌導致陣列順序改變，v2 仍以穩定 card.id 精準還原
+    const reversedCards = [...CARDS].reverse();
+    const decodedAfterReorder = decodeDeckShareParam(encoded, reversedCards);
+    expect(decodedAfterReorder).not.toBeNull();
+    expect(decodedAfterReorder!.investigatorId).toBe(andre.id);
+    expect(decodedAfterReorder!.cards[blackFan.id]).toBe(1);
+    expect(decodedAfterReorder!.cards[charisma.id]).toBe(1);
+
+    // 向下相容舊版 v1（陣列索引）分享連結
+    const invIdx = CARDS.findIndex((c) => c.id === andre.id);
+    const blackFanIdx = CARDS.findIndex((c) => c.id === blackFan.id);
+    const legacyPayload = JSON.stringify({
+      n: '舊版 v1 分享測試',
+      i: invIdx,
+      m: 0,
+      c: [[blackFanIdx, 1]],
+    });
+    const legacyB64 = Buffer.from(legacyPayload, 'utf8')
+      .toString('base64')
+      .replace(/\+/g, '-')
+      .replace(/\//g, '_')
+      .replace(/=+$/, '');
+    const decodedLegacy = decodeDeckShareParam(`v1.${legacyB64}`);
+    expect(decodedLegacy).not.toBeNull();
+    expect(decodedLegacy!.name).toBe('舊版 v1 分享測試');
+    expect(decodedLegacy!.investigatorId).toBe(andre.id);
+    expect(decodedLegacy!.cards[blackFan.id]).toBe(1);
 
     // 分享網址組裝支援 GitHub Pages 子路徑並清除既有查詢與 hash
     const url = generateDeckShareUrl(sourceDeck, 'https://example.github.io/arkham-horror-vue/?old=1#/cards');

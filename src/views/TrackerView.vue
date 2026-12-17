@@ -2,7 +2,6 @@
 import { computed } from 'vue';
 import { useGameTracker } from '../composables/useGameTracker';
 import { useTrackerUrlSync } from '../composables/useUrlSync';
-import type { RoundPhase } from '../types/card';
 import { resolveCardImageUrl } from '../utils/assets';
 
 // 1. 桌面實戰計數器狀態與 URL 同步
@@ -18,22 +17,14 @@ const {
   isSanityCritical,
   isDefeatedByDamage,
   isDefeatedByHorror,
-  currentPhaseInfo,
-  phases,
   selectInvestigator,
   syncFromDeckBuilder,
-  adjustActions,
-  resetActions,
-  adjustExtraActions,
-  resetExtraActions,
   adjustResources,
   adjustClues,
   adjustDamage,
   adjustHorror,
   setCustomMaxHealth,
   setCustomMaxSanity,
-  nextPhase,
-  prevPhase,
   resetAllTracker,
 } = useGameTracker();
 
@@ -44,26 +35,6 @@ function handleInvestigatorChange(event: Event): void {
   const select = event.target as HTMLSelectElement;
   selectInvestigator(select.value ? select.value : null);
 }
-
-/** 點擊四階段步驟切換至目標階段（透過公開 prevPhase / nextPhase 維持持久化與回合進位規則） */
-function jumpToPhase(targetPhaseId: RoundPhase): void {
-  const currentIdx = phases.findIndex((p) => p.id === state.value.phase);
-  const targetIdx = phases.findIndex((p) => p.id === targetPhaseId);
-  if (currentIdx === -1 || targetIdx === -1 || currentIdx === targetIdx) return;
-
-  if (targetIdx > currentIdx) {
-    for (let i = 0; i < targetIdx - currentIdx; i += 1) {
-      nextPhase();
-    }
-  } else {
-    for (let i = 0; i < currentIdx - targetIdx; i += 1) {
-      prevPhase();
-    }
-  }
-}
-
-/** 3 個視覺化基礎行動燈號 */
-const actionSlots = computed(() => [1, 2, 3].map((idx) => idx <= state.value.actionsRemaining));
 
 /** 生命／神智進度條百分比 */
 const healthRemainPct = computed<number>(() => {
@@ -93,7 +64,7 @@ const investigatorThumbUrl = computed<string>(() => {
             <span class="tracker-eyebrow">GAMEPLAY TRACKER · DESKTOP COMPANION</span>
             <h1 id="trackerHeading" class="tracker-title">桌面實戰計數器</h1>
             <p class="tool-page-subtitle">
-              一輪四階段導引・行動／資源／線索／血腦連動調查員上限與瀕危提示
+              資源／線索／生命與神智追蹤・連動調查員上限與瀕危提示
             </p>
           </div>
 
@@ -154,236 +125,84 @@ const investigatorThumbUrl = computed<string>(() => {
         </div>
       </section>
 
-      <!-- 2. 一輪四階段控制列 -->
-      <section class="tracker-panel tracker-phase-panel" aria-labelledby="phaseHeading">
-        <div class="phase-topbar">
-          <div class="round-badge-group">
-            <span id="phaseHeading" class="round-badge">Round {{ state.round }}</span>
-            <span class="phase-current-name">{{ currentPhaseInfo.name }}</span>
-          </div>
+      <!-- 2. 資源與線索計數器 -->
+      <section class="tracker-panel tracker-economy-panel" aria-labelledby="economyHeading">
+        <h2 id="economyHeading" class="panel-heading">資源與線索</h2>
 
-          <div class="phase-nav-btns">
-            <button
-              id="trackerPrevPhaseBtn"
-              type="button"
-              class="trk-btn trk-btn-ghost"
-              @click="prevPhase"
-            >
-              ← 上一階段
-            </button>
-            <button
-              id="trackerNextPhaseBtn"
-              type="button"
-              class="trk-btn trk-btn-primary"
-              @click="nextPhase"
-            >
-              下一階段 →
-            </button>
-          </div>
-        </div>
-
-        <div class="phase-stepper" role="tablist" aria-label="遊戲四階段切換">
-          <button
-            v-for="phase in phases"
-            :key="phase.id"
-            type="button"
-            role="tab"
-            :aria-selected="state.phase === phase.id"
-            class="phase-step-btn"
-            :class="{ active: state.phase === phase.id }"
-            @click="jumpToPhase(phase.id)"
-          >
-            <span class="phase-step-order">{{ phase.order }}</span>
-            <span class="phase-step-name">{{ phase.shortName.replace(/^\d+\.\s*/, '') }}</span>
-          </button>
-        </div>
-
-        <div class="phase-guide-box">
-          <p class="phase-guide-summary">{{ currentPhaseInfo.summary }}</p>
-          <ul class="phase-guide-steps">
-            <li v-for="(step, idx) in currentPhaseInfo.steps" :key="idx">{{ step }}</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 3. 行動區（基礎 3 動燈號 + 獨立額外行動）與資源／線索 -->
-      <div class="tracker-grid-2col">
-        <!-- 行動管理卡 -->
-        <section class="tracker-panel tracker-actions-panel" aria-labelledby="actionsHeading">
-          <div class="card-head-row">
-            <h2 id="actionsHeading" class="panel-heading">行動管理</h2>
-            <button
-              id="trackerResetActionsBtn"
-              type="button"
-              class="trk-btn trk-btn-gold"
-              @click="resetActions"
-            >
-              ⟳ 3 動一鍵重置
-            </button>
-          </div>
-
-          <!-- 基礎行動燈號 -->
-          <div class="action-lamps-box">
-            <div class="action-lamps-row" aria-label="基礎剩餘行動燈號">
-              <span
-                v-for="(lit, i) in actionSlots"
-                :key="i"
-                class="action-lamp"
-                :class="{ lit }"
-                :aria-label="`第 ${i + 1} 動：${lit ? '可用' : '已消耗'}`"
-              >
-                {{ i + 1 }}
-              </span>
-              <span v-if="state.actionsRemaining > 3" class="action-overflow-pill">
-                +{{ state.actionsRemaining - 3 }}
-              </span>
+        <div class="economy-cards">
+          <!-- 資源 -->
+          <div class="economy-box economy-resource">
+            <div class="economy-head">
+              <span class="economy-title">資源（Resources）</span>
+              <strong id="trackerResourcesVal" class="economy-val">{{ state.resources }}</strong>
             </div>
-
-            <div class="counter-value-row">
-              <span class="counter-label">基礎剩餘行動</span>
-              <strong id="trackerActionsVal" class="counter-big-val">
-                {{ state.actionsRemaining }}
-              </strong>
-            </div>
-
-            <div class="counter-btn-row">
+            <div class="economy-btns">
               <button
                 type="button"
                 class="trk-step-btn"
-                aria-label="減少 1 個基礎行動"
-                :disabled="state.actionsRemaining <= 0"
-                @click="adjustActions(-1)"
-              >
-                −1 消耗
-              </button>
-              <button
-                type="button"
-                class="trk-step-btn"
-                aria-label="增加 1 個基礎行動"
-                @click="adjustActions(1)"
-              >
-                +1 行動
-              </button>
-            </div>
-          </div>
-
-          <!-- 獨立額外行動標記 -->
-          <div class="extra-actions-box">
-            <div class="extra-actions-head">
-              <div>
-                <span class="counter-label">額外行動標記</span>
-                <p class="extra-hint">獨立於基礎 3 動（如特里希躲避、李奧盟友、急速等）</p>
-              </div>
-              <strong id="trackerExtraActionsVal" class="extra-val">{{ state.extraActions }}</strong>
-            </div>
-
-            <div class="extra-btn-row">
-              <button
-                type="button"
-                class="trk-step-btn"
-                :disabled="state.extraActions <= 0"
-                @click="adjustExtraActions(-1)"
+                aria-label="減少 1 點資源"
+                :disabled="state.resources <= 0"
+                @click="adjustResources(-1)"
               >
                 −1
               </button>
               <button
                 type="button"
                 class="trk-step-btn"
-                @click="adjustExtraActions(1)"
+                aria-label="增加 1 點資源"
+                @click="adjustResources(1)"
               >
                 +1
               </button>
               <button
                 type="button"
-                class="trk-step-btn trk-step-muted"
-                :disabled="state.extraActions === 0"
-                @click="resetExtraActions"
+                class="trk-step-btn"
+                aria-label="增加 5 點資源"
+                @click="adjustResources(5)"
               >
-                歸零
+                +5
               </button>
             </div>
           </div>
-        </section>
 
-        <!-- 資源與線索計數器 -->
-        <section class="tracker-panel tracker-economy-panel" aria-labelledby="economyHeading">
-          <h2 id="economyHeading" class="panel-heading">資源與線索</h2>
-
-          <div class="economy-cards">
-            <!-- 資源 -->
-            <div class="economy-box economy-resource">
-              <div class="economy-head">
-                <span class="economy-title">🪙 資源（Resources）</span>
-                <strong id="trackerResourcesVal" class="economy-val">{{ state.resources }}</strong>
-              </div>
-              <div class="economy-btns">
-                <button
-                  type="button"
-                  class="trk-step-btn"
-                  aria-label="減少 1 點資源"
-                  :disabled="state.resources <= 0"
-                  @click="adjustResources(-1)"
-                >
-                  −1
-                </button>
-                <button
-                  type="button"
-                  class="trk-step-btn"
-                  aria-label="增加 1 點資源"
-                  @click="adjustResources(1)"
-                >
-                  +1
-                </button>
-                <button
-                  type="button"
-                  class="trk-step-btn"
-                  aria-label="增加 5 點資源"
-                  @click="adjustResources(5)"
-                >
-                  +5
-                </button>
-              </div>
+          <!-- 線索 -->
+          <div class="economy-box economy-clue">
+            <div class="economy-head">
+              <span class="economy-title">線索（Clues）</span>
+              <strong id="trackerCluesVal" class="economy-val">{{ state.clues }}</strong>
             </div>
-
-            <!-- 線索 -->
-            <div class="economy-box economy-clue">
-              <div class="economy-head">
-                <span class="economy-title">🔎 線索（Clues）</span>
-                <strong id="trackerCluesVal" class="economy-val">{{ state.clues }}</strong>
-              </div>
-              <div class="economy-btns">
-                <button
-                  type="button"
-                  class="trk-step-btn"
-                  aria-label="減少 1 枚線索"
-                  :disabled="state.clues <= 0"
-                  @click="adjustClues(-1)"
-                >
-                  −1
-                </button>
-                <button
-                  type="button"
-                  class="trk-step-btn"
-                  aria-label="增加 1 枚線索"
-                  @click="adjustClues(1)"
-                >
-                  +1
-                </button>
-                <button
-                  type="button"
-                  class="trk-step-btn"
-                  aria-label="增加 5 枚線索"
-                  @click="adjustClues(5)"
-                >
-                  +5
-                </button>
-              </div>
+            <div class="economy-btns">
+              <button
+                type="button"
+                class="trk-step-btn"
+                aria-label="減少 1 枚線索"
+                :disabled="state.clues <= 0"
+                @click="adjustClues(-1)"
+              >
+                −1
+              </button>
+              <button
+                type="button"
+                class="trk-step-btn"
+                aria-label="增加 1 枚線索"
+                @click="adjustClues(1)"
+              >
+                +1
+              </button>
+              <button
+                type="button"
+                class="trk-step-btn"
+                aria-label="增加 5 枚線索"
+                @click="adjustClues(5)"
+              >
+                +5
+              </button>
             </div>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
 
-      <!-- 4. 生命與神智追蹤面板 -->
+      <!-- 3. 生命與神智追蹤面板 -->
       <section class="tracker-panel tracker-vitals-panel" aria-labelledby="vitalsHeading">
         <h2 id="vitalsHeading" class="panel-heading">生命與神智追蹤</h2>
 
@@ -1055,11 +874,15 @@ const investigatorThumbUrl = computed<string>(() => {
 }
 
 .economy-cards {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  flex: 1;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 760px) {
+  .economy-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .economy-box {
