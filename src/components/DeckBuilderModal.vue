@@ -21,6 +21,7 @@ import {
   getInvestigatorRule,
   getMaxCopiesForCard,
   getSignatureCardsForInvestigator,
+  isDeckSignatureOrWeakness,
   isExceptionalCard,
   isLockedSignatureCard,
   isPermanentCard,
@@ -94,9 +95,28 @@ const emit = defineEmits<{
 
 const deckNameInputRef = ref<HTMLInputElement | null>(null);
 
-/** 工作區分頁籤：構築選卡 / 統計圖表 / 起手模擬 */
-type WorkspaceTab = 'build' | 'stats' | 'mulligan';
-const activeTab = ref<WorkspaceTab>('build');
+/** 工作區四分頁籤：選擇調查員 / 選卡構築 / 牌組統計圖表 / 起手模擬 */
+type WorkspaceTab = 'investigator' | 'build' | 'stats' | 'mulligan';
+const activeTab = ref<WorkspaceTab>(props.activeDeck.investigatorId ? 'build' : 'investigator');
+
+/** 選卡構築次頂部搜尋與篩選列展開／收合狀態 */
+const filterBarExpanded = ref<boolean>(true);
+
+/** 判斷目前主牌庫張數是否已達調查員規定上限 */
+const isMainDeckFull = computed<boolean>(() => {
+  if (!props.activeInvestigatorRule) return false;
+  return props.activeDeckStats.mainCount >= props.activeInvestigatorRule.deckSize;
+});
+
+/** 判斷卡牌是否計入調查員主牌庫張數上限（專屬卡、弱點、永久卡不計入） */
+function isCardCountedInMain(card: Card): boolean {
+  return !isDeckSignatureOrWeakness(card, props.selectedInvestigator) && !isPermanentCard(card);
+}
+
+/** 判斷指定卡牌是否因主牌庫滿額而禁止新增或加張 */
+function isBlockedByMainCap(card: Card): boolean {
+  return isMainDeckFull.value && isCardCountedInMain(card);
+}
 
 /** 複製回饋訊息與計時器 */
 const copyFeedback = ref<string>('');
@@ -269,9 +289,14 @@ function onCardSearchInput(e: Event): void {
   emit('update:cardSearch', target.value);
 }
 
-/** 切換卡牌選取狀態（專屬卡／弱點鎖定不可取消） */
+/** 切換卡牌選取狀態（專屬卡／弱點鎖定不可取消；已達主牌庫張數上限時不可新增計入主牌庫之卡） */
 function onPickCardClick(card: Card): void {
-  if (isLockedSig(card) && Number(props.activeDeck.cards[card.id] || 0) > 0) {
+  const curQty = Number(props.activeDeck.cards[card.id] || 0);
+  if (isLockedSig(card) && curQty > 0) {
+    return;
+  }
+  if (curQty === 0 && isBlockedByMainCap(card)) {
+    emit('toggleDeckCard', card.id);
     return;
   }
   emit('toggleDeckCard', card.id);
@@ -405,7 +430,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
         <!-- 步驟 1：輸入牌組名稱與組牌模式切換 -->
         <section class="deck-section" data-motion="panel-rise">
           <div class="deck-section-head">
-            <h3 class="deck-section-title" data-motion="split-chars">1. 牌組名稱與構築模式</h3>
+            <h3 class="deck-section-title">1. 牌組名稱與構築模式</h3>
             <span class="deck-save-status" id="deckSaveStatus">{{ props.saveStatus }}</span>
           </div>
           <div class="deck-name-row">
@@ -419,14 +444,6 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
               :value="props.activeDeck.name"
               @input="onDeckNameInput"
             />
-            <button
-              type="button"
-              class="deck-save-btn"
-              id="deckSaveBtn"
-              @click="emit('saveDeck')"
-            >
-              儲存牌組
-            </button>
           </div>
 
           <!-- R1：起始牌組模式（限 Lv.0） vs 劇本升級模式切換開關 -->
@@ -464,10 +481,60 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
           </div>
         </section>
 
-        <!-- 步驟 2：選擇調查員（單選） -->
-        <section class="deck-section" data-motion="panel-rise">
+        <!-- 頂部固定四分頁 TAB 切換列（選擇調查員 / 選卡構築 / 牌組統計圖表 / 起手模擬） -->
+        <div class="deck-sticky-tabs-wrap">
+          <div class="deck-workspace-tabs deck-tabs-4col" role="tablist" aria-label="組牌器四大工作區分頁">
+            <button
+              type="button"
+              role="tab"
+              class="workspace-tab-btn"
+              :class="{ active: activeTab === 'investigator' }"
+              id="deckTabInvBtn"
+              :aria-selected="activeTab === 'investigator'"
+              @click="activeTab = 'investigator'"
+            >
+              選擇調查員
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="workspace-tab-btn"
+              :class="{ active: activeTab === 'build' }"
+              id="deckTabBuildBtn"
+              :aria-selected="activeTab === 'build'"
+              @click="activeTab = 'build'"
+            >
+              選卡構築
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="workspace-tab-btn"
+              :class="{ active: activeTab === 'stats' }"
+              id="deckTabStatsBtn"
+              :aria-selected="activeTab === 'stats'"
+              @click="activeTab = 'stats'"
+            >
+              牌組統計圖表
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="workspace-tab-btn"
+              :class="{ active: activeTab === 'mulligan' }"
+              id="deckTabMulliganBtn"
+              :aria-selected="activeTab === 'mulligan'"
+              @click="activeTab = 'mulligan'"
+            >
+              起手模擬
+            </button>
+          </div>
+        </div>
+
+        <!-- 分頁 1：選擇調查員（單選） -->
+        <section v-if="activeTab === 'investigator'" class="deck-section">
           <div class="deck-section-head">
-            <h3 class="deck-section-title" data-motion="split-chars">2. 選擇調查員（單選）</h3>
+            <h3 class="deck-section-title">選擇調查員（單選）</h3>
             <span class="deck-inv-rule" id="deckSelectedInvHint">
               <template v-if="props.selectedInvestigator && props.activeInvestigatorRule">
                 已選擇：<strong>{{ props.selectedInvestigator.name }}</strong>（<span
@@ -478,12 +545,11 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
             </span>
           </div>
 
-          <div class="deck-inv-grid" id="deckInvGrid" data-motion="deal-group">
+          <div class="deck-inv-grid" id="deckInvGrid">
             <article
               v-for="inv in props.investigators"
               :key="inv.id"
               class="deck-inv-card"
-              data-motion="deal-card"
               :class="[
                 `faction-${inv.factionKey}`,
                 { selected: inv.id === props.activeDeck.investigatorId },
@@ -557,10 +623,18 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
           </div>
         </section>
 
-        <!-- 步驟 3：選擇合法卡牌 / 統計分析 / 起手模擬 -->
-        <section class="deck-section" data-motion="panel-rise">
+        <!-- 分頁 2–4：選卡構築 / 牌組統計圖表 / 起手模擬 -->
+        <section v-else class="deck-section">
           <div class="deck-section-head">
-            <h3 class="deck-section-title" data-motion="split-chars">3. 構築工作區（選卡・統計・起手模擬）</h3>
+            <h3 class="deck-section-title">
+              {{
+                activeTab === 'build'
+                  ? '選卡構築'
+                  : activeTab === 'stats'
+                    ? '牌組統計圖表'
+                    : '起手模擬 (Mulligan)'
+              }}
+            </h3>
             <div
               class="deck-stats-pills"
               id="deckActionBtns"
@@ -571,7 +645,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                 id="deckAddSigBtn"
                 title="選取調查員時系統已自動納入專屬卡與專屬弱點並鎖定"
               >
-                🔒 專屬卡／弱點已自動納入鎖定（{{ signatureCount }} 張）
+                專屬卡／弱點已鎖定（{{ signatureCount }} 張）
               </span>
               <button
                 type="button"
@@ -580,7 +654,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                 title="將目前牌組存為基準，以計算後續升級 XP 差額"
                 @click="emit('snapshotBaseline')"
               >
-                📌 儲存為目前劇本基準快照
+                儲存劇本基準快照
               </button>
               <button
                 v-if="resolvedHasBaseline"
@@ -615,10 +689,10 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                   主牌庫 {{ props.activeDeckStats.mainCount }} / {{ props.activeInvestigatorRule.deckSize }} 張
                 </span>
                 <span class="deck-stat-pill deck-stat-permanent">
-                  永久卡 {{ props.activeDeckStats.permanentCount }} 張
+                  永久卡 {{ props.activeDeckStats.permanentCount }} 張（不計入上限）
                 </span>
                 <span class="deck-stat-pill">
-                  專屬／弱點 {{ props.activeDeckStats.signatureAndWeaknessCount }} 張
+                  專屬／弱點 {{ props.activeDeckStats.signatureAndWeaknessCount }} 張（不計入上限）
                 </span>
                 <span class="deck-stat-pill">
                   總經驗 {{ props.activeDeckStats.totalXp }} XP
@@ -631,7 +705,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
               </div>
             </template>
             <span v-else>
-              👆 請先於上方「步驟 2」點擊選擇一位調查員，系統將自動篩選出符合其職業與等級規則的可用卡牌並自動鎖定專屬卡與弱點。
+              請先切至「選擇調查員」分頁選擇一位調查員，系統將自動篩選出符合其職業與等級規則的可用卡牌並鎖定專屬卡與弱點。
             </span>
           </div>
 
@@ -643,7 +717,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
             role="alert"
           >
             <div class="violation-text">
-              ⚠️ 目前為「起始牌組模式（限 Lv.0）」，牌組內含有
+              目前為「起始牌組模式（限 Lv.0）」，牌組內含有
               <strong>{{ resolvedViolationCards.length }}</strong> 種高階卡：
               <span>{{ resolvedViolationCards.map((c) => `${c.name}(Lv.${c.xp})`).join('、') }}</span>
             </div>
@@ -657,44 +731,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
             </button>
           </div>
 
-          <!-- R4：工作區分頁籤（選卡構築 / 統計圖表 / 起手模擬） -->
-          <div class="deck-workspace-tabs" role="tablist" aria-label="組牌器工作區分頁">
-            <button
-              type="button"
-              role="tab"
-              class="workspace-tab-btn"
-              :class="{ active: activeTab === 'build' }"
-              id="deckTabBuildBtn"
-              :aria-selected="activeTab === 'build'"
-              @click="activeTab = 'build'"
-            >
-              選卡構築
-            </button>
-            <button
-              type="button"
-              role="tab"
-              class="workspace-tab-btn"
-              :class="{ active: activeTab === 'stats' }"
-              id="deckTabStatsBtn"
-              :aria-selected="activeTab === 'stats'"
-              @click="activeTab = 'stats'"
-            >
-              牌組統計圖表
-            </button>
-            <button
-              type="button"
-              role="tab"
-              class="workspace-tab-btn"
-              :class="{ active: activeTab === 'mulligan' }"
-              id="deckTabMulliganBtn"
-              :aria-selected="activeTab === 'mulligan'"
-              @click="activeTab = 'mulligan'"
-            >
-              起手模擬 (Mulligan)
-            </button>
-          </div>
-
-          <!-- 分頁 1：選卡構築 -->
+          <!-- 分頁 2：選卡構築 -->
           <template v-if="activeTab === 'build'">
             <div
               class="deck-summary-box"
@@ -704,7 +741,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
               <div class="deck-section-head">
                 <span class="filter-label">目前牌組清單</span>
                 <span class="deck-inv-rule" id="deckSummaryHint">
-                  共 {{ props.chosenEntries.length }} 種 / {{ props.activeDeckStats.totalCount }} 張（點擊卡名可看詳情與升級版本對照）
+                  共 {{ props.chosenEntries.length }} 種 / {{ props.activeDeckStats.totalCount }} 張（主牌庫 {{ props.activeDeckStats.mainCount }}/{{ resolvedValidation.deckSize }}，不計入 {{ props.activeDeckStats.extraCount }} 張）
                 </span>
               </div>
               <div class="deck-summary-groups" id="deckSummaryList">
@@ -723,7 +760,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                   </span>
                   <span v-if="isExceptionalCard(card)" class="pill-mini-tag exceptional">卓越×2</span>
                   <span v-if="isPermanentCard(card)" class="pill-mini-tag permanent">永久</span>
-                  <span v-if="isLockedSig(card)" class="pill-mini-tag locked">🔒 專屬鎖定</span>
+                  <span v-if="isLockedSig(card)" class="pill-mini-tag locked">專屬鎖定</span>
                   <span class="deck-chosen-qty">×{{ qty }}</span>
                   <button
                     v-if="!isLockedSig(card)"
@@ -739,34 +776,50 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
               </div>
             </div>
 
+            <!-- 次頂部固定可收合／開啟之模糊搜尋與過濾選項 -->
             <div
-              class="deck-filter-bar"
+              class="deck-filter-bar deck-sticky-filter"
               id="deckFilterBar"
               v-show="Boolean(props.selectedInvestigator)"
             >
-              <div class="search-wrap">
-                <span class="search-icon" aria-hidden="true">🔎</span>
-                <input
-                  type="search"
-                  id="deckCardSearch"
-                  class="search-input"
-                  placeholder="搜尋合法卡牌（卡名、原文、屬性或卡號）"
-                  autocomplete="off"
-                  :value="props.cardSearch"
-                  @input="onCardSearchInput"
-                />
-              </div>
-              <div class="pill-row" id="deckCardFilterPills">
+              <div class="deck-filter-toggle-row">
+                <span class="deck-filter-status">
+                  搜尋與過濾（{{ effectiveCardFilter }}<template v-if="props.cardSearch"> · 「{{ props.cardSearch }}」</template> · 共 {{ displayedLegalCards.length }} 張）
+                </span>
                 <button
-                  v-for="opt in props.deckFilterOptions"
-                  :key="opt.val"
                   type="button"
-                  class="pill"
-                  :class="{ active: effectiveCardFilter === opt.val }"
-                  :data-deck-filter="opt.val"
-                  @click="emit('update:cardFilter', opt.val)"
-                  v-html="renderGameIcons(opt.label)"
-                />
+                  id="deckFilterCollapseBtn"
+                  class="ui-btn ui-btn-accent deck-filter-collapse-btn"
+                  :aria-expanded="filterBarExpanded"
+                  @click="filterBarExpanded = !filterBarExpanded"
+                >
+                  {{ filterBarExpanded ? '收合搜尋與過濾 ▲' : '開啟搜尋與過濾 ▼' }}
+                </button>
+              </div>
+              <div v-show="filterBarExpanded" class="deck-filter-body">
+                <div class="search-wrap">
+                  <input
+                    type="search"
+                    id="deckCardSearch"
+                    class="search-input deck-search-input-plain"
+                    placeholder="搜尋合法卡牌（卡名、原文、屬性或卡號）"
+                    autocomplete="off"
+                    :value="props.cardSearch"
+                    @input="onCardSearchInput"
+                  />
+                </div>
+                <div class="pill-row" id="deckCardFilterPills">
+                  <button
+                    v-for="opt in props.deckFilterOptions"
+                    :key="opt.val"
+                    type="button"
+                    class="pill"
+                    :class="{ active: effectiveCardFilter === opt.val }"
+                    :data-deck-filter="opt.val"
+                    @click="emit('update:cardFilter', opt.val)"
+                    v-html="renderGameIcons(opt.label)"
+                  />
+                </div>
               </div>
             </div>
 
@@ -796,6 +849,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                     {
                       selected: Number(props.activeDeck.cards[card.id] || 0) > 0,
                       'is-locked-card': isLockedSig(card),
+                      'is-cap-disabled': Number(props.activeDeck.cards[card.id] || 0) === 0 && isBlockedByMainCap(card),
                     },
                   ]"
                   :data-pick-id="card.id"
@@ -900,10 +954,18 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                       class="deck-qty-btn"
                       data-qty-delta="1"
                       :data-qty-id="card.id"
-                      :title="`增加張數（上限 ${getMaxCopiesForCard(card, props.selectedInvestigator)}）`"
-                      :disabled="Number(props.activeDeck.cards[card.id] || 0) >= getMaxCopiesForCard(card, props.selectedInvestigator)"
+                      :title="
+                        isBlockedByMainCap(card)
+                          ? `已達主牌庫上限 ${resolvedValidation.deckSize} 張`
+                          : `增加張數（上限 ${getMaxCopiesForCard(card, props.selectedInvestigator)}）`
+                      "
+                      :disabled="
+                        Number(props.activeDeck.cards[card.id] || 0) >= getMaxCopiesForCard(card, props.selectedInvestigator) ||
+                        isBlockedByMainCap(card)
+                      "
                       :style="
-                        Number(props.activeDeck.cards[card.id] || 0) >= getMaxCopiesForCard(card, props.selectedInvestigator)
+                        Number(props.activeDeck.cards[card.id] || 0) >= getMaxCopiesForCard(card, props.selectedInvestigator) ||
+                        isBlockedByMainCap(card)
                           ? { opacity: '0.35', cursor: 'not-allowed' }
                           : undefined
                       "
@@ -928,7 +990,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
             </div>
           </template>
 
-          <!-- 分頁 2：牌組統計圖表 -->
+          <!-- 分頁 3：牌組統計圖表 -->
           <DeckStatsPanel
             v-else-if="activeTab === 'stats'"
             :stats="resolvedChartStats"
@@ -936,13 +998,40 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
             :deck-size="resolvedValidation.deckSize"
           />
 
-          <!-- 分頁 3：起手 5 張與重調模擬 -->
+          <!-- 分頁 4：起手 5 張與重調模擬 -->
           <DeckMulliganSim
             v-else-if="activeTab === 'mulligan'"
             :deck="props.activeDeck"
             @inspect-card="emit('inspectCard', $event)"
           />
         </section>
+      </div>
+
+      <!-- 底部常態固定儲存列（隨時一鍵儲存牌組與檢視主牌庫上限進度） -->
+      <div class="deck-fixed-save-bar" role="region" aria-label="牌組快速儲存列">
+        <div class="deck-fixed-save-inner">
+          <div class="deck-fixed-save-info">
+            <span class="deck-fixed-save-name">
+              {{ props.activeDeck.name?.trim() || '未命名牌組' }}
+              <template v-if="props.selectedInvestigator"> · {{ props.selectedInvestigator.name }}</template>
+            </span>
+            <span class="deck-fixed-save-counts">
+              <strong :class="countBadgeClass">
+                主牌庫 {{ props.activeDeckStats.mainCount }} / {{ resolvedValidation.deckSize }} 張
+              </strong>
+              <span>（不計入上限 {{ props.activeDeckStats.extraCount }} 張 · {{ props.activeDeckStats.totalXp }} XP）</span>
+            </span>
+            <span v-if="props.saveStatus" class="deck-fixed-save-toast">{{ props.saveStatus }}</span>
+          </div>
+          <button
+            type="button"
+            class="ui-btn ui-btn-primary deck-fixed-save-btn"
+            id="deckSaveBtn"
+            @click="emit('saveDeck')"
+          >
+            儲存牌組
+          </button>
+        </div>
       </div>
     </div>
   </component>
@@ -973,8 +1062,168 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
 
 .deck-workspace-body {
   overflow: visible;
-  padding: 0 !important;
+  padding: 0 0 92px !important;
   gap: 16px;
+}
+
+/* 頂部固定四分頁 TAB 列 */
+.deck-sticky-tabs-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding: 8px 0;
+  background: rgba(8, 17, 17, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.deck-tabs-4col {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 767px) {
+  .deck-sticky-tabs-wrap {
+    top: calc(56px + env(safe-area-inset-top, 0px));
+  }
+
+  .deck-tabs-4col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 次頂部固定可收合搜尋與過濾列 */
+.deck-sticky-filter {
+  position: sticky;
+  top: 58px;
+  z-index: 35;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(10, 22, 22, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (max-width: 767px) {
+  .deck-sticky-filter {
+    top: calc(162px + env(safe-area-inset-top, 0px));
+  }
+}
+
+.deck-filter-toggle-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.deck-filter-status {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--primary);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.deck-filter-collapse-btn {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 12.5px;
+}
+
+.deck-filter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.deck-search-input-plain {
+  padding-left: 14px !important;
+}
+
+/* 主牌庫已滿額時未選計入主牌庫卡牌之視覺防呆 */
+.deck-pick-card.is-cap-disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* 底部常態固定儲存列 */
+.deck-fixed-save-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: rgba(7, 17, 17, 0.96);
+  border-top: 1px solid var(--primary-border);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.48);
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.deck-fixed-save-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.deck-fixed-save-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-width: 0;
+  flex: 1 1 220px;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+.deck-fixed-save-name {
+  font-weight: 800;
+  color: var(--primary);
+  overflow-wrap: anywhere;
+}
+
+.deck-fixed-save-counts strong {
+  color: var(--primary);
+}
+
+.deck-fixed-save-counts strong.complete {
+  color: #6ee7b7;
+}
+
+.deck-fixed-save-counts strong.over {
+  color: #fca5a5;
+}
+
+.deck-fixed-save-toast {
+  color: #6ee7b7;
+  font-weight: 700;
+  font-size: 12.5px;
+}
+
+.deck-fixed-save-btn {
+  flex-shrink: 0;
+  min-width: 128px;
+}
+
+@media (max-width: 767px) {
+  .deck-fixed-save-btn {
+    width: 100%;
+  }
 }
 
 .deck-saved-empty {

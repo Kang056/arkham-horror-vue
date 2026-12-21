@@ -10,6 +10,7 @@ import {
 } from 'vue';
 import { CARDS } from '../data/cards';
 import type { Card, CardSide } from '../types/card';
+import { setScrollLock } from '../utils/scrollLock';
 import { useCardCatalog } from './useCardCatalog';
 
 export interface UseModalsOptions {
@@ -95,20 +96,16 @@ function createModalsStore(initialIdsRef: Ref<string[]>, allCards: Card[]) {
     filteredIdsSource.value = { current: idsRef };
   }
 
-  /** 依據彈窗與抽屜開啟狀態同步 body overflow（全部關閉時才恢復捲動） */
+  /** 依據彈窗、燈箱與抽屜開啟狀態同步全站背景捲動鎖定 */
   function syncBodyOverflow(): void {
-    if (typeof document === 'undefined') return;
-    if (
+    const locked =
       cardModalOpen.value ||
       symbolModalOpen.value ||
       deckModalOpen.value ||
       backupModalOpen.value ||
-      drawerOpen.value
-    ) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+      drawerOpen.value ||
+      lightboxOpen.value;
+    setScrollLock('global-modals', locked);
   }
 
   /** 開啟卡牌詳情彈窗（預設顯示正面） */
@@ -208,11 +205,13 @@ function createModalsStore(initialIdsRef: Ref<string[]>, allCards: Card[]) {
     lightboxImage.value = src;
     lightboxOrientClass.value = orientClass;
     lightboxOpen.value = true;
+    syncBodyOverflow();
   }
 
   /** 關閉全螢幕大圖燈箱 */
   function closeLightbox(): void {
     lightboxOpen.value = false;
+    syncBodyOverflow();
   }
 
   /** 全域鍵盤導覽：嚴格維護 Escape 關閉優先序與左右鍵切換卡牌 */

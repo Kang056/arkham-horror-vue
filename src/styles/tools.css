@@ -543,4 +543,79 @@ img {
   .ui-fs-footer-actions > button {
     flex: 1 1 auto;
   }
+
+  /* 全站手機版防文字超出區塊保護（確保長標題、長按鈕、徽章與卡片內容皆安全換行不溢位） */
+  .tool-page-header,
+  .tool-page-head-row,
+  .tool-page-title,
+  .tool-page-subtitle,
+  .chaos-panel,
+  .tracker-panel,
+  .deck-section,
+  .deck-rule-banner,
+  .deck-summary-box,
+  .deck-pick-card,
+  .deck-inv-card,
+  .card-item,
+  .card-body,
+  .card-title,
+  .card-summary,
+  .feature-card,
+  .expansion-card,
+  .reference-card-box,
+  .vital-card,
+  .economy-box,
+  .token-manage-card,
+  .symbol-card,
+  .modal-title,
+  .ui-fs-title,
+  .ui-fs-subtitle {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .ui-btn,
+  .ui-modal-trigger-btn,
+  .deck-mini-btn,
+  .deck-stat-pill,
+  .deck-chosen-pill,
+  .deck-sig-lock-badge,
+  .workspace-tab-btn,
+  .deck-mode-btn,
+  .pill,
+  .chaos-pill,
+  .status-badge {
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .card-head,
+  .deck-section-head,
+  .panel-head-row,
+  .vital-head,
+  .economy-head,
+  .reference-head {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+}
+
+/* 彈窗開啟時嚴格防止捲動穿透至外層頁面 */
+html.modal-scroll-locked,
+body.modal-scroll-locked {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
+.ui-fullscreen-modal,
+.ui-fs-body,
+.modal-backdrop,
+.modal-body,
+.backup-backdrop,
+.backup-body {
+  overscroll-behavior: contain;
 }

@@ -13,6 +13,7 @@ import {
 import { AH_ICONS } from '../data/icons';
 import type { ChaosDifficulty, ChaosScenarioId, ChaosTokenKey } from '../types/card';
 import { renderGameIcons, uniquifySvgIds } from '../utils/iconRenderer';
+import { setScrollLock } from '../utils/scrollLock';
 
 // 1. 混亂袋狀態與 URL 同步
 const {
@@ -35,26 +36,25 @@ useChaosBagUrlSync();
 const chaosMotionRef = ref<HTMLElement | null>(null);
 useScrollMotion(chaosMotionRef);
 
-// 抽出混亂標記即時動效：翻轉彈出；自動失敗震動舞台；舊印光暈脈衝
+// 抽出混亂標記即時動效：以遞增序號確保「每次抽取標記」與「再揭示一個」皆 100% 觸發對應動效
 const drawnStageRef = ref<HTMLElement | null>(null);
-watch(
-  () => state.value.drawnTokens.length,
-  async (len, prevLen) => {
-    if (len === 0 || len === prevLen) return;
-    await nextTick();
-    const stage = drawnStageRef.value;
-    if (!stage) return;
-    const cards = stage.querySelectorAll<HTMLElement>('.drawn-token-card');
-    const latest = cards[cards.length - 1];
-    motionFx.tokenReveal(latest);
-    const key = state.value.drawnTokens[len - 1];
-    if (key === 'autofail') {
-      window.setTimeout(() => motionFx.shake(stage, 10), 420);
-    } else if (key === 'elderSign') {
-      window.setTimeout(() => motionFx.glowPulse(latest), 650);
-    }
-  },
-);
+const drawAnimSeq = ref<number>(0);
+
+watch(drawAnimSeq, async (seq) => {
+  if (seq <= 0 || state.value.drawnTokens.length === 0) return;
+  await nextTick();
+  const stage = drawnStageRef.value;
+  if (!stage) return;
+  const cards = stage.querySelectorAll<HTMLElement>('.drawn-token-card');
+  const latest = cards[cards.length - 1];
+  motionFx.tokenReveal(latest);
+  const key = state.value.drawnTokens[state.value.drawnTokens.length - 1];
+  if (key === 'autofail') {
+    window.setTimeout(() => motionFx.shake(stage, 10), 420);
+  } else if (key === 'elderSign') {
+    window.setTimeout(() => motionFx.glowPulse(latest), 650);
+  }
+});
 
 // 本地劇本與難度選擇器（與混亂袋狀態保持同步）
 const selectedScenario = ref<ChaosScenarioId>(state.value.scenarioId);
@@ -74,8 +74,7 @@ function closeModal(): void {
 }
 
 watch(activeModal, (modal) => {
-  if (typeof document === 'undefined') return;
-  document.body.style.overflow = modal ? 'hidden' : '';
+  setScrollLock('chaos-bag-modal', Boolean(modal));
 });
 
 function handleKeydown(e: KeyboardEvent): void {
@@ -94,9 +93,7 @@ onUnmounted(() => {
   if (typeof window !== 'undefined') {
     window.removeEventListener('keydown', handleKeydown);
   }
-  if (typeof document !== 'undefined' && activeModal.value) {
-    document.body.style.overflow = '';
-  }
+  setScrollLock('chaos-bag-modal', false);
 });
 
 watch(
@@ -121,12 +118,23 @@ function handleSelectDifficulty(difficulty: ChaosDifficulty): void {
   applyPreset(selectedScenario.value, difficulty);
 }
 
-/** 單次抽取標記：若已有已抽標記則先自動放回袋中（保留封印），再抽新的一枚 */
+/** 單次抽取標記：若已有已抽標記則先自動放回袋中（保留封印），再抽新的一枚並觸發即時動效 */
 function handleSingleDraw(): void {
   if (state.value.drawnTokens.length > 0) {
     finishCheck();
   }
-  drawToken();
+  const drawn = drawToken();
+  if (drawn) {
+    drawAnimSeq.value += 1;
+  }
+}
+
+/** 連續抽取（再揭示一個）：不放回前次已抽標記並觸發即時動效 */
+function handleRevealAnother(): void {
+  const drawn = drawToken();
+  if (drawn) {
+    drawAnimSeq.value += 1;
+  }
 }
 
 /** 預先渲染 16 種圓形實體混亂標記 SVG（確保內嵌漸層 ID 唯一） */
@@ -351,7 +359,7 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
             type="button"
             class="ui-btn ui-btn-accent chaos-draw-secondary"
             :disabled="state.drawnTokens.length === 0 || totalRemaining === 0"
-            @click="drawToken"
+            @click="handleRevealAnother"
           >
             + 再揭示一個（連續抽）
           </button>

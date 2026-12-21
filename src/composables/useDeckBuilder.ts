@@ -21,6 +21,7 @@ import {
   isCardLegalForMode,
   isDeckSignatureOrWeakness,
   isLockedSignatureCard,
+  isPermanentCard,
 } from '../utils/deckRules';
 import { calculateDeckChartStats } from '../utils/deckStats';
 
@@ -550,7 +551,12 @@ function createDeckBuilderStore(
     activeDeck.value.updatedAt = Date.now();
   }
 
-  /** 點擊合法卡牌卡片切換選取狀態（鎖定專屬卡已選時不可取消） */
+  /** 判斷指定卡牌是否計入調查員主牌庫張數上限（專屬卡、弱點、永久卡不計入） */
+  function countsTowardMainDeck(card: Card, inv: Card): boolean {
+    return !isDeckSignatureOrWeakness(card, inv) && !isPermanentCard(card);
+  }
+
+  /** 點擊合法卡牌卡片切換選取狀態（鎖定專屬卡已選時不可取消；計入主牌庫者不可超過調查員張數上限） */
   function toggleDeckCardSelection(cardId: string): void {
     const inv = selectedInvestigator.value;
     const card = allCards.find((c) => c.id === cardId);
@@ -562,23 +568,41 @@ function createDeckBuilderStore(
       }
       delete activeDeck.value.cards[cardId];
     } else {
+      const rule = getInvestigatorRule(inv);
+      const deckSize = rule ? rule.deckSize : 30;
+      if (countsTowardMainDeck(card, inv) && activeDeckStats.value.mainCount >= deckSize) {
+        flashSaveStatus(`已達主牌庫上限 ${deckSize} 張（專屬／弱點／永久卡不計入）`);
+        return;
+      }
       activeDeck.value.cards[cardId] = 1;
     }
     activeDeck.value.updatedAt = Date.now();
   }
 
-  /** 增減牌組內單張卡牌的張數（受限於單卡張數上限與專屬卡不可低於 1 之鎖定） */
+  /** 增減牌組內單張卡牌的張數（受限於單卡上限、主牌庫張數上限與專屬卡鎖定） */
   function changeDeckCardQty(cardId: string, delta: number): void {
     const inv = selectedInvestigator.value;
     const card = allCards.find((c) => c.id === cardId);
     if (!inv || !card) return;
     const maxQty = getMaxCopiesForCard(card, inv);
-    const nextQty = Number(activeDeck.value.cards[cardId] || 0) + delta;
+    const curQty = Number(activeDeck.value.cards[cardId] || 0);
+    const nextQty = curQty + delta;
 
     if (isLockedSignatureCard(card, inv)) {
       activeDeck.value.cards[cardId] = 1;
       activeDeck.value.updatedAt = Date.now();
       return;
+    }
+
+    if (delta > 0 && countsTowardMainDeck(card, inv)) {
+      const rule = getInvestigatorRule(inv);
+      const deckSize = rule ? rule.deckSize : 30;
+      const targetQty = Math.min(maxQty, nextQty);
+      const added = Math.max(0, targetQty - curQty);
+      if (added > 0 && activeDeckStats.value.mainCount + added > deckSize) {
+        flashSaveStatus(`已達主牌庫上限 ${deckSize} 張（專屬／弱點／永久卡不計入）`);
+        return;
+      }
     }
 
     if (nextQty <= 0) {
