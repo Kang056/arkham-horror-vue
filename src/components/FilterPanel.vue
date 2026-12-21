@@ -2,6 +2,7 @@
 import { onMounted, onUnmounted, watch } from 'vue';
 import { FACTIONS, FUNCTIONS, PRODUCTS, ROLES, SLOTS, TYPES } from '../data/constants';
 import { renderGameIcons, renderSlotFilterLabel } from '../utils/iconRenderer';
+import { setScrollLock } from '../utils/scrollLock';
 
 const props = defineProps<{
   filtersOpen: boolean;
@@ -22,13 +23,13 @@ const emit = defineEmits<{
   resetFilters: [];
 }>();
 
-/** 滿版彈窗開啟時鎖定背景頁捲動 */
+/** 滿版彈窗開啟時鎖定背景頁捲動（html + body 雙鎖防滾動穿透） */
 watch(
   () => props.filtersOpen,
   (open) => {
-    if (typeof document === 'undefined') return;
-    document.body.style.overflow = open ? 'hidden' : '';
+    setScrollLock('cards-filter-modal', open);
   },
+  { immediate: true },
 );
 
 function handleKeydown(e: KeyboardEvent): void {
@@ -47,9 +48,7 @@ onUnmounted(() => {
   if (typeof window !== 'undefined') {
     window.removeEventListener('keydown', handleKeydown);
   }
-  if (typeof document !== 'undefined' && props.filtersOpen) {
-    document.body.style.overflow = '';
-  }
+  setScrollLock('cards-filter-modal', false);
 });
 </script>
 
