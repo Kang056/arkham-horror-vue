@@ -227,3 +227,19 @@
 | 計數器 | 調查員資訊 `zoom-in`；資源線索 `card-fly`；生命神智 `flip` 3D 翻落；數值變動彈跳、受傷／受恐震動 |
 
 > 全程僅動畫 `transform` 與 `opacity`（`motion.css` 不含 `@keyframes`），並於 `prefers-reduced-motion: reduce` 時完全停用；觸控裝置不建立游標專屬圖層。
+
+
+---
+
+## 14. 組牌器四分頁重構與全站細節修復（v2.6）
+
+- **調查員組牌器重構（`DeckBuilderModal.vue`、`useDeckBuilder.ts`）**：
+  - **主牌庫張數上限防呆**：依調查員規定之 `deckSize` 嚴格限制計入主牌庫的卡牌選取與加張（專屬卡、弱點、永久卡不計入上限），滿額時阻止超選並提示。
+  - **頂部固定四分頁 TAB**：將「選擇調查員」、「選卡構築」、「牌組統計圖表」、「起手模擬」統一為一組頂部 `sticky` 四分頁 TAB 切換列。
+  - **次頂部固定可收合搜尋／過濾列**：選卡構築頁的模糊搜尋與分類過濾固定於次頂部並支援收合／展開。
+  - **底部常態固定儲存列**：將「儲存牌組」與即時主牌庫／不計入張數摘要固定顯示於畫面底部。
+- **標題配色與字距統一（`main.css`）**：各頁面主標題與首頁區塊標題全面套用 `var(--primary)` 主題色（相容逐字翻起動效），各頁次級區塊標題（含組牌器 `.deck-section-title`）字距統一恢復為預設 `normal`。
+- **手機版防文字溢出（`tools.css`）**：為全站面板、卡片、標題、按鈕與膠囊標籤補齊 `min-width: 0` 與 `overflow-wrap: anywhere`，徹底消除窄螢幕文字超出區塊。
+- **全站彈窗滾動鎖定（`src/utils/scrollLock.ts`）**：所有彈窗、抽屜與燈箱共用來源計數鎖定 `html` + `body`（`overflow: hidden; overscroll-behavior: none;`），徹底防止滾動穿透至外層頁面。
+- **燈箱層級修正（`main.css`）**：提升 `.lightbox` 至 `z-index: 1350`（`.lightbox-close` 為 `1352`），解決從卡牌詳情滿版彈窗點擊卡圖放大時被遮蔽的問題。
+- **混亂袋每次抽取即時動效（`ChaosBagView.vue`）**：改以遞增序號 `drawAnimSeq` 驅動，確保無論「抽取標記」或「再揭示一個」每次點擊皆觸發對應翻轉／震動／光暈動效。
