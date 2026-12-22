@@ -85,9 +85,13 @@ export function resolveLegacySearchRedirect(
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
   routes,
-  scrollBehavior(_to, _from, savedPosition) {
+  scrollBehavior(to, from, savedPosition) {
     if (savedPosition) {
       return savedPosition;
+    }
+    // 同一路由僅更新 query 參數（例如開關卡牌詳情彈窗、篩選條件同步）時，保留當前捲動位置
+    if (to.path === from.path) {
+      return false;
     }
     return { top: 0 };
   },
