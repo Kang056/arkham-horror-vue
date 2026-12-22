@@ -3,7 +3,7 @@
 《詭鎮奇談：卡牌版》（*Arkham Horror: The Card Game*）2026 繁體中文版全方位玩家速查、進階組牌與實戰輔助單頁應用（SPA）。
 
 - **線上網址（GitHub Pages）**：[https://kang056.github.io/arkham-horror-vue/](https://kang056.github.io/arkham-horror-vue/)
-- **收錄範圍（共 359 張不重複卡牌）**：完整收錄 `AHC100` 核心盒（《灰燼兄弟會》）、`AHC101`～`AHC105` 2026 調查員起始牌組、升級卡 Lv.1–5、基礎弱點、三大劇本與規則速查卡（含 **359 張正面 + 56 張背面 = 415 張已轉正卡圖**、**79 個官方向量 SVG 圖示**與 **14 張 WebP 首頁多層視覺素材**）。
+- **收錄範圍（共 359 張不重複卡牌）**：完整收錄 `AHC100` 核心盒（《灰燼兄弟會》）、`AHC101`～`AHC105` 2026 調查員起始牌組、升級卡 Lv.1–5、基礎弱點、三大劇本與規則速查卡（含 **359 張正面 + 56 張背面 = 415 張已轉正卡圖**、**79 個官方向量 SVG 圖示**與 **12 張 WebP 首頁多層視覺素材**）。
 - **視覺與互動體驗**：
   - 統一 **Primary 暖金羊皮紙（`#e5d8b8`）** 與 **Accent 深青綠（`#145e5b`）** 設計系統、12px 仿舊木紋職業主題邊條、全站統一滿版彈窗（`100vw × 100dvh` 搭配背景滾動雙鎖定）與手機版放大觸控熱區（`≥ 44–46px`）。
   - 串接 **GSAP + ScrollTrigger** 全站捲動與滑鼠互動動效：五方向隨機發牌／彈窗進場、標題逐字 3D 翻起、頂部捲動進度條、提燈光暈、磁吸按鈕、卡片 3D 傾斜反光、點擊古神印記波紋、全站 24 顆漂浮餘燼粒子，以及全站預設＋首頁雙層熾焰鼠標餘燼（全面支援 `prefers-reduced-motion: reduce` 無障礙停用）。
@@ -58,7 +58,7 @@ arkham-horror-vue/
 ├── .agents/skills/                   # 專案專用 Agent Skills（dev-task-triage / card-image-crop-sop / image-to-svg-replica）
 ├── AGENTS.md                         # 專案持久化認識檔（架構慣例、紅線與角色分工）
 ├── docs/                             # 軟體工程規劃與設計文件（SA / UI_UX / SD / EVALUATION_AND_PLAN）
-├── public/img/                       # 正式靜態圖檔（415 張卡圖 AHC100–105 + reference/；hero/ 14 張 WebP 素材）
+├── public/img/                       # 正式靜態圖檔（415 張卡圖 AHC100–105 + reference/；hero/ 12 張 WebP 素材）
 ├── src/
 │   ├── main.ts                       # 應用進入點（掛載 Router、樣式系統與 BASE_URL 貼圖路徑）
 │   ├── App.vue                       # 全站外殼（GlobalEmbers、SiteNavbar、NavDrawer、RouterView、SiteFooter 與全域彈窗層）

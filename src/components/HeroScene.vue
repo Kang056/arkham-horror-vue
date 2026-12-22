@@ -3,16 +3,14 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 
 // 相容 GitHub Pages 子路徑的 Hero 素材網址（全數壓縮為 WebP，附版本參數避免 CDN／瀏覽器載入舊版快取造成重疊）
 const baseUrl = import.meta.env.BASE_URL || '/';
-const HERO_ASSET_VER = '20261222b';
+const HERO_ASSET_VER = '20261222c';
 const heroBgSrc = `${baseUrl}img/hero/hero-bg.webp?v=${HERO_ASSET_VER}`;
 const heroMoonSrc = `${baseUrl}img/hero/hero-moon.webp?v=${HERO_ASSET_VER}`;
-const heroIsabellaSrc = `${baseUrl}img/hero/hero-isabella.webp?v=${HERO_ASSET_VER}`;
-const heroMuzzleSrc = `${baseUrl}img/hero/hero-muzzle-flash.webp?v=${HERO_ASSET_VER}`;
-const heroDanielaSrc = `${baseUrl}img/hero/hero-daniela.webp?v=${HERO_ASSET_VER}`;
+const heroDanielaLadderSrc = `${baseUrl}img/hero/hero-daniela-ladder.webp?v=${HERO_ASSET_VER}`;
 const heroAxeSrc = `${baseUrl}img/hero/hero-axe.webp?v=${HERO_ASSET_VER}`;
 const heroAxeGlintSrc = `${baseUrl}img/hero/hero-axe-glint.webp?v=${HERO_ASSET_VER}`;
-const heroStairsSrc = `${baseUrl}img/hero/hero-stairs.webp?v=${HERO_ASSET_VER}`;
-const heroJoeSrc = `${baseUrl}img/hero/hero-joe.webp?v=${HERO_ASSET_VER}`;
+const heroIsabellaJoeRailingSrc = `${baseUrl}img/hero/hero-isabella-joe-railing.webp?v=${HERO_ASSET_VER}`;
+const heroMuzzleSrc = `${baseUrl}img/hero/hero-muzzle-flash.webp?v=${HERO_ASSET_VER}`;
 const heroLowerCultistsSrc = `${baseUrl}img/hero/hero-lower-cultists.webp?v=${HERO_ASSET_VER}`;
 const heroFogSrc = `${baseUrl}img/hero/hero-fog.webp?v=${HERO_ASSET_VER}`;
 const heroMonsterSrc = `${baseUrl}img/hero/hero-monster.webp?v=${HERO_ASSET_VER}`;
@@ -122,39 +120,25 @@ const fgParallaxStyle = computed(() => {
   };
 });
 
-// 獨立去背多層景深上下左右微移動視差（由後到前遞增倍率：丹妮拉 < 伊莎貝拉 < 樓梯欄杆 < 喬·戴蒙德 < 下方邪教徒與怪物；手機端自動歸零確保零跑版）
-const danielaParallaxStyle = computed(() => {
+// 合併角色群組滑鼠左右微移動視差（丹妮拉＋樓梯群組 < 伊莎貝拉＋欄杆＋喬·戴蒙德群組 < 下方邪教徒與前景觸手；手機端自動歸零確保零跑版）
+const danielaLadderParallaxStyle = computed(() => {
   if (prefersReducedMotion.value || !isFinePointer.value) return {};
   return {
-    transform: `translate3d(${(parallaxX.value * 0.26).toFixed(2)}px, ${(parallaxY.value * 0.18).toFixed(2)}px, 0)`,
+    transform: `translate3d(${(parallaxX.value * 0.36).toFixed(2)}px, 0, 0)`,
   };
 });
 
-const isabellaParallaxStyle = computed(() => {
+const isabellaJoeRailingParallaxStyle = computed(() => {
   if (prefersReducedMotion.value || !isFinePointer.value) return {};
   return {
-    transform: `translate3d(${(parallaxX.value * 0.32).toFixed(2)}px, ${(parallaxY.value * 0.22).toFixed(2)}px, 0)`,
-  };
-});
-
-const stairsParallaxStyle = computed(() => {
-  if (prefersReducedMotion.value || !isFinePointer.value) return {};
-  return {
-    transform: `translate3d(${(parallaxX.value * 0.42).toFixed(2)}px, ${(parallaxY.value * 0.30).toFixed(2)}px, 0)`,
-  };
-});
-
-const joeParallaxStyle = computed(() => {
-  if (prefersReducedMotion.value || !isFinePointer.value) return {};
-  return {
-    transform: `translate3d(${(parallaxX.value * 0.56).toFixed(2)}px, ${(parallaxY.value * 0.40).toFixed(2)}px, 0)`,
+    transform: `translate3d(${(parallaxX.value * 0.62).toFixed(2)}px, 0, 0)`,
   };
 });
 
 const lowerCultistsParallaxStyle = computed(() => {
   if (prefersReducedMotion.value || !isFinePointer.value) return {};
   return {
-    transform: `translate3d(${(parallaxX.value * 0.78).toFixed(2)}px, ${(parallaxY.value * 0.56).toFixed(2)}px, 0)`,
+    transform: `translate3d(${(parallaxX.value * 0.82).toFixed(2)}px, ${(parallaxY.value * 0.42).toFixed(2)}px, 0)`,
   };
 });
 
@@ -219,10 +203,10 @@ onUnmounted(() => {
           class="hero-art-img hero-moon-glow"
           decoding="async"
         />
-        <!-- 景深層 1（中後）：丹妮拉・雷耶絲獨立去背層＋扳手斧與斧刃刀光群組（位於樓梯與喬·戴蒙德後方） -->
-        <div class="hero-char-group hero-char-daniela" :style="danielaParallaxStyle">
+        <!-- 群組層 1（中後）：丹妮拉・雷耶絲＋垂直樓梯合併去背圖（與扳手斧微晃、斧刃刀光同步套用滑鼠左右微移動） -->
+        <div class="hero-char-group hero-char-daniela" :style="danielaLadderParallaxStyle">
           <img
-            :src="heroDanielaSrc"
+            :src="heroDanielaLadderSrc"
             alt=""
             class="hero-art-img hero-char-sprite"
             decoding="async"
@@ -242,10 +226,10 @@ onUnmounted(() => {
             />
           </div>
         </div>
-        <!-- 景深層 2（中後）：伊莎貝拉・巴恩斯獨立去背層＋槍口火光群組（位於平台欄杆內側，開槍火光同步跟隨槍口） -->
-        <div class="hero-char-group hero-char-isabella" :style="isabellaParallaxStyle">
+        <!-- 群組層 2（中前）：伊莎貝拉・巴恩斯＋平台與斜向欄杆＋喬·戴蒙德合併去背圖（與槍口開槍火光同步套用滑鼠左右微移動） -->
+        <div class="hero-char-group hero-char-isabella" :style="isabellaJoeRailingParallaxStyle">
           <img
-            :src="heroIsabellaSrc"
+            :src="heroIsabellaJoeRailingSrc"
             alt=""
             class="hero-art-img hero-char-sprite"
             decoding="async"
@@ -257,25 +241,7 @@ onUnmounted(() => {
             decoding="async"
           />
         </div>
-        <!-- 景深層 3（中層）：逃生梯與金屬欄杆獨立去背層（疊於伊莎貝拉與丹妮拉前方，還原正確欄杆遮擋層次） -->
-        <div class="hero-char-group hero-char-stairs" :style="stairsParallaxStyle">
-          <img
-            :src="heroStairsSrc"
-            alt=""
-            class="hero-art-img hero-char-sprite"
-            decoding="async"
-          />
-        </div>
-        <!-- 景深層 4（中前）：喬·戴蒙德獨立去背層（疊於丹妮拉靴子與樓梯前方） -->
-        <div class="hero-char-group hero-char-joe" :style="joeParallaxStyle">
-          <img
-            :src="heroJoeSrc"
-            alt=""
-            class="hero-art-img hero-char-sprite"
-            decoding="async"
-          />
-        </div>
-        <!-- 景深層 5（最前）：畫面下方黑袍邪教徒與前景巨型觸手怪物獨立去背層 -->
+        <!-- 群組層 3（最前）：畫面下方黑袍邪教徒與前景巨型觸手怪物獨立去背層 -->
         <div class="hero-char-group hero-char-lower" :style="lowerCultistsParallaxStyle">
           <img
             :src="heroLowerCultistsSrc"
