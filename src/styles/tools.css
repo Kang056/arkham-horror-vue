@@ -619,3 +619,10 @@ body.modal-scroll-locked {
 .backup-body {
   overscroll-behavior: contain;
 }
+
+/* 虛擬滾動搭配瀏覽器原生 content-visibility，跳過視窗外卡片之排版與繪製計算 */
+.card-item,
+.deck-pick-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 160px;
+}

@@ -15,11 +15,13 @@ function prefersReducedMotion(): boolean {
 }
 
 /**
- * 判斷是否為窄螢幕手機裝置（縮小橫向位移以避免畫面晃動）
+ * 判斷是否為窄螢幕手機或觸控裝置（停用高耗能 scrub 滾輪視差以防閃爍黑畫面與發燙）
  */
 function isMobileViewport(): boolean {
   if (typeof window === 'undefined') return false;
-  return window.innerWidth < 768;
+  const coarse =
+    typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+  return window.innerWidth < 768 || coarse;
 }
 
 /**
@@ -345,47 +347,51 @@ export function useScrollMotion(containerRef: Ref<HTMLElement | null>) {
         }
       }
 
-      // 9. 速度差視差（隨捲動連續位移）
-      for (const el of q('[data-parallax]')) {
-        const speed = Number(el.dataset.parallax || 40) * (mobile ? 0.5 : 1);
-        gsap.fromTo(
-          el,
-          { y: speed },
-          {
-            y: -speed,
-            ease: 'none',
-            scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
-          },
-        );
-      }
-
-      // 10. 與捲動進度綁定的連續動畫
-      for (const el of q('[data-scrub]')) {
-        const preset = el.dataset.scrub;
-        const section = el.closest('section') ?? el;
-        const heroTrigger: ScrollTrigger.Vars = {
-          trigger: section,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.6,
-        };
-        if (preset === 'hero-rise') {
-          gsap.to(el, { y: -140, scale: 0.9, opacity: 0, ease: 'none', scrollTrigger: heroTrigger });
-        } else if (preset === 'hero-sink') {
-          gsap.to(el, { y: 90, opacity: 0, ease: 'none', scrollTrigger: heroTrigger });
-        } else if (preset === 'hero-zoom') {
-          gsap.to(el, { scale: 1.14, yPercent: 8, opacity: 0.55, ease: 'none', scrollTrigger: heroTrigger });
-        } else if (preset === 'scale-in') {
+      // 9. 速度差視差（隨捲動連續位移；手機／觸控裝置停用以避免掉幀與發燙）
+      if (!mobile) {
+        for (const el of q('[data-parallax]')) {
+          const speed = Number(el.dataset.parallax || 40);
           gsap.fromTo(
             el,
-            { scale: 0.9, opacity: 0.35 },
+            { y: speed },
             {
-              scale: 1,
-              opacity: 1,
+              y: -speed,
               ease: 'none',
-              scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 60%', scrub: 0.5 },
+              scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
             },
           );
+        }
+      }
+
+      // 10. 與捲動進度綁定的連續動畫（手機／觸控裝置停用 HeroScene 的 GSAP scrub，僅保留 CSS3 開槍／斧頭／濃霧／月光特效，徹底避免閃爍跳動與黑畫面）
+      if (!mobile) {
+        for (const el of q('[data-scrub]')) {
+          const preset = el.dataset.scrub;
+          const section = el.closest('section') ?? el;
+          const heroTrigger: ScrollTrigger.Vars = {
+            trigger: section,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.6,
+          };
+          if (preset === 'hero-rise') {
+            gsap.to(el, { y: -140, scale: 0.9, opacity: 0, ease: 'none', scrollTrigger: heroTrigger });
+          } else if (preset === 'hero-sink') {
+            gsap.to(el, { y: 90, opacity: 0, ease: 'none', scrollTrigger: heroTrigger });
+          } else if (preset === 'hero-zoom') {
+            gsap.to(el, { scale: 1.14, yPercent: 8, opacity: 0.55, ease: 'none', scrollTrigger: heroTrigger });
+          } else if (preset === 'scale-in') {
+            gsap.fromTo(
+              el,
+              { scale: 0.9, opacity: 0.35 },
+              {
+                scale: 1,
+                opacity: 1,
+                ease: 'none',
+                scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 60%', scrub: 0.5 },
+              },
+            );
+          }
         }
       }
 

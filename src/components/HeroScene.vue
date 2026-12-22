@@ -288,6 +288,10 @@ onUnmounted(() => {
   pointer-events: none;
   background: #080a10;
   user-select: none;
+  /* 隔離版面與重繪邊界，避免手機滾動時整塊合成層閃爍或黑畫面 */
+  contain: layout paint;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .hero-layer {
@@ -308,6 +312,9 @@ onUnmounted(() => {
   min-height: 100%;
   transform: translate3d(-50%, -18%, 0);
   pointer-events: none;
+  contain: layout paint;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 /* 舞台內所有 1920x1080 圖層皆 100% 滿版貼合，零裁切偏移 */
@@ -462,11 +469,33 @@ onUnmounted(() => {
   animation: fogSwayFore 28s ease-in-out infinite;
 }
 
-/* 手機版專屬雲霧比例與可視高度適配（確保直立螢幕不變形且不被下方引言卡遮蔽） */
-@media (max-width: 767px) {
+/* 手機版專屬雲霧比例、防閃爍與 GPU 降溫優化：
+   100% 保留開槍、斧頭晃動、斧刃閃光、濃霧蔓延、月光閃爍五大 CSS3 特效，
+   僅降低高耗能高斯模糊與 drop-shadow 濾鏡負載，避免手機滾動閃爍黑屏與發燙 */
+@media (max-width: 767px), (pointer: coarse) {
+  .hero-layer,
+  .hero-char-group {
+    will-change: auto;
+    transition: none;
+  }
+
+  .hero-moon-halo {
+    filter: blur(10px) brightness(1.5);
+  }
+
+  .hero-moon-glow {
+    filter: brightness(1.42);
+  }
+
+  .hero-muzzle-flash,
+  .hero-axe-glint {
+    filter: brightness(1.3);
+  }
+
   .fog-track {
     left: -60%;
     width: 220%;
+    filter: none;
   }
 
   .fog-track-back {

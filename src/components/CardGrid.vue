@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { toRef } from 'vue';
+import { useVirtualBatch } from '../composables/useVirtualBatch';
 import type { Card, ViewMode } from '../types/card';
 import CardItem from './CardItem.vue';
 
@@ -12,6 +14,12 @@ const emit = defineEmits<{
   openCard: [cardId: string];
   toggleFav: [cardId: string];
 }>();
+
+// 視窗分批滾動渲染（每次 24 張），大幅減少 359 張卡牌同時掛載造成手機延遲
+const { visibleItems, hasMore, sentinelRef, loadMore } = useVirtualBatch(
+  toRef(props, 'cards'),
+  24,
+);
 </script>
 
 <template>
@@ -31,7 +39,7 @@ const emit = defineEmits<{
     </div>
 
     <CardItem
-      v-for="card in props.cards"
+      v-for="card in visibleItems"
       :key="card.id"
       data-motion="card-batch"
       :card="card"
@@ -39,5 +47,25 @@ const emit = defineEmits<{
       @open-card="emit('openCard', $event)"
       @toggle-fav="emit('toggleFav', $event)"
     />
+
+    <!-- 虛擬分批滾動底部哨兵：滑近底部時自動無縫載入下一批卡牌 -->
+    <div
+      v-if="hasMore"
+      :ref="(el) => { sentinelRef = el as HTMLElement | null; }"
+      class="virtual-batch-sentinel"
+      style="grid-column: 1 / -1;"
+    >
+      <button type="button" class="ui-btn ui-btn-accent" @click="loadMore">
+        載入更多卡牌（已顯示 {{ visibleItems.length }} / {{ props.cards.length }} 張）
+      </button>
+    </div>
   </section>
 </template>
+
+<style scoped>
+.virtual-batch-sentinel {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0 8px;
+}
+</style>
