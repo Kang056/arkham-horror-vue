@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 卡牌清單網格容器（CardGrid）
+ * 整合 useVirtualBatch 視窗分批滾動渲染（每批 24 張），支援卡片／精簡雙檢視模式與空狀態提示。
+ */
 import { toRef } from 'vue';
 import { useVirtualBatch } from '../composables/useVirtualBatch';
 import type { Card, ViewMode } from '../types/card';

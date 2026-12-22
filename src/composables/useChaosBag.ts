@@ -1,3 +1,8 @@
+/**
+ * @file 混亂袋模擬器狀態管理與 LocalStorage 持久化（模組單例 Composable）
+ * 串接 chaosBagEngine 純函式引擎，管理劇本難度預設、手動增減標記、封印標記、
+ * 單抽／連續抽檢定與即時機率統計，並自動持久化至瀏覽器本地儲存。
+ */
 import { computed, ref, type ComputedRef, type Ref } from 'vue';
 import {
   CHAOS_SCENARIO_PRESETS,

@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 全站固定頂部導覽列（SiteNavbar）
+ * 桌機版採透明無底色僅保留右側漢堡選單按鈕；手機版顯示站名標題與漢堡按鈕並適配劉海安全區。
+ */
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import { useModals } from '../composables/useModals';

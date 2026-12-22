@@ -1,3 +1,8 @@
+/**
+ * @file 混亂袋模擬器純邏輯引擎（Chaos Bag Engine）
+ * 無 Vue 響應式相依，負責處理混亂袋初始化、抽牌（含不放回連續抽）、
+ * 標記封印／解封、標記庫存微調與即時抽出機率（區間與特殊符號）精算。
+ */
 import {
   CHAOS_SCENARIO_PRESETS,
   CHAOS_TOKEN_ORDER,

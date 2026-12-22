@@ -1,4 +1,9 @@
 <script setup lang="ts">
+/**
+ * @file 卡牌詳細資訊滿版彈窗（CardDetailModal）
+ * 展示雙面高清卡圖（支援點擊開啟大圖燈箱與正背面切換）、原始規則文字與白話解析、
+ * 同名升級卡對照（CardUpgradeCompare）、以及手機全畫面左右滑動（Swipe）切換上下張卡牌。
+ */
 import { computed, ref, watch } from 'vue';
 import type { Card, CardSide } from '../types/card';
 import { resolveCardImageUrl } from '../utils/assets';

@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 起手 5 張抽牌與重調模擬器（DeckMulliganSim）
+ * 依官方規則自動將起手抽到的弱點置旁重抽、將永久卡置於場上，並支援勾選欲換掉的卡牌執行一次重調（Mulligan）。
+ */
 import { computed, ref, watch } from 'vue';
 import type { Card, DeckItem, MulliganState } from '../types/card';
 import { resolveCardImageUrl } from '../utils/assets';

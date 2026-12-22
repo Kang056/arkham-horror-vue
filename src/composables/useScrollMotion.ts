@@ -1,3 +1,9 @@
+/**
+ * @file 頁面捲動動態特效控制器（GSAP + ScrollTrigger）
+ * 依據 HTML data-* 屬性（data-motion、data-parallax、data-scrub、data-countup）
+ * 驅動隨機方向發牌進場、標題逐行淡入、數值滾動計數與視差動態；
+ * 於手機或觸控裝置自動停用 scrub 與 parallax，徹底防止 HeroScene 閃爍黑畫面與發燙。
+ */
 import { nextTick, onMounted, onUnmounted, type Ref } from 'vue';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';

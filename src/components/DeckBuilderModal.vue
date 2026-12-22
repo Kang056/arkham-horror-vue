@@ -1,4 +1,9 @@
 <script setup lang="ts">
+/**
+ * @file 調查員組牌器核心工作區元件（DeckBuilderModal）
+ * 支援內嵌頁面模式，提供頂部 4 大 TAB 切換（選擇調查員、選卡構築、牌組統計圖表、起手模擬）、
+ * 次頂部可收合搜尋與篩選列、虛擬分批滾動合法卡牌池、規則張數上限鎖定與底部常駐儲存列。
+ */
 import { computed, onUnmounted, ref } from 'vue';
 import type { ChosenCardEntry, DeckFilterPillOption } from '../composables/useDeckBuilder';
 import { useVirtualBatch } from '../composables/useVirtualBatch';

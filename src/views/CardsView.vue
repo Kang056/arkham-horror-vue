@@ -1,4 +1,9 @@
 <script setup lang="ts">
+/**
+ * @file 卡牌速查手冊主視圖（CardsView）
+ * 整合頂部搜尋列、滿版篩選彈窗、已套用篩選標籤（Active Filter Chips）、
+ * 排序與檢視切換工具列，以及支援虛擬分批滾動的 CardGrid 卡牌清單。
+ */
 import { onMounted, ref, watch } from 'vue';
 import ActiveFilterChips from '../components/ActiveFilterChips.vue';
 import AppTopbar from '../components/AppTopbar.vue';

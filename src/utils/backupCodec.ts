@@ -1,3 +1,11 @@
+/**
+ * @file 備份編解碼、AES-256-GCM 加解密、純文字牌表與 URL 分享編碼核心引擎（純函式）
+ * 提供：
+ * 1. 全站資料 JSON 匯出與規則驗證清洗（exportBackupJson / parseAndValidateBackup）
+ * 2. AES-256-GCM 備份字串加密與解密（密碼固定為 AHC100-AHC105）
+ * 3. 單副牌組純文字牌表格式化（Discord / Line 分享）
+ * 4. 單副牌組壓縮 URL 分享編解碼（v2 穩定 ID 格式，向下相容 v1 索引格式）
+ */
 import { CARDS } from '../data/cards';
 import type {
   BackupPayloadV1,

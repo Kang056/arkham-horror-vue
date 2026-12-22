@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 同名升級卡對照元件（CardUpgradeCompare）
+ * 偵測同名跨等級版本（Lv.0–5），標示升級 XP 差額（含卓越卡 ×2 提示）、費用／圖示／屬性差異並可一鍵切換檢視。
+ */
 import { computed } from 'vue';
 import type { Card, CardCapabilityDiff, CardUpgradeVersion } from '../types/card';
 import { diffCardCapabilities, getCardUpgradeFamily } from '../utils/cardUpgrades';

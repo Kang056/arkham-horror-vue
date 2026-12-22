@@ -1,3 +1,8 @@
+/**
+ * @file 應用程式唯一進入點（Entry Point）
+ * 負責依序載入本地離線字型（Noto Serif TC）、全站設計規範 Tokens 與樣式層、
+ * 注入相容 GitHub Pages 子路徑的 CSS 貼圖變數，並掛載 Vue 3 根元件與 Router。
+ */
 import '@fontsource/noto-serif-tc/700.css';
 import '@fontsource/noto-serif-tc/900.css';
 import { createApp } from 'vue';

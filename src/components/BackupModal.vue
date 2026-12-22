@@ -1,4 +1,9 @@
 <script setup lang="ts">
+/**
+ * @file 全站資料備份與牌組分享滿版彈窗（BackupModal）
+ * 支援 AES-256-GCM 加密備份字串匯出與自動解密匯入（密碼 AHC100-AHC105）、
+ * 合併／覆蓋還原策略、單副牌組純文字牌表與 v2 壓縮分享連結產生。
+ */
 import { computed, ref, watch } from 'vue';
 import { useDeckBuilder } from '../composables/useDeckBuilder';
 import { useDisplayPreferences } from '../composables/useDisplayPreferences';

@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 卡牌速查手冊頂部搜尋與控制列元件（AppTopbar）
+ * 提供模糊搜尋輸入框、滿版篩選彈窗開關、僅顯示收藏切換、常用符號速查與顯示偏好設定。
+ */
 import { ref } from 'vue';
 
 const props = defineProps<{

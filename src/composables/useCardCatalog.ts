@@ -1,9 +1,15 @@
+/**
+ * @file 卡牌目錄篩選、模糊搜尋與排序狀態管理（模組單例 Composable）
+ * 統一管理 359 張卡牌的多維度篩選條件（產品、歸屬、陣營、類型、槽位、功能、收藏）、
+ * 排序方式、檢視模式（卡片／精簡）與已套用篩選標籤（Active Filter Chips）。
+ */
 import { computed, ref, type ComputedRef, type Ref } from 'vue';
 import { CARDS } from '../data/cards';
 import { FACTION_ORDER } from '../data/constants';
 import type { Card, SortOption, ViewMode } from '../types/card';
 import { useFavorites } from './useFavorites';
 
+/** 卡牌目錄支援的篩選條件鍵名 */
 export type CatalogFilterKey =
   | 'search'
   | 'product'
@@ -14,9 +20,13 @@ export type CatalogFilterKey =
   | 'func'
   | 'onlyFav';
 
+/** 單一已套用篩選標籤（Active Filter Chip）之顯示結構 */
 export interface ActiveFilterChipItem {
+  /** 對應的篩選欄位鍵值 */
   key: CatalogFilterKey;
+  /** 標籤分類前綴（例如「陣營」、「類型」） */
   label: string;
+  /** 目前選取的篩選值 */
   value: string;
 }
 
