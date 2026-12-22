@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue';
-import { RouterLink, useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { useDeckBuilder } from '../composables/useDeckBuilder';
 import { useModals } from '../composables/useModals';
 
@@ -13,6 +13,7 @@ interface NavRouteItem {
 }
 
 const route = useRoute();
+const router = useRouter();
 const { drawerOpen, closeDrawer, openSymbolModal, openBackupModal } = useModals();
 const { savedDeckCount } = useDeckBuilder();
 
@@ -46,13 +47,21 @@ const navItems = computed<NavRouteItem[]>(() => [
     to: '/tracker',
     name: 'tracker',
     label: '桌面實戰計數器',
-    desc: '生命神智、行動階段與線索資源追蹤',
+    desc: '生命神智、資源與線索即時追蹤',
   },
 ]);
 
 /** 判斷是否為目前所在頁面 */
 function isCurrentRoute(item: NavRouteItem): boolean {
   return route.path === item.to || route.name === item.name;
+}
+
+/** 點擊導覽項目：顯式執行 router.push 完成跳轉後再關閉抽屜，避免點擊關閉與導航競態 */
+async function handleNavigate(to: string): Promise<void> {
+  if (route.path !== to) {
+    await router.push(to);
+  }
+  closeDrawer();
 }
 
 /** 點擊遮罩背景關閉抽屜 */
@@ -117,14 +126,14 @@ watch(
       </div>
 
       <nav class="nav-drawer-links" aria-label="主要頁面導覽">
-        <RouterLink
+        <button
           v-for="item in navItems"
           :key="item.to"
-          :to="item.to"
+          type="button"
           class="nav-drawer-link"
           :class="{ active: isCurrentRoute(item) }"
           :aria-current="isCurrentRoute(item) ? 'page' : undefined"
-          @click="closeDrawer"
+          @click="handleNavigate(item.to)"
         >
           <span class="nav-link-body">
             <span class="nav-link-title">
@@ -136,7 +145,7 @@ watch(
             <span class="nav-link-desc">{{ item.desc }}</span>
           </span>
           <span class="nav-link-arrow" aria-hidden="true">›</span>
-        </RouterLink>
+        </button>
       </nav>
 
       <div class="nav-drawer-footer">
@@ -168,7 +177,7 @@ watch(
 .nav-drawer-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 70;
+  z-index: 1150;
   background: rgba(6, 8, 12, 0.72);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
@@ -178,7 +187,6 @@ watch(
   visibility: hidden;
   pointer-events: none;
   overscroll-behavior: contain;
-  touch-action: none;
   transition: opacity 0.22s ease, visibility 0.22s ease;
 }
 
@@ -293,6 +301,10 @@ watch(
 }
 
 .nav-drawer-link {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
   display: flex;
   align-items: center;
   gap: 11px;
