@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onUnmounted, watch } from 'vue';
+import { computed, watch } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import { useDeckBuilder } from '../composables/useDeckBuilder';
 import { useModals } from '../composables/useModals';
@@ -74,46 +74,15 @@ function handleOpenBackupModal(): void {
   openBackupModal();
 }
 
-/** 漢堡選單展開時鎖定背景頁面捲動（防止手機滿版展開時後方頁面跟著滑動） */
-let prevHtmlOverflow = '';
-let prevBodyOverflow = '';
-let prevBodyOverscroll = '';
-let isScrollLocked = false;
-
-function lockBodyScroll(): void {
-  if (typeof document === 'undefined' || isScrollLocked) return;
-  prevHtmlOverflow = document.documentElement.style.overflow;
-  prevBodyOverflow = document.body.style.overflow;
-  prevBodyOverscroll = document.body.style.overscrollBehavior;
-  document.documentElement.style.overflow = 'hidden';
-  document.body.style.overflow = 'hidden';
-  document.body.style.overscrollBehavior = 'none';
-  isScrollLocked = true;
-}
-
-function unlockBodyScroll(): void {
-  if (typeof document === 'undefined' || !isScrollLocked) return;
-  document.documentElement.style.overflow = prevHtmlOverflow;
-  document.body.style.overflow = prevBodyOverflow;
-  document.body.style.overscrollBehavior = prevBodyOverscroll;
-  isScrollLocked = false;
-}
-
+/** 路由切換時確保抽屜自動關閉（背景捲動鎖定由 useModals + scrollLock 統一管理，避免重複鎖定覆寫） */
 watch(
-  drawerOpen,
-  (open) => {
-    if (open) {
-      lockBodyScroll();
-    } else {
-      unlockBodyScroll();
+  () => route.fullPath,
+  () => {
+    if (drawerOpen.value) {
+      closeDrawer();
     }
   },
-  { immediate: true },
 );
-
-onUnmounted(() => {
-  unlockBodyScroll();
-});
 </script>
 
 <template>
