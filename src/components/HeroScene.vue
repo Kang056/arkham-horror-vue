@@ -1,20 +1,21 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 
-// 相容 GitHub Pages 子路徑的 Hero 素材網址（全數壓縮為 WebP）
+// 相容 GitHub Pages 子路徑的 Hero 素材網址（全數壓縮為 WebP，附版本參數避免 CDN／瀏覽器載入舊版快取造成重疊）
 const baseUrl = import.meta.env.BASE_URL || '/';
-const heroBgSrc = `${baseUrl}img/hero/hero-bg.webp`;
-const heroMoonSrc = `${baseUrl}img/hero/hero-moon.webp`;
-const heroIsabellaSrc = `${baseUrl}img/hero/hero-isabella.webp`;
-const heroMuzzleSrc = `${baseUrl}img/hero/hero-muzzle-flash.webp`;
-const heroDanielaSrc = `${baseUrl}img/hero/hero-daniela.webp`;
-const heroAxeSrc = `${baseUrl}img/hero/hero-axe.webp`;
-const heroAxeGlintSrc = `${baseUrl}img/hero/hero-axe-glint.webp`;
-const heroStairsSrc = `${baseUrl}img/hero/hero-stairs.webp`;
-const heroJoeSrc = `${baseUrl}img/hero/hero-joe.webp`;
-const heroLowerCultistsSrc = `${baseUrl}img/hero/hero-lower-cultists.webp`;
-const heroFogSrc = `${baseUrl}img/hero/hero-fog.webp`;
-const heroMonsterSrc = `${baseUrl}img/hero/hero-monster.webp`;
+const HERO_ASSET_VER = '20261222b';
+const heroBgSrc = `${baseUrl}img/hero/hero-bg.webp?v=${HERO_ASSET_VER}`;
+const heroMoonSrc = `${baseUrl}img/hero/hero-moon.webp?v=${HERO_ASSET_VER}`;
+const heroIsabellaSrc = `${baseUrl}img/hero/hero-isabella.webp?v=${HERO_ASSET_VER}`;
+const heroMuzzleSrc = `${baseUrl}img/hero/hero-muzzle-flash.webp?v=${HERO_ASSET_VER}`;
+const heroDanielaSrc = `${baseUrl}img/hero/hero-daniela.webp?v=${HERO_ASSET_VER}`;
+const heroAxeSrc = `${baseUrl}img/hero/hero-axe.webp?v=${HERO_ASSET_VER}`;
+const heroAxeGlintSrc = `${baseUrl}img/hero/hero-axe-glint.webp?v=${HERO_ASSET_VER}`;
+const heroStairsSrc = `${baseUrl}img/hero/hero-stairs.webp?v=${HERO_ASSET_VER}`;
+const heroJoeSrc = `${baseUrl}img/hero/hero-joe.webp?v=${HERO_ASSET_VER}`;
+const heroLowerCultistsSrc = `${baseUrl}img/hero/hero-lower-cultists.webp?v=${HERO_ASSET_VER}`;
+const heroFogSrc = `${baseUrl}img/hero/hero-fog.webp?v=${HERO_ASSET_VER}`;
+const heroMonsterSrc = `${baseUrl}img/hero/hero-monster.webp?v=${HERO_ASSET_VER}`;
 
 // 系統動態減弱動作偏好狀態
 const prefersReducedMotion = ref(false);
