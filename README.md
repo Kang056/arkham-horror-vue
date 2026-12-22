@@ -3,40 +3,49 @@
 《詭鎮奇談：卡牌版》（*Arkham Horror: The Card Game*）2026 繁體中文版全方位玩家速查、進階組牌與實戰輔助單頁應用（SPA）。
 
 - **線上網址（GitHub Pages）**：[https://kang056.github.io/arkham-horror-vue/](https://kang056.github.io/arkham-horror-vue/)
-- **收錄範圍（共 359 張不重複卡牌）**：完整收錄 `AHC100` 核心盒（灰燼兄弟會）、`AHC101`～`AHC105` 2026 調查員起始牌組、升級卡 Lv.1–5、基礎弱點、三大劇本與規則速查卡（含 **359 張正面 + 56 張背面 = 415 張已轉正卡圖**與 **79 個官方向量 SVG 圖示**）。
-- **五大核心頁面與功能**：
-  1. **沉浸式首頁（`/`）**：100dvh 深色神話 Hero 視覺（純向量 SVG 分層視效、暗角漸層與 `prefers-reduced-motion` 無障礙自動降級）、羊皮紙銘牌主標題、全站即時狀態徽章，以及四大核心工具與 `AHC100`–`AHC105` 擴充直達入口。
-  2. **卡牌速查手冊（`#/cards`）**：
-     - 跨 16 個卡牌欄位即時全文檢索、六維交集膠囊篩選、Active Filter Chips 單項快速移除、5 種排序與卡片／精簡雙檢視。
-     - 羊皮紙原文、白話核心功能、執行步驟、實戰小提醒（支援線索／毀滅／攻擊／生命／躲避／資源／8 種裝備槽位／16 種圓形實體混亂標記圖示）、同名升級卡對照表、雙面切換、全螢幕燈箱與手機單指左右滑動切卡。
-     - URL 查詢參數雙向同步，重整不遺失篩選與開啟中的卡牌詳情，並可透過漢堡選單開啟「📖 常用符號速查」（18 張說明卡）。
-  3. **進階調查員組牌器（`#/deck`）**：
-     - 支援 10 位調查員規則過濾、**自動納入並鎖定專屬卡與專屬弱點**、**卓越（Exceptional）** 上限 1 張且 XP×2、**永久（Permanent）** 不計入 30 張主牌庫上限且計入總 XP。
-     - 支援「起始牌組模式（限 Lv.0）」與「劇本升級模式（Lv.0–5）」切換、基準快照儲存與升級 XP 差額精算。
-     - 內建視覺化統計面板（資源費用曲線、類型比例、技能檢定圖示分佈）與「起手 5 張與重調（Mulligan）模擬器」。
-  4. **混亂袋模擬器（`#/chaos-bag`）**：
-     - 內建《灰燼兄弟會》三大劇本（《火舌蔓延》《煙與鏡》《灰燼女王》）四難度官方預設配置並關聯劇本參考卡效果。
-     - 支援 16 種實體標記手動增減、抽取標記、再揭示一個、結束檢定（保留封印）、封印／解封，以及即時數值區間與特殊符號抽出機率統計。
-  5. **桌面實戰計數器（`#/tracker`）**：
-     - 連動 10 位調查員預設生命／神智上限（支援一鍵帶入組牌器調查員與自訂覆寫），剩餘 `<= 2` 自動顯示瀕危警示。
-     - 支援 3 動一鍵重置、獨立額外行動／資源／線索／傷害／恐懼調整，以及「神話 → 調查 → 敵軍 → 補給」一輪四階段循環提醒（補給進神話自動進位回合並重置 3 動）。
-  6. **全站 JSON 備份與壓縮分享連結**：
-     - 透過全站漢堡抽屜底部「💾 資料備份（匯出／匯入）」一鍵匯出／匯入所有牌組、收藏與顯示偏好；支援一鍵複製純文字牌表貼入 Discord / Line，以及產生無外部依賴的 `v1.` Base64URL 壓縮分享連結（`#/deck?share=...` 唯讀預覽並確認匯入）。
+- **收錄範圍（共 359 張不重複卡牌）**：完整收錄 `AHC100` 核心盒（《灰燼兄弟會》）、`AHC101`～`AHC105` 2026 調查員起始牌組、升級卡 Lv.1–5、基礎弱點、三大劇本與規則速查卡（含 **359 張正面 + 56 張背面 = 415 張已轉正卡圖**、**79 個官方向量 SVG 圖示**與 **11 張 WebP 首頁多層視覺素材**）。
+- **視覺與互動體驗**：
+  - 統一 **Primary 暖金羊皮紙（`#e5d8b8`）** 與 **Accent 深青綠（`#145e5b`）** 設計系統、12px 仿舊木紋職業主題邊條、全站統一滿版彈窗（`100vw × 100dvh` 搭配背景滾動雙鎖定）與手機版放大觸控熱區（`≥ 44–46px`）。
+  - 串接 **GSAP + ScrollTrigger** 全站捲動與滑鼠互動動效：五方向隨機發牌／彈窗進場、標題逐字 3D 翻起、頂部捲動進度條、提燈光暈、磁吸按鈕、卡片 3D 傾斜反光、點擊古神印記波紋、全站 24 顆漂浮餘燼粒子，以及全站預設＋首頁雙層熾焰鼠標餘燼（全面支援 `prefers-reduced-motion: reduce` 無障礙停用）。
+
+---
+
+## 五大核心頁面與功能
+
+1. **沉浸式首頁（`#/`）**：
+   - 100dvh 深色克蘇魯神話 Hero 舞台（嚴格 16:9 座標對齊、全面 WebP 壓縮）：滿月光暈微閃、無縫捲曲薄霧、前景空中怪物盤旋、**伊莎貝拉．巴恩斯（含跟隨槍口火光）** 與 **丹妮拉·雷耶絲（含跟隨扳手斧微晃與斧刃刀光）** 獨立去背分層視差、仿舊木紋羊皮紙光亮動效銘牌。
+   - 即時跳動狀態徽章、四大核心工具與 `AHC100`–`AHC105` 擴充直達入口、全站共用非官方免責聲明頁尾（`SiteFooter`）。
+2. **卡牌速查手冊（`#/cards`）**：
+   - 跨 16 個卡牌欄位即時全文檢索、**滿版六維篩選彈窗**、Active Filter Chips 單項快速移除、5 種排序與卡片／精簡雙檢視。
+   - 羊皮紙原文、白話核心功能、執行步驟、實戰小提醒（支援 79 個官方向量 SVG 圖示）、同名升級卡對照、雙面切換、高層級全螢幕大圖燈箱、手機左右滑動切卡，以及關閉彈窗後精準保留原卡牌捲動位置。
+   - URL 查詢參數雙向同步，並可由全站漢堡抽屜開啟滿版「常用符號與操作速查」（18 張說明卡，點擊可放大並左右拖曳切換）。
+3. **進階調查員組牌器（`#/deck`）**：
+   - **頂部固定四分頁 TAB 切換列**（「選擇調查員」、「選卡構築」、「牌組統計圖表」、「起手模擬」）、**次頂部固定可收合搜尋與過濾列**、**底部常態固定儲存列**（顯式手動儲存、支援刪除全部牌組）。
+   - 支援 10 位調查員規則過濾、**主牌庫張數上限防超選校驗**（專屬卡、弱點與永久卡不計入上限）、**自動納入並鎖定專屬卡與專屬弱點**、**卓越（Exceptional）** 上限 1 張且 XP×2、**永久（Permanent）** 不計入主牌庫上限但計入總 XP。
+   - 支援「起始牌組模式（限 Lv.0）」與「劇本升級模式（Lv.0–5）」切換、基準快照儲存、升級 XP 差額精算、視覺化統計圖表與「起手 5 張與重調（Mulligan）模擬器」。
+4. **混亂袋模擬器（`#/chaos-bag`）**：
+   - 精簡首屏聚焦於「技能檢定抽取區」，將「劇本與參考卡」、「即時抽出機率」、「標記管理與封印」收斂為三座統一風格的滿版彈窗。
+   - 點擊「抽取標記」自動先放回前次已抽標記（保留封印）再抽取，並保留「+ 再揭示一個（連續抽）」；每次抽取皆觸發 3D 翻轉彈出、自動失敗舞台震動與舊印光暈脈衝，且 F5 重新整理完整保留本地自訂與封印狀態。
+5. **桌面實戰計數器（`#/tracker`）**：
+   - 精簡聚焦於「追蹤調查員（連動預設生命／神智上限與一鍵帶入組牌器調查員）」、「資源與線索（桌機雙欄對稱）」與「生命與神智追蹤（剩餘 `<= 2` 瀕危警示與受傷／受恐震動回饋）」。
+6. **全站 JSON 備份與穩定分享連結**：
+   - 透過全站漢堡抽屜底部「資料備份（匯出／匯入）」一鍵匯出／匯入所有牌組、收藏與顯示偏好；支援一鍵複製純文字牌表，以及採用穩定 `card.id` 編碼的 `v2.` Base64URL 分享連結（`#/deck?share=v2....`，並完整向下相容舊版 `v1.` 連結）。
 
 ---
 
 ## 技術架構與版本
 
-本專案嚴格遵守輕量化與可長期維護原則，**僅使用 Vue 及其官方建置生態系**（不引入任何外部第三方狀態管理、UI 元件庫、圖表或壓縮套件），所有搜尋、六維篩選、組牌規則、統計模擬、混亂袋引擎與壓縮分享編碼皆以純 TypeScript + Vue 3 Composition API 自行實作。
+本專案維持極簡依賴與高快取命中率分包架構（主入口 `index-*.js` 約 94 KB，`vendor-vue`、`vendor-gsap`、`data-cards`、`data-icons` 皆獨立分包），不使用外部 UI 元件庫或狀態管理套件。
 
 | 類別 | 套件／環境 | 版本 | 用途說明 |
 | :--- | :--- | :--- | :--- |
 | 前端框架 | `vue` | `^3.5.47` | Vue 3 Composition API（`<script setup lang="ts">`） |
 | 官方路由 | `vue-router` | `^4.6.5` | `createWebHashHistory()` 五頁懶載入路由與 URL Query 同步 |
-| 建置工具 | `vite` / `@vitejs/plugin-vue` | `^8.4.3` / `^6.1.1` | 開發伺服器與靜態 SPA 建置（支援 GitHub Pages 子路徑） |
+| 動效引擎 | `gsap` | `^3.15.1` | ScrollTrigger 捲動進場、全站滑鼠互動與事件即時回饋動效 |
+| 建置工具 | `vite` / `@vitejs/plugin-vue` | `^8.4.3` / `^6.1.1` | 開發伺服器、分包建置與 GitHub Pages 子路徑支援 |
 | 型別系統 | `typescript` / `vue-tsc` / `@vue/tsconfig` | `^5.9.3` / `^3.4.1` / `^0.9.1` | TypeScript 與 Vue SFC 模板靜態型別檢查 |
-| 單元與資料比對 | `vitest` | `^5.1.2` | 比對 `baseline-v1:index.html` 資料／圖片雜湊與全功能邏輯測試 |
-| 端到端測試 | `@playwright/test` | `^1.66.0` | Desktop & Mobile 瀏覽器 E2E 功能驗證與 `baseline-v1` 對照測試 |
+| 單元與資料比對 | `vitest` | `^5.1.2` | 比對 `baseline-v1:index.html` 資料／圖片雜湊與全功能邏輯測試（48 項） |
+| 端到端測試 | `@playwright/test` | `^1.66.0` | Desktop & Mobile 瀏覽器 E2E 與實機畫面驗證 |
 | 執行環境 | Node.js | `24` | 本機開發與 GitHub Actions CI 環境 |
 
 ---
@@ -46,120 +55,64 @@
 ```text
 arkham-horror-vue/
 ├── .github/workflows/deploy.yml      # GitHub Pages 自動驗證與部署工作流
-├── docs/                             # 軟體工程規劃與設計文件
-│   ├── EVALUATION_AND_PLAN.md        # R1–R5 開發評估與技術規劃報告
-│   ├── SA.md                         # 系統分析文件（需求、模組矩陣、資料與本地鍵值）
-│   ├── UI_UX.md                      # UI/UX 設計文件（Hero、導覽抽屜、RWD、手勢與無障礙）
-│   └── SD.md                         # 系統設計文件（六層架構、型別契約、單例狀態與演算法）
-├── icons/                            # 79 個官方向量 SVG 圖示（與 src/data/icons.ts 同步）
-├── public/img/                       # 415 張已轉正卡圖（由 baseline-v1 抽離）
-│   ├── AHC100/ ～ AHC105/            # 核心盒與五大調查員起始擴充卡圖
-│   └── reference/                    # 規則參考卡（reference-1a.jpg、reference-1b.jpg）
+├── .agents/skills/                   # 專案專用 Agent Skills（dev-task-triage / card-image-crop-sop / image-to-svg-replica）
+├── AGENTS.md                         # 專案持久化認識檔（架構慣例、紅線與角色分工）
+├── docs/                             # 軟體工程規劃與設計文件（SA / UI_UX / SD / EVALUATION_AND_PLAN）
+├── public/img/                       # 正式靜態圖檔（415 張卡圖 AHC100–105 + reference/；hero/ 11 張 WebP 素材）
 ├── src/
-│   ├── main.ts                       # Vue 應用程式掛載入口（掛載 router 與樣式系統）
-│   ├── App.vue                       # 全站外殼（SiteNavbar、NavDrawer、RouterView 與全域彈窗）
-│   ├── router/index.ts               # Hash 路由表（5 頁面懶載入、標題同步與舊參數轉寫守衛）
+│   ├── main.ts                       # 應用進入點（掛載 Router、樣式系統與 BASE_URL 貼圖路徑）
+│   ├── App.vue                       # 全站外殼（GlobalEmbers、SiteNavbar、NavDrawer、RouterView、SiteFooter 與全域彈窗層）
+│   ├── router/index.ts               # Hash 路由表（5 頁面懶載入、同頁 Query 保留捲動位置與舊參數轉寫）
 │   ├── views/                        # 五大頁面視圖（Home / Cards / Deck / ChaosBag / Tracker）
-│   ├── components/                   # 19 個模組化 UI 元件（含 HeroScene、NavDrawer、BackupModal、統計與模擬面板等）
-│   ├── composables/                  # 8 個單例狀態模組（含 useUrlSync、useChaosBag、useGameTracker 等）
-│   ├── utils/                        # 8 個純函式工具引擎（assets、iconRenderer、deckRules、cardUpgrades、deckStats、mulligan、backupCodec、chaosBagEngine）
-│   ├── data/                         # 靜態資料（cards、constants、icons、symbolGuide、chaosBagPresets、homeMeta）
+│   ├── components/                   # 模組化 UI 元件（HeroScene、GlobalEmbers、FilterPanel、DeckBuilderModal、SiteFooter 等）
+│   ├── composables/                  # 模組單例狀態與動效層（useCardCatalog、useDeckBuilder、useScrollMotion、useInteractiveEffects 等）
+│   ├── utils/                        # 純函式核心引擎（deckRules、deckStats、mulligan、chaosBagEngine、backupCodec、scrollLock 等）
+│   ├── data/                         # 靜態唯讀資料庫（359 張卡牌、79 個 SVG 圖示、18 張符號速查、混亂袋預設等）
 │   ├── types/card.ts                 # 全站核心 TypeScript 型別契約
-│   └── styles/                       # main.css（主樣式）、hero.css（首頁合成動效）、tools.css（工具頁安全間距與無障礙焦點）
+│   └── styles/                       # main.css、hero.css、tools.css（統一按鈕／滿版彈窗／行動熱區）、motion.css
 ├── tests/
-│   ├── data-integrity.spec.ts        # Vitest：比對 baseline-v1 359 卡牌、415 圖檔與 79 SVG（7 項）
-│   ├── unit-logic.spec.ts            # Vitest：圖示渲染、路徑解析、基礎組牌與目錄搜尋排序（19 項）
-│   ├── unit-advanced.spec.ts         # Vitest：R1–R5 進階組牌、備份編解碼、統計模擬、混亂袋與計數器（21 項）
-│   └── e2e/
-│       ├── app.spec.ts               # Playwright：圖鑑與組牌核心流程及雙版本對照（9 項）
-│       ├── challenger-edge.spec.ts   # Playwright：邊界情境與永久卡／圖示壓力測試（5 項）
-│       └── advanced-features.spec.ts # Playwright：R1–R5 全功能、行動手勢與首頁無障礙檢核（5 項）
-├── index.html                        # Vite SPA 進入點（含內嵌 SVG favicon）
-├── vite.config.ts                    # Vite 設定（預設 base: '/arkham-horror-vue/'）
+│   ├── data-integrity.spec.ts        # Vitest：比對 baseline-v1 359 卡牌、415 卡圖 SHA-256、11 張 Hero WebP 與 79 SVG（7 項）
+│   ├── unit-logic.spec.ts            # Vitest：圖示渲染、路徑解析、組牌規則與目錄搜尋排序（19 項）
+│   ├── unit-advanced.spec.ts         # Vitest：進階組牌、v2/v1 分享與備份編解碼、統計模擬、混亂袋與計數器（22 項）
+│   └── e2e/                          # Playwright 瀏覽器端到端測試套件
+├── index.html                        # Vite SPA 進入點（非阻塞載入 Noto Serif TC 與內嵌 SVG favicon）
+├── vite.config.ts                    # Vite 設定（預設 base: '/arkham-horror-vue/' 與獨立 chunk 分包）
 ├── vitest.config.ts                  # Vitest 測試設定
-├── playwright.config.ts              # Playwright E2E 與預覽伺服器設定
+├── playwright.config.ts              # Playwright E2E 設定
 └── package.json
 ```
 
 ---
 
-## 工程設計文件
-
-系統規劃、介面規範、技術評估與架構設計完整記錄於以下文件：
-
-- **開發評估與技術規劃（R1–R5）**：[`docs/EVALUATION_AND_PLAN.md`](./docs/EVALUATION_AND_PLAN.md)
-- **系統分析（SA）**：[`docs/SA.md`](./docs/SA.md)
-- **使用者介面與體驗設計（UI/UX）**：[`docs/UI_UX.md`](./docs/UI_UX.md)
-- **系統設計（SD）**：[`docs/SD.md`](./docs/SD.md)
-
----
-
 ## 本地開發與測試指令
 
-### 1. 安裝相依套件
-
 ```bash
+# 安裝相依套件
 npm install
-```
 
-> 若需首次於本機執行 Playwright E2E 測試，請先安裝 Chromium 瀏覽器：
->
-> ```bash
-> npx playwright install chromium
-> ```
-
-### 2. 開發與建置
-
-```bash
 # 啟動本地 Vite 開發伺服器
 npm run dev
 
-# 執行 TypeScript 與 Vue 模板型別檢查
+# 執行 TypeScript 與 Vue 模板型別檢查（CI 必過）
 npm run typecheck
 
-# 建置正式靜態產物（輸出至 dist/，預設 base 為 /arkham-horror-vue/）
+# 執行 Vitest 單元與資料完整性比對測試（共 48 項，CI 必過）
+npm run test:unit
+
+# 建置正式靜態產物（輸出至 dist/，CI 必過）
 npm run build
 
 # 本機預覽正式建置產物
 npm run preview
-```
 
-若需調整部署子路徑，可透過 `VITE_BASE_PATH` 環境變數覆寫（例如 `VITE_BASE_PATH=/ npm run build`）。
-
-### 3. 自動化資料比對與測試（共 66 項）
-
-本專案建立雙層客觀驗證機制：
-
-- **單元與資料完整性測試（47 項）**：涵蓋 `tests/data-integrity.spec.ts`（7 項）、`tests/unit-logic.spec.ts`（19 項）與 `tests/unit-advanced.spec.ts`（21 項），比對 `baseline-v1` 資料雜湊並完整驗證 R1–R5 純函式演算法與狀態邊界。
-- **Playwright 瀏覽器雙版本與端到端測試（19 項）**：涵蓋 `tests/e2e/app.spec.ts`（9 項）、`tests/e2e/challenger-edge.spec.ts`（5 項）與 `tests/e2e/advanced-features.spec.ts`（5 項），自動啟動 `vite preview` 驗證 Desktop 與 Mobile 互動流程、URL 同步、觸控滑動手勢、首頁無障礙動效與零 Console Error／零 404 請求。
-
-```bash
-# 執行 Vitest 單元與資料完整性比對測試（共 47 項）
-npm run test:unit
-
-# 執行 Playwright 瀏覽器 E2E 測試（共 19 項）
+# 執行 Playwright 瀏覽器 E2E 測試
 npm run test:e2e
 ```
 
-> **注意**：`test:unit` 與 `test:e2e` 會透過 `git show baseline-v1:index.html` 動態讀取基準檔案進行客觀比對，請確保本地倉庫保有 `baseline-v1` 標籤（`git fetch --tags`）。
-
----
-
-## Git 版本控制與分支開發流程
-
-- **穩定基準**：當前穩定發布基準為 `main` 分支（遠端 `origin`：`https://github.com/Kang056/arkham-horror-vue.git`），並永久保留原始單檔系統基準標籤 `baseline-v1`。
-- **分支開發規範**：後續所有新功能開發、缺陷修復或維護作業，皆須依任務規模從 `main` 開立獨立開發分支（例如 `feat/<name>` 或 `fix/<name>`）小步開發與 `commit`，通過以下全套檢驗後再合併回 `main` 分支並推送：
-
-```bash
-npm run typecheck && npm run test:unit && npm run build && npm run test:e2e
-```
+> **注意**：`test:unit` 會透過 `git show baseline-v1:index.html` 動態讀取基準檔案進行客觀比對，請確保本地倉庫保有 `baseline-v1` 標籤（`git fetch --tags`）。
 
 ---
 
 ## GitHub Pages 自動部署
 
-專案於 `.github/workflows/deploy.yml` 設定自動化 CI/CD 部署流程：
-
-1. **觸發時機**：推送至 `main` 分支（或手動觸發 `workflow_dispatch`）。
-2. **建置與驗證（`build` job）**：使用 `actions/checkout@v4`（`fetch-depth: 0` 拉取 `baseline-v1` 標籤），於 Node.js 24 依序執行 `npm ci` → `npm run typecheck` → `npm run test:unit` → `npm run build` 後上傳 `./dist`。
-3. **部署上線（`deploy` job）**：自動發布至 `github-pages` 環境，對外服務網址為 `https://kang056.github.io/arkham-horror-vue/`。
+專案於 [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) 設定自動化 CI/CD 部署流程：推送至 `main` 分支時，於 Node.js 24 依序執行 `npm ci` → `npm run typecheck` → `npm run test:unit` → `npm run build`，全數通過後自動發布至 `https://kang056.github.io/arkham-horror-vue/`。
