@@ -530,3 +530,201 @@ export function generateDeckShareUrl(
 
   return `${normalizedBase}#/deck?share=${encoded}`;
 }
+
+/** 備份加解密固定密碼（依需求指定為 AHC100-AHC105） */
+export const BACKUP_CRYPTO_PASSWORD = 'AHC100-AHC105';
+/** 加密備份字串前綴標記（用於辨識版本與格式） */
+export const ENCRYPTED_BACKUP_PREFIX = 'AHC-ENC-V1.';
+/** PBKDF2 金鑰衍生疊代次數 */
+const PBKDF2_ITERATIONS = 100000;
+/** 隨機鹽值長度（16 bytes = 128 bits） */
+const SALT_BYTES = 16;
+/** AES-GCM 初始向量長度（12 bytes = 96 bits，NIST 建議標準） */
+const IV_BYTES = 12;
+
+/**
+ * 取得執行環境之 Web Crypto API 實例（同時相容現代瀏覽器與 Node.js 20+）
+ */
+function getWebCrypto(): Crypto {
+  if (typeof globalThis === 'undefined' || !globalThis.crypto?.subtle) {
+    throw new Error('目前環境不支援 Web Crypto API（AES-256-GCM），請使用現代瀏覽器或 HTTPS 安全連線。');
+  }
+  return globalThis.crypto;
+}
+
+/**
+ * 以 PBKDF2 (SHA-256) 從密碼與隨機鹽值衍生 256-bit AES-GCM 金鑰
+ */
+async function deriveAes256GcmKey(
+  password: string,
+  salt: Uint8Array,
+  usages: KeyUsage[],
+): Promise<CryptoKey> {
+  const cryptoApi = getWebCrypto();
+  const encoder = new TextEncoder();
+  const keyMaterial = await cryptoApi.subtle.importKey(
+    'raw',
+    encoder.encode(password),
+    { name: 'PBKDF2' },
+    false,
+    ['deriveKey'],
+  );
+
+  // 建立純 ArrayBuffer 切片以滿足 TypeScript 嚴格 BufferSource 型別檢查
+  const saltBuffer = salt.buffer.slice(salt.byteOffset, salt.byteOffset + salt.byteLength) as ArrayBuffer;
+
+  return cryptoApi.subtle.deriveKey(
+    {
+      name: 'PBKDF2',
+      salt: saltBuffer,
+      iterations: PBKDF2_ITERATIONS,
+      hash: 'SHA-256',
+    },
+    keyMaterial,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    usages,
+  );
+}
+
+/**
+ * 檢查字串是否為本系統 AES-256-GCM 加密備份格式（AHC-ENC-V1. 開頭）
+ */
+export function isEncryptedBackupString(text: string): boolean {
+  return typeof text === 'string' && text.trim().startsWith(ENCRYPTED_BACKUP_PREFIX);
+}
+
+/**
+ * 使用 AES-256-GCM 將備份明文字串加密為單一可攜帶字串（格式：AHC-ENC-V1.<Base64URL(salt+iv+ciphertext)>）
+ */
+export async function encryptBackupString(
+  plainJson: string,
+  password: string = BACKUP_CRYPTO_PASSWORD,
+): Promise<string> {
+  const cryptoApi = getWebCrypto();
+  const salt = cryptoApi.getRandomValues(new Uint8Array(SALT_BYTES));
+  const iv = cryptoApi.getRandomValues(new Uint8Array(IV_BYTES));
+  const key = await deriveAes256GcmKey(password, salt, ['encrypt']);
+
+  const plainBytes = new TextEncoder().encode(plainJson);
+  const cipherBuffer = await cryptoApi.subtle.encrypt(
+    { name: 'AES-GCM', iv },
+    key,
+    plainBytes,
+  );
+  const cipherBytes = new Uint8Array(cipherBuffer);
+
+  // 依序封裝：salt (16B) + iv (12B) + ciphertext (含 16B GCM Auth Tag)
+  const combined = new Uint8Array(SALT_BYTES + IV_BYTES + cipherBytes.length);
+  combined.set(salt, 0);
+  combined.set(iv, SALT_BYTES);
+  combined.set(cipherBytes, SALT_BYTES + IV_BYTES);
+
+  return `${ENCRYPTED_BACKUP_PREFIX}${uint8ArrayToBase64Url(combined)}`;
+}
+
+/**
+ * 使用 AES-256-GCM 將加密備份字串解密還原為明文 JSON 字串
+ */
+export async function decryptBackupString(
+  encryptedText: string,
+  password: string = BACKUP_CRYPTO_PASSWORD,
+): Promise<string> {
+  const trimmed = typeof encryptedText === 'string' ? encryptedText.trim() : '';
+  if (!trimmed.startsWith(ENCRYPTED_BACKUP_PREFIX)) {
+    throw new Error('匯入格式不符：請提供由本系統匯出的 AES-256-GCM 加密備份字串（AHC-ENC-V1. 開頭）。');
+  }
+
+  const body = trimmed.slice(ENCRYPTED_BACKUP_PREFIX.length).replace(/\s+/g, '');
+  if (!body) {
+    throw new Error('加密備份內容為空，無法解密。');
+  }
+
+  let combined: Uint8Array;
+  try {
+    combined = base64UrlToUint8Array(body);
+  } catch {
+    throw new Error('加密備份字串編碼損毀（Base64URL 解碼失敗）。');
+  }
+
+  // 最少需包含 salt(16) + iv(12) + GCM tag(16) = 44 bytes
+  if (combined.length < SALT_BYTES + IV_BYTES + 16) {
+    throw new Error('加密備份字串長度不足或已截斷，無法解密。');
+  }
+
+  const salt = combined.slice(0, SALT_BYTES);
+  const iv = combined.slice(SALT_BYTES, SALT_BYTES + IV_BYTES);
+  const cipherBytes = combined.slice(SALT_BYTES + IV_BYTES);
+
+  const cryptoApi = getWebCrypto();
+  const key = await deriveAes256GcmKey(password, salt, ['decrypt']);
+
+  try {
+    const plainBuffer = await cryptoApi.subtle.decrypt(
+      { name: 'AES-GCM', iv },
+      key,
+      cipherBytes,
+    );
+    return new TextDecoder().decode(plainBuffer);
+  } catch {
+    throw new Error('AES-256-GCM 解密失敗：密文內容已遭竄改、損毀或密碼不符。');
+  }
+}
+
+/**
+ * 匯出全站資料並以 AES-256-GCM（密碼 AHC100-AHC105）加密為純字串（可選同時觸發 .txt 檔案下載）
+ */
+export async function exportEncryptedBackup(
+  input: ExportBackupInput,
+  options: { download?: boolean; password?: string } = {},
+): Promise<string> {
+  const plainJson = exportBackupJson(input, { download: false });
+  const encrypted = await encryptBackupString(
+    plainJson,
+    options.password ?? BACKUP_CRYPTO_PASSWORD,
+  );
+  const shouldDownload = options.download ?? true;
+
+  if (
+    shouldDownload &&
+    typeof document !== 'undefined' &&
+    typeof Blob !== 'undefined' &&
+    typeof URL !== 'undefined' &&
+    typeof URL.createObjectURL === 'function'
+  ) {
+    try {
+      const dateStr = new Date().toISOString().slice(0, 10);
+      const blob = new Blob([encrypted], { type: 'text/plain;charset=utf-8' });
+      const href = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = href;
+      anchor.download = `arkham-horror-backup-${dateStr}.txt`;
+      anchor.style.display = 'none';
+      document.body.appendChild(anchor);
+      anchor.click();
+      document.body.removeChild(anchor);
+      setTimeout(() => URL.revokeObjectURL(href), 1000);
+    } catch {
+      // 非互動環境或受限瀏覽器忽略下載失敗，仍回傳完整加密字串
+    }
+  }
+
+  return encrypted;
+}
+
+/**
+ * 先以 AES-256-GCM（密碼 AHC100-AHC105）解密匯入字串，再執行備份 JSON 結構與卡牌規則驗證
+ */
+export async function decryptAndValidateBackup(
+  encryptedText: string,
+  allCards: Card[] = CARDS,
+  password: string = BACKUP_CRYPTO_PASSWORD,
+): Promise<BackupValidationResult> {
+  try {
+    const plainJson = await decryptBackupString(encryptedText, password);
+    return parseAndValidateBackup(plainJson, allCards);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'AES-256-GCM 解密失敗，請確認匯入字串是否完整。';
+    return { ok: false, error: message };
+  }
+}

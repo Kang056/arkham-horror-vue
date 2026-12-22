@@ -6,10 +6,10 @@ import { useFavorites } from '../composables/useFavorites';
 import { useModals } from '../composables/useModals';
 import type { BackupValidationResult } from '../types/card';
 import {
-  exportBackupJson,
+  decryptAndValidateBackup,
+  exportEncryptedBackup,
   formatDeckAsText,
   generateDeckShareUrl,
-  parseAndValidateBackup,
 } from '../utils/backupCodec';
 
 const { backupModalOpen, closeBackupModal } = useModals();
@@ -17,18 +17,35 @@ const { favorites, favCount, replaceFavorites } = useFavorites();
 const { hideIcons, hideIconText, replaceDisplayPreferences } = useDisplayPreferences();
 const { decks, activeDeck, getDeckDisplayTitle, importDecks } = useDeckBuilder();
 
+/** 匯入區原始加密備份字串 */
 const rawImportText = ref<string>('');
+/** 匯出區最新產生的 AES-256-GCM 加密字串 */
+const exportedEncryptedText = ref<string>('');
+/** 非同步解密驗證狀態與結果 */
+const isDecrypting = ref<boolean>(false);
+const parsedPreview = ref<BackupValidationResult | null>(null);
+let decryptReqSeq = 0;
+
 const importStatusMsg = ref<string>('');
 const importStatusType = ref<'success' | 'error' | ''>('');
 const exportStatusMsg = ref<string>('');
 const copyStatusMsg = ref<string>('');
 const selectedExportDeckId = ref<string>('');
 
-/** 即時解析並驗證待匯入之 JSON 內容 */
-const parsedPreview = computed<BackupValidationResult | null>(() => {
-  const trimmed = rawImportText.value.trim();
-  if (!trimmed) return null;
-  return parseAndValidateBackup(trimmed);
+/** 監聽匯入輸入內容，非同步以 AES-256-GCM 解密並驗證備份結構 */
+watch(rawImportText, async (val) => {
+  const trimmed = val.trim();
+  const seq = ++decryptReqSeq;
+  if (!trimmed) {
+    parsedPreview.value = null;
+    isDecrypting.value = false;
+    return;
+  }
+  isDecrypting.value = true;
+  const result = await decryptAndValidateBackup(trimmed);
+  if (seq !== decryptReqSeq) return;
+  parsedPreview.value = result;
+  isDecrypting.value = false;
 });
 
 /** 單副牌組匯出／分享目標牌組 */
@@ -51,6 +68,7 @@ const deckShareUrl = computed<string>(() => {
 watch(backupModalOpen, (open) => {
   if (open) {
     selectedExportDeckId.value = activeDeck.value.id;
+    exportedEncryptedText.value = '';
     importStatusMsg.value = '';
     importStatusType.value = '';
     exportStatusMsg.value = '';
@@ -65,20 +83,33 @@ function onBackdropClick(e: MouseEvent): void {
   }
 }
 
-/** 匯出全站 JSON 備份檔並下載 */
-function handleExportJson(): void {
-  exportBackupJson({
-    favorites: Array.from(favorites.value),
-    decks: decks.value,
-    displayPreferences: {
-      hideIcons: hideIcons.value,
-      hideIconText: hideIconText.value,
-    },
-  });
-  exportStatusMsg.value = `✓ 已匯出 ${decks.value.length} 副牌組與 ${favCount.value} 張收藏卡牌`;
+/** 匯出全站 AES-256-GCM 加密備份字串並下載檔案 */
+async function handleExportEncrypted(downloadFile: boolean): Promise<void> {
+  try {
+    const encrypted = await exportEncryptedBackup(
+      {
+        favorites: Array.from(favorites.value),
+        decks: decks.value,
+        displayPreferences: {
+          hideIcons: hideIcons.value,
+          hideIconText: hideIconText.value,
+        },
+      },
+      { download: downloadFile },
+    );
+    exportedEncryptedText.value = encrypted;
+    if (downloadFile) {
+      exportStatusMsg.value = `✓ 已以 AES-256-GCM 加密並下載 ${decks.value.length} 副牌組與 ${favCount.value} 張收藏卡牌`;
+    } else {
+      await copyToClipboard(encrypted, 'AES-256-GCM 加密備份字串');
+      exportStatusMsg.value = `✓ 已產生並複製加密備份字串（${decks.value.length} 副牌組、${favCount.value} 張收藏）`;
+    }
+  } catch (err) {
+    exportStatusMsg.value = err instanceof Error ? err.message : 'AES-256-GCM 加密匯出失敗';
+  }
 }
 
-/** 讀取本機上傳之 JSON 備份檔案 */
+/** 讀取本機上傳之加密備份檔案 */
 function handleFileUpload(event: Event): void {
   const input = event.target as HTMLInputElement | null;
   const file = input?.files?.[0];
@@ -91,7 +122,7 @@ function handleFileUpload(event: Event): void {
     importStatusType.value = '';
   };
   reader.onerror = () => {
-    importStatusMsg.value = '無法讀取檔案，請確認檔案格式為 UTF-8 JSON。';
+    importStatusMsg.value = '無法讀取檔案，請確認檔案為 UTF-8 文字加密備份檔。';
     importStatusType.value = 'error';
   };
   reader.readAsText(file, 'utf-8');
@@ -102,7 +133,7 @@ function handleFileUpload(event: Event): void {
 function handleApplyImport(strategy: 'merge' | 'replace'): void {
   const result = parsedPreview.value;
   if (!result) {
-    importStatusMsg.value = '請先選擇 JSON 備份檔或貼上 JSON 內容。';
+    importStatusMsg.value = '請先選擇加密備份檔或貼上 AES-256-GCM 加密備份字串。';
     importStatusType.value = 'error';
     return;
   }
@@ -182,65 +213,86 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
       </div>
 
       <div class="modal-body backup-body">
-        <!-- 區塊一：JSON 完整備份匯出 -->
+        <!-- 區塊一：AES-256-GCM 加密完整備份匯出 -->
         <section class="backup-section">
-          <h3 class="backup-section-title">1. 全站資料匯出（JSON 備份）</h3>
+          <h3 class="backup-section-title">1. 全站資料匯出（AES-256-GCM 加密字串）</h3>
           <p class="backup-desc">
-            將您目前儲存的所有牌組（{{ decks.length }} 副）、收藏卡牌（{{ favCount }} 張）與顯示偏好匯出為
-            JSON 檔案，方便跨裝置轉移或保存。
+            將您目前儲存的所有牌組（{{ decks.length }} 副）、收藏卡牌（{{ favCount }} 張）與顯示偏好以
+            <strong>AES-256-GCM</strong> 加密為純文字字串，支援下載加密檔或直接複製轉移至其他裝置。
           </p>
           <div class="backup-actions-row">
             <button
               id="backupExportJsonBtn"
               type="button"
               class="backup-btn backup-btn-primary"
-              @click="handleExportJson"
+              @click="handleExportEncrypted(true)"
             >
-              ⬇ 下載 JSON 備份檔
+              下載加密備份檔 (.txt)
+            </button>
+            <button
+              id="backupCopyEncryptedBtn"
+              type="button"
+              class="backup-btn"
+              @click="handleExportEncrypted(false)"
+            >
+              產生並複製加密字串
             </button>
             <span v-if="exportStatusMsg" class="backup-feedback success">
               {{ exportStatusMsg }}
             </span>
           </div>
+          <textarea
+            v-if="exportedEncryptedText"
+            id="backupEncryptedOutput"
+            readonly
+            class="backup-textarea backup-textarea-mono"
+            rows="3"
+            :value="exportedEncryptedText"
+            aria-label="AES-256-GCM 加密備份字串"
+          />
         </section>
 
-        <!-- 區塊二：JSON 匯入還原 -->
+        <!-- 區塊二：AES-256-GCM 加密匯入還原 -->
         <section class="backup-section">
-          <h3 class="backup-section-title">2. 匯入備份還原（上傳檔案或貼上 JSON）</h3>
+          <h3 class="backup-section-title">2. 匯入加密備份還原（自動 AES-256-GCM 解密）</h3>
           <div class="backup-upload-row">
             <label for="backupFileInput" class="backup-file-label">
-              📂 選擇 JSON 備份檔案
+              選擇加密備份檔案 (.txt)
             </label>
             <input
               id="backupFileInput"
               type="file"
-              accept=".json,application/json"
+              accept=".txt,.ahc,text/plain"
               class="backup-file-input"
               @change="handleFileUpload"
             />
           </div>
 
           <label for="backupJsonInput" class="backup-field-label">
-            或直接貼上備份 JSON 文字：
+            或直接貼上 AES-256-GCM 加密備份字串（系統將自動解密驗證）：
           </label>
           <textarea
             id="backupJsonInput"
             v-model="rawImportText"
-            class="backup-textarea"
+            class="backup-textarea backup-textarea-mono"
             rows="4"
-            placeholder='{"version":1,"app":"arkham-horror-vue",...}'
+            placeholder="AHC-ENC-V1...."
           />
 
-          <div v-if="parsedPreview" class="backup-preview-box">
+          <div v-if="isDecrypting" class="backup-preview-box">
+            <div class="backup-desc">正在進行 AES-256-GCM 解密與規則校驗...</div>
+          </div>
+
+          <div v-else-if="parsedPreview" class="backup-preview-box">
             <template v-if="parsedPreview.ok">
               <div class="backup-preview-ok">
-                解析成功：包含 <strong>{{ parsedPreview.payload.decks.length }}</strong> 副牌組、
+                AES-256-GCM 解密成功：包含 <strong>{{ parsedPreview.payload.decks.length }}</strong> 副牌組、
                 <strong>{{ parsedPreview.payload.favorites.length }}</strong> 張收藏卡牌
                 <span v-if="parsedPreview.payload.displayPreferences">、顯示偏好設定</span>
               </div>
               <ul v-if="parsedPreview.warnings.length > 0" class="backup-warnings">
                 <li v-for="(warn, idx) in parsedPreview.warnings" :key="idx">
-                  ⚠ {{ warn }}
+                  {{ warn }}
                 </li>
               </ul>
             </template>
@@ -254,19 +306,19 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
               id="backupImportMergeBtn"
               type="button"
               class="backup-btn"
-              :disabled="!parsedPreview || !parsedPreview.ok"
+              :disabled="isDecrypting || !parsedPreview || !parsedPreview.ok"
               @click="handleApplyImport('merge')"
             >
-              ➕ 合併匯入（保留現有）
+              合併匯入（保留現有）
             </button>
             <button
               id="backupImportReplaceBtn"
               type="button"
               class="backup-btn backup-btn-danger"
-              :disabled="!parsedPreview || !parsedPreview.ok"
+              :disabled="isDecrypting || !parsedPreview || !parsedPreview.ok"
               @click="handleApplyImport('replace')"
             >
-              ♻ 完整覆蓋還原
+              完整覆蓋還原
             </button>
           </div>
           <p v-if="importStatusMsg" class="backup-feedback" :class="importStatusType">
