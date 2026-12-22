@@ -99,6 +99,22 @@
   will-change: transform, opacity;
 }
 
+/* 首頁 HeroScene 專用深色強火力餘燼（疊加於預設餘燼之上） */
+.motion-ember-intense {
+  width: 10px;
+  height: 10px;
+  background: radial-gradient(
+    circle,
+    #ffdf9e 0%,
+    #f97316 32%,
+    #b91c1c 64%,
+    rgba(127, 29, 29, 0) 85%
+  );
+  box-shadow:
+    0 0 14px rgba(234, 88, 12, 0.92),
+    0 0 24px rgba(185, 28, 28, 0.65);
+}
+
 /* 6. 卡片 3D 傾斜＋提燈反光 */
 :where(
   .feature-card,

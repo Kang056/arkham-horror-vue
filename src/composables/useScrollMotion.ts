@@ -78,6 +78,23 @@ function countUp(el: HTMLElement): void {
 }
 
 /**
+ * 隨機自頁面 5 個方向抽取進場起點位移（左方、右方、左下方、右下方、下方）
+ */
+function pickRandomFiveWayOffset(mobile: boolean): { x: number; y: number; rot: number } {
+  const h = mobile ? 46 : 110;
+  const v = mobile ? 56 : 92;
+  const dirs: Array<{ x: number; y: number; rot: number }> = [
+    { x: -h, y: 0, rot: -6 },         // 左方
+    { x: h, y: 0, rot: 6 },           // 右方
+    { x: -h * 0.82, y: v, rot: -8 },  // 左下方
+    { x: h * 0.82, y: v, rot: 8 },    // 右下方
+    { x: 0, y: v, rot: 0 },           // 下方
+  ];
+  const picked = dirs[Math.floor(Math.random() * dirs.length)];
+  return mobile ? { ...picked, rot: picked.rot * 0.35 } : picked;
+}
+
+/**
  * 全站共用 GSAP + ScrollTrigger 捲動動效 Composable（各頁依區塊特性套用不同效果）
  *
  * 宣告式標記（僅動畫 GPU 加速的 transform / opacity）：
@@ -150,18 +167,18 @@ export function useScrollMotion(containerRef: Ref<HTMLElement | null>) {
         );
       }
 
-      // 3. 卡片自畫面外錯落飛入
+      // 3. 卡片自頁面 5 方向（左／右／左下／右下／下）隨機錯落飛入
       for (const group of q('[data-motion="card-fly-group"]')) {
         const cards = Array.from(group.querySelectorAll<HTMLElement>('[data-motion="card-fly"]'));
         cards.forEach((card, idx) => {
-          const mod = idx % 3;
+          const dir = pickRandomFiveWayOffset(mobile);
           gsap.fromTo(
             card,
             {
-              x: mobile ? 0 : mod === 0 ? -70 : mod === 2 ? 70 : 0,
-              y: mobile ? 44 : mod === 1 ? 64 : 30,
-              rotation: mobile ? 0 : mod === 0 ? -3 : mod === 2 ? 3 : 0,
-              scale: 0.92,
+              x: dir.x,
+              y: dir.y,
+              rotation: dir.rot,
+              scale: 0.9,
               opacity: 0,
             },
             {
@@ -170,8 +187,8 @@ export function useScrollMotion(containerRef: Ref<HTMLElement | null>) {
               rotation: 0,
               scale: 1,
               opacity: 1,
-              duration: 0.85,
-              delay: mobile ? 0 : mod * 0.08,
+              duration: 0.82,
+              delay: mobile ? 0 : (idx % 3) * 0.08,
               ease: 'power3.out',
               clearProps: 'transform,opacity',
               scrollTrigger: { trigger: card, start: 'top 92%', once: true },
@@ -180,27 +197,22 @@ export function useScrollMotion(containerRef: Ref<HTMLElement | null>) {
         });
       }
 
-      // 4. 發牌散開（自群組中央牌堆旋轉飛出至各自位置）
+      // 4. 發牌散開（隨機自頁面左／右／左下／右下／下方 5 方向旋轉飛入各自定位）
       for (const group of q('[data-motion="deal-group"]')) {
         const cards = Array.from(group.querySelectorAll<HTMLElement>('[data-motion="deal-card"]'));
         if (cards.length === 0) continue;
-        const g = group.getBoundingClientRect();
-        const cx = g.left + g.width / 2;
-        const cy = g.top + Math.min(g.height, 320) / 2;
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: group, start: 'top 82%', once: true },
+          scrollTrigger: { trigger: group, start: 'top 84%', once: true },
         });
         cards.forEach((card, idx) => {
-          const r = card.getBoundingClientRect();
-          const dx = cx - (r.left + r.width / 2);
-          const dy = cy - (r.top + r.height / 2);
+          const dir = pickRandomFiveWayOffset(mobile);
           tl.fromTo(
             card,
             {
-              x: mobile ? 0 : dx * 0.85,
-              y: mobile ? 60 : dy * 0.85 + 30,
-              rotation: mobile ? 0 : gsap.utils.random(-16, 16),
-              scale: 0.72,
+              x: dir.x * 1.15,
+              y: dir.y * 1.1,
+              rotation: dir.rot * 1.5,
+              scale: 0.78,
               opacity: 0,
             },
             {
@@ -209,11 +221,11 @@ export function useScrollMotion(containerRef: Ref<HTMLElement | null>) {
               rotation: 0,
               scale: 1,
               opacity: 1,
-              duration: 0.8,
-              ease: 'back.out(1.35)',
+              duration: 0.82,
+              ease: 'back.out(1.28)',
               clearProps: 'transform,opacity',
             },
-            idx * 0.09,
+            idx * 0.08,
           );
         });
       }
@@ -287,7 +299,7 @@ export function useScrollMotion(containerRef: Ref<HTMLElement | null>) {
         }
       }
 
-      // 8. 長列表分批浮入（首屏立即交錯、視窗外隨捲動分批，含微幅旋轉如攤牌）
+      // 8. 長列表分批浮入（首屏立即交錯、視窗外隨捲動分批，隨機自 5 方向飛入）
       const batchCards = q('[data-motion="card-batch"]');
       if (batchCards.length > 0) {
         const foldY = window.innerHeight * 0.96;
@@ -296,28 +308,33 @@ export function useScrollMotion(containerRef: Ref<HTMLElement | null>) {
         for (const card of batchCards) {
           (card.getBoundingClientRect().top < foldY ? inView : below).push(card);
         }
-        const fromVars = (i: number): gsap.TweenVars => ({
-          y: 40,
-          rotation: mobile ? 0 : i % 2 === 0 ? -2.5 : 2.5,
-          scale: 0.94,
-          opacity: 0,
-        });
+        const fromVars = (): gsap.TweenVars => {
+          const dir = pickRandomFiveWayOffset(mobile);
+          return {
+            x: dir.x * 0.65,
+            y: dir.y * 0.65,
+            rotation: dir.rot * 0.6,
+            scale: 0.93,
+            opacity: 0,
+          };
+        };
         const toVars: gsap.TweenVars = {
+          x: 0,
           y: 0,
           rotation: 0,
           scale: 1,
           opacity: 1,
-          duration: 0.55,
-          ease: 'back.out(1.3)',
+          duration: 0.56,
+          ease: 'back.out(1.25)',
           clearProps: 'transform,opacity',
         };
 
         if (inView.length > 0) {
-          inView.forEach((card, i) => gsap.set(card, fromVars(i)));
+          inView.forEach((card) => gsap.set(card, fromVars()));
           gsap.to(inView, { ...toVars, stagger: 0.04 });
         }
         if (below.length > 0) {
-          below.forEach((card, i) => gsap.set(card, fromVars(i)));
+          below.forEach((card) => gsap.set(card, fromVars()));
           ScrollTrigger.batch(below, {
             start: 'top 96%',
             once: true,

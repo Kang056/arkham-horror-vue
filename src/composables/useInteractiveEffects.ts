@@ -157,11 +157,25 @@ export function useInteractiveEffects(): void {
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
     cleanups.push(() => window.removeEventListener('pointerdown', onPointerDown));
 
-    // 8. 滿版彈窗開啟動效：標題列下滑、內容區塊依序交錯浮現（桌機與手機皆套用）
+    // 8. 滿版彈窗開啟動效：標題列下滑、內容區塊隨機自左／右／左下／右下／下方 5 方向進場（桌機與手機皆套用）
     const MODAL_SELECTOR = '.ui-fullscreen-modal, .modal-backdrop.open, .symbol-zoom-overlay';
     let modalRaf: number | null = null;
 
+    function pickModalEntryOffset(mobile: boolean): { x: number; y: number } {
+      const h = mobile ? 44 : 88;
+      const v = mobile ? 52 : 76;
+      const dirs: Array<{ x: number; y: number }> = [
+        { x: -h, y: 0 },      // 左方
+        { x: h, y: 0 },       // 右方
+        { x: -h * 0.8, y: v }, // 左下方
+        { x: h * 0.8, y: v },  // 右下方
+        { x: 0, y: v },        // 下方
+      ];
+      return dirs[Math.floor(Math.random() * dirs.length)];
+    }
+
     function animateModal(modal: HTMLElement): void {
+      const mobile = window.innerWidth < 768;
       const header = modal.querySelector<HTMLElement>('.ui-fs-header, .modal-header, .symbol-zoom-topbar');
       const footer = modal.querySelector<HTMLElement>('.ui-fs-footer');
       const blocks = Array.from(
@@ -173,14 +187,15 @@ export function useInteractiveEffects(): void {
       if (header) {
         tl.fromTo(header, { y: -26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out', clearProps: 'transform,opacity' }, 0);
       }
-      if (blocks.length > 0) {
+      blocks.forEach((block, idx) => {
+        const offset = pickModalEntryOffset(mobile);
         tl.fromTo(
-          blocks,
-          { y: 34, opacity: 0, scale: 0.985 },
-          { y: 0, opacity: 1, scale: 1, duration: 0.55, stagger: 0.06, ease: 'power3.out', clearProps: 'transform,opacity' },
-          0.08,
+          block,
+          { x: offset.x, y: offset.y, opacity: 0, scale: 0.96 },
+          { x: 0, y: 0, opacity: 1, scale: 1, duration: 0.56, ease: 'power3.out', clearProps: 'transform,opacity' },
+          0.08 + idx * 0.055,
         );
-      }
+      });
       if (footer) {
         tl.fromTo(footer, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out', clearProps: 'transform,opacity' }, 0.15);
       }
@@ -276,24 +291,24 @@ export function useInteractiveEffects(): void {
       return glare;
     }
 
-    function spawnEmber(x: number, y: number): void {
-      if (activeEmbers >= 26) return;
+    function spawnEmber(x: number, y: number, intense = false): void {
+      if (activeEmbers >= 54) return;
       activeEmbers += 1;
       const ember = document.createElement('span');
-      ember.className = 'motion-ember';
+      ember.className = intense ? 'motion-ember motion-ember-intense' : 'motion-ember';
       emberLayer.appendChild(ember);
-      const drift = (Math.random() - 0.5) * 70;
-      const rise = 50 + Math.random() * 80;
-      const size = 0.5 + Math.random() * 0.9;
+      const drift = (Math.random() - 0.5) * (intense ? 96 : 68);
+      const rise = (intense ? 78 : 50) + Math.random() * (intense ? 115 : 80);
+      const size = (intense ? 0.85 : 0.52) + Math.random() * (intense ? 1.15 : 0.88);
       gsap.fromTo(
         ember,
-        { x, y, xPercent: -50, yPercent: -50, scale: size, opacity: 0.95 },
+        { x, y, xPercent: -50, yPercent: -50, scale: size, opacity: intense ? 1 : 0.92 },
         {
           x: x + drift,
           y: y - rise,
-          scale: size * 0.2,
+          scale: size * 0.18,
           opacity: 0,
-          duration: 1 + Math.random() * 0.8,
+          duration: (intense ? 0.9 : 1.0) + Math.random() * 0.75,
           ease: 'power1.out',
           onComplete: () => {
             ember.remove();
@@ -381,12 +396,14 @@ export function useInteractiveEffects(): void {
         tiltGlare.style.setProperty('--glare-y', `${(py * 100).toFixed(1)}%`);
       }
 
-      // 6. Hero 區游標餘燼拖尾
-      if (target?.closest('[data-cursor-embers]')) {
-        const now = performance.now();
-        if (now - lastEmberAt > 42) {
-          lastEmberAt = now;
-          spawnEmber(x, y);
+      // 6. 全站預設鼠標餘燼拖尾；滑鼠位於首頁 HeroScene 時額外疊加一層更深色、火力更強的熾焰餘燼
+      const now = performance.now();
+      const inHero = Boolean(target?.closest('[data-cursor-embers]'));
+      if (now - lastEmberAt > (inHero ? 28 : 48)) {
+        lastEmberAt = now;
+        spawnEmber(x, y, false);
+        if (inHero) {
+          spawnEmber(x + (Math.random() - 0.5) * 14, y + (Math.random() - 0.5) * 14, true);
         }
       }
     }
