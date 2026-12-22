@@ -1,3 +1,7 @@
+/**
+ * @file 常用符號與遭遇組說明清單資料（Symbol Guide）
+ * 供全站「常用符號說明」彈窗渲染 18 張速查卡片，涵蓋觸發類型、混亂標記、基礎資源、遭遇組與裝備槽位。
+ */
 import type { SymbolGuideItem } from '../types/card';
 
 /**
@@ -5,6 +9,7 @@ import type { SymbolGuideItem } from '../types/card';
  * 顯示時需透過 renderGameIcons 進行向量 SVG 圖示替換。
  */
 export const SYMBOL_GUIDE_ITEMS: SymbolGuideItem[] = [
+  // --- 觸發時機與卡牌狀態符號 ---
   {
     id: 'action',
     titleHtml: '⏩ 行動觸發',
@@ -41,6 +46,7 @@ export const SYMBOL_GUIDE_ITEMS: SymbolGuideItem[] = [
     descriptionHtml:
       '數值須乘上<strong>本場遊戲初始的調查員人數</strong>（例如 2[每位調查員] 在 3 人局即為 6）。',
   },
+  // --- 混亂標記與混亂袋實體標記 ---
   {
     id: 'chaos-tokens',
     titleHtml: '混亂標記',
@@ -53,6 +59,7 @@ export const SYMBOL_GUIDE_ITEMS: SymbolGuideItem[] = [
     descriptionHtml:
       '從混亂袋隨機抽取的圓形實體混亂標記，包含數值修正 [混亂+1] [混亂0] [混亂-1] [混亂-2] [混亂-3] [混亂-4] [混亂-5] [混亂-6] [混亂-7] [混亂-8] 與符號標記 [混亂遠古印記] [混亂骷髏] [混亂異教徒] [混亂碑匾] [混亂古老者] [混亂大失敗]（對應卡面符號 ☆ 💀 [異教徒] [石板] [古神] [自動失敗]）。',
   },
+  // --- 基礎資源、傷恐、弱點與檢定類型 ---
   {
     id: 'damage-horror',
     titleHtml: '傷害 / 恐懼',
@@ -77,6 +84,7 @@ export const SYMBOL_GUIDE_ITEMS: SymbolGuideItem[] = [
     descriptionHtml:
       '「戰鬥」與「攻擊」使用力量圖示代表與敵人作戰的檢定；「躲避」使用敏捷圖示代表擺脫交戰並橫置敵人的檢定。',
   },
+  // --- 核心盒劇本主題與各遭遇組圖示 ---
   {
     id: 'scenario-themes',
     titleHtml: '劇本主題',
@@ -98,6 +106,7 @@ export const SYMBOL_GUIDE_ITEMS: SymbolGuideItem[] = [
     titleHtml: '劇本敵人遭遇組',
     descriptionHtml: '灰燼朝聖者、旁人、飛行懼物、阿卡姆幫派、阿卡姆居民、三聲夜鶯、異教徒。',
   },
+  // --- 場景推進標記與調查員裝備槽位 ---
   {
     id: 'clue-doom',
     titleHtml: '線索 / 毀滅標記',

@@ -1,7 +1,12 @@
+/**
+ * @file 首頁延伸展示區靜態中繼資料（Home Meta）
+ * 提供首頁四大核心工具導覽卡片（HOME_FEATURES）與六大收錄產品盒清冊（HOME_EXPANSIONS）。
+ */
 import type { HomeExpansionMeta, HomeFeatureMeta } from '../types/card';
 
 /** 首頁延伸區：四大核心工具簡介（R3） */
 export const HOME_FEATURES: readonly HomeFeatureMeta[] = [
+  // 工具 1：卡牌速查手冊
   {
     id: 'cards',
     title: '卡牌速查手冊',
@@ -12,6 +17,7 @@ export const HOME_FEATURES: readonly HomeFeatureMeta[] = [
     badge: '圖鑑檢索',
     ctaLabel: '進入速查手冊',
   },
+  // 工具 2：調查員組牌器
   {
     id: 'deck',
     title: '調查員組牌器',
@@ -22,6 +28,7 @@ export const HOME_FEATURES: readonly HomeFeatureMeta[] = [
     badge: '進階組牌',
     ctaLabel: '開啟組牌器',
   },
+  // 工具 3：混亂袋模擬器
   {
     id: 'chaos-bag',
     title: '混亂袋模擬器',
@@ -32,6 +39,7 @@ export const HOME_FEATURES: readonly HomeFeatureMeta[] = [
     badge: '機率檢定',
     ctaLabel: '啟動混亂袋',
   },
+  // 工具 4：桌面實戰計數器
   {
     id: 'tracker',
     title: '桌面實戰計數器',
@@ -46,6 +54,7 @@ export const HOME_FEATURES: readonly HomeFeatureMeta[] = [
 
 /** 首頁延伸區：收錄擴充清單（AHC100–AHC105，R3） */
 export const HOME_EXPANSIONS: readonly HomeExpansionMeta[] = [
+  // 核心盒 AHC100
   {
     productCode: 'AHC100',
     title: 'AHC100 核心盒：灰燼兄弟會',
@@ -54,6 +63,7 @@ export const HOME_EXPANSIONS: readonly HomeExpansionMeta[] = [
     accentClass: 'faction-neutral',
     cardCount: 195,
   },
+  // 守衛者擴充 AHC101
   {
     productCode: 'AHC101',
     title: 'AHC101 托米·馬爾登',
@@ -62,6 +72,7 @@ export const HOME_EXPANSIONS: readonly HomeExpansionMeta[] = [
     accentClass: 'faction-guardian',
     cardCount: 32,
   },
+  // 探求者擴充 AHC102
   {
     productCode: 'AHC102',
     title: 'AHC102 卡洛琳·弗恩',
@@ -70,6 +81,7 @@ export const HOME_EXPANSIONS: readonly HomeExpansionMeta[] = [
     accentClass: 'faction-seeker',
     cardCount: 32,
   },
+  // 流浪者擴充 AHC103
   {
     productCode: 'AHC103',
     title: 'AHC103 安德烈·皮特爾',
@@ -78,6 +90,7 @@ export const HOME_EXPANSIONS: readonly HomeExpansionMeta[] = [
     accentClass: 'faction-rogue',
     cardCount: 34,
   },
+  // 潛修者擴充 AHC104
   {
     productCode: 'AHC104',
     title: 'AHC104 瑪麗·朗博',
@@ -86,6 +99,7 @@ export const HOME_EXPANSIONS: readonly HomeExpansionMeta[] = [
     accentClass: 'faction-mystic',
     cardCount: 33,
   },
+  // 求生者擴充 AHC105
   {
     productCode: 'AHC105',
     title: 'AHC105 米格爾·德拉克魯茲',

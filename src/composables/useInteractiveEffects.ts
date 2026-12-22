@@ -9,6 +9,7 @@ import { useRoute } from 'vue-router';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
+// 註冊 GSAP 捲動觸發外掛
 gsap.registerPlugin(ScrollTrigger);
 
 /** 磁吸按鈕：滑鼠靠近時按鈕被游標輕微吸引 */
@@ -41,16 +42,19 @@ const TILT_SELECTOR = [
 /** 游標光圈放大的互動目標 */
 const HOVER_TARGET_SELECTOR = 'a, button, [role="button"], select, label, input[type="checkbox"]';
 
+/** 檢查系統／使用者是否偏好減少動態效果（無障礙降級依據） */
 function prefersReducedMotion(): boolean {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return true;
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+/** 檢查裝置是否具備精細游標與懸停能力（用以區分桌機滑鼠與觸控螢幕） */
 function isFinePointer(): boolean {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
   return window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 }
 
+/** 建立掛載於 document.body 的純裝飾特效圖層元素（標記 aria-hidden） */
 function createLayer(className: string): HTMLDivElement {
   const el = document.createElement('div');
   el.className = className;
@@ -74,15 +78,21 @@ function createLayer(className: string): HTMLDivElement {
  * 全程僅動畫 transform 與 opacity，並於 prefers-reduced-motion 時完全停用。
  */
 export function useInteractiveEffects(): void {
+  /** 目前 Vue Router 路由物件（用於監聽換頁後刷新 ScrollTrigger） */
   const route = useRoute();
+  /** 收集所有需於卸載時執行的事件解綁與 DOM 清理回呼 */
   const cleanups: Array<() => void> = [];
+  /** 頁尾浮現專用之 ScrollTrigger 實例 */
   let footerTrigger: ScrollTrigger | null = null;
 
+  /** 綁定頁尾各欄位的捲動浮現與回捲隱藏動畫 */
   function setupFooterReveal(): void {
+    // 重建前先銷毀既有觸發器避免重複綁定
     footerTrigger?.kill();
     footerTrigger = null;
     const footer = document.querySelector<HTMLElement>('.site-footer');
     if (!footer) return;
+    /** 頁尾內部直接子區塊清單 */
     const parts = Array.from(footer.querySelectorAll<HTMLElement>('.site-footer-inner > *'));
     if (parts.length === 0) return;
     gsap.set(parts, { y: 22, opacity: 0 });
@@ -98,19 +108,28 @@ export function useInteractiveEffects(): void {
     });
   }
 
+  /** 初始化全站共用與桌機專屬之各項互動特效 */
   function init(): void {
+    /** 當前裝置是否為精細游標（桌機滑鼠） */
     const fine = isFinePointer();
 
     // 1. 頂部捲動進度條
+    /** 頂部水平閱讀進度條圖層 */
     const progress = createLayer('motion-progress');
+    /** 高效能 GSAP quickSetter，直接寫入 scaleX 避免每幀重建 Tween */
     const setProgress = gsap.quickSetter(progress, 'scaleX');
+    /** 進度條 rAF 節流句柄 */
     let progressRaf: number | null = null;
 
     // 2. 導覽列隱藏／浮現
+    /** 上一次捲動事件的垂直偏移量 */
     let lastY = window.scrollY;
+    /** 導覽列目前是否處於向上收合隱藏狀態 */
     let navHidden = false;
 
+    /** 捲動事件處理：同步閱讀進度條並控制頂部導覽列收合／浮現 */
     function onScroll(): void {
+      // 以 requestAnimationFrame 合併同幀內的進度條更新
       if (progressRaf === null) {
         progressRaf = requestAnimationFrame(() => {
           progressRaf = null;
@@ -121,6 +140,7 @@ export function useInteractiveEffects(): void {
 
       const y = window.scrollY;
       const nav = document.querySelector<HTMLElement>('.site-navbar');
+      // 導覽抽屜開啟期間鎖定導覽列不隱藏
       if (nav && !document.body.classList.contains('nav-drawer-open')) {
         const goingDown = y > lastY + 4;
         const goingUp = y < lastY - 4;
@@ -135,6 +155,7 @@ export function useInteractiveEffects(): void {
       lastY = y;
     }
 
+    // 綁定 passive 捲動監聽並立即同步初始進度
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     cleanups.push(() => {
@@ -143,9 +164,12 @@ export function useInteractiveEffects(): void {
     });
 
     // 7. 點擊／觸控古神印記擴散波紋
+    /** 指標按下事件處理：於點擊座標生成一次性擴散旋轉印記波紋 */
     function onPointerDown(e: PointerEvent): void {
       const target = e.target as HTMLElement | null;
+      // 點擊表單輸入元件時不干擾原生聚焦操作
       if (target?.closest('input, textarea, select')) return;
+      /** 印記波紋 DOM 元素 */
       const ring = createLayer('motion-sigil-ring');
       gsap.set(ring, { x: e.clientX, y: e.clientY, xPercent: -50, yPercent: -50, scale: 0.2, opacity: 0.75 });
       gsap.to(ring, {
@@ -156,6 +180,7 @@ export function useInteractiveEffects(): void {
         ease: 'power2.out',
         onComplete: () => ring.remove(),
       });
+      // 若為桌機光圈模式，點擊時給予光圈回彈縮放回饋
       if (cursorRing) {
         gsap.fromTo(cursorRing, { scale: 0.7 }, { scale: ringScale, duration: 0.4, ease: 'back.out(3)' });
       }
@@ -164,9 +189,12 @@ export function useInteractiveEffects(): void {
     cleanups.push(() => window.removeEventListener('pointerdown', onPointerDown));
 
     // 8. 滿版彈窗開啟動效：標題列下滑、內容區塊隨機自左／右／左下／右下／下方 5 方向進場（桌機與手機皆套用）
+    /** 偵測全站各類彈窗與燈箱之 CSS 選擇器 */
     const MODAL_SELECTOR = '.ui-fullscreen-modal, .modal-backdrop.open, .symbol-zoom-overlay';
+    /** 彈窗掃描 rAF 節流句柄 */
     let modalRaf: number | null = null;
 
+    /** 隨機自 5 個進場方向（左、右、左下、右下、下）挑選一個起點偏移向量 */
     function pickModalEntryOffset(mobile: boolean): { x: number; y: number } {
       const h = mobile ? 44 : 88;
       const v = mobile ? 52 : 76;
@@ -180,10 +208,12 @@ export function useInteractiveEffects(): void {
       return dirs[Math.floor(Math.random() * dirs.length)];
     }
 
+    /** 對新開啟的彈窗執行標題列、內部區塊與頁尾的錯落進場時間軸動畫 */
     function animateModal(modal: HTMLElement): void {
       const mobile = window.innerWidth < 768;
       const header = modal.querySelector<HTMLElement>('.ui-fs-header, .modal-header, .symbol-zoom-topbar');
       const footer = modal.querySelector<HTMLElement>('.ui-fs-footer');
+      /** 最多擷取前 24 個內容區塊套用錯落進場，兼顧流暢度 */
       const blocks = Array.from(
         modal.querySelectorAll<HTMLElement>(
           '.ui-fs-body-inner > section > *, .ui-fs-body-inner > *:not(section), .modal-body > *, .backup-body > *, .symbol-zoom-stage, .symbol-zoom-nav',
@@ -207,6 +237,7 @@ export function useInteractiveEffects(): void {
       }
     }
 
+    /** 掃描 DOM 中新出現或重新開啟的彈窗並觸發進場動畫 */
     function scanModals(): void {
       modalRaf = null;
       // 已關閉的常駐彈窗清除旗標，下次開啟可再次播放
@@ -220,6 +251,7 @@ export function useInteractiveEffects(): void {
       });
     }
 
+    /** 監聽 document.body 子樹與 class 變動，自動捕捉各類彈窗開啟時機 */
     const modalObserver = new MutationObserver(() => {
       if (modalRaf === null) modalRaf = requestAnimationFrame(scanModals);
     });
@@ -227,29 +259,43 @@ export function useInteractiveEffects(): void {
     cleanups.push(() => modalObserver.disconnect());
 
     // 以下為桌機精細指標專屬特效
+    /** 游標光圈 DOM 參照（觸控裝置維持 null） */
     let cursorRing: HTMLDivElement | null = null;
+    /** 游標光圈目前目標縮放倍率（懸停互動目標時放大為 1.85） */
     let ringScale = 1;
+    // 非精細指標裝置（手機／平板）到此結束，不建立游標跟隨與 3D 傾斜特效
     if (!fine) return;
 
     // 3. 提燈光暈與游標光圈
+    /** 柔和提燈光暈圖層 */
     const lantern = createLayer('motion-lantern');
     cursorRing = createLayer('motion-cursor-ring');
+    /** 游標餘燼粒子容器圖層 */
     const emberLayer = createLayer('motion-ember-layer');
     gsap.set([lantern, cursorRing], { xPercent: -50, yPercent: -50, opacity: 0 });
 
+    /** 提燈與光圈的高效能平滑插值更新器 */
     const lanternX = gsap.quickTo(lantern, 'x', { duration: 0.9, ease: 'power3.out' });
     const lanternY = gsap.quickTo(lantern, 'y', { duration: 0.9, ease: 'power3.out' });
     const ringX = gsap.quickTo(cursorRing, 'x', { duration: 0.22, ease: 'power3.out' });
     const ringY = gsap.quickTo(cursorRing, 'y', { duration: 0.22, ease: 'power3.out' });
 
+    /** 游標特效是否已淡入顯示 */
     let cursorVisible = false;
+    /** 游標目前是否正懸停於可互動元素上 */
     let hoveringInteractive = false;
+    /** 目前正套用磁吸位移的按鈕元素 */
     let magnetEl: HTMLElement | null = null;
+    /** 目前正套用 3D 傾斜的卡片元素 */
     let tiltEl: HTMLElement | null = null;
+    /** 目前 3D 傾斜卡片內部的提燈反光層元素 */
     let tiltGlare: HTMLElement | null = null;
+    /** 上一次生成餘燼粒子的時間戳記（ms） */
     let lastEmberAt = 0;
+    /** 目前畫面上存活中的餘燼粒子數量（上限 54 顆防爆量） */
     let activeEmbers = 0;
 
+    /** 將磁吸按鈕以彈性回彈恢復原位並清除 inline transform */
     function resetMagnet(): void {
       if (!magnetEl) return;
       const el = magnetEl;
@@ -266,6 +312,7 @@ export function useInteractiveEffects(): void {
       });
     }
 
+    /** 將 3D 傾斜卡片彈性歸正並淡出反光層 */
     function resetTilt(): void {
       if (!tiltEl) return;
       const el = tiltEl;
@@ -286,6 +333,7 @@ export function useInteractiveEffects(): void {
       if (glare) gsap.to(glare, { opacity: 0, duration: 0.35 });
     }
 
+    /** 確保目標卡片內存在提燈反光層（懶建立，避免預先汙染大量卡片 DOM） */
     function ensureGlare(el: HTMLElement): HTMLElement {
       let glare = el.querySelector<HTMLElement>(':scope > .motion-tilt-glare');
       if (!glare) {
@@ -297,14 +345,19 @@ export function useInteractiveEffects(): void {
       return glare;
     }
 
+    /** 於游標座標生成 1 顆向上飄散的餘燼火星粒子（首頁 Hero 可開啟 intense 強火力模式） */
     function spawnEmber(x: number, y: number, intense = false): void {
+      // 限制同時存活粒子數，避免高速甩動滑鼠時造成大量 DOM 負擔
       if (activeEmbers >= 54) return;
       activeEmbers += 1;
       const ember = document.createElement('span');
       ember.className = intense ? 'motion-ember motion-ember-intense' : 'motion-ember';
       emberLayer.appendChild(ember);
+      /** 隨機水平飄移距離 */
       const drift = (Math.random() - 0.5) * (intense ? 96 : 68);
+      /** 隨機上升高度 */
       const rise = (intense ? 78 : 50) + Math.random() * (intense ? 115 : 80);
+      /** 隨機初始縮放尺寸 */
       const size = (intense ? 0.85 : 0.52) + Math.random() * (intense ? 1.15 : 0.88);
       gsap.fromTo(
         ember,
@@ -324,10 +377,13 @@ export function useInteractiveEffects(): void {
       );
     }
 
+    /** 全站事件委派之滑鼠移動處理：同步提燈、光圈、磁吸、3D 傾斜與餘燼粒子 */
     function onPointerMove(e: PointerEvent): void {
+      // 僅處理滑鼠指標，排除觸控或觸控筆事件
       if (e.pointerType !== 'mouse') return;
       const { clientX: x, clientY: y } = e;
 
+      // 首次偵測滑鼠移動時直接定位並淡入提燈與光圈
       if (!cursorVisible) {
         cursorVisible = true;
         gsap.set([lantern, cursorRing], { x, y });
@@ -414,6 +470,7 @@ export function useInteractiveEffects(): void {
       }
     }
 
+    /** 滑鼠移出瀏覽器視窗時隱藏提燈光圈並歸位磁吸／傾斜狀態 */
     function onPointerLeaveWindow(): void {
       cursorVisible = false;
       gsap.to([lantern, cursorRing], { opacity: 0, duration: 0.4 });
@@ -421,6 +478,7 @@ export function useInteractiveEffects(): void {
       resetTilt();
     }
 
+    // 註冊文件層級事件委派與清理回呼
     document.addEventListener('pointermove', onPointerMove, { passive: true });
     document.documentElement.addEventListener('pointerleave', onPointerLeaveWindow);
     cleanups.push(() => {
@@ -432,6 +490,7 @@ export function useInteractiveEffects(): void {
     });
   }
 
+  /** App 掛載完成後啟動互動特效引擎（若使用者啟用減少動態偏好則完全跳過） */
   onMounted(() => {
     if (typeof window === 'undefined' || prefersReducedMotion()) return;
     init();
@@ -452,6 +511,7 @@ export function useInteractiveEffects(): void {
     },
   );
 
+  /** App 卸載時銷毀所有觸發器與全域事件監聽 */
   onUnmounted(() => {
     footerTrigger?.kill();
     cleanups.forEach((fn) => fn());

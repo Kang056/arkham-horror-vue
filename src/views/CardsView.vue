@@ -59,24 +59,31 @@ const {
 // 4. 全域彈窗控制器（連結圖鑑篩選序作為上一張／下一張來源）
 const { setFilteredIdsSource, openCardModal } = useModals();
 
+/** 元件掛載時，將圖鑑目前篩選後的卡牌 ID 陣列註冊至全域彈窗，以支援左右切換瀏覽 */
 onMounted(() => {
   setFilteredIdsSource(filteredIds);
 });
 
-// 5. /cards 路由 Query 雙向同步與 GSAP 捲動進場動效
+// 5. 啟用 /cards 路由 Query 參數與篩選狀態之雙向同步
 useCardsUrlSync();
 
+/** 供 GSAP 捲動進場動效掃描的根節點參考 */
 const cardsMotionRef = ref<HTMLElement | null>(null);
+/** 註冊捲動進場動效並取得重新整理函式 */
 const { refreshMotion } = useScrollMotion(cardsMotionRef);
 
+/** 監聽篩選結果列表與檢視模式變動，非同步重新整理捲動進場動效位置 */
 watch([filteredIds, view], () => {
   void refreshMotion();
 });
 </script>
 
 <template>
+  <!-- 卡牌速查手冊外層容器（供 GSAP 捲動動效偵測與工具頁統一骨架樣式） -->
   <div ref="cardsMotionRef" class="cards-page tool-page-shell">
+    <!-- 主內容區容器（固定最大寬度並移除額外內距） -->
     <main class="tool-page-container cards-page-main">
+      <!-- 頂部搜尋與快速切換工具列（搜尋框、篩選開關、僅看收藏、圖示與文字顯示偏好） -->
       <AppTopbar
         :search="search"
         :active-filter-count="activeFilterCount"
@@ -92,11 +99,13 @@ watch([filteredIds, view], () => {
         @toggle-hide-icon-text="toggleHideIconText"
       />
 
+      <!-- 已套用的篩選條件標籤列（點擊單一標籤可快速移除該條件） -->
       <ActiveFilterChips
         :filters="activeFilters"
         @remove="clearSingleFilter"
       />
 
+      <!-- 六維條件篩選抽屜／面板（產品、角色、職階、類型、欄位、功能） -->
       <FilterPanel
         :filters-open="filtersOpen"
         :product="product"
@@ -113,6 +122,7 @@ watch([filteredIds, view], () => {
         @reset-filters="resetAllFilters"
       />
 
+      <!-- 目錄統計、重設條件、排序方式與檢視模式切換工具列 -->
       <CatalogToolbar
         data-motion="fade-up"
         :shown-count="shownCount"
@@ -125,6 +135,7 @@ watch([filteredIds, view], () => {
         @update:view="view = $event"
       />
 
+      <!-- 卡牌清單網格（支援分批虛擬捲動、詳細檢視彈窗與收藏切換） -->
       <CardGrid
         :cards="filteredCards"
         :view="view"
@@ -137,6 +148,7 @@ watch([filteredIds, view], () => {
 </template>
 
 <style scoped>
+/* 卡牌頁主容器：覆寫預設內距，讓頂部工具列與網格貼齊外層排版 */
 .cards-page-main {
   padding: 0;
 }

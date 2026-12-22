@@ -1,8 +1,11 @@
 <script setup lang="ts">
 /**
- * 全站共用漂浮餘燼微光粒子層（原 HeroScene 8 顆調多 2 倍至 24 顆，套用於全系統所有頁面）
+ * @file 全站共用漂浮餘燼微光粒子層元件（GlobalEmbers）
+ * 源自 HeroScene 的漂浮餘燼擴充至 24 顆並套用於全系統所有頁面。
  * 僅使用 GPU 加速的 transform / opacity，並於 prefers-reduced-motion 自動停用。
  */
+
+/** 24 顆固定分佈之餘燼粒子設定陣列（座標百分比、負值動畫延遲以錯開初始進度、飄升週期與縮放倍率） */
 const globalEmberParticles = [
   { id: 1, left: '6%', top: '78%', delay: '0s', duration: '9.2s', scale: 0.95 },
   { id: 2, left: '12%', top: '52%', delay: '-2.1s', duration: '11.4s', scale: 0.8 },
@@ -32,7 +35,9 @@ const globalEmberParticles = [
 </script>
 
 <template>
+  <!-- 全站固定餘燼粒子裝飾層（完全穿透點擊且對螢幕閱讀器隱藏） -->
   <div class="global-embers-layer" aria-hidden="true">
+    <!-- 單顆漂浮餘燼光點：透過內聯樣式注入各自起始位置、延遲、週期與縮放變數 -->
     <span
       v-for="p in globalEmberParticles"
       :key="p.id"
@@ -49,6 +54,7 @@ const globalEmberParticles = [
 </template>
 
 <style scoped>
+/* 全螢幕固定裝飾層容器：不攔截任何滑鼠或觸控事件 */
 .global-embers-layer {
   position: fixed;
   inset: 0;
@@ -57,6 +63,7 @@ const globalEmberParticles = [
   overflow: hidden;
 }
 
+/* 單顆餘燼粒子光點樣式（徑向暖金微光 + GPU 合成加速） */
 .global-ember-particle {
   position: absolute;
   width: 5px;
@@ -70,6 +77,7 @@ const globalEmberParticles = [
   animation-iteration-count: infinite;
 }
 
+/* 餘燼斜向右上方緩慢飄升並淡出之關鍵影格（僅使用 transform 與 opacity） */
 @keyframes globalEmberRise {
   0% {
     transform: translate3d(0, 14px, 0) scale(calc(var(--ember-scale, 1) * 0.65));
@@ -87,6 +95,7 @@ const globalEmberParticles = [
   }
 }
 
+/* 手機或粗指標觸控裝置斷點：隱藏後半部 12 顆粒子以節省 GPU 合成層與耗電 */
 @media (max-width: 767px), (pointer: coarse) {
   /* 手機／觸控裝置減半 GPU 合成層數量以降低發熱與耗電，仍保留漂浮餘燼氛圍 */
   .global-ember-particle:nth-child(n + 13) {
@@ -94,10 +103,13 @@ const globalEmberParticles = [
   }
 }
 
+/* 無障礙減少動態偏好：完全隱藏餘燼層並停用動畫 */
 @media (prefers-reduced-motion: reduce) {
+  /* 隱藏外層粒子容器 */
   .global-embers-layer {
     display: none;
   }
+  /* 停用單顆粒子關鍵影格動畫 */
   .global-ember-particle {
     animation: none;
   }

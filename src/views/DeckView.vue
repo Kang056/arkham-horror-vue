@@ -51,6 +51,7 @@ const {
 // 2. 全域彈窗控制（設定組牌頁卡牌檢視順序）
 const { setFilteredIdsSource, openCardModal } = useModals();
 
+/** 彙整組牌頁可檢視的卡牌 ID 順序（先列所有調查員，再列目前篩選出的合法卡牌，並去除重複） */
 const deckInspectIds = computed<string[]>(() => {
   const seen = new Set<string>();
   const ids: string[] = [];
@@ -69,11 +70,12 @@ const deckInspectIds = computed<string[]>(() => {
   return ids;
 });
 
+/** 元件掛載時，將組牌頁檢視清單註冊至全域彈窗以供左右切換瀏覽 */
 onMounted(() => {
   setFilteredIdsSource(deckInspectIds);
 });
 
-// 3. /deck 路由分享連結預覽與狀態同步
+// 3. /deck 路由分享連結預覽（唯讀預覽資料、錯誤訊息與確認匯入／關閉動作）與狀態同步
 const {
   sharedPreview,
   shareError,
@@ -81,17 +83,22 @@ const {
   dismissSharedPreview,
 } = useDeckUrlSync();
 
-// 4. GSAP 捲動進場動效
+// 4. GSAP 捲動進場動效容器與初始化
+/** 供 GSAP 捲動進場動效掃描的根節點參考 */
 const deckMotionRef = ref<HTMLElement | null>(null);
 useScrollMotion(deckMotionRef);
 </script>
 
 <template>
+  <!-- 調查員組牌器主視圖容器 -->
   <main ref="deckMotionRef" class="deck-page tool-page-shell">
+    <!-- 工具頁統一寬度內容區 -->
     <div class="tool-page-container deck-page-main">
       <!-- 統一扁平化工具頁標頭（無多餘外盒） -->
       <section class="tool-page-header" aria-labelledby="deckPageHeading">
+        <!-- 標頭水平排列列 -->
         <div class="tool-page-head-row">
+          <!-- 標題群組文字進場區塊 -->
           <div data-motion="text-group">
             <span class="tool-page-eyebrow" data-motion="text-line">DECK BUILDER · 調查員牌庫建構</span>
             <h1 id="deckPageHeading" class="tool-page-title" data-motion="split-chars">調查員組牌器</h1>
@@ -102,17 +109,19 @@ useScrollMotion(deckMotionRef);
         </div>
       </section>
 
-      <!-- 分享牌組連結格式錯誤提示 -->
+      <!-- 分享牌組連結格式錯誤提示橫幅 -->
       <section
         v-if="shareError"
         class="share-banner share-banner-error"
         id="sharedDeckErrorBanner"
         role="alert"
       >
+        <!-- 錯誤訊息文字說明區塊 -->
         <div class="share-banner-info">
           <strong>無法載入分享牌組</strong>
           <p>{{ shareError }}</p>
         </div>
+        <!-- 錯誤提示操作按鈕列 -->
       <div class="share-banner-actions">
         <button
           type="button"
@@ -133,10 +142,13 @@ useScrollMotion(deckMotionRef);
       role="region"
       aria-label="分享牌組預覽"
     >
+      <!-- 分享牌組摘要資訊區塊 -->
       <div class="share-banner-info">
+        <!-- 分享牌組名稱標題 -->
         <div class="share-banner-title">
           收到分享牌組預覽：<strong>{{ sharedPreview.deck.name || '未命名分享牌組' }}</strong>
         </div>
+        <!-- 分享牌組調查員、張數與經驗值統計資訊列 -->
         <div class="share-banner-meta">
           <span>調查員：{{ sharedPreview.investigatorName }}</span>
           <span>· 主牌庫 {{ sharedPreview.stats.mainCount }} 張</span>
@@ -147,6 +159,7 @@ useScrollMotion(deckMotionRef);
           <span>· {{ sharedPreview.stats.totalXp }} XP</span>
         </div>
       </div>
+      <!-- 分享牌組匯入與關閉操作按鈕列 -->
       <div class="share-banner-actions">
         <button
           type="button"
@@ -167,7 +180,7 @@ useScrollMotion(deckMotionRef);
       </div>
     </section>
 
-    <!-- 嵌入式組牌工作區 -->
+    <!-- 嵌入式組牌工作區（內嵌模式掛載 DeckBuilderModal 完整功能） -->
     <DeckBuilderModal
       :is-open="true"
       :embedded="true"
@@ -213,10 +226,12 @@ useScrollMotion(deckMotionRef);
 </template>
 
 <style scoped>
+/* 組牌頁主內容區：移除額外內距，交由外層工具頁骨架控制間距 */
 .deck-page-main {
   padding: 0;
 }
 
+/* 分享牌組橫幅基底樣式（資訊與操作按鈕水平兩端對齊） */
 .share-banner {
   display: flex;
   flex-wrap: wrap;
@@ -227,17 +242,20 @@ useScrollMotion(deckMotionRef);
   border-radius: 14px;
 }
 
+/* 分享牌組預覽橫幅（暖金漸層底色與金色邊框） */
 .share-banner-preview {
   background: linear-gradient(135deg, rgba(217, 174, 95, 0.16), rgba(29, 33, 45, 0.96));
   border: 1px solid rgba(217, 174, 95, 0.55);
 }
 
+/* 分享牌組錯誤提示橫幅（警示紅底色與邊框） */
 .share-banner-error {
   background: rgba(239, 68, 68, 0.14);
   border: 1px solid rgba(239, 68, 68, 0.5);
   color: #fecaca;
 }
 
+/* 分享橫幅左側文字資訊區塊 */
 .share-banner-info {
   display: flex;
   flex-direction: column;
@@ -246,20 +264,24 @@ useScrollMotion(deckMotionRef);
   flex: 1 1 280px;
 }
 
+/* 分享橫幅內的說明段落 */
 .share-banner-info p {
   margin: 0;
   font-size: 13px;
 }
 
+/* 分享牌組預覽標題列 */
 .share-banner-title {
   font-size: 14.5px;
   color: var(--text);
 }
 
+/* 分享牌組預覽標題中的強調牌組名稱 */
 .share-banner-title strong {
   color: var(--gold);
 }
 
+/* 分享牌組摘要統計資訊列（調查員、張數、XP） */
 .share-banner-meta {
   display: flex;
   flex-wrap: wrap;
@@ -268,12 +290,14 @@ useScrollMotion(deckMotionRef);
   color: var(--text-soft);
 }
 
+/* 分享橫幅右側操作按鈕列 */
 .share-banner-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
+/* 分享橫幅主要操作按鈕（匯入為新牌組，採暖金羊皮紙主色按鈕） */
 .share-btn-primary {
   min-height: 40px;
   padding: 0 16px;
@@ -287,6 +311,7 @@ useScrollMotion(deckMotionRef);
   cursor: pointer;
 }
 
+/* 分享橫幅次要操作按鈕（關閉預覽／提示，採深青綠強調按鈕） */
 .share-btn-secondary {
   min-height: 40px;
   padding: 0 16px;
@@ -300,6 +325,7 @@ useScrollMotion(deckMotionRef);
   cursor: pointer;
 }
 
+/* 分享橫幅主／次按鈕懸停提亮效果 */
 .share-btn-primary:hover,
 .share-btn-secondary:hover {
   filter: brightness(1.07);

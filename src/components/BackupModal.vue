@@ -17,24 +17,35 @@ import {
   generateDeckShareUrl,
 } from '../utils/backupCodec';
 
+/** 全站彈窗管理 Composable（控制備份彈窗開啟與關閉） */
 const { backupModalOpen, closeBackupModal } = useModals();
+/** 收藏卡牌管理 Composable（取得收藏集合、數量與整批替換方法） */
 const { favorites, favCount, replaceFavorites } = useFavorites();
+/** 顯示偏好管理 Composable（控制圖示與文字隱藏偏好） */
 const { hideIcons, hideIconText, replaceDisplayPreferences } = useDisplayPreferences();
+/** 組牌器管理 Composable（取得已存牌組、當前編輯牌組、標題格式化與匯入方法） */
 const { decks, activeDeck, getDeckDisplayTitle, importDecks } = useDeckBuilder();
 
 /** 匯入區原始加密備份字串 */
 const rawImportText = ref<string>('');
 /** 匯出區最新產生的 AES-256-GCM 加密字串 */
 const exportedEncryptedText = ref<string>('');
-/** 非同步解密驗證狀態與結果 */
+/** 非同步解密驗證中旗標 */
 const isDecrypting = ref<boolean>(false);
+/** 解密與資料結構校驗後的預覽結果 */
 const parsedPreview = ref<BackupValidationResult | null>(null);
+/** 非同步解密請求序號（避免快速連續貼上時舊請求覆蓋新結果） */
 let decryptReqSeq = 0;
 
+/** 匯入還原操作回饋訊息 */
 const importStatusMsg = ref<string>('');
+/** 匯入回饋狀態樣式類型（成功／錯誤／空） */
 const importStatusType = ref<'success' | 'error' | ''>('');
+/** 加密匯出操作回饋訊息 */
 const exportStatusMsg = ref<string>('');
+/** 剪貼簿複製操作回饋訊息 */
 const copyStatusMsg = ref<string>('');
+/** 區塊三單副牌組分享下拉選單目前選取之牌組 ID */
 const selectedExportDeckId = ref<string>('');
 
 /** 監聽匯入輸入內容，非同步以 AES-256-GCM 解密並驗證備份結構 */
@@ -193,6 +204,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
 </script>
 
 <template>
+  <!-- 資料備份與牌組分享滿版彈窗背景遮罩 -->
   <div
     id="backupModal"
     class="modal-backdrop backup-backdrop"
@@ -202,7 +214,9 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
     aria-labelledby="backupModalTitle"
     @click="onBackdropClick"
   >
+    <!-- 彈窗滿版主面板 -->
     <div class="modal-sheet backup-sheet">
+      <!-- 彈窗頂部標頭列（標題與關閉按鈕） -->
       <div class="modal-header">
         <h2 id="backupModalTitle" class="modal-title">資料備份與牌組分享</h2>
         <button
@@ -217,6 +231,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
         </button>
       </div>
 
+      <!-- 彈窗可捲動內容主體（包含三大備份與分享功能區塊） -->
       <div class="modal-body backup-body">
         <!-- 區塊一：AES-256-GCM 加密完整備份匯出 -->
         <section class="backup-section">
@@ -225,6 +240,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
             將您目前儲存的所有牌組（{{ decks.length }} 副）、收藏卡牌（{{ favCount }} 張）與顯示偏好以
             <strong>AES-256-GCM</strong> 加密為純文字字串，支援下載加密檔或直接複製轉移至其他裝置。
           </p>
+          <!-- 匯出下載／複製加密字串按鈕列與狀態回饋 -->
           <div class="backup-actions-row">
             <button
               id="backupExportJsonBtn"
@@ -246,6 +262,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
               {{ exportStatusMsg }}
             </span>
           </div>
+          <!-- 產生的加密字串唯讀預覽文字框 -->
           <textarea
             v-if="exportedEncryptedText"
             id="backupEncryptedOutput"
@@ -260,6 +277,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
         <!-- 區塊二：AES-256-GCM 加密匯入還原 -->
         <section class="backup-section">
           <h3 class="backup-section-title">2. 匯入加密備份還原（自動 AES-256-GCM 解密）</h3>
+          <!-- 選擇本機加密備份檔案上傳列 -->
           <div class="backup-upload-row">
             <label for="backupFileInput" class="backup-file-label">
               選擇加密備份檔案 (.txt)
@@ -273,6 +291,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
             />
           </div>
 
+          <!-- 手動貼上加密備份字串輸入區 -->
           <label for="backupJsonInput" class="backup-field-label">
             或直接貼上 AES-256-GCM 加密備份字串（系統將自動解密驗證）：
           </label>
@@ -284,28 +303,34 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
             placeholder="AHC-ENC-V1...."
           />
 
+          <!-- 非同步解密進行中提示框 -->
           <div v-if="isDecrypting" class="backup-preview-box">
             <div class="backup-desc">正在進行 AES-256-GCM 解密與規則校驗...</div>
           </div>
 
+          <!-- 解密完成後之驗證預覽框（顯示成功摘要、警告清單或錯誤訊息） -->
           <div v-else-if="parsedPreview" class="backup-preview-box">
             <template v-if="parsedPreview.ok">
+              <!-- 解密驗證成功摘要 -->
               <div class="backup-preview-ok">
                 AES-256-GCM 解密成功：包含 <strong>{{ parsedPreview.payload.decks.length }}</strong> 副牌組、
                 <strong>{{ parsedPreview.payload.favorites.length }}</strong> 張收藏卡牌
                 <span v-if="parsedPreview.payload.displayPreferences">、顯示偏好設定</span>
               </div>
+              <!-- 非致命性相容或資料清洗警告清單 -->
               <ul v-if="parsedPreview.warnings.length > 0" class="backup-warnings">
                 <li v-for="(warn, idx) in parsedPreview.warnings" :key="idx">
                   {{ warn }}
                 </li>
               </ul>
             </template>
+            <!-- 解密或格式驗證失敗訊息 -->
             <div v-else class="backup-preview-err">
               ✕ {{ parsedPreview.error }}
             </div>
           </div>
 
+          <!-- 合併匯入與完整覆蓋還原操作按鈕列 -->
           <div class="backup-actions-row">
             <button
               id="backupImportMergeBtn"
@@ -326,6 +351,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
               完整覆蓋還原
             </button>
           </div>
+          <!-- 匯入執行結果回饋訊息 -->
           <p v-if="importStatusMsg" class="backup-feedback" :class="importStatusType">
             {{ importStatusMsg }}
           </p>
@@ -334,6 +360,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
         <!-- 區塊三：單副牌組純文字與分享連結 -->
         <section class="backup-section">
           <h3 class="backup-section-title">3. 單副牌組純文字牌表與分享連結</h3>
+          <!-- 目標分享牌組下拉選單列 -->
           <div class="backup-share-select-row">
             <label for="backupShareDeckSelect" class="backup-field-label">選擇牌組：</label>
             <select
@@ -351,6 +378,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
             </select>
           </div>
 
+          <!-- 壓縮分享連結欄位與一鍵複製按鈕 -->
           <label for="backupShareUrlInput" class="backup-field-label">壓縮分享連結：</label>
           <div class="backup-share-url-row">
             <input
@@ -371,6 +399,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
             </button>
           </div>
 
+          <!-- 純文字牌表唯讀預覽區 -->
           <label for="backupDeckTextPreview" class="backup-field-label">純文字牌表預覽：</label>
           <textarea
             id="backupDeckTextPreview"
@@ -380,6 +409,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
             :value="deckTextPreview"
             aria-label="單副牌組純文字牌表"
           />
+          <!-- 複製純文字牌表按鈕列與複製結果回饋 -->
           <div class="backup-actions-row">
             <button
               id="backupCopyTextBtn"
@@ -400,6 +430,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
 </template>
 
 <style scoped>
+/* 備份彈窗全螢幕背景遮罩（預設隱藏） */
 .backup-backdrop {
   position: fixed;
   inset: 0;
@@ -411,10 +442,12 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
   padding: 0;
 }
 
+/* 彈窗開啟狀態顯示為彈性容器 */
 .backup-backdrop.open {
   display: flex;
 }
 
+/* 滿版彈窗主容器（相容行動裝置動態視窗高度 dvh） */
 .backup-sheet {
   width: 100vw;
   max-width: 100vw;
@@ -430,6 +463,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
   overflow: hidden;
 }
 
+/* 彈窗頂部標頭列（含安全區域內距） */
 .modal-header {
   display: flex;
   align-items: center;
@@ -441,6 +475,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
   flex-shrink: 0;
 }
 
+/* 彈窗主標題文字 */
 .modal-title {
   margin: 0;
   font-size: 16.5px;
@@ -448,6 +483,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
   color: var(--text);
 }
 
+/* 彈窗右上角關閉按鈕 */
 .modal-btn {
   height: 34px;
   min-width: 34px;
@@ -464,6 +500,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
   justify-content: center;
 }
 
+/* 關閉按鈕懸停與鍵盤聚焦金色高亮 */
 .modal-btn:hover,
 .modal-btn:focus-visible {
   border-color: var(--gold);
@@ -471,6 +508,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
   outline: none;
 }
 
+/* 彈窗可捲動內容主體 */
 .backup-body {
   flex: 1 1 auto;
   overflow-y: auto;
@@ -480,6 +518,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
   gap: 14px;
 }
 
+/* 單一功能區段卡片外框 */
 .backup-section {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -490,6 +529,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
   gap: 10px;
 }
 
+/* 功能區段金色標題 */
 .backup-section-title {
   margin: 0;
   font-size: 14px;
@@ -497,6 +537,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
   color: var(--gold);
 }
 
+/* 功能區段說明段落 */
 .backup-desc {
   margin: 0;
   font-size: 13px;
@@ -504,12 +545,14 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
   line-height: 1.5;
 }
 
+/* 表單欄位上方小標籤 */
 .backup-field-label {
   font-size: 12px;
   font-weight: 600;
   color: var(--text-muted);
 }
 
+/* 檔案上傳按鈕橫列容器 */
 .backup-upload-row {
   display: flex;
   align-items: center;
@@ -517,6 +560,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
   gap: 10px;
 }
 
+/* 偽裝成虛線按鈕的檔案選擇器標籤 */
 .backup-file-label {
   display: inline-flex;
   align-items: center;
@@ -531,11 +575,13 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
   cursor: pointer;
 }
 
+/* 檔案選擇標籤懸停金色高亮 */
 .backup-file-label:hover {
   border-color: var(--gold);
   color: var(--gold);
 }
 
+/* 視覺隱藏原生 file input（保留無障礙與 label 聯動） */
 .backup-file-input {
   position: absolute;
   width: 1px;
@@ -545,6 +591,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
   pointer-events: none;
 }
 
+/* 多行文字框、單行輸入框與下拉選單共用樣式 */
 .backup-textarea,
 .backup-input,
 .backup-select {
@@ -558,11 +605,13 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
   font-family: inherit;
 }
 
+/* 加密字串與純文字牌表專用等寬字體設定 */
 .backup-textarea-mono {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   line-height: 1.45;
 }
 
+/* 輸入控制項聚焦金色邊框 */
 .backup-textarea:focus,
 .backup-input:focus,
 .backup-select:focus {
@@ -570,6 +619,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
   outline: none;
 }
 
+/* 解密驗證預覽狀態盒 */
 .backup-preview-box {
   background: rgba(15, 17, 23, 0.7);
   border: 1px solid var(--border);
@@ -578,14 +628,17 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
   font-size: 12.5px;
 }
 
+/* 解密驗證成功翡翠綠文字 */
 .backup-preview-ok {
   color: #6ee7b7;
 }
 
+/* 解密驗證失敗警示紅文字 */
 .backup-preview-err {
   color: #fca5a5;
 }
 
+/* 驗證警告項目清單 */
 .backup-warnings {
   margin: 6px 0 0;
   padding-left: 16px;
@@ -593,6 +646,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
   font-size: 12px;
 }
 
+/* 操作按鈕水平排列容器 */
 .backup-actions-row {
   display: flex;
   flex-wrap: wrap;
@@ -600,23 +654,27 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
   gap: 8px;
 }
 
+/* 單副牌組下拉選單垂直欄位組 */
 .backup-share-select-row {
   display: flex;
   flex-direction: column;
   gap: 5px;
 }
 
+/* 分享連結輸入框與複製按鈕並排列 */
 .backup-share-url-row {
   display: flex;
   gap: 8px;
   align-items: center;
 }
 
+/* 分享連結輸入框自動填滿剩餘寬度 */
 .backup-share-url-row .backup-input {
   flex: 1 1 auto;
   min-width: 0;
 }
 
+/* 備份彈窗通用按鈕樣式 */
 .backup-btn {
   padding: 7px 13px;
   border-radius: 9px;
@@ -630,6 +688,7 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
   transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
 }
 
+/* 通用按鈕啟用狀態下懸停與聚焦高亮 */
 .backup-btn:hover:not(:disabled),
 .backup-btn:focus-visible:not(:disabled) {
   border-color: var(--gold);
@@ -637,38 +696,45 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
   outline: none;
 }
 
+/* 按鈕停用狀態半透明與禁止游標 */
 .backup-btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
+/* 主要強調按鈕（金色半透明底色與邊框） */
 .backup-btn-primary {
   background: rgba(217, 174, 95, 0.16);
   border-color: rgba(217, 174, 95, 0.55);
   color: var(--gold);
 }
 
+/* 危險操作按鈕（完整覆蓋還原用紅調邊框與文字） */
 .backup-btn-danger {
   border-color: rgba(214, 69, 80, 0.5);
   color: #fda4af;
 }
 
+/* 危險按鈕啟用狀態下懸停強化紅色提示 */
 .backup-btn-danger:hover:not(:disabled) {
   border-color: #f43f5e;
   color: #ffe4e6;
   background: rgba(214, 69, 80, 0.16);
 }
 
+/* 操作結果回饋文字基底樣式 */
 .backup-feedback {
   margin: 0;
   font-size: 12.5px;
   font-weight: 600;
 }
 
+/* 成功回饋翡翠綠文字 */
 .backup-feedback.success {
   color: #6ee7b7;
 }
 
+/* 錯誤回饋警示紅文字 */
 .backup-feedback.error {
   color: #fca5a5;
 }

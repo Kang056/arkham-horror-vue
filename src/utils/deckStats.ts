@@ -1,3 +1,7 @@
+/**
+ * @file 牌組視覺化圖表統計純函式（Deck Chart Stats）
+ * 負責計算調查員牌組之費用曲線、卡牌類型佔比與五大技能檢定圖示分佈，供組牌器統計面板繪製圖表使用。
+ */
 import { CARDS } from '../data/cards';
 import type { Card, DeckChartStats, DeckItem } from '../types/card';
 import { isPermanentCard } from './deckRules';
@@ -51,10 +55,14 @@ export function calculateDeckChartStats(
   deck: DeckItem,
   allCards: Card[] = CARDS,
 ): DeckChartStats {
+  // 建立卡牌 ID → Card 物件的快速查詢表
   const cardMap = new Map<string, Card>(allCards.map((c) => [c.id, c]));
 
+  // 初始化各費用桶位（0～5+、X）計數器為 0
   const costMap = new Map<string, number>(COST_BUCKETS.map((b) => [b, 0]));
+  // 記錄各卡牌類型累計張數（支援、事件、技能、詭計等）
   const typeMap = new Map<string, number>();
+  // 記錄五種技能檢定圖示（意志／智力／力量／敏捷／萬能）的累計總顆數
   const skillMap: Record<'willpower' | 'intellect' | 'combat' | 'agility' | 'wild', number> = {
     willpower: 0,
     intellect: 0,
@@ -63,14 +71,19 @@ export function calculateDeckChartStats(
     wild: 0,
   };
 
+  // 累計牌組內所有非調查員卡牌的總張數（作為類型佔比的分母）
   let totalNonInvCards = 0;
 
+  // 逐一走訪牌組中每張卡牌與其投入張數
   for (const [cid, rawQty] of Object.entries(deck.cards || {})) {
+    // 轉為數字並略過 0 或負數項目
     const qty = Number(rawQty || 0);
     if (qty <= 0) continue;
+    // 查詢對應卡牌資料，忽略無效 ID 與調查員主卡
     const card = cardMap.get(cid);
     if (!card || card.type === '調查員') continue;
 
+    // 累加非調查員總張數
     totalNonInvCards += qty;
 
     // 1. 類型統計
@@ -80,8 +93,10 @@ export function calculateDeckChartStats(
     // 2. 費用曲線（排除永久卡與 cost === null 之無費用卡）
     if (!isPermanentCard(card) && card.cost !== null && card.cost !== undefined) {
       if (card.cost === 'X') {
+        // 可變費用統一歸入 'X' 桶位
         costMap.set('X', (costMap.get('X') || 0) + qty);
       } else if (typeof card.cost === 'number') {
+        // 5 費及以上歸入 '5+'，其餘取非負整數字串對應桶位
         const bucket = card.cost >= 5 ? '5+' : String(Math.max(0, Math.floor(card.cost)));
         if (costMap.has(bucket)) {
           costMap.set(bucket, (costMap.get(bucket) || 0) + qty);
@@ -92,6 +107,7 @@ export function calculateDeckChartStats(
     // 3. 技能檢定圖示分佈
     const iconsText = (card.icons || '').trim();
     if (iconsText && iconsText !== '—' && iconsText !== '無（不可投入）') {
+      // 以正則逐一擷取「技能名稱×數量」並乘上該卡投入張數
       for (const match of iconsText.matchAll(SKILL_ICON_RE)) {
         const label = match[1];
         const count = Number(match[2] || 0);
@@ -103,6 +119,7 @@ export function calculateDeckChartStats(
     }
   }
 
+  // 依固定費用順序組裝費用曲線陣列
   const costCurve = COST_BUCKETS.map((label) => ({
     label,
     count: costMap.get(label) || 0,
@@ -115,6 +132,7 @@ export function calculateDeckChartStats(
     ...Array.from(typeMap.keys()).filter((t) => !orderedTypes.has(t) && (typeMap.get(t) || 0) > 0),
   ];
 
+  // 計算每種出現類型的張數、四捨五入至小數第 1 位的佔比與對應色碼
   const typeBreakdown = allPresentTypes.map((type) => {
     const count = typeMap.get(type) || 0;
     const ratio =
@@ -127,6 +145,7 @@ export function calculateDeckChartStats(
     };
   });
 
+  // 依固定順序組裝五大技能檢定圖示統計清單
   const skillIcons = SKILL_ICON_CONFIG.map((cfg) => ({
     key: cfg.key,
     label: cfg.label,
@@ -134,8 +153,10 @@ export function calculateDeckChartStats(
     color: cfg.color,
   }));
 
+  // 加總全牌組所有技能檢定圖示之總顆數
   const totalSkillIcons = skillIcons.reduce((sum, item) => sum + item.count, 0);
 
+  // 回傳完整的牌組圖表統計結果
   return {
     costCurve,
     typeBreakdown,

@@ -7,48 +7,62 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { SYMBOL_GUIDE_ITEMS } from '../data/symbolGuide';
 import { renderGameIcons } from '../utils/iconRenderer';
 
+/** 元件接收屬性：符號速查彈窗開關狀態 */
 const props = defineProps<{
+  /** 彈窗目前是否開啟 */
   isOpen: boolean;
 }>();
 
+/** 元件觸發事件：通知父層關閉符號速查彈窗 */
 const emit = defineEmits<{
+  /** 關閉符號速查彈窗 */
   close: [];
 }>();
 
 /** 目前放大檢視中的資訊區塊索引（null 表示未開啟放大視圖） */
 const activeZoomIndex = ref<number | null>(null);
 
-/** 水平拖曳位移量（px）與拖曳中狀態 */
+/** 放大卡片目前的水平拖曳位移量（px） */
 const dragOffsetX = ref(0);
+/** 是否正處於滑鼠／觸控拖曳手勢中 */
 const isDragging = ref(false);
+/** 手勢按下當下的游標 X 座標 */
 const dragStartX = ref(0);
+/** 手勢按下當下的游標 Y 座標 */
 const dragStartY = ref(0);
+/** 手勢鎖定的移動軸向（'x' 水平切換 / 'y' 垂直捲動 / null 尚未判定） */
 const dragAxisLocked = ref<'x' | 'y' | null>(null);
+/** 目前追蹤中的指標識別碼，避免多點觸控互相干擾 */
 const activePointerId = ref<number | null>(null);
 
 /** 判定左右切換所需的拖曳距離門檻（px） */
 const SWIPE_THRESHOLD_PX = 50;
 
+/** 目前放大檢視對應的符號資料物件 */
 const activeZoomItem = computed(() => {
   if (activeZoomIndex.value === null) return null;
   return SYMBOL_GUIDE_ITEMS[activeZoomIndex.value] ?? null;
 });
 
+/** 是否存在上一個符號區塊 */
 const hasPrev = computed(
   () => activeZoomIndex.value !== null && activeZoomIndex.value > 0,
 );
+
+/** 是否存在下一個符號區塊 */
 const hasNext = computed(
   () =>
     activeZoomIndex.value !== null &&
     activeZoomIndex.value < SYMBOL_GUIDE_ITEMS.length - 1,
 );
 
+/** 放大卡片的即時位移動態樣式（拖曳中關閉 transition 以跟手，放開後平滑回彈） */
 const zoomCardStyle = computed(() => ({
   transform: `translate3d(${dragOffsetX.value}px, 0, 0)`,
   transition: isDragging.value ? 'none' : 'transform 0.22s ease',
 }));
 
-/** 外層速查彈窗關閉時同步關閉放大視圖 */
+/** 監聽外層速查彈窗開關：關閉時同步收起放大視圖 */
 watch(
   () => props.isOpen,
   (open) => {
@@ -58,7 +72,7 @@ watch(
   },
 );
 
-/** 點擊遮罩背景關閉符號速查彈窗 */
+/** 點擊遮罩背景關閉符號速查彈窗（忽略內部面板點擊） */
 function onBackdropClick(e: MouseEvent): void {
   if (e.target === e.currentTarget) {
     emit('close');
@@ -92,7 +106,7 @@ function goNextZoom(): void {
   resetDragState();
 }
 
-/** 重設拖曳狀態 */
+/** 重設所有拖曳相關狀態至初始值 */
 function resetDragState(): void {
   isDragging.value = false;
   dragOffsetX.value = 0;
@@ -107,8 +121,9 @@ function onZoomBackdropClick(e: MouseEvent): void {
   }
 }
 
-/** 開始滑鼠或觸控拖曳 */
+/** 開始滑鼠或觸控拖曳：記錄起始座標並嘗試捕獲指標事件 */
 function onPointerDown(e: PointerEvent): void {
+  // 僅回應滑鼠左鍵或觸控／手寫筆事件
   if (e.pointerType === 'mouse' && e.button !== 0) return;
   activePointerId.value = e.pointerId;
   dragStartX.value = e.clientX;
@@ -117,6 +132,7 @@ function onPointerDown(e: PointerEvent): void {
   dragOffsetX.value = 0;
   isDragging.value = true;
 
+  // 捕獲指標以確保移出卡片邊界仍能完整收到 move / up 事件
   const target = e.currentTarget as HTMLElement | null;
   if (target && typeof target.setPointerCapture === 'function') {
     try {
@@ -127,12 +143,13 @@ function onPointerDown(e: PointerEvent): void {
   }
 }
 
-/** 拖曳移動中即時更新卡片水平位移 */
+/** 拖曳移動中即時更新卡片水平位移，並於首尾邊界施加阻尼阻力 */
 function onPointerMove(e: PointerEvent): void {
   if (!isDragging.value || activePointerId.value !== e.pointerId) return;
   const dx = e.clientX - dragStartX.value;
   const dy = e.clientY - dragStartY.value;
 
+  // 移動超過 6px 後鎖定主軸方向，避免垂直捲動誤觸水平滑動
   if (!dragAxisLocked.value) {
     if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
     dragAxisLocked.value = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
@@ -145,11 +162,12 @@ function onPointerMove(e: PointerEvent): void {
   dragOffsetX.value = atBoundary ? dx * 0.28 : dx;
 }
 
-/** 結束拖曳並依位移門檻判定是否切換區塊 */
+/** 結束拖曳並依位移門檻判定是否切換至上一個／下一個區塊 */
 function onPointerUp(e: PointerEvent): void {
   if (!isDragging.value || activePointerId.value !== e.pointerId) return;
   const dx = dragOffsetX.value;
 
+  // 釋放指標捕獲
   const target = e.currentTarget as HTMLElement | null;
   if (target && typeof target.releasePointerCapture === 'function') {
     try {
@@ -159,6 +177,7 @@ function onPointerUp(e: PointerEvent): void {
     }
   }
 
+  // 水平拖曳達門檻時執行切換
   if (dragAxisLocked.value === 'x') {
     if (dx <= -SWIPE_THRESHOLD_PX && hasNext.value) {
       goNextZoom();
@@ -170,10 +189,11 @@ function onPointerUp(e: PointerEvent): void {
     }
   }
 
+  // 未達切換門檻則平滑回彈歸位
   resetDragState();
 }
 
-/** 放大視圖開啟時，優先攔截 Escape 與左右方向鍵 */
+/** 放大視圖開啟時，於捕獲階段優先攔截 Escape 與左右方向鍵（避免誤關外層速查彈窗） */
 function onWindowKeydown(e: KeyboardEvent): void {
   if (!props.isOpen || activeZoomIndex.value === null) return;
   if (e.key === 'Escape') {
@@ -191,16 +211,19 @@ function onWindowKeydown(e: KeyboardEvent): void {
   }
 }
 
+/** 掛載生命週期：於捕獲階段註冊全域鍵盤監聽 */
 onMounted(() => {
   window.addEventListener('keydown', onWindowKeydown, true);
 });
 
+/** 卸載生命週期：移除全域鍵盤監聽 */
 onUnmounted(() => {
   window.removeEventListener('keydown', onWindowKeydown, true);
 });
 </script>
 
 <template>
+  <!-- 常用符號速查彈窗全螢幕遮罩容器 -->
   <div
     class="modal-backdrop"
     :class="{ open: props.isOpen }"
@@ -210,7 +233,9 @@ onUnmounted(() => {
     aria-labelledby="symbolModalTitle"
     @click="onBackdropClick"
   >
+    <!-- 速查彈窗主面板 -->
     <div class="modal-sheet">
+      <!-- 彈窗頂部標題與關閉鈕 -->
       <div class="modal-header">
         <h2 class="modal-title" id="symbolModalTitle">常用符號與操作速查</h2>
         <button
@@ -223,9 +248,13 @@ onUnmounted(() => {
           ✕
         </button>
       </div>
+      <!-- 彈窗主體內容區（單欄網格排列） -->
       <div class="modal-body" style="grid-template-columns: 1fr;">
+        <!-- 操作提示說明文字 -->
         <p class="symbol-guide-hint">點擊任意區塊可放大顯示，並支援左右拖曳切換查看</p>
+        <!-- 18 張符號說明卡片網格清單 -->
         <div class="symbol-grid" id="symbolGrid">
+          <!-- 單張可點擊放大之符號說明卡片 -->
           <div
             v-for="(item, idx) in SYMBOL_GUIDE_ITEMS"
             :key="item.id"
@@ -254,12 +283,17 @@ onUnmounted(() => {
       aria-label="符號說明放大檢視"
       @click="onZoomBackdropClick"
     >
+      <!-- 放大檢視視窗外殼 -->
       <div class="symbol-zoom-shell">
+        <!-- 放大檢視頂部計數、操作提示與關閉按鈕列 -->
         <div class="symbol-zoom-topbar">
+          <!-- 目前檢視進度計數器 -->
           <span class="symbol-zoom-counter" id="symbolZoomCounter">
             {{ activeZoomIndex + 1 }} / {{ SYMBOL_GUIDE_ITEMS.length }}
           </span>
+          <!-- 拖曳手勢提示文字 -->
           <span class="symbol-zoom-tip">左右拖曳切換區塊</span>
+          <!-- 關閉放大檢視按鈕 -->
           <button
             type="button"
             class="modal-btn"
@@ -271,7 +305,9 @@ onUnmounted(() => {
           </button>
         </div>
 
+        <!-- 放大檢視卡片舞台容器 -->
         <div class="symbol-zoom-stage">
+          <!-- 支援 Pointer 拖曳之放大符號卡片 -->
           <div
             class="symbol-zoom-card"
             :class="{ dragging: isDragging }"
@@ -288,7 +324,9 @@ onUnmounted(() => {
           </div>
         </div>
 
+        <!-- 放大檢視底部上下切換按鈕列 -->
         <div class="symbol-zoom-nav">
+          <!-- 切換至上一個符號區塊按鈕 -->
           <button
             type="button"
             class="symbol-zoom-nav-btn"
@@ -298,6 +336,7 @@ onUnmounted(() => {
           >
             ‹ 上一個
           </button>
+          <!-- 切換至下一個符號區塊按鈕 -->
           <button
             type="button"
             class="symbol-zoom-nav-btn"

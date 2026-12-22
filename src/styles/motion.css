@@ -4,7 +4,7 @@
    - prefers-reduced-motion 時 JS 不會建立任何特效圖層
    ========================================================================== */
 
-/* 1. 頂部捲動進度條（暖金 → 深青綠漸層） */
+/* 1. 頂部捲動進度條（暖金 → 深青綠漸層，固定於視窗最上方以 scaleX 呈現進度） */
 .motion-progress {
   position: fixed;
   top: 0;
@@ -19,7 +19,7 @@
   pointer-events: none;
 }
 
-/* 2. 克蘇魯提燈光暈（游標跟隨柔光） */
+/* 2. 克蘇魯提燈光暈（跟隨滑鼠游標的柔和徑向光暈，使用 screen 混色模式） */
 .motion-lantern {
   position: fixed;
   top: 0;
@@ -40,7 +40,7 @@
   will-change: transform, opacity;
 }
 
-/* 3. 游標光圈（懸停互動元素時放大並轉為深青綠） */
+/* 3. 游標光圈（預設暖金色細圈，跟隨滑鼠移動） */
 .motion-cursor-ring {
   position: fixed;
   top: 0;
@@ -57,12 +57,13 @@
   transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
+/* 游標光圈懸停互動元素狀態（轉為深青綠強調色與半透明底色） */
 .motion-cursor-ring.is-hovering {
   border-color: rgba(42, 160, 154, 0.95);
   background-color: rgba(20, 94, 91, 0.16);
 }
 
-/* 4. 點擊／觸控古神印記擴散波紋 */
+/* 4. 點擊／觸控古神印記擴散波紋（點擊瞬間以虛線圓環向外擴散消散） */
 .motion-sigil-ring {
   position: fixed;
   top: 0;
@@ -78,7 +79,7 @@
   pointer-events: none;
 }
 
-/* 5. Hero 游標餘燼拖尾 */
+/* 5. Hero 游標餘燼拖尾覆蓋圖層（固定滿版承載所有動態餘燼粒子） */
 .motion-ember-layer {
   position: fixed;
   inset: 0;
@@ -87,6 +88,7 @@
   overflow: hidden;
 }
 
+/* 單顆預設餘燼粒子（暖金橘火光圓點） */
 .motion-ember {
   position: absolute;
   top: 0;
@@ -99,7 +101,7 @@
   will-change: transform, opacity;
 }
 
-/* 首頁 HeroScene 專用深色強火力餘燼（疊加於預設餘燼之上） */
+/* 首頁 HeroScene 專用深色強火力餘燼（較大尺寸與橘紅熾熱光暈，疊加於預設餘燼之上） */
 .motion-ember-intense {
   width: 10px;
   height: 10px;
@@ -115,7 +117,7 @@
     0 0 24px rgba(185, 28, 28, 0.65);
 }
 
-/* 6. 卡片 3D 傾斜＋提燈反光 */
+/* 6. 卡片 3D 傾斜＋提燈反光容器定位（確保內嵌反光層相對於各類卡片定位） */
 :where(
   .feature-card,
   .expansion-card,
@@ -132,6 +134,7 @@
   position: relative;
 }
 
+/* 3D 傾斜與磁吸互動啟用中狀態（由 GSAP 接管 transform，停用 CSS transform 過渡避免抖動） */
 .tilt-active,
 .magnet-active {
   /* 由 GSAP 接管 transform，移除 CSS transform 過渡避免雙重緩動抖動 */
@@ -139,6 +142,7 @@
   will-change: transform;
 }
 
+/* 卡片表面提燈高光反光層（依滑鼠座標 --glare-x / --glare-y 動態移動徑向亮斑） */
 .motion-tilt-glare {
   position: absolute;
   inset: 0;
@@ -155,19 +159,21 @@
   mix-blend-mode: screen;
 }
 
-/* 7. 標題逐字拆分動效 */
+/* 7. 標題逐字拆分動效：單一字元包裹層（支援獨立位移與淡入） */
 .motion-char {
   display: inline-block;
   will-change: transform, opacity;
 }
 
+/* 標題逐字拆分動效：空白字元佔位寬度 */
 .motion-char-space {
   display: inline-block;
   width: 0.3em;
 }
 
-/* 8. 手機版與觸控裝置：不顯示游標專屬圖層 */
+/* 8. 手機版與觸控裝置媒體查詢：停用滑鼠專屬特效圖層 */
 @media (hover: none), (pointer: coarse) {
+  /* 觸控裝置隱藏提燈光暈、游標光圈與餘燼拖尾層 */
   .motion-lantern,
   .motion-cursor-ring,
   .motion-ember-layer {
@@ -175,7 +181,9 @@
   }
 }
 
+/* 無障礙動態減弱偏好媒體查詢：強制隱藏全站所有動效覆蓋層 */
 @media (prefers-reduced-motion: reduce) {
+  /* 隱藏捲動進度條、提燈、游標光圈、印記波紋、餘燼層與卡片反光層 */
   .motion-progress,
   .motion-lantern,
   .motion-cursor-ring,

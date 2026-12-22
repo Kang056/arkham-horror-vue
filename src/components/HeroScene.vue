@@ -1,33 +1,56 @@
 <script setup lang="ts">
+/**
+ * @file 首頁多層視差與動態特效主視覺舞台（HeroScene）
+ * 以嚴格 16:9 舞台疊合背景、滿月光暈、三層角色去背群組、武器特效、三層詭譎雲霧與前景怪物，
+ * 搭配桌面端滑鼠微幅視差（rAF 節流 ±8px）與完整的 prefers-reduced-motion 無障礙動態停用機制。
+ */
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 
 // 相容 GitHub Pages 子路徑的 Hero 素材網址（全數壓縮為 WebP，附版本參數避免 CDN／瀏覽器載入舊版快取造成重疊）
+/** 靜態資源基底路徑 */
 const baseUrl = import.meta.env.BASE_URL || '/';
+/** Hero 圖檔版本查詢參數（強制刷新快取用） */
 const HERO_ASSET_VER = '20261222e';
+/** 底層暗夜城鎮背景圖路徑 */
 const heroBgSrc = `${baseUrl}img/hero/hero-bg.webp?v=${HERO_ASSET_VER}`;
+/** 去背滿月與月光光暈圖路徑 */
 const heroMoonSrc = `${baseUrl}img/hero/hero-moon.webp?v=${HERO_ASSET_VER}`;
+/** 丹妮拉・雷耶絲＋垂直樓梯合併去背圖路徑 */
 const heroDanielaLadderSrc = `${baseUrl}img/hero/hero-daniela-ladder.webp?v=${HERO_ASSET_VER}`;
+/** 丹妮拉・雷耶絲扳手斧獨立去背圖路徑 */
 const heroAxeSrc = `${baseUrl}img/hero/hero-axe.webp?v=${HERO_ASSET_VER}`;
+/** 丹妮拉・雷耶絲斧刃刀光發光圖路徑 */
 const heroAxeGlintSrc = `${baseUrl}img/hero/hero-axe-glint.webp?v=${HERO_ASSET_VER}`;
+/** 伊莎貝拉・巴恩斯＋平台欄杆＋喬・戴蒙德合併去背圖路徑 */
 const heroIsabellaJoeRailingSrc = `${baseUrl}img/hero/hero-isabella-joe-railing.webp?v=${HERO_ASSET_VER}`;
+/** 伊莎貝拉手槍槍口開槍火光圖路徑 */
 const heroMuzzleSrc = `${baseUrl}img/hero/hero-muzzle-flash.webp?v=${HERO_ASSET_VER}`;
+/** 下方黑袍邪教徒與前景巨型觸手怪物去背圖路徑 */
 const heroLowerCultistsSrc = `${baseUrl}img/hero/hero-lower-cultists.webp?v=${HERO_ASSET_VER}`;
+/** 詭譎翻湧雲霧素材圖路徑 */
 const heroFogSrc = `${baseUrl}img/hero/hero-fog.webp?v=${HERO_ASSET_VER}`;
+/** 前景空中怪物去背圖路徑 */
 const heroMonsterSrc = `${baseUrl}img/hero/hero-monster.webp?v=${HERO_ASSET_VER}`;
 
-// 系統動態減弱動作偏好狀態
+/** 系統動態減弱動作偏好狀態（prefers-reduced-motion） */
 const prefersReducedMotion = ref(false);
-// 是否為桌面精細指標裝置
+/** 是否為桌面精細指標裝置（pointer: fine） */
 const isFinePointer = ref(false);
 
-// 滑鼠視差座標（單位 px，限制在 ±8px 以內）
+/** 滑鼠視差水平座標（單位 px，限制在 ±8px 以內） */
 const parallaxX = ref(0);
+/** 滑鼠視差垂直座標（單位 px，限制在 ±8px 以內） */
 const parallaxY = ref(0);
 
+/** 動態減弱偏好媒體查詢物件參考 */
 let motionMediaQuery: MediaQueryList | null = null;
+/** 指標精細度媒體查詢物件參考 */
 let pointerMediaQuery: MediaQueryList | null = null;
+/** requestAnimationFrame 排程編號 */
 let rafId: number | null = null;
+/** 待套用之目標視差 X 座標 */
 let targetX = 0;
+/** 待套用之目標視差 Y 座標 */
 let targetY = 0;
 
 /** 更新動態減弱偏好並於啟用時立即歸零視差 */
@@ -106,6 +129,7 @@ function handleMouseLeave(): void {
 }
 
 // 中景與前景採用差異化視差倍率（中景 0.35 / 0.25、前景 0.85 / 0.6），營造立體景深層次
+/** 中景圖層滑鼠視差行內 transform 樣式 */
 const midParallaxStyle = computed(() => {
   if (prefersReducedMotion.value) return {};
   return {
@@ -113,6 +137,7 @@ const midParallaxStyle = computed(() => {
   };
 });
 
+/** 前景圖層（空中怪物與低空霧幕）滑鼠視差行內 transform 樣式 */
 const fgParallaxStyle = computed(() => {
   if (prefersReducedMotion.value) return {};
   return {
@@ -121,6 +146,7 @@ const fgParallaxStyle = computed(() => {
 });
 
 // 合併角色群組滑鼠左右微移動視差（丹妮拉＋樓梯群組 < 伊莎貝拉＋欄杆＋喬·戴蒙德群組 < 下方邪教徒與前景觸手；手機端自動歸零確保零跑版）
+/** 角色群組 1（丹妮拉＋樓梯）水平視差樣式 */
 const danielaLadderParallaxStyle = computed(() => {
   if (prefersReducedMotion.value || !isFinePointer.value) return {};
   return {
@@ -128,6 +154,7 @@ const danielaLadderParallaxStyle = computed(() => {
   };
 });
 
+/** 角色群組 2（伊莎貝拉＋欄杆＋喬・戴蒙德）水平視差樣式 */
 const isabellaJoeRailingParallaxStyle = computed(() => {
   if (prefersReducedMotion.value || !isFinePointer.value) return {};
   return {
@@ -135,6 +162,7 @@ const isabellaJoeRailingParallaxStyle = computed(() => {
   };
 });
 
+/** 角色群組 3（下方黑袍邪教徒＋前景巨型觸手）雙軸視差樣式 */
 const lowerCultistsParallaxStyle = computed(() => {
   if (prefersReducedMotion.value || !isFinePointer.value) return {};
   return {
@@ -142,6 +170,7 @@ const lowerCultistsParallaxStyle = computed(() => {
   };
 });
 
+/** 元件掛載時註冊媒體查詢監聽與全域滑鼠視差事件 */
 onMounted(() => {
   if (typeof window === 'undefined') return;
 
@@ -159,6 +188,7 @@ onMounted(() => {
   window.addEventListener('mouseleave', handleMouseLeave, { passive: true });
 });
 
+/** 元件卸載時清理所有媒體查詢、滑鼠事件監聽與待執行之 rAF */
 onUnmounted(() => {
   if (typeof window === 'undefined') return;
 
@@ -175,6 +205,7 @@ onUnmounted(() => {
 </script>
 
 <template>
+  <!-- 首頁動態背景主視覺最外層舞台容器（純裝飾用途，對螢幕閱讀器隱藏） -->
   <div
     class="hero-scene"
     :class="{ 'reduced-motion': prefersReducedMotion }"
@@ -182,7 +213,9 @@ onUnmounted(() => {
   >
     <!-- 1. 底層背景：嚴格 16:9 舞台確保任何螢幕比例（含直立手機）下所有特效座標與軸心 100% 像素級對齊 -->
     <div class="hero-layer hero-layer-mid" :style="midParallaxStyle">
+      <!-- 16:9 等比例對齊舞台容器 -->
       <div class="hero-stage-16x9">
+        <!-- 主背景底圖（暗夜城鎮與建築群） -->
         <img
           :src="heroBgSrc"
           alt=""
@@ -211,6 +244,7 @@ onUnmounted(() => {
             class="hero-art-img hero-char-sprite"
             decoding="async"
           />
+          <!-- 丹妮拉扳手斧與斧刃閃光連動微晃子群組 -->
           <div class="hero-axe-group">
             <img
               :src="heroAxeSrc"
@@ -251,10 +285,11 @@ onUnmounted(() => {
           />
         </div>
       </div>
-      <!-- 遠景與中景單張超寬捲曲霧氣：緩慢左右來回交錯翻湧，徹底消除中縫線（僅動畫 transform / opacity） -->
+      <!-- 遠景高空捲曲霧氣軌道：緩慢左右來回翻湧，徹底消除中縫線（僅動畫 transform / opacity） -->
       <div class="fog-track fog-track-back">
         <img :src="heroFogSrc" alt="" class="fog-tile" decoding="async" />
       </div>
+      <!-- 中景反向捲曲濃霧軌道：上下翻轉素材與遠景交錯蔓延 -->
       <div class="fog-track fog-track-mid">
         <img :src="heroFogSrc" alt="" class="fog-tile fog-tile-flipped" decoding="async" />
       </div>
@@ -262,6 +297,7 @@ onUnmounted(() => {
 
     <!-- 2. 前景動態層：透明去背怪物素材（共用 16:9 舞台對齊）＋前景低空詭譎蔓延霧幕 -->
     <div class="hero-layer hero-layer-fg" :style="fgParallaxStyle">
+      <!-- 前景 16:9 對齊舞台（承載空中懸浮怪物圖層） -->
       <div class="hero-stage-16x9">
         <img
           :src="heroMonsterSrc"
@@ -270,6 +306,7 @@ onUnmounted(() => {
           decoding="async"
         />
       </div>
+      <!-- 前景低空逼近霧幕軌道 -->
       <div class="fog-track fog-track-fore">
         <img :src="heroFogSrc" alt="" class="fog-tile" decoding="async" />
       </div>
@@ -281,6 +318,7 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+/* Hero 主視覺最外層裁切舞台容器 */
 .hero-scene {
   position: absolute;
   inset: 0;
@@ -294,6 +332,7 @@ onUnmounted(() => {
   -webkit-backface-visibility: hidden;
 }
 
+/* 中景與前景視差圖層外框（向外預留 14px 緩衝避免視差位移露邊） */
 .hero-layer {
   position: absolute;
   inset: -14px;
@@ -327,6 +366,7 @@ onUnmounted(() => {
   display: block;
 }
 
+/* 底層暗夜背景微幅增強飽和度與對比度 */
 .hero-art-bg {
   filter: saturate(1.04) contrast(1.04);
 }
@@ -367,6 +407,7 @@ onUnmounted(() => {
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* 角色本體去背圖層層級 */
 .hero-char-sprite {
   z-index: 2;
 }
@@ -381,6 +422,7 @@ onUnmounted(() => {
   pointer-events: none;
 }
 
+/* 丹妮拉扳手斧本體去背圖（停用指標事件） */
 .hero-axe-sprite {
   pointer-events: none;
 }
@@ -430,6 +472,7 @@ onUnmounted(() => {
   );
 }
 
+/* 單張雲霧貼圖本體（使用 fill 完整保留上下透明羽化區） */
 .fog-tile {
   width: 100%;
   height: 100%;
@@ -438,6 +481,7 @@ onUnmounted(() => {
   display: block;
 }
 
+/* 雲霧貼圖垂直翻轉變體（供中景霧層打破重複視覺） */
 .fog-tile-flipped {
   transform: scaleY(-1);
 }
@@ -473,41 +517,49 @@ onUnmounted(() => {
    100% 保留開槍、斧頭晃動、斧刃閃光、濃霧蔓延、月光閃爍五大 CSS3 特效，
    僅降低高耗能高斯模糊與 drop-shadow 濾鏡負載，避免手機滾動閃爍黑屏與發燙 */
 @media (max-width: 767px), (pointer: coarse) {
+  /* 手機端關閉 will-change 與過渡以降低合成層記憶體與滾動閃爍 */
   .hero-layer,
   .hero-char-group {
     will-change: auto;
     transition: none;
   }
 
+  /* 手機端降低滿月外擴光暈模糊半徑以節省 GPU */
   .hero-moon-halo {
     filter: blur(10px) brightness(1.5);
   }
 
+  /* 手機端移除滿月 drop-shadow 僅保留亮度提升 */
   .hero-moon-glow {
     filter: brightness(1.42);
   }
 
+  /* 手機端移除槍口火光與斧刃刀光 drop-shadow 僅保留亮度 */
   .hero-muzzle-flash,
   .hero-axe-glint {
     filter: brightness(1.3);
   }
 
+  /* 手機直立視窗加寬霧氣軌道寬度並停用額外濾鏡 */
   .fog-track {
     left: -60%;
     width: 220%;
     filter: none;
   }
 
+  /* 手機端遠景霧層垂直位置與高度微調 */
   .fog-track-back {
     top: 4%;
     height: 46%;
   }
 
+  /* 手機端中景霧層垂直位置與高度微調 */
   .fog-track-mid {
     top: 20%;
     height: 50%;
   }
 
+  /* 手機端前景霧層垂直位置與高度微調 */
   .fog-track-fore {
     top: 34%;
     bottom: auto;
@@ -682,6 +734,7 @@ onUnmounted(() => {
   }
 }
 
+/* 中景城鎮濃霧反向左右蔓延關鍵影格（嚴格限定 transform 與 opacity） */
 @keyframes fogSwayMid {
   0%, 100% {
     opacity: 0.3;
@@ -701,6 +754,7 @@ onUnmounted(() => {
   }
 }
 
+/* 前景低空霧幕左右聚散蔓延關鍵影格（嚴格限定 transform 與 opacity） */
 @keyframes fogSwayFore {
   0%, 100% {
     opacity: 0.22;
@@ -720,6 +774,7 @@ onUnmounted(() => {
   }
 }
 
+/* 微光餘燼粒子上飄淡出關鍵影格（嚴格限定 transform 與 opacity） */
 @keyframes emberFloat {
   0% {
     opacity: 0;
@@ -737,7 +792,7 @@ onUnmounted(() => {
   }
 }
 
-/* 無障礙動態減弱：立即停用所有晃動、月光閃爍、槍口火光、霧氣與滑鼠視差 */
+/* 無障礙動態減弱（JS 偵測 class）：立即停用所有晃動、月光閃爍、槍口火光、霧氣與滑鼠視差 */
 .hero-scene.reduced-motion .hero-layer,
 .hero-scene.reduced-motion .hero-moon-halo,
 .hero-scene.reduced-motion .hero-moon-glow,
@@ -752,6 +807,7 @@ onUnmounted(() => {
   transition: none !important;
 }
 
+/* 無障礙動態減弱（class）：歸零所有圖層與角色位移變形 */
 .hero-scene.reduced-motion .hero-layer,
 .hero-scene.reduced-motion .hero-moon-halo,
 .hero-scene.reduced-motion .hero-moon-glow,
@@ -764,25 +820,31 @@ onUnmounted(() => {
   transform: none !important;
 }
 
+/* 無障礙動態減弱（class）：隱藏瞬間強光特效（槍口火光與斧刃閃光） */
 .hero-scene.reduced-motion .hero-muzzle-flash,
 .hero-scene.reduced-motion .hero-axe-glint {
   opacity: 0 !important;
 }
 
+/* 無障礙動態減弱（class）：固定滿月光暈靜態柔和透明度 */
 .hero-scene.reduced-motion .hero-moon-halo,
 .hero-scene.reduced-motion .hero-moon-glow {
   opacity: 0.25;
 }
 
+/* 無障礙動態減弱（class）：固定雲霧靜態透明度 */
 .hero-scene.reduced-motion .fog-track {
   opacity: 0.3;
 }
 
+/* 無障礙動態減弱（class）：固定餘燼靜態透明度 */
 .hero-scene.reduced-motion .ember-particle {
   opacity: 0.35;
 }
 
+/* 無障礙動態減弱（系統媒體查詢降級備援）：與 .reduced-motion 維持完全一致之靜態呈現 */
 @media (prefers-reduced-motion: reduce) {
+  /* 停用所有裝飾圖層的 CSS 動畫與過渡 */
   .hero-layer,
   .hero-moon-halo,
   .hero-moon-glow,
@@ -797,6 +859,7 @@ onUnmounted(() => {
     transition: none !important;
   }
 
+  /* 歸零所有裝飾圖層的 transform 位移與縮放 */
   .hero-layer,
   .hero-moon-halo,
   .hero-moon-glow,
@@ -809,20 +872,24 @@ onUnmounted(() => {
     transform: none !important;
   }
 
+  /* 隱藏槍口開槍強光與斧刃刀光 */
   .hero-muzzle-flash,
   .hero-axe-glint {
     opacity: 0 !important;
   }
 
+  /* 固定滿月靜態微光透明度 */
   .hero-moon-halo,
   .hero-moon-glow {
     opacity: 0.25;
   }
 
+  /* 固定雲霧靜態透明度 */
   .fog-track {
     opacity: 0.3;
   }
 
+  /* 固定餘燼粒子靜態透明度 */
   .ember-particle {
     opacity: 0.35;
   }

@@ -1,3 +1,8 @@
+/**
+ * @file 遊戲向量 SVG 圖示渲染與文字替換引擎（Icon Renderer）
+ * 負責 HTML 安全跳脫、內嵌 SVG 漸層／濾鏡 ID 唯一化（防止隱藏容器遮蔽可見漸層）、
+ * 白話敘述與原始卡面符號之單次掃描 SVG 替換，以及卡牌費用標籤與方向樣式計算。
+ */
 import { AH_ICONS } from '../data/icons';
 import type { Card, CardSide } from '../types/card';
 
@@ -5,6 +10,7 @@ import type { Card, CardSide } from '../types/card';
  * 跳脫 HTML 特殊字元，防止使用者輸入名稱產生 XSS 或破壞 DOM 結構
  */
 export function escapeHtml(str: string | null | undefined): string {
+  // 依序將 &、<、>、" 轉換為對應 HTML 實體
   return String(str || '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -20,14 +26,18 @@ let svgIdSeed = 0;
  * 避免手機版收合隱藏容器（display: none）內的同名漸層 ID 導致可見圖示填色失效變黑。
  */
 export function uniquifySvgIds(svg: string): string {
+  // 不含任何 id 屬性時直接原樣回傳
   if (!svg.includes('id="')) return svg;
+  // 遞增全域流水號並產生本次唯一後綴
   svgIdSeed += 1;
   const suffix = `-${svgIdSeed}`;
+  // 記錄所有被重命名的原始 ID，供後續同步替換 url(#id) 引用
   const ids: string[] = [];
   let result = svg.replace(/\bid="([^"]+)"/g, (_match, id: string) => {
     ids.push(id);
     return `id="${id}${suffix}"`;
   });
+  // 將 SVG 內所有對應的 url(#id) 參考一併補上流水號後綴
   for (const id of ids) {
     result = result.replaceAll(`url(#${id})`, `url(#${id}${suffix})`);
   }
@@ -38,8 +48,10 @@ export function uniquifySvgIds(svg: string): string {
  * 產生單一向量 SVG 圖示之 HTML 片段
  */
 export function iconHtml(key: string): string {
+  // 由全域圖示字典查詢對應定義，不存在時回傳空字串
   const def = AH_ICONS[key];
   if (!def) return '';
+  // 封裝為具無障礙標記的 span 並執行 SVG ID 唯一化
   return `<span class="ah-icon ${def.cls}" title="${def.label}" aria-label="${def.label}">${uniquifySvgIds(def.svg)}</span>`;
 }
 
@@ -68,12 +80,16 @@ export const GAME_ICON_TOKEN_RE =
  * 渲染白話敘述、步驟、提示與標籤內的遊戲向量 SVG 圖示
  */
 export function renderGameIcons(text: string | null | undefined): string {
+  // 空值直接回傳空字串
   if (!text) return '';
+  // 先依 HTML 標籤切段，僅針對純文字區段進行單次正則替換以避免破壞標籤屬性
   return String(text)
     .split(/(<[^>]+>)/g)
     .map((part) => {
+      // 保留既有的 HTML 標籤原貌不動
       if (part.startsWith('<') && part.endsWith('>')) return part;
       return part.replace(GAME_ICON_TOKEN_RE, (match) => {
+        // 小寫版本供不區分大小寫之標記（如 [codex]）比對
         const low = match.toLowerCase();
         // 1. 符號字元與方括號標記（直接轉為實卡圖示；隱藏 icon 時自動顯示純文字備援）
         if (match === '[每位調查員]' || match === '［每位調查員］')
@@ -96,6 +112,7 @@ export function renderGameIcons(text: string | null | undefined): string {
         if (match === '[混亂標記]') return iconStandalone('chaosToken', '[混亂標記]');
         if (match === '[混亂+1]') return iconStandalone('chaosTokenPlus1', '[+1]');
         if (match === '[混亂0]') return iconStandalone('chaosToken0', '[0]');
+        // 動態匹配 [混亂-1] 至 [混亂-8] 負值實體標記
         const chaosMinus = match.match(/^\[混亂-([1-8])\]$/);
         if (chaosMinus)
           return iconStandalone(`chaosTokenMinus${chaosMinus[1]}`, `[-${chaosMinus[1]}]`);
@@ -230,9 +247,11 @@ export function renderGameIcons(text: string | null | undefined): string {
           return iconWithLabel('resource', match);
         if (match === '無費用')
           return `${iconHtml('resource')}無<span class="ah-icon-label">費用</span>`;
+        // 匹配「數字費」或「X 費」（例如 2 費、X費），於前方加上資源圖示並包裹「費」字
         const numCost = match.match(/^(\d+|X)(\s*費)$/i);
         if (numCost)
           return `${iconHtml('resource')}${numCost[1]}<span class="ah-icon-label">${numCost[2]}</span>`;
+        // 匹配前綴形容詞費用（高費、低費、零費、減費、降費、付費）
         const prefCost = match.match(/^([高低零減降付])(費)$/);
         if (prefCost)
           return `${iconHtml('resource')}${prefCost[1]}<span class="ah-icon-label">${prefCost[2]}</span>`;
@@ -276,12 +295,15 @@ export const ORIGINAL_ICON_TOKEN_RE =
  * 渲染原始卡牌文字與背景引言內的實體卡面符號
  */
 export function renderOriginalIcons(text: string | null | undefined): string {
+  // 空值直接回傳空字串
   if (!text) return '';
+  // 避開既有 HTML 標籤，僅針對實體卡面明確印有的符號進行替換
   return String(text)
     .split(/(<[^>]+>)/g)
     .map((part) => {
       if (part.startsWith('<') && part.endsWith('>')) return part;
       return part.replace(ORIGINAL_ICON_TOKEN_RE, (match) => {
+        // 小寫版本供 [codex] 等英文關鍵字比對
         const low = match.toLowerCase();
         if (match === '[每位調查員]' || match === '［每位調查員］')
           return iconStandalone('perInv', '[每位調查員]');
@@ -339,11 +361,15 @@ export function renderSlotFilterLabel(slotOption: string): string {
  * 計算卡牌費用顯示字串（例：「2 費」、「X 費」、「無費用」或特殊卡類型名稱）
  */
 export function costLabel(card: Pick<Card, 'type' | 'cost'>): string {
+  // 調查員、地點、密謀、場景與參考卡直接顯示其卡牌類型名稱
   if (['調查員', '地點', '密謀', '場景', '劇本參考', '規則參考'].includes(card.type)) {
     return card.type;
   }
+  // 可變費用顯示為「X 費」
   if (card.cost === 'X') return 'X 費';
+  // 技能卡或無費用卡顯示為「無費用」
   if (card.type === '技能' || card.cost === null) return '無費用';
+  // 其餘一般數值費用顯示為「N 費」
   return `${card.cost} 費`;
 }
 

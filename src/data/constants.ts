@@ -1,3 +1,7 @@
+/**
+ * @file 全站篩選維度常數、LocalStorage 儲存鍵名與 10 位調查員組牌規則對照表
+ * 集中定義卡牌速查手冊六大篩選選項、職業排序權重、本地持久化鍵名及核心盒／擴充調查員之合法組牌規則。
+ */
 import type { FilterOption, InvestigatorRule } from '../types/card';
 
 /** 產品編號篩選選項 */
@@ -104,13 +108,19 @@ export const FACTION_ORDER: Record<string, number> = {
 };
 
 /** LocalStorage 持久化鍵值（與原始系統完全相容） */
+/** 收藏卡牌 ID 清單儲存鍵名 */
 export const STORAGE_FAVS_KEY = 'ah_card_guide_favs_v1';
+/** 舊版相容別名（指向收藏卡牌儲存鍵名） */
 export const STORAGE_KEY = STORAGE_FAVS_KEY;
+/** 圖示與文字顯示偏好儲存鍵名 */
 export const STORAGE_DISPLAY_KEY = 'ah_card_guide_display_v1';
+/** 玩家自組牌組清單儲存鍵名 */
 export const STORAGE_DECKS_KEY = 'ah_card_guide_decks_v1';
 
 /** 10 位調查員精確牌庫構建職業與等級規則 */
 export const INVESTIGATOR_RULES: Record<string, InvestigatorRule> = {
+  // --- AHC100 核心盒 5 位雙職調查員（主職 Lv.0–5 ＋ 副職 Lv.0–2 ＋ 中立 Lv.0–5） ---
+  /** 丹妮拉·雷耶絲（主守衛者／副求生者） */
   'daniela-reyes': {
     deckSize: 30,
     summary: '守衛者 Lv.0–5 · 求生者 Lv.0–2 · 中立 Lv.0–5',
@@ -120,6 +130,7 @@ export const INVESTIGATOR_RULES: Record<string, InvestigatorRule> = {
       { faction: '中立', maxXp: 5 },
     ],
   },
+  /** 喬·戴蒙德（主探求者／副守衛者） */
   'joe-diamond': {
     deckSize: 30,
     summary: '探求者 Lv.0–5 · 守衛者 Lv.0–2 · 中立 Lv.0–5',
@@ -129,6 +140,7 @@ export const INVESTIGATOR_RULES: Record<string, InvestigatorRule> = {
       { faction: '中立', maxXp: 5 },
     ],
   },
+  /** 特里希·斯卡波羅（主流浪者／副探求者） */
   'trish-scarborough': {
     deckSize: 30,
     summary: '流浪者 Lv.0–5 · 探求者 Lv.0–2 · 中立 Lv.0–5',
@@ -138,6 +150,7 @@ export const INVESTIGATOR_RULES: Record<string, InvestigatorRule> = {
       { faction: '中立', maxXp: 5 },
     ],
   },
+  /** 戴克斯特·德雷克（主潛修者／副流浪者） */
   'dexter-drake': {
     deckSize: 30,
     summary: '潛修者 Lv.0–5 · 流浪者 Lv.0–2 · 中立 Lv.0–5',
@@ -147,6 +160,7 @@ export const INVESTIGATOR_RULES: Record<string, InvestigatorRule> = {
       { faction: '中立', maxXp: 5 },
     ],
   },
+  /** 伊莎貝拉·巴恩斯（主求生者／副潛修者） */
   'izabela-barnes': {
     deckSize: 30,
     summary: '求生者 Lv.0–5 · 潛修者 Lv.0–2 · 中立 Lv.0–5',
@@ -156,6 +170,8 @@ export const INVESTIGATOR_RULES: Record<string, InvestigatorRule> = {
       { faction: '中立', maxXp: 5 },
     ],
   },
+  // --- AHC101–AHC105 新手擴充 5 位純單職調查員（單職 Lv.0–5 ＋ 中立 Lv.0–5） ---
+  /** 托米·馬爾登（AHC101 守衛者） */
   'starter_investigator-2': {
     deckSize: 30,
     summary: '守衛者 Lv.0–5 · 中立 Lv.0–5',
@@ -164,6 +180,7 @@ export const INVESTIGATOR_RULES: Record<string, InvestigatorRule> = {
       { faction: '中立', maxXp: 5 },
     ],
   },
+  /** 卡洛琳·弗恩（AHC102 探求者） */
   'starter_investigator-5': {
     deckSize: 30,
     summary: '探求者 Lv.0–5 · 中立 Lv.0–5',
@@ -172,6 +189,7 @@ export const INVESTIGATOR_RULES: Record<string, InvestigatorRule> = {
       { faction: '中立', maxXp: 5 },
     ],
   },
+  /** 安德烈·皮特爾（AHC103 流浪者） */
   'starter_investigator-8': {
     deckSize: 30,
     summary: '流浪者 Lv.0–5 · 中立 Lv.0–5',
@@ -180,6 +198,7 @@ export const INVESTIGATOR_RULES: Record<string, InvestigatorRule> = {
       { faction: '中立', maxXp: 5 },
     ],
   },
+  /** 瑪麗·朗博（AHC104 潛修者） */
   'starter_investigator-13': {
     deckSize: 30,
     summary: '潛修者 Lv.0–5 · 中立 Lv.0–5',
@@ -188,6 +207,7 @@ export const INVESTIGATOR_RULES: Record<string, InvestigatorRule> = {
       { faction: '中立', maxXp: 5 },
     ],
   },
+  /** 米格爾·德拉克魯茲（AHC105 求生者） */
   'starter_investigator-16': {
     deckSize: 30,
     summary: '求生者 Lv.0–5 · 中立 Lv.0–5',
