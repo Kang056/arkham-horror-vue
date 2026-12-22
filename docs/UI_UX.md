@@ -243,3 +243,16 @@
 - **全站彈窗滾動鎖定（`src/utils/scrollLock.ts`）**：所有彈窗、抽屜與燈箱共用來源計數鎖定 `html` + `body`（`overflow: hidden; overscroll-behavior: none;`），徹底防止滾動穿透至外層頁面。
 - **燈箱層級修正（`main.css`）**：提升 `.lightbox` 至 `z-index: 1350`（`.lightbox-close` 為 `1352`），解決從卡牌詳情滿版彈窗點擊卡圖放大時被遮蔽的問題。
 - **混亂袋每次抽取即時動效（`ChaosBagView.vue`）**：改以遞增序號 `drawAnimSeq` 驅動，確保無論「抽取標記」或「再揭示一個」每次點擊皆觸發對應翻轉／震動／光暈動效。
+
+
+---
+
+## 15. 首頁獨立角色視差、全站餘燼與五向隨機進場（v2.7）
+
+- **卡牌詳情關閉保留原位（`src/router/index.ts`）**：`scrollBehavior` 偵測 `to.path === from.path`（僅變更 query 參數）時回傳 `false`，關閉詳情彈窗後停留在原卡牌位置不回頂。
+- **全站餘燼微光與雙層鼠標餘燼（`GlobalEmbers.vue`、`useInteractiveEffects.ts`、`motion.css`）**：
+  - 漂浮餘燼粒子由原 HeroScene 8 顆擴充 2 倍至 24 顆並改為全站套用。
+  - 鼠標移動餘燼改為全站預設開啟；移動至首頁 HeroScene 時額外疊加一層更深色、火力更強的熾焰餘燼（`.motion-ember-intense`）。
+- **五向隨機進場動效（`useScrollMotion.ts`、`useInteractiveEffects.ts`）**：所有發牌進場、卡片進場與彈窗內容進場皆隨機自左方、右方、左下方、右下方、下方 5 個方向切入定位。
+- **首頁 HeroScene 獨立去背角色層（`HeroScene.vue`、`public/img/hero/hero-isabella.webp`、`hero-daniela.webp`）**：
+  - 消除 `hero-bg.webp` 中的伊莎貝拉．巴恩斯與丹妮拉·雷耶絲並自然補繪背景；兩位角色獨立去背成 1920×1080 透明 WebP，分別與「槍口火光」及「扳手斧＋斧刃刀光」綁定為同群組，在 16:9 舞台內隨滑鼠上下左右同步微移動（手機端自動歸零確保零跑版）。

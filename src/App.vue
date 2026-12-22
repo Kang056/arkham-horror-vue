@@ -2,6 +2,7 @@
 import { RouterView } from 'vue-router';
 import BackupModal from './components/BackupModal.vue';
 import CardDetailModal from './components/CardDetailModal.vue';
+import GlobalEmbers from './components/GlobalEmbers.vue';
 import ImageLightbox from './components/ImageLightbox.vue';
 import NavDrawer from './components/NavDrawer.vue';
 import SiteFooter from './components/SiteFooter.vue';
@@ -44,6 +45,9 @@ const {
 </script>
 
 <template>
+  <!-- 全站共用漂浮餘燼微光粒子（24 顆，僅 transform / opacity） -->
+  <GlobalEmbers />
+
   <!-- 全站固定頂部導覽列與右側滑出抽屜選單 -->
   <SiteNavbar />
   <NavDrawer />

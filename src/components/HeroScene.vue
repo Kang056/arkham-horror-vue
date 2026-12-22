@@ -5,7 +5,9 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 const baseUrl = import.meta.env.BASE_URL || '/';
 const heroBgSrc = `${baseUrl}img/hero/hero-bg.webp`;
 const heroMoonSrc = `${baseUrl}img/hero/hero-moon.webp`;
+const heroIsabellaSrc = `${baseUrl}img/hero/hero-isabella.webp`;
 const heroMuzzleSrc = `${baseUrl}img/hero/hero-muzzle-flash.webp`;
+const heroDanielaSrc = `${baseUrl}img/hero/hero-daniela.webp`;
 const heroAxeSrc = `${baseUrl}img/hero/hero-axe.webp`;
 const heroAxeGlintSrc = `${baseUrl}img/hero/hero-axe-glint.webp`;
 const heroFogSrc = `${baseUrl}img/hero/hero-fog.webp`;
@@ -116,17 +118,20 @@ const fgParallaxStyle = computed(() => {
   };
 });
 
-// 餘燼微光粒子配置（僅動畫 transform / opacity）
-const emberParticles = [
-  { id: 1, left: '14%', top: '68%', delay: '0s', duration: '9s', scale: 1 },
-  { id: 2, left: '26%', top: '54%', delay: '-2.2s', duration: '11s', scale: 0.75 },
-  { id: 3, left: '38%', top: '76%', delay: '-4.5s', duration: '8.5s', scale: 1.1 },
-  { id: 4, left: '53%', top: '62%', delay: '-1.4s', duration: '10.5s', scale: 0.85 },
-  { id: 5, left: '66%', top: '72%', delay: '-6.1s', duration: '12s', scale: 1.2 },
-  { id: 6, left: '78%', top: '52%', delay: '-3.3s', duration: '9.5s', scale: 0.8 },
-  { id: 7, left: '86%', top: '67%', delay: '-5.2s', duration: '11.5s', scale: 0.95 },
-  { id: 8, left: '20%', top: '34%', delay: '-7.0s', duration: '13s', scale: 0.7 },
-] as const;
+// 獨立去背角色層上下左右微移動視差（開槍火光跟隨伊莎貝拉、斧頭與刀光跟隨丹妮拉；手機端自動歸零避免跑版）
+const isabellaParallaxStyle = computed(() => {
+  if (prefersReducedMotion.value || !isFinePointer.value) return {};
+  return {
+    transform: `translate3d(${(parallaxX.value * 0.68).toFixed(2)}px, ${(parallaxY.value * 0.48).toFixed(2)}px, 0)`,
+  };
+});
+
+const danielaParallaxStyle = computed(() => {
+  if (prefersReducedMotion.value || !isFinePointer.value) return {};
+  return {
+    transform: `translate3d(${(parallaxX.value * 0.52).toFixed(2)}px, ${(parallaxY.value * 0.36).toFixed(2)}px, 0)`,
+  };
+});
 
 onMounted(() => {
   if (typeof window === 'undefined') return;
@@ -189,27 +194,43 @@ onUnmounted(() => {
           class="hero-art-img hero-moon-glow"
           decoding="async"
         />
-        <!-- 伊莎貝拉・巴恩斯開槍槍口火光動態層（每 7.6 秒於槍口處發出強光模擬射擊） -->
-        <img
-          :src="heroMuzzleSrc"
-          alt=""
-          class="hero-art-img hero-muzzle-flash"
-          decoding="async"
-        />
-        <!-- 丹妮拉・雷耶絲扳手斧與斧刃刀光群組：共用同一個手握軸心同步微晃，閃光 100% 固定於斧刃上 -->
-        <div class="hero-axe-group">
+        <!-- 伊莎貝拉・巴恩斯獨立去背層＋槍口火光群組（滑鼠上下左右微移動時，開槍火光同步跟隨槍口） -->
+        <div class="hero-char-group hero-char-isabella" :style="isabellaParallaxStyle">
           <img
-            :src="heroAxeSrc"
+            :src="heroIsabellaSrc"
             alt=""
-            class="hero-art-img hero-axe-sprite"
+            class="hero-art-img hero-char-sprite"
             decoding="async"
           />
           <img
-            :src="heroAxeGlintSrc"
+            :src="heroMuzzleSrc"
             alt=""
-            class="hero-art-img hero-axe-glint"
+            class="hero-art-img hero-muzzle-flash"
             decoding="async"
           />
+        </div>
+        <!-- 丹妮拉・雷耶絲獨立去背層＋扳手斧與斧刃刀光群組（滑鼠上下左右微移動時，斧頭微晃與刀光同步跟隨） -->
+        <div class="hero-char-group hero-char-daniela" :style="danielaParallaxStyle">
+          <img
+            :src="heroDanielaSrc"
+            alt=""
+            class="hero-art-img hero-char-sprite"
+            decoding="async"
+          />
+          <div class="hero-axe-group">
+            <img
+              :src="heroAxeSrc"
+              alt=""
+              class="hero-art-img hero-axe-sprite"
+              decoding="async"
+            />
+            <img
+              :src="heroAxeGlintSrc"
+              alt=""
+              class="hero-art-img hero-axe-glint"
+              decoding="async"
+            />
+          </div>
         </div>
       </div>
       <!-- 遠景與中景單張超寬捲曲霧氣：緩慢左右來回交錯翻湧，徹底消除中縫線（僅動畫 transform / opacity） -->
@@ -219,18 +240,6 @@ onUnmounted(() => {
       <div class="fog-track fog-track-mid">
         <img :src="heroFogSrc" alt="" class="fog-tile fog-tile-flipped" decoding="async" />
       </div>
-      <span
-        v-for="p in emberParticles"
-        :key="p.id"
-        class="ember-particle"
-        :style="{
-          left: p.left,
-          top: p.top,
-          animationDelay: p.delay,
-          animationDuration: p.duration,
-          '--ember-scale': p.scale,
-        }"
-      ></span>
     </div>
 
     <!-- 2. 前景動態層：透明去背怪物素材（共用 16:9 舞台對齊）＋前景低空詭譎蔓延霧幕 -->
@@ -322,6 +331,19 @@ onUnmounted(() => {
   filter: brightness(1.35) drop-shadow(0 0 24px rgba(255, 196, 88, 0.92));
   will-change: transform, opacity;
   animation: muzzleFlash 7.6s linear infinite;
+}
+
+/* 獨立角色去背圖層群組（內含角色本體＋專屬武器特效，共用 16:9 舞台座標確保零偏移） */
+.hero-char-group {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-char-sprite {
+  z-index: 2;
 }
 
 /* 丹妮拉・雷耶絲扳手斧＋斧刃閃光同步微晃群組（以手握處 58.23% 19.54% 為軸心） */
