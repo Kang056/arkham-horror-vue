@@ -3,7 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 
 // 相容 GitHub Pages 子路徑的 Hero 素材網址（全數壓縮為 WebP，附版本參數避免 CDN／瀏覽器載入舊版快取造成重疊）
 const baseUrl = import.meta.env.BASE_URL || '/';
-const HERO_ASSET_VER = '20261222d';
+const HERO_ASSET_VER = '20261222e';
 const heroBgSrc = `${baseUrl}img/hero/hero-bg.webp?v=${HERO_ASSET_VER}`;
 const heroMoonSrc = `${baseUrl}img/hero/hero-moon.webp?v=${HERO_ASSET_VER}`;
 const heroDanielaLadderSrc = `${baseUrl}img/hero/hero-daniela-ladder.webp?v=${HERO_ASSET_VER}`;
