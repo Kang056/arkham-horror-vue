@@ -14,29 +14,44 @@ import { CARDS } from '../data/cards';
 import { HOME_EXPANSIONS, HOME_FEATURES } from '../data/homeMeta';
 
 // 捲動進場動效容器（套用於 HeroScene 之後的兩大延伸區塊）
+/** 供 GSAP 捲動進場動效掃描的首頁根容器參考 */
 const homeMotionRef = ref<HTMLElement | null>(null);
 useScrollMotion(homeMotionRef);
 
 // 取得即時全站狀態數據（與導覽抽屜、圖鑑及組牌器同步）
+/** 已收藏卡牌總數（模組單例） */
 const { favCount } = useFavorites();
+/** 已儲存牌組總數（模組單例） */
 const { savedDeckCount } = useDeckBuilder();
 
+/** 資料庫收錄卡牌總數 */
 const totalCardCount = CARDS.length;
+/** 資料庫收錄調查員卡總數 */
 const totalInvestigatorCount = CARDS.filter((c) => c.type === '調查員').length;
 
 // 相容 GitHub Pages 子路徑的 FFG 仿舊銘牌底圖（WebP 壓縮版）
+/** Vite 靜態資源基底路徑 */
 const baseUrl = import.meta.env.BASE_URL || '/';
+/** 主標題仿舊木紋羊皮紙銘牌圖檔完整 URL */
 const logoPlaqueSrc = `${baseUrl}img/hero/logo-plaque.webp`;
 
 // 監聽系統動態減弱動作偏好，停用銘牌呼吸光暈、斜向流光與滑鼠左右視差
+/** 使用者作業系統是否啟用「減少動態效果」無障礙偏好 */
 const prefersReducedMotion = ref(false);
+/** 裝置是否具備精準指標（滑鼠），觸控裝置不啟用滑鼠左右視差 */
 const isFinePointer = ref(false);
+/** 當前滑鼠左右視差基準位移值（範圍 -10 至 +10 px） */
 const loreParallaxX = ref(0);
+/** prefers-reduced-motion 媒體查詢監聽物件 */
 let motionQuery: MediaQueryList | null = null;
+/** pointer: fine 媒體查詢監聽物件 */
 let pointerQuery: MediaQueryList | null = null;
+/** requestAnimationFrame 排程編號（用於節流視差更新） */
 let loreRafId: number | null = null;
+/** 待套用的目標視差水平位移量 */
 let loreTargetX = 0;
 
+/** 系統動態減弱設定變更時同步狀態，啟用減弱時歸零視差位移 */
 function handleMotionChange(): void {
   prefersReducedMotion.value = Boolean(motionQuery?.matches);
   if (prefersReducedMotion.value) {
@@ -45,6 +60,7 @@ function handleMotionChange(): void {
   }
 }
 
+/** 指標類型變更時同步狀態，非精準指標時歸零視差位移 */
 function handlePointerChange(): void {
   isFinePointer.value = Boolean(pointerQuery?.matches);
   if (!isFinePointer.value) {
@@ -53,6 +69,7 @@ function handlePointerChange(): void {
   }
 }
 
+/** 於瀏覽器重繪幀中將目標水平視差量套用至響應式狀態 */
 function applyLoreParallax(): void {
   loreRafId = null;
   if (prefersReducedMotion.value || !isFinePointer.value) {
@@ -73,6 +90,7 @@ function handleHeroMouseMove(e: MouseEvent): void {
   }
 }
 
+/** 滑鼠離開視窗時將視差平滑歸零 */
 function handleHeroMouseLeave(): void {
   loreTargetX = 0;
   if (loreRafId === null) {
@@ -81,6 +99,7 @@ function handleHeroMouseLeave(): void {
 }
 
 // 不同元素採差異化左右視差倍率，營造豐富立體景深層次而不呆板（僅動畫 transform）
+/** 主標題銘牌視差樣式（倍率 1.15，前景感最強） */
 const plaqueParallaxStyle = computed(() => {
   if (prefersReducedMotion.value) return {};
   return {
@@ -88,6 +107,7 @@ const plaqueParallaxStyle = computed(() => {
   };
 });
 
+/** 世界觀引言視差樣式（倍率 0.9） */
 const loreParallaxStyle = computed(() => {
   if (prefersReducedMotion.value) return {};
   return {
@@ -95,6 +115,7 @@ const loreParallaxStyle = computed(() => {
   };
 });
 
+/** 即時狀態徽章列視差樣式（倍率 0.65） */
 const badgesParallaxStyle = computed(() => {
   if (prefersReducedMotion.value) return {};
   return {
@@ -102,6 +123,7 @@ const badgesParallaxStyle = computed(() => {
   };
 });
 
+/** 雙主 CTA 按鈕列視差樣式（倍率 0.45，柔和移動以兼顧點擊精準度） */
 const ctaParallaxStyle = computed(() => {
   if (prefersReducedMotion.value) return {};
   return {
@@ -109,7 +131,7 @@ const ctaParallaxStyle = computed(() => {
   };
 });
 
-/** 捲動至四大核心工具區 */
+/** 捲動至四大核心工具區（遵循系統動態減弱偏好決定平滑或即時捲動） */
 function scrollToFeatures(): void {
   const el = document.getElementById('homeFeatures');
   if (el) {
@@ -120,6 +142,7 @@ function scrollToFeatures(): void {
   }
 }
 
+/** 元件掛載時綁定媒體查詢偏好與滑鼠視差事件監聽器 */
 onMounted(() => {
   if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
     motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -135,6 +158,7 @@ onMounted(() => {
   }
 });
 
+/** 元件卸載時解除所有事件監聽器並取消未完成的動畫幀 */
 onUnmounted(() => {
   motionQuery?.removeEventListener('change', handleMotionChange);
   pointerQuery?.removeEventListener('change', handlePointerChange);
@@ -150,25 +174,33 @@ onUnmounted(() => {
 </script>
 
 <template>
+  <!-- 首頁主容器（支援動態減弱 class 切換與 GSAP 捲動動效掃描） -->
   <div ref="homeMotionRef" class="home-page" :class="{ 'reduced-motion': prefersReducedMotion }">
     <!-- 1. 100dvh 沉浸式神話 Hero 舞台 -->
     <section class="hero-section" aria-label="首頁主視覺" data-cursor-embers>
+      <!-- 多層次角色與環境動效背景舞台元件 -->
       <HeroScene data-scrub="hero-zoom" />
 
+      <!-- Hero 前景內容覆蓋層（上：銘牌標題、中：透空留白、下：引言與互動入口） -->
       <div class="hero-content">
         <!-- 上半部：FFG_AHC100_Logo 風格仿舊木紋羊皮紙銘牌主標題（全頁唯一 h1，附差異化左右視差） -->
         <header class="hero-header" :style="plaqueParallaxStyle">
+          <!-- 英文版本眉標 -->
           <div class="hero-edition-kicker" data-scrub="hero-rise">ARKHAM HORROR · THE CARD GAME · AHC100–AHC105</div>
+          <!-- 仿舊木紋羊皮紙銘牌框架容器 -->
           <div
             class="plaque-frame"
             data-scrub="hero-rise"
             :style="{ '--plaque-mask': `url('${logoPlaqueSrc}')` }"
           >
+            <!-- 銘牌底圖（裝飾性圖片） -->
             <img :src="logoPlaqueSrc" alt="" class="plaque-bg-img" aria-hidden="true" />
             <!-- 靜止的銘牌輪廓遮罩容器：確保斜向金屬流光僅於銘牌內流動，絕不穿透背景圖 -->
             <div class="plaque-shimmer-clip" aria-hidden="true">
+              <!-- 斜向掃過的金屬流光條 -->
               <div class="plaque-shimmer-bar"></div>
             </div>
+            <!-- 銘牌中央主／副標題文字疊層 -->
             <div class="plaque-text-overlay">
               <h1 class="plaque-title">詭鎮奇談：卡牌速查手冊</h1>
               <p class="plaque-subtitle">2026 新版主遊戲與調查員牌組擴充</p>
@@ -181,28 +213,34 @@ onUnmounted(() => {
 
         <!-- 下半部：世界觀短引言（透明無框＋滑鼠左右視差）、即時狀態徽章、雙主 CTA 與向下導引 -->
         <div class="hero-lower">
+          <!-- 洛夫克拉夫特經典世界觀引言 -->
           <p class="hero-lore" :style="loreParallaxStyle">
             「人類最古老而強烈的情感是恐懼，而最古老最強烈的恐懼是對未知的恐懼。」
           </p>
 
           <!-- 即時狀態徽章列（獨立視差倍率） -->
           <ul class="status-badges" :style="badgesParallaxStyle" aria-label="收錄與本地進度統計">
+            <!-- 收錄卡牌總數徽章 -->
             <li class="status-badge">
               <span class="status-val" data-countup>{{ totalCardCount }}</span>
               <span class="status-label">收錄卡牌</span>
             </li>
+            <!-- 收錄產品編號範圍徽章 -->
             <li class="status-badge">
               <span class="status-val">AHC100–AHC105</span>
               <span class="status-label">收錄編號</span>
             </li>
+            <!-- 收錄調查員數量徽章 -->
             <li class="status-badge">
               <span class="status-val" data-countup>{{ totalInvestigatorCount }}</span>
               <span class="status-label">位調查員</span>
             </li>
+            <!-- 本地已存牌組數量強調徽章 -->
             <li class="status-badge status-badge-accent">
               <span class="status-val" data-countup>{{ savedDeckCount }}</span>
               <span class="status-label">已存牌組</span>
             </li>
+            <!-- 本地已收藏卡牌數量強調徽章 -->
             <li class="status-badge status-badge-accent">
               <span class="status-val" data-countup>{{ favCount }}</span>
               <span class="status-label">已收藏卡牌</span>
@@ -211,14 +249,17 @@ onUnmounted(() => {
 
           <!-- 2 顆主要 CTA 按鈕（獨立視差倍率，柔和移動兼顧點擊體驗） -->
           <div class="hero-cta-row" :style="ctaParallaxStyle">
+            <!-- 主要 CTA：前往卡牌速查手冊 -->
             <RouterLink to="/cards" class="cta-btn cta-primary">
               <span>進入卡牌速查手冊</span>
             </RouterLink>
+            <!-- 次要 CTA：前往調查員組牌器 -->
             <RouterLink to="/deck" class="cta-btn cta-secondary">
               <span>開啟調查員組牌器</span>
             </RouterLink>
           </div>
 
+          <!-- 向下捲動導引按鈕 -->
           <button
             type="button"
             class="scroll-cue"
@@ -235,7 +276,9 @@ onUnmounted(() => {
 
     <!-- 2. 向下捲動延伸區：四大核心工具簡介 -->
     <section id="homeFeatures" class="home-section" aria-labelledby="homeFeaturesHeading">
+      <!-- 區塊內容寬度限制容器 -->
       <div class="home-container">
+        <!-- 區塊標題與導言區 -->
         <div class="section-intro" data-motion="text-group" data-parallax="26">
           <span class="section-eyebrow" data-motion="text-line">CORE INVESTIGATOR TOOLS</span>
           <h2 id="homeFeaturesHeading" class="section-title" data-motion="split-chars">四大實戰核心工具</h2>
@@ -244,7 +287,9 @@ onUnmounted(() => {
           </p>
         </div>
 
+        <!-- 四大核心工具卡片網格 -->
         <div class="features-grid" data-motion="card-fly-group">
+          <!-- 單一核心工具入口卡片 -->
           <RouterLink
             v-for="feat in HOME_FEATURES"
             :key="feat.id"
@@ -252,6 +297,7 @@ onUnmounted(() => {
             class="feature-card"
             data-motion="card-fly"
           >
+            <!-- 卡片頂部標籤與箭頭列 -->
             <div class="feature-top">
               <span class="feature-badge">{{ feat.badge }}</span>
               <span class="feature-arrow" aria-hidden="true">→</span>
@@ -267,7 +313,9 @@ onUnmounted(() => {
 
     <!-- 3. 向下捲動延伸區：目前收錄擴充清單（點擊直達對應篩選） -->
     <section id="homeExpansions" class="home-section home-section-alt" aria-labelledby="homeExpansionsHeading">
+      <!-- 區塊內容寬度限制容器 -->
       <div class="home-container">
+        <!-- 區塊標題與導言區 -->
         <div class="section-intro" data-motion="text-group" data-parallax="26">
           <span class="section-eyebrow" data-motion="text-line">ARCHIVE CATALOG · AHC100–AHC105</span>
           <h2 id="homeExpansionsHeading" class="section-title" data-motion="split-chars">目前收錄產品與調查員擴充</h2>
@@ -276,7 +324,9 @@ onUnmounted(() => {
           </p>
         </div>
 
+        <!-- 收錄產品與調查員擴充卡片網格 -->
         <div class="expansions-grid" data-motion="deal-group">
+          <!-- 單一產品／擴充卡片（左側附職業主題色木紋邊條） -->
           <RouterLink
             v-for="item in HOME_EXPANSIONS"
             :key="item.productCode"
@@ -285,12 +335,14 @@ onUnmounted(() => {
             :class="item.accentClass"
             data-motion="deal-card"
           >
+            <!-- 擴充卡片頂部：產品編號與收錄張數 -->
             <div class="expansion-head">
               <span class="expansion-code">{{ item.productCode }}</span>
               <span class="expansion-count">{{ item.cardCount }} 張卡牌</span>
             </div>
             <h3 class="expansion-title">{{ item.title }}</h3>
             <p class="expansion-subtitle">{{ item.subtitle }}</p>
+            <!-- 擴充卡片底部：對應職階提示與前往連結文字 -->
             <div class="expansion-foot">
               <span class="expansion-faction">{{ item.factionHint }}</span>
               <span class="expansion-link">查看收錄 →</span>
@@ -303,6 +355,7 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+/* 首頁外層容器：設定全高基底色並防止水平溢出 */
 .home-page {
   min-height: 100vh;
   background: var(--bg);
@@ -320,6 +373,7 @@ onUnmounted(() => {
   border-bottom: 1px solid rgba(217, 174, 95, 0.22);
 }
 
+/* Hero 前景內容覆蓋容器（直向分散對齊，保留安全區內距） */
 .hero-content {
   position: relative;
   z-index: 2;
@@ -335,6 +389,7 @@ onUnmounted(() => {
   gap: 18px;
 }
 
+/* Hero 上半部主標題區塊（支援滑鼠左右視差平順過渡） */
 .hero-header {
   display: flex;
   flex-direction: column;
@@ -346,6 +401,7 @@ onUnmounted(() => {
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* 英文版本眉標文字 */
 .hero-edition-kicker {
   font-size: 11px;
   font-weight: 700;
@@ -354,7 +410,7 @@ onUnmounted(() => {
   text-transform: uppercase;
 }
 
-/* FFG_AHC100_Logo 風格仿舊木紋羊皮紙銘牌主標題 */
+/* FFG_AHC100_Logo 風格仿舊木紋羊皮紙銘牌主標題框架 */
 .plaque-frame {
   position: relative;
   max-width: 620px;
@@ -366,6 +422,7 @@ onUnmounted(() => {
   filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.72));
 }
 
+/* 銘牌底圖（絕對定位鋪滿框架） */
 .plaque-bg-img {
   position: absolute;
   inset: 0;
@@ -430,6 +487,7 @@ onUnmounted(() => {
   mask-repeat: no-repeat;
 }
 
+/* 斜向金屬流光條（透過 translate3d 週期性掃過銘牌表面） */
 .plaque-shimmer-bar {
   position: absolute;
   top: -20%;
@@ -450,6 +508,7 @@ onUnmounted(() => {
   animation: plaqueSheen 6.5s ease-in-out infinite;
 }
 
+/* 銘牌內部文字疊層容器 */
 .plaque-text-overlay {
   position: relative;
   z-index: 2;
@@ -462,6 +521,7 @@ onUnmounted(() => {
   text-align: center;
 }
 
+/* 銘牌主標題（深青綠金屬漸層字體與浮雕陰影） */
 .plaque-title {
   margin: 0;
   font-family: "Noto Serif TC", "Source Han Serif TC", "PMingLiU", "MingLiU", Georgia, "Times New Roman", serif;
@@ -477,6 +537,7 @@ onUnmounted(() => {
   filter: drop-shadow(0 1px 0 rgba(255, 250, 234, 0.78)) drop-shadow(0 2px 3px rgba(5, 24, 24, 0.42));
 }
 
+/* 銘牌副標題（深青綠襯線字體） */
 .plaque-subtitle {
   margin: 3px 0 0;
   font-family: "Noto Serif TC", "PMingLiU", Georgia, serif;
@@ -508,6 +569,7 @@ onUnmounted(() => {
   text-align: center;
 }
 
+/* 世界觀引言段落（強文字陰影確保於背景圖上清晰可讀） */
 .hero-lore {
   margin: 0;
   max-width: 680px;
@@ -522,6 +584,7 @@ onUnmounted(() => {
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* 即時狀態統計徽章橫向列表 */
 .status-badges {
   list-style: none;
   margin: 0;
@@ -534,6 +597,7 @@ onUnmounted(() => {
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* 單一狀態統計膠囊徽章 */
 .status-badge {
   display: inline-flex;
   align-items: baseline;
@@ -545,22 +609,25 @@ onUnmounted(() => {
   font-size: 12px;
 }
 
+/* 本地進度（已存牌組／收藏）金色強調徽章 */
 .status-badge-accent {
   border-color: rgba(217, 174, 95, 0.45);
   background: rgba(217, 174, 95, 0.12);
 }
 
+/* 徽章數值文字 */
 .status-val {
   font-weight: 800;
   color: var(--gold);
 }
 
+/* 徽章說明標籤文字 */
 .status-label {
   color: var(--text-soft);
   font-weight: 600;
 }
 
-/* 雙主 CTA */
+/* 雙主 CTA 按鈕排列容器 */
 .hero-cta-row {
   display: flex;
   flex-wrap: wrap;
@@ -571,6 +638,7 @@ onUnmounted(() => {
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* CTA 按鈕共用基底樣式 */
 .cta-btn {
   display: inline-flex;
   align-items: center;
@@ -586,10 +654,12 @@ onUnmounted(() => {
   transition: transform 0.16s ease, filter 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
 }
 
+/* CTA 按鈕懸停微浮效果 */
 .cta-btn:hover {
   transform: translateY(-2px);
 }
 
+/* 主要 CTA 按鈕（暖金羊皮紙立體按鈕） */
 .cta-primary {
   background-image: var(--btn-primary-bg);
   color: #093b39;
@@ -601,10 +671,12 @@ onUnmounted(() => {
     0 8px 22px rgba(0, 0, 0, 0.44);
 }
 
+/* 主要 CTA 懸停提亮 */
 .cta-primary:hover {
   filter: brightness(1.05);
 }
 
+/* 次要 CTA 按鈕（深青綠強調按鈕） */
 .cta-secondary {
   background-image: var(--btn-accent-bg);
   color: var(--primary, #e5d8b8);
@@ -615,11 +687,13 @@ onUnmounted(() => {
     0 8px 20px rgba(0, 0, 0, 0.44);
 }
 
+/* 次要 CTA 懸停提亮與邊框強調 */
 .cta-secondary:hover {
   filter: brightness(1.12);
   border-color: var(--primary, #e5d8b8);
 }
 
+/* 向下捲動探索導引按鈕 */
 .scroll-cue {
   margin-top: 2px;
   border: none;
@@ -636,36 +710,42 @@ onUnmounted(() => {
   transition: color 0.16s ease;
 }
 
+/* 向下捲動按鈕懸停變色 */
 .scroll-cue:hover {
   color: var(--gold);
 }
 
+/* 向下捲動提示箭頭（上下彈跳動效） */
 .scroll-cue-arrow {
   display: inline-block;
   animation: cueBounce 2.2s ease-in-out infinite;
 }
 
-/* 向下捲動延伸區 */
+/* 向下捲動延伸區塊共用內距與背景 */
 .home-section {
   padding: 58px 18px;
   background: var(--bg);
 }
 
+/* 交替深色漸層延伸區塊（收錄擴充清單區） */
 .home-section-alt {
   background: linear-gradient(180deg, #131722 0%, #0f1117 100%);
   border-top: 1px solid var(--border);
 }
 
+/* 延伸區塊置中寬度容器 */
 .home-container {
   max-width: 1180px;
   margin: 0 auto;
 }
 
+/* 延伸區塊標題與導言容器 */
 .section-intro {
   max-width: 680px;
   margin-bottom: 28px;
 }
 
+/* 延伸區塊英文眉標 */
 .section-eyebrow {
   display: inline-block;
   font-size: 11px;
@@ -675,6 +755,7 @@ onUnmounted(() => {
   margin-bottom: 6px;
 }
 
+/* 延伸區塊主標題 */
 .section-title {
   margin: 0 0 8px;
   font-size: clamp(22px, 3vw, 28px);
@@ -682,6 +763,7 @@ onUnmounted(() => {
   color: var(--text);
 }
 
+/* 延伸區塊說明段落 */
 .section-desc {
   margin: 0;
   font-size: 14px;
@@ -689,13 +771,14 @@ onUnmounted(() => {
   line-height: 1.65;
 }
 
-/* 四大核心工具卡片 */
+/* 四大核心工具卡片網格（行動版單欄） */
 .features-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 14px;
 }
 
+/* 單一核心工具卡片（深青墨羊皮紙漸層面板） */
 .feature-card {
   display: flex;
   flex-direction: column;
@@ -713,12 +796,14 @@ onUnmounted(() => {
   transition: transform 0.16s ease, border-color 0.16s ease, filter 0.16s ease;
 }
 
+/* 核心工具卡片懸停浮起與邊框高亮 */
 .feature-card:hover {
   transform: translateY(-2px);
   border-color: var(--primary-border);
   background-image: var(--card-parchment-hover);
 }
 
+/* 工具卡片頂部（徽章與箭頭左右對齊） */
 .feature-top {
   display: flex;
   align-items: center;
@@ -726,6 +811,7 @@ onUnmounted(() => {
   gap: 8px;
 }
 
+/* 工具卡片分類膠囊徽章 */
 .feature-badge {
   padding: 3px 9px;
   border-radius: 999px;
@@ -736,17 +822,20 @@ onUnmounted(() => {
   font-weight: 700;
 }
 
+/* 工具卡片右上箭頭 */
 .feature-arrow {
   color: var(--text-muted);
   font-weight: 800;
   transition: transform 0.16s ease, color 0.16s ease;
 }
 
+/* 工具卡片懸停時箭頭右移並轉為金色 */
 .feature-card:hover .feature-arrow {
   color: var(--gold);
   transform: translate3d(3px, 0, 0);
 }
 
+/* 工具卡片標題 */
 .feature-title {
   margin: 4px 0 0;
   font-size: 18px;
@@ -754,6 +843,7 @@ onUnmounted(() => {
   color: var(--text);
 }
 
+/* 工具卡片副標題 */
 .feature-subtitle {
   margin: 0;
   font-size: 12.5px;
@@ -761,6 +851,7 @@ onUnmounted(() => {
   color: #dfc184;
 }
 
+/* 工具卡片功能描述段落 */
 .feature-desc {
   margin: 2px 0 6px;
   font-size: 13.5px;
@@ -769,19 +860,21 @@ onUnmounted(() => {
   flex: 1;
 }
 
+/* 工具卡片底部行動引導文字 */
 .feature-cta {
   font-size: 13px;
   font-weight: 800;
   color: var(--gold);
 }
 
-/* 擴充清單 */
+/* 擴充清單卡片網格（行動版單欄） */
 .expansions-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 12px;
 }
 
+/* 單一擴充產品卡片（左側保留 28px 內距以容納 12px 職業木紋邊條） */
 .expansion-card {
   position: relative;
   display: flex;
@@ -801,6 +894,7 @@ onUnmounted(() => {
   transition: transform 0.16s ease, border-color 0.16s ease, filter 0.16s ease;
 }
 
+/* 擴充卡片左側 12px 仿舊木紋職業主題色邊條（搭配 background-color 覆寫色相） */
 .expansion-card::before {
   content: '';
   position: absolute;
@@ -828,6 +922,7 @@ onUnmounted(() => {
     inset 2.5px 0 0 rgba(255, 248, 226, 0.28);
 }
 
+/* 各職階專屬木紋邊條底色（僅覆寫 background-color，保留木紋貼圖） */
 .expansion-card.faction-guardian::before { background-color: var(--guardian); }
 .expansion-card.faction-seeker::before { background-color: var(--seeker); }
 .expansion-card.faction-rogue::before { background-color: var(--rogue); }
@@ -835,12 +930,14 @@ onUnmounted(() => {
 .expansion-card.faction-survivor::before { background-color: var(--survivor); }
 .expansion-card.faction-neutral::before { background-color: var(--primary-mid); }
 
+/* 擴充卡片懸停浮起與邊框高亮 */
 .expansion-card:hover {
   transform: translateY(-2px);
   border-color: var(--primary-border);
   background-image: var(--card-parchment-hover);
 }
 
+/* 擴充卡片頂部資訊列（產品代碼與收錄張數） */
 .expansion-head {
   display: flex;
   align-items: center;
@@ -848,6 +945,7 @@ onUnmounted(() => {
   gap: 8px;
 }
 
+/* 產品代碼標籤 */
 .expansion-code {
   font-size: 12px;
   font-weight: 800;
@@ -855,6 +953,7 @@ onUnmounted(() => {
   color: var(--gold);
 }
 
+/* 收錄卡牌張數膠囊標籤 */
 .expansion-count {
   font-size: 11.5px;
   font-weight: 700;
@@ -864,6 +963,7 @@ onUnmounted(() => {
   color: var(--text-soft);
 }
 
+/* 擴充產品名稱標題 */
 .expansion-title {
   margin: 2px 0 0;
   font-size: 16.5px;
@@ -871,6 +971,7 @@ onUnmounted(() => {
   color: var(--text);
 }
 
+/* 擴充產品副標題描述 */
 .expansion-subtitle {
   margin: 0;
   font-size: 13px;
@@ -879,6 +980,7 @@ onUnmounted(() => {
   flex: 1;
 }
 
+/* 擴充卡片底部職階與檢視連結列 */
 .expansion-foot {
   margin-top: 6px;
   padding-top: 8px;
@@ -889,22 +991,26 @@ onUnmounted(() => {
   font-size: 12px;
 }
 
+/* 擴充對應職階提示文字 */
 .expansion-faction {
   color: var(--text-soft);
   font-weight: 600;
 }
 
+/* 查看收錄連結文字 */
 .expansion-link {
   color: var(--gold);
   font-weight: 800;
 }
 
+/* 首頁底部頁尾區塊（保留樣式定義） */
 .home-footer {
   border-top: 1px solid var(--border);
   background: #0b0d12;
   padding: 22px 18px calc(22px + env(safe-area-inset-bottom, 0px));
 }
 
+/* 首頁頁尾內文段落 */
 .home-footer-inner p {
   margin: 0;
   text-align: center;
@@ -912,6 +1018,7 @@ onUnmounted(() => {
   color: var(--text-muted);
 }
 
+/* 互動按鈕與卡片之鍵盤焦點外框（無障礙可視化） */
 .cta-btn:focus-visible,
 .scroll-cue:focus-visible,
 .feature-card:focus-visible,
@@ -920,7 +1027,7 @@ onUnmounted(() => {
   outline-offset: 2px;
 }
 
-/* Keyframes：嚴格限定 transform 與 opacity */
+/* 銘牌外圈呼吸光暈關鍵影格（嚴格限定 transform 與 opacity） */
 @keyframes plaqueBreath {
   0%, 100% {
     opacity: 0.45;
@@ -932,6 +1039,7 @@ onUnmounted(() => {
   }
 }
 
+/* 銘牌內部柔和光澤脈動關鍵影格 */
 @keyframes plaqueInnerGlow {
   0%, 100% {
     opacity: 0.25;
@@ -941,6 +1049,7 @@ onUnmounted(() => {
   }
 }
 
+/* 銘牌表面斜向金屬流光掃過關鍵影格 */
 @keyframes plaqueSheen {
   0%, 58% {
     opacity: 0;
@@ -959,6 +1068,7 @@ onUnmounted(() => {
   }
 }
 
+/* 向下探索提示箭頭上下輕微彈跳關鍵影格 */
 @keyframes cueBounce {
   0%, 100% {
     transform: translate3d(0, 0, 0);
@@ -968,17 +1078,20 @@ onUnmounted(() => {
   }
 }
 
-/* 響應式斷點 */
+/* 平板尺寸斷點（>= 640px）：核心工具與擴充清單改為雙欄網格 */
 @media (min-width: 640px) {
+  /* 核心工具雙欄排列 */
   .features-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  /* 擴充清單雙欄排列 */
   .expansions-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+/* 桌面尺寸斷點（>= 980px）：銘牌靠左中景避開角色，擴充清單三欄排列 */
 @media (min-width: 980px) {
   /* 桌面版參照 FFG 官網構圖：銘牌精巧靠左中景，完全避開上方晃動怪物與右側全部三位調查員 */
   .hero-header {
@@ -988,18 +1101,22 @@ onUnmounted(() => {
     padding-left: 0;
   }
 
+  /* 桌面版銘牌最大寬度收斂 */
   .plaque-frame {
     max-width: 470px;
   }
 
+  /* 桌面版銘牌主標題字級微調 */
   .plaque-title {
     font-size: clamp(24px, 2.35vw, 30px);
   }
 
+  /* 桌面版銘牌副標題字級微調 */
   .plaque-subtitle {
     font-size: 11px;
   }
 
+  /* 擴充清單改為三欄網格 */
   .expansions-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1007,27 +1124,32 @@ onUnmounted(() => {
 
 /* 手機尺寸時隱藏首頁銘牌與英文副標，改由頂部導覽列顯示「詭鎮奇談．卡牌速查手冊」 */
 @media (max-width: 767px) {
+  /* 手機版隱藏 Hero 銘牌區塊 */
   .hero-header {
     display: none;
   }
 
+  /* 手機版拉高中央留白區以露出背景主視覺人物 */
   .hero-spacer {
     flex: 1 1 200px;
     min-height: 36vh;
   }
 }
 
+/* 窄螢幕手機斷點（<= 480px）：調整下半部內距並讓 CTA 按鈕滿寬 */
 @media (max-width: 480px) {
+  /* 下半部互動區增加內距 */
   .hero-lower {
     padding: 14px;
   }
 
+  /* 雙主 CTA 按鈕改為滿寬堆疊 */
   .cta-btn {
     width: 100%;
   }
 }
 
-/* 無障礙動態減弱 */
+/* 無障礙動態減弱（JS 偵測 class）：停用銘牌與按鈕所有動畫及過渡 */
 .home-page.reduced-motion .plaque-frame::before,
 .home-page.reduced-motion .plaque-frame::after,
 .home-page.reduced-motion .plaque-shimmer-bar,
@@ -1039,12 +1161,15 @@ onUnmounted(() => {
   transition: none !important;
 }
 
+/* 無障礙動態減弱（JS 偵測 class）：隱藏銘牌內光與流光條 */
 .home-page.reduced-motion .plaque-frame::after,
 .home-page.reduced-motion .plaque-shimmer-bar {
   opacity: 0 !important;
 }
 
+/* 無障礙動態減弱（CSS 媒體查詢）：停用所有動效與過渡 */
 @media (prefers-reduced-motion: reduce) {
+  /* 停用銘牌、箭頭與卡片之動畫與過渡 */
   .plaque-frame::before,
   .plaque-frame::after,
   .plaque-shimmer-bar,
@@ -1056,6 +1181,7 @@ onUnmounted(() => {
     transition: none !important;
   }
 
+  /* 隱藏銘牌內部光澤偽元素 */
   .plaque-frame::after {
     opacity: 0 !important;
   }

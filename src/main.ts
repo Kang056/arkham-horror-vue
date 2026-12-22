@@ -16,7 +16,9 @@ import './styles/motion.css';
 
 // 依 Vite BASE_URL 動態注入卡片左側職業邊條之仿舊木紋羊皮紙疊加貼圖路徑（WebP 壓縮版）
 if (typeof document !== 'undefined') {
+  // 取得建置設定的公開子路徑前綴（預設為根目錄 '/'）
   const baseUrl = import.meta.env.BASE_URL || '/';
+  // 寫入根元素 CSS 自訂屬性，供全站樣式透過 var(--wood-bar-tex-img) 引用
   document.documentElement.style.setProperty(
     '--wood-bar-tex-img',
     `url("${baseUrl}img/hero/wood-bar-tex.webp")`,

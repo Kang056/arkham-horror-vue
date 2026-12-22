@@ -1,75 +1,130 @@
+/* 全站基底設計變數與克蘇魯神話主題配色（main.css 根變數定義） */
 :root {
   /* 全站統一古典襯線標題字體（對齊首頁主標題光亮動效銘牌） */
   --font-heading-serif: "Noto Serif TC", "Source Han Serif TC", "PMingLiU", "MingLiU", Georgia, "Times New Roman", serif;
 
   /* 全站克蘇魯神話主題色（源自 FFG_AHC100_Logo 銘牌，Primary / Accent 正式定位） */
-  /* Primary 主題色：主標題銘牌中央仿舊羊皮紙木紋（#e5d8b8 / #cbb88e） */
+  /* Primary 主題主色：主標題銘牌中央仿舊羊皮紙暖金色 */
   --primary: #e5d8b8;
+  /* Primary 主題中色：偏深暖金羊皮紙色 */
   --primary-mid: #cbb88e;
+  /* Primary 主題深色：暗古銅金 */
   --primary-dark: #8c7852;
+  /* Primary 主題半透明淡底色 */
   --primary-dim: rgba(229, 216, 184, 0.16);
+  /* Primary 主題半透明描邊色 */
   --primary-border: rgba(203, 184, 142, 0.62);
 
-  /* Accent 強調色：主標題銘牌邊框深青綠仿舊木紋（#145e5b / #0a3837） */
+  /* Accent 強調主色：主標題銘牌邊框深青綠仿舊木紋色 */
   --accent: #145e5b;
+  /* Accent 強調亮色：較明亮之青綠色，用於高光邊框 */
   --accent-light: #1f7d78;
+  /* Accent 強調暗色：極深青墨色 */
   --accent-dark: #0a3837;
+  /* Accent 強調半透明淡底色 */
   --accent-dim: rgba(20, 94, 91, 0.28);
+  /* Accent 強調半透明描邊色 */
   --accent-border: rgba(34, 134, 128, 0.65);
 
   /* 全站按鈕與深青墨卡片純淨漸層（僅主標題銘牌與左側職業邊條保留仿舊木紋羊皮紙材質） */
+  /* 左側 12px 職業邊條仿舊木紋貼圖（由 src/main.ts 依 BASE_URL 動態注入） */
   --wood-bar-tex-img: none;
+  /* Primary 主題按鈕垂直暖金漸層 */
   --btn-primary-bg: linear-gradient(180deg, #efe4ca 0%, #dfd0aa 54%, #cbb687 100%);
+  /* Accent 強調按鈕垂直深青綠漸層 */
   --btn-accent-bg: linear-gradient(180deg, #196b67 0%, #104947 55%, #0a3433 100%);
+  /* 卡片與面板預設深青墨斜向漸層背景 */
   --card-parchment-bg: linear-gradient(165deg, #182526 0%, #121c1d 58%, #0e1617 100%);
+  /* 卡片懸停態提亮深青墨漸層背景 */
   --card-parchment-hover: linear-gradient(165deg, #1e3031 0%, #162425 58%, #111d1e 100%);
 
+  /* 頁面最底層深色背景 */
   --bg: #0b1112;
+  /* 一級浮起區塊與彈窗背景 */
   --bg-elevated: #10191a;
+  /* 標準卡片預設背景 */
   --bg-card: #152122;
+  /* 標準卡片懸停背景 */
   --bg-card-hover: #1c2c2d;
+  /* 次級面板與放大卡片背景 */
   --bg-panel: #111b1c;
+  /* 表層底色別名 */
   --surface: #10191a;
+  /* 浮起表層底色別名 */
   --surface-elevated: #172425;
+  /* 預設半透明暖金細邊框 */
   --border: rgba(203, 184, 142, 0.25);
+  /* 強化半透明深青綠邊框 */
   --border-strong: rgba(34, 134, 128, 0.58);
+  /* 主要正文高對比文字色 */
   --text: #f0eadc;
+  /* 主內文文字色別名 */
   --text-main: #ede6d6;
+  /* 輔助說明與次要標籤淡化文字色 */
   --text-muted: #9eb0ac;
+  /* 柔化正文文字色 */
   --text-soft: #d5ccb7;
+  /* 暖金重點色（等同 Primary） */
   --gold: #e5d8b8;
+  /* 暖金半透明柔底色 */
   --gold-dim: rgba(229, 216, 184, 0.16);
+  /* 探求者（Seeker）職業代表色 */
   --seeker: #d98e2b;
+  /* 探求者職業徽章半透明底色 */
   --seeker-bg: rgba(217, 142, 43, 0.16);
+  /* 守護者（Guardian）職業代表色 */
   --guardian: #3b82c4;
+  /* 守護者職業徽章半透明底色 */
   --guardian-bg: rgba(59, 130, 196, 0.16);
+  /* 求生者（Survivor）職業代表色 */
   --survivor: #c94752;
+  /* 求生者職業徽章半透明底色 */
   --survivor-bg: rgba(201, 71, 82, 0.18);
+  /* 流浪者（Rogue）職業代表色 */
   --rogue: #1e9e75;
+  /* 流浪者職業徽章半透明底色 */
   --rogue-bg: rgba(30, 158, 117, 0.16);
+  /* 潛修者（Mystic）職業代表色 */
   --mystic: #9958d6;
+  /* 潛修者職業徽章半透明底色 */
   --mystic-bg: rgba(153, 88, 214, 0.16);
+  /* 中立（Neutral）職業代表色 */
   --neutral: #98a6a4;
+  /* 中立職業徽章半透明底色 */
   --neutral-bg: rgba(152, 166, 164, 0.16);
+  /* 弱點（Weakness）分類代表色 */
   --weakness: #6b7280;
+  /* 弱點分類徽章半透明底色 */
   --weakness-bg: rgba(107, 114, 128, 0.24);
+  /* 遭遇（Encounter）分類代表色 */
   --encounter: #8b5a2b;
+  /* 遭遇分類徽章半透明底色 */
   --encounter-bg: rgba(139, 90, 43, 0.24);
+  /* 參考卡（Reference）分類代表色 */
   --reference: #8b5a2b;
+  /* 參考卡分類徽章半透明底色 */
   --reference-bg: rgba(139, 90, 43, 0.24);
+  /* 卡牌原文羊皮紙區塊深棕底色 */
   --parchment-bg: #252018;
+  /* 卡牌原文羊皮紙區塊邊框色 */
   --parchment-border: #5c4c34;
+  /* 卡牌原文羊皮紙區塊文字色 */
   --parchment-text: #efe5cf;
+  /* 標準卡片圓角半徑 */
   --radius: 14px;
+  /* 小型資訊盒圓角半徑 */
   --radius-sm: 9px;
+  /* 通用立體浮起陰影 */
   --shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
 }
 
+/* 全站盒模型統一為 border-box 並移除行動端點擊高亮底色 */
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
 }
 
+/* 頁面根節點與 body 基底排版、背景與橫向溢位防護 */
 html, body {
   margin: 0;
   padding: 0;
@@ -81,12 +136,13 @@ html, body {
   overflow-x: hidden;
 }
 
+/* 表單互動元素繼承全站字型與文字顏色 */
 button, input, select {
   font-family: inherit;
   color: inherit;
 }
 
-/* Sticky Header（預留固定導覽列 SiteNavbar 下方空間） */
+/* Sticky Header（黏性頂部搜尋工具列，預留固定導覽列 SiteNavbar 下方空間） */
 .topbar {
   position: sticky;
   top: calc(56px + env(safe-area-inset-top, 0px));
@@ -97,12 +153,14 @@ button, input, select {
   border-bottom: 1px solid var(--border);
 }
 
+/* 黏性頂部工具列置中內層容器（含左右安全區域留白） */
 .topbar-inner {
   max-width: 1280px;
   margin: 0 auto;
   padding: 12px max(14px, env(safe-area-inset-left, 0px)) 10px max(14px, env(safe-area-inset-right, 0px));
 }
 
+/* 頂部標題與操作按鈕水平排列列 */
 .title-row {
   display: flex;
   flex-wrap: wrap;
@@ -112,6 +170,7 @@ button, input, select {
   margin-bottom: 10px;
 }
 
+/* 品牌標誌與標題群組容器 */
 .brand {
   display: flex;
   align-items: center;
@@ -120,12 +179,14 @@ button, input, select {
   min-width: 0;
 }
 
+/* 品牌文字容器（允許長標題安全截斷） */
 .brand-text {
   flex: 1;
   min-width: 0;
   overflow: hidden;
 }
 
+/* 品牌方形暖金漸層圖示徽章 */
 .brand-icon {
   width: 34px;
   height: 34px;
@@ -139,6 +200,7 @@ button, input, select {
   flex-shrink: 0;
 }
 
+/* 品牌主標題文字（單行省略號截斷） */
 .brand-text h1 {
   margin: 0;
   font-size: 17px;
@@ -149,6 +211,7 @@ button, input, select {
   text-overflow: ellipsis;
 }
 
+/* 品牌副標題輔助文字（單行省略號截斷） */
 .brand-sub {
   font-size: 11.5px;
   color: var(--text-muted);
@@ -159,6 +222,7 @@ button, input, select {
   text-overflow: ellipsis;
 }
 
+/* 標頭右側快捷操作按鈕群組 */
 .header-actions {
   display: flex;
   flex-wrap: wrap;
@@ -168,6 +232,7 @@ button, input, select {
   margin-left: auto;
 }
 
+/* 頂部圖示工具按鈕基底樣式 */
 .icon-btn {
   height: 34px;
   padding: 0 10px;
@@ -186,31 +251,35 @@ button, input, select {
   transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 
+/* 頂部圖示工具按鈕懸停態 */
 .icon-btn:hover {
   background: var(--bg-card-hover);
   border-color: var(--gold);
   color: var(--text);
 }
 
+/* 頂部圖示工具按鈕啟用態 */
 .icon-btn.active {
   background: var(--gold-dim);
   border-color: var(--gold);
   color: var(--gold);
 }
 
-/* Search & Controls Row */
+/* Search & Controls Row：搜尋列與篩選切換鈕水平排版容器 */
 .search-row {
   display: flex;
   gap: 8px;
   align-items: center;
 }
 
+/* 搜尋輸入框相對定位包裹容器 */
 .search-wrap {
   position: relative;
   flex: 1;
   min-width: 0;
 }
 
+/* 搜尋欄左側放大鏡圖示 */
 .search-icon {
   position: absolute;
   left: 11px;
@@ -221,6 +290,7 @@ button, input, select {
   pointer-events: none;
 }
 
+/* 關鍵字搜尋輸入框 */
 .search-input {
   width: 100%;
   height: 40px;
@@ -233,11 +303,13 @@ button, input, select {
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
+/* 搜尋輸入框聚焦態（暖金邊框與柔光暈） */
 .search-input:focus {
   border-color: var(--gold);
   box-shadow: 0 0 0 3px rgba(217, 174, 95, 0.15);
 }
 
+/* 搜尋欄右側清除按鈕（預設隱藏） */
 .search-clear {
   position: absolute;
   right: 8px;
@@ -255,10 +327,12 @@ button, input, select {
   font-size: 13px;
 }
 
+/* 搜尋欄有內容時顯示清除按鈕 */
 .search-clear.visible {
   display: grid;
 }
 
+/* 進階篩選面板展開／收合切換按鈕 */
 .filter-toggle-btn {
   height: 40px;
   padding: 0 12px;
@@ -275,24 +349,26 @@ button, input, select {
   flex-shrink: 0;
 }
 
+/* 目前有啟用篩選條件時的高亮狀態 */
 .filter-toggle-btn.has-filters {
   border-color: var(--gold);
   color: var(--gold);
   background: var(--gold-dim);
 }
 
-/* Main Container */
+/* Main Container：卡牌速查手冊主內容容器 */
 .container {
   max-width: 1280px;
   margin: 0 auto;
   padding: 12px max(14px, env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
 }
 
+/* 卡牌速查頁面主區塊上方內距微調 */
 .cards-page-main {
   padding-top: 14px;
 }
 
-/* Filter Panel */
+/* Filter Panel：多條件卡牌篩選面板 */
 .filter-panel {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
@@ -306,10 +382,12 @@ button, input, select {
   overflow: hidden;
 }
 
+/* 篩選面板收合隱藏狀態 */
 .filter-panel.collapsed {
   display: none;
 }
 
+/* 單一篩選維度群組（標題＋膠囊選項列） */
 .filter-group {
   display: flex;
   flex-direction: column;
@@ -318,6 +396,7 @@ button, input, select {
   max-width: 100%;
 }
 
+/* 篩選維度分組小標題 */
 .filter-label {
   font-size: 11.5px;
   font-weight: 700;
@@ -326,6 +405,7 @@ button, input, select {
   letter-spacing: 0.05em;
 }
 
+/* 篩選膠囊彈性換行排列列 */
 .pill-row {
   display: flex;
   flex-wrap: wrap;
@@ -334,6 +414,7 @@ button, input, select {
   max-width: 100%;
 }
 
+/* 篩選膠囊按鈕基底樣式 */
 .pill {
   padding: 5px 11px;
   border-radius: 999px;
@@ -348,11 +429,13 @@ button, input, select {
   transition: all 0.14s ease;
 }
 
+/* 篩選膠囊按鈕懸停態 */
 .pill:hover {
   border-color: var(--gold);
   color: var(--text);
 }
 
+/* 篩選膠囊按鈕選中啟用態 */
 .pill.active {
   background: var(--gold);
   border-color: var(--gold);
@@ -361,7 +444,7 @@ button, input, select {
 
 /* 職業篩選膠囊統一沿用 tools.css 的 Primary / Accent 全站 TAB 設計系統 */
 
-/* Status & Sort Bar */
+/* Status & Sort Bar：篩選結果統計與排序／檢視模式工具列 */
 .toolbar-row {
   display: flex;
   flex-wrap: wrap;
@@ -371,6 +454,7 @@ button, input, select {
   margin-bottom: 12px;
 }
 
+/* 篩選結果筆數資訊列 */
 .result-meta {
   display: flex;
   align-items: center;
@@ -379,10 +463,12 @@ button, input, select {
   color: var(--text-muted);
 }
 
+/* 篩選結果強調數字 */
 .result-meta strong {
   color: var(--gold);
 }
 
+/* 重設全部篩選條件文字按鈕 */
 .reset-btn {
   border: none;
   background: transparent;
@@ -395,12 +481,14 @@ button, input, select {
   text-decoration: underline;
 }
 
+/* 排序下拉與檢視模式切換控制群組 */
 .sort-controls {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
+/* 卡牌排序下拉選單 */
 .sort-select {
   height: 34px;
   padding: 0 10px;
@@ -413,6 +501,7 @@ button, input, select {
   outline: none;
 }
 
+/* 卡片／精簡清單檢視切換器外框 */
 .view-toggle {
   display: inline-flex;
   border: 1px solid var(--border-strong);
@@ -421,6 +510,7 @@ button, input, select {
   background: var(--bg-elevated);
 }
 
+/* 檢視切換器單一選項按鈕 */
 .view-btn {
   height: 32px;
   padding: 0 9px;
@@ -432,18 +522,20 @@ button, input, select {
   cursor: pointer;
 }
 
+/* 檢視切換器選中啟用態 */
 .view-btn.active {
   background: var(--gold-dim);
   color: var(--gold);
 }
 
-/* Card Grid (Mobile First) */
+/* Card Grid (Mobile First)：卡牌目錄響應式網格容器（行動端單欄起步） */
 .card-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 12px;
 }
 
+/* 單張卡牌目錄項目卡片 */
 .card-item {
   position: relative;
   background: var(--bg-card);
@@ -457,12 +549,14 @@ button, input, select {
   transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
 }
 
+/* 卡牌目錄項目懸停微浮與高亮邊框 */
 .card-item:hover {
   background: var(--bg-card-hover);
   border-color: var(--border-strong);
   transform: translateY(-1px);
 }
 
+/* 卡牌左側職業主題色邊條（基礎定位與預設中立色） */
 .card-item::before {
   content: "";
   position: absolute;
@@ -473,16 +567,26 @@ button, input, select {
   background: var(--neutral);
 }
 
+/* 探求者卡牌左側邊條色 */
 .card-item.faction-seeker::before { background-color: var(--seeker); }
+/* 守護者卡牌左側邊條色 */
 .card-item.faction-guardian::before { background-color: var(--guardian); }
+/* 求生者卡牌左側邊條色 */
 .card-item.faction-survivor::before { background-color: var(--survivor); }
+/* 流浪者卡牌左側邊條色 */
 .card-item.faction-rogue::before { background-color: var(--rogue); }
+/* 潛修者卡牌左側邊條色 */
 .card-item.faction-mystic::before { background-color: var(--mystic); }
+/* 中立卡牌左側邊條色 */
 .card-item.faction-neutral::before { background-color: var(--neutral); }
+/* 弱點卡牌左側邊條色 */
 .card-item.faction-weakness::before { background-color: var(--weakness); }
+/* 遭遇卡牌左側邊條色 */
 .card-item.faction-encounter::before { background-color: var(--encounter); }
+/* 參考卡左側邊條色 */
 .card-item.faction-reference::before { background-color: var(--reference); }
 
+/* 卡牌縮圖與編號垂直包裹區 */
 .card-thumb-wrap {
   width: 82px;
   flex-shrink: 0;
@@ -493,6 +597,7 @@ button, input, select {
   margin-left: 3px;
 }
 
+/* 卡牌直式縮圖 */
 .card-thumb {
   width: 82px;
   height: 110px;
@@ -503,26 +608,31 @@ button, input, select {
   display: block;
 }
 
+/* 橫式卡牌（如調查員卡）縮圖高度調整 */
 .card-thumb.landscape {
   height: 64px;
   margin-top: 12px;
 }
 
+/* 忽略圖檔 EXIF 旋轉資訊（修正部分掃描圖方向異常） */
 .img-no-exif {
   image-orientation: none;
 }
 
+/* 忽略 EXIF 並強制旋轉 180 度（修正上下顛倒圖檔） */
 .img-rotate-180 {
   image-orientation: none;
   transform: rotate(180deg);
 }
 
+/* 縮圖下方卡牌編號文字 */
 .card-num {
   font-size: 11px;
   color: var(--text-muted);
   font-weight: 600;
 }
 
+/* 卡牌右側文字資訊主體區 */
 .card-body {
   flex: 1;
   min-width: 0;
@@ -531,6 +641,7 @@ button, input, select {
   gap: 5px;
 }
 
+/* 卡牌標題與收藏按鈕頂部列 */
 .card-head {
   display: flex;
   align-items: flex-start;
@@ -538,6 +649,7 @@ button, input, select {
   gap: 6px;
 }
 
+/* 卡牌名稱主標題 */
 .card-title {
   margin: 0;
   font-size: 15.5px;
@@ -546,6 +658,7 @@ button, input, select {
   line-height: 1.3;
 }
 
+/* 卡牌副標題（如調查員稱號） */
 .card-subtitle {
   font-size: 11.5px;
   color: var(--text-muted);
@@ -553,6 +666,7 @@ button, input, select {
   margin-left: 4px;
 }
 
+/* 卡牌收藏星號按鈕 */
 .fav-btn {
   width: 30px;
   height: 30px;
@@ -568,14 +682,17 @@ button, input, select {
   margin: -4px -4px 0 0;
 }
 
+/* 收藏按鈕懸停背景 */
 .fav-btn:hover {
   background: rgba(255, 255, 255, 0.06);
 }
 
+/* 已收藏狀態亮金色星號 */
 .fav-btn.active {
   color: #f5b942;
 }
 
+/* 職業、經驗值與屬性徽章排列列 */
 .badge-row {
   display: flex;
   flex-wrap: wrap;
@@ -583,6 +700,7 @@ button, input, select {
   align-items: center;
 }
 
+/* 單一屬性徽章基底樣式 */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -593,22 +711,34 @@ button, input, select {
   line-height: 1.4;
 }
 
+/* 探求者職業徽章 */
 .badge-seeker { background: var(--seeker-bg); color: #fbbf24; }
+/* 守護者職業徽章 */
 .badge-guardian { background: var(--guardian-bg); color: #60a5fa; }
+/* 求生者職業徽章 */
 .badge-survivor { background: var(--survivor-bg); color: #fda4af; }
+/* 流浪者職業徽章 */
 .badge-rogue { background: var(--rogue-bg); color: #34d399; }
+/* 潛修者職業徽章 */
 .badge-mystic { background: var(--mystic-bg); color: #c084fc; }
+/* 中立職業徽章 */
 .badge-neutral { background: var(--neutral-bg); color: #cbd5e1; }
+/* 弱點分類徽章 */
 .badge-weakness { background: var(--weakness-bg); color: #d1d5db; border: 1px solid rgba(156, 163, 175, 0.35); }
+/* 遭遇分類徽章 */
 .badge-encounter { background: var(--encounter-bg); color: #d4a373; border: 1px solid rgba(166, 114, 68, 0.48); }
+/* 參考卡分類徽章 */
 .badge-reference { background: var(--reference-bg); color: #d4a373; border: 1px solid rgba(166, 114, 68, 0.48); }
+/* 經驗值（XP）等級徽章 */
 .badge-xp { background: rgba(217, 174, 95, 0.2); color: #f6d58e; border: 1px solid rgba(217, 174, 95, 0.45); }
+/* 一般中繼屬性徽章（如費用、槽位、類型） */
 .badge-meta {
   background: rgba(255, 255, 255, 0.06);
   color: var(--text-soft);
   font-weight: 600;
 }
 
+/* 卡牌摘要文字（最多顯示兩行，超出省略） */
 .card-summary {
   margin: 2px 0 0;
   font-size: 13px;
@@ -619,6 +749,7 @@ button, input, select {
   overflow: hidden;
 }
 
+/* 卡牌底部功能標籤群組容器 */
 .func-tags {
   display: flex;
   flex-wrap: wrap;
@@ -627,6 +758,7 @@ button, input, select {
   padding-top: 4px;
 }
 
+/* 單一功能標籤（如找線索、戰鬥、資源等） */
 .func-tag {
   font-size: 10.5px;
   padding: 2px 6px;
@@ -636,42 +768,48 @@ button, input, select {
   border: 1px solid rgba(217, 174, 95, 0.22);
 }
 
-/* Compact List View */
+/* Compact List View：精簡清單檢視模式之網格間距 */
 .card-grid.compact-view {
   gap: 7px;
 }
 
+/* 精簡檢視模式下的卡牌項目（縮小內距並垂直置中） */
 .card-grid.compact-view .card-item {
   padding: 9px 11px;
   align-items: center;
 }
 
+/* 精簡檢視模式下的縮圖包裹寬度 */
 .card-grid.compact-view .card-thumb-wrap {
   width: 44px;
 }
 
+/* 精簡檢視模式下的縮小直式卡圖 */
 .card-grid.compact-view .card-thumb {
   width: 44px;
   height: 58px;
   border-radius: 6px;
 }
 
+/* 精簡檢視模式下的縮小橫式卡圖 */
 .card-grid.compact-view .card-thumb.landscape {
   height: 36px;
   margin-top: 0;
 }
 
+/* 精簡檢視模式下隱藏卡牌編號與功能標籤 */
 .card-grid.compact-view .card-num,
 .card-grid.compact-view .func-tags {
   display: none;
 }
 
+/* 精簡檢視模式下的卡牌摘要（改為單行截斷） */
 .card-grid.compact-view .card-summary {
   -webkit-line-clamp: 1;
   font-size: 12.5px;
 }
 
-/* Empty State */
+/* Empty State：查無符合卡牌時的空狀態提示框 */
 .empty-state {
   text-align: center;
   padding: 46px 20px;
@@ -681,13 +819,14 @@ button, input, select {
   color: var(--text-muted);
 }
 
+/* 空狀態提示框主標題 */
 .empty-state h3 {
   margin: 0 0 6px;
   color: var(--text);
   font-size: 16px;
 }
 
-/* Modal / Fullscreen Dialog（全站所有點擊跳出彈窗統一滿版顯示） */
+/* Modal / Fullscreen Dialog（全站所有點擊跳出彈窗之滿版遮罩容器，預設隱藏） */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -702,10 +841,12 @@ button, input, select {
   padding: 0;
 }
 
+/* 滿版彈窗開啟顯示狀態 */
 .modal-backdrop.open {
   display: flex;
 }
 
+/* 滿版彈窗主體面板（佔滿視窗並套用上滑進場動效） */
 .modal-sheet {
   width: 100vw;
   max-width: 100vw;
@@ -723,11 +864,13 @@ button, input, select {
   animation: slideUp 0.2s ease-out;
 }
 
+/* 滿版彈窗進場關鍵影格動畫（僅操作 transform 與 opacity） */
 @keyframes slideUp {
   from { transform: translateY(18px); opacity: 0.7; }
   to { transform: translateY(0); opacity: 1; }
 }
 
+/* 彈窗固定頂部標頭列（含安全區域上方內距） */
 .modal-header {
   position: relative;
   z-index: 2;
@@ -741,10 +884,12 @@ button, input, select {
   flex-shrink: 0;
 }
 
+/* 彈窗標頭左側標題群組容器 */
 .modal-title-group {
   min-width: 0;
 }
 
+/* 彈窗標頭主標題 */
 .modal-title {
   margin: 0;
   font-size: 17px;
@@ -755,6 +900,7 @@ button, input, select {
   flex-wrap: wrap;
 }
 
+/* 彈窗標頭右側導覽與關閉按鈕群組 */
 .modal-nav {
   display: flex;
   align-items: center;
@@ -762,6 +908,7 @@ button, input, select {
   flex-shrink: 0;
 }
 
+/* 彈窗導覽／關閉按鈕基底樣式 */
 .modal-btn {
   height: 34px;
   min-width: 34px;
@@ -778,16 +925,19 @@ button, input, select {
   justify-content: center;
 }
 
+/* 彈窗按鈕非停用懸停態 */
 .modal-btn:hover:not(:disabled) {
   border-color: var(--gold);
   color: var(--text);
 }
 
+/* 彈窗按鈕停用態 */
 .modal-btn:disabled {
   opacity: 0.35;
   cursor: not-allowed;
 }
 
+/* 彈窗可捲動內容主體（預設單欄網格） */
 .modal-body {
   flex: 1 1 auto;
   min-height: 0;
@@ -800,6 +950,7 @@ button, input, select {
   gap: 16px;
 }
 
+/* 卡牌詳情左側卡圖展示欄位 */
 .detail-image-col {
   display: flex;
   flex-direction: column;
@@ -807,6 +958,7 @@ button, input, select {
   gap: 10px;
 }
 
+/* 卡牌詳情高解析圖框（支援點擊放大至燈箱） */
 .detail-img-frame {
   width: 100%;
   max-width: 320px;
@@ -818,6 +970,7 @@ button, input, select {
   position: relative;
 }
 
+/* 卡牌詳情圖框內之主圖片 */
 .detail-img-frame img {
   width: 100%;
   height: auto;
@@ -825,11 +978,13 @@ button, input, select {
   display: block;
 }
 
+/* 點擊放大檢視提示文字 */
 .zoom-hint {
   font-size: 11.5px;
   color: var(--text-muted);
 }
 
+/* 雙面卡正／背面切換器外框 */
 .side-toggle {
   display: inline-flex;
   border: 1px solid var(--border-strong);
@@ -838,6 +993,7 @@ button, input, select {
   background: var(--bg-card);
 }
 
+/* 正／背面切換單一按鈕 */
 .side-btn {
   padding: 6px 14px;
   border: none;
@@ -848,11 +1004,13 @@ button, input, select {
   cursor: pointer;
 }
 
+/* 正／背面切換選中啟用態 */
 .side-btn.active {
   background: var(--gold);
   color: #14120c;
 }
 
+/* 卡牌詳情右側屬性與規則說明欄位 */
 .detail-info-col {
   display: flex;
   flex-direction: column;
@@ -860,12 +1018,14 @@ button, input, select {
   min-width: 0;
 }
 
+/* 卡牌規格屬性網格（行動端雙欄） */
 .spec-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 
+/* 單一規格屬性資訊盒 */
 .spec-box {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -873,18 +1033,21 @@ button, input, select {
   padding: 8px 10px;
 }
 
+/* 規格屬性欄位名稱 */
 .spec-key {
   font-size: 11px;
   color: var(--text-muted);
   display: block;
 }
 
+/* 規格屬性數值文字 */
 .spec-val {
   font-size: 13px;
   font-weight: 700;
   color: var(--text);
 }
 
+/* 詳情內容分節區塊卡片 */
 .section-block {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -892,11 +1055,13 @@ button, input, select {
   padding: 13px 14px;
 }
 
+/* 羊皮紙風格分節區塊（用於呈現卡牌原文與背景文字） */
 .section-block.parchment {
   background: var(--parchment-bg);
   border-color: var(--parchment-border);
 }
 
+/* 分節區塊暖金小標題 */
 .section-heading {
   margin: 0 0 8px;
   font-size: 13px;
@@ -907,6 +1072,7 @@ button, input, select {
   gap: 6px;
 }
 
+/* 卡牌規則原文段落（保留原始換行） */
 .original-text {
   margin: 0;
   white-space: pre-line;
@@ -915,6 +1081,7 @@ button, input, select {
   line-height: 1.65;
 }
 
+/* 卡牌斜體背景風味文字（Flavor Text） */
 .flavor-text {
   margin: 8px 0 0;
   padding-top: 8px;
@@ -924,6 +1091,7 @@ button, input, select {
   color: #bfa982;
 }
 
+/* 卡牌核心用法摘要段落 */
 .core-summary {
   margin: 0;
   font-size: 14px;
@@ -931,6 +1099,7 @@ button, input, select {
   line-height: 1.6;
 }
 
+/* 新手操作步驟清單容器 */
 .step-list {
   margin: 0;
   padding: 0;
@@ -940,6 +1109,7 @@ button, input, select {
   gap: 9px;
 }
 
+/* 單一步驟項目列 */
 .step-item {
   display: flex;
   gap: 10px;
@@ -949,6 +1119,7 @@ button, input, select {
   line-height: 1.6;
 }
 
+/* 步驟序號圓形暖金徽章 */
 .step-num {
   width: 22px;
   height: 22px;
@@ -964,10 +1135,12 @@ button, input, select {
   margin-top: 2px;
 }
 
+/* 步驟內文強調關鍵字 */
 .step-item strong {
   color: var(--text);
 }
 
+/* 戰術提示／注意事項藍色資訊框 */
 .tip-box {
   background: rgba(59, 130, 246, 0.1);
   border: 1px solid rgba(59, 130, 246, 0.3);
@@ -977,11 +1150,12 @@ button, input, select {
   color: #dbeafe;
 }
 
+/* 戰術提示框內強調文字 */
 .tip-box strong {
   color: #93c5fd;
 }
 
-/* Lightbox（須高於所有滿版彈窗 z-index: 1200 與符號放大層 1250） */
+/* Lightbox：高解析卡圖全螢幕燈箱（須高於所有滿版彈窗 z-index: 1200 與符號放大層 1250） */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -995,10 +1169,12 @@ button, input, select {
   overscroll-behavior: contain;
 }
 
+/* 燈箱開啟顯示狀態 */
 .lightbox.open {
   display: flex;
 }
 
+/* 燈箱內置中放大之高解析圖片 */
 .lightbox img {
   max-width: 100%;
   max-height: 90vh;
@@ -1007,6 +1183,7 @@ button, input, select {
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
 }
 
+/* 燈箱右上角固定圓形關閉按鈕 */
 .lightbox-close {
   position: fixed;
   top: calc(14px + env(safe-area-inset-top, 0px));
@@ -1026,19 +1203,21 @@ button, input, select {
   justify-content: center;
 }
 
-/* Symbol Guide Grid */
+/* Symbol Guide Grid：符號速查操作提示文字 */
 .symbol-guide-hint {
   margin: 0 0 10px;
   font-size: 12px;
   color: var(--text-muted);
 }
 
+/* 符號速查卡片網格（行動端單欄） */
 .symbol-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 10px;
 }
 
+/* 單一符號速查說明卡片 */
 .symbol-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -1046,11 +1225,13 @@ button, input, select {
   padding: 11px 13px;
 }
 
+/* 可點擊放大之符號速查卡片互動設定 */
 .symbol-card-clickable {
   cursor: pointer;
   transition: border-color 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
 }
 
+/* 可點擊符號卡片懸停與鍵盤聚焦高亮效果 */
 .symbol-card-clickable:hover,
 .symbol-card-clickable:focus-visible {
   border-color: var(--gold);
@@ -1059,19 +1240,21 @@ button, input, select {
   outline: none;
 }
 
+/* 符號速查卡片標題 */
 .symbol-card h4 {
   margin: 0 0 4px;
   font-size: 14px;
   color: var(--gold);
 }
 
+/* 符號速查卡片說明內文 */
 .symbol-card p {
   margin: 0;
   font-size: 13px;
   color: var(--text-soft);
 }
 
-/* Symbol Guide Zoom Overlay（滿版放大檢視彈窗） */
+/* Symbol Guide Zoom Overlay（符號速查滿版放大檢視覆蓋層） */
 .symbol-zoom-overlay {
   position: fixed;
   inset: 0;
@@ -1084,6 +1267,7 @@ button, input, select {
   padding: calc(16px + env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px));
 }
 
+/* 符號放大檢視置中主殼容器 */
 .symbol-zoom-shell {
   width: 100%;
   max-width: 820px;
@@ -1094,6 +1278,7 @@ button, input, select {
   gap: 16px;
 }
 
+/* 符號放大檢視頂部列（計數器、手勢提示與關閉鈕） */
 .symbol-zoom-topbar {
   display: flex;
   align-items: center;
@@ -1101,6 +1286,7 @@ button, input, select {
   gap: 10px;
 }
 
+/* 符號放大檢視目前頁數計數膠囊 */
 .symbol-zoom-counter {
   font-size: 13px;
   font-weight: 700;
@@ -1111,17 +1297,20 @@ button, input, select {
   padding: 3px 10px;
 }
 
+/* 符號放大檢視左右滑動／鍵盤操作提示 */
 .symbol-zoom-tip {
   font-size: 12px;
   color: var(--text-muted);
   margin-right: auto;
 }
 
+/* 符號放大卡片滑動舞台裁切容器 */
 .symbol-zoom-stage {
   overflow: hidden;
   border-radius: 14px;
 }
 
+/* 符號放大主卡片（支援拖曳滑動切換上一張／下一張） */
 .symbol-zoom-card {
   background: var(--bg-panel, #171c28);
   border: 1.5px solid var(--gold);
@@ -1133,10 +1322,12 @@ button, input, select {
   touch-action: pan-y;
 }
 
+/* 符號放大卡片拖曳進行中游標樣式 */
 .symbol-zoom-card.dragging {
   cursor: grabbing;
 }
 
+/* 符號放大卡片大字標題 */
 .symbol-zoom-card h3 {
   margin: 0 0 12px;
   font-size: 22px;
@@ -1148,12 +1339,14 @@ button, input, select {
   gap: 8px;
 }
 
+/* 符號放大卡片標題內嵌向量圖示尺寸 */
 .symbol-zoom-card h3 .ah-icon {
   width: 1.45em;
   height: 1.45em;
   vertical-align: middle;
 }
 
+/* 符號放大卡片大字規則說明段落 */
 .symbol-zoom-card p {
   margin: 0;
   font-size: 18px;
@@ -1161,18 +1354,21 @@ button, input, select {
   color: var(--text-main, #edf2f7);
 }
 
+/* 符號放大卡片說明內文之向量圖示尺寸 */
 .symbol-zoom-card p .ah-icon {
   width: 1.4em;
   height: 1.4em;
   vertical-align: -0.26em;
 }
 
+/* 符號放大檢視底部上一張／下一張導覽列 */
 .symbol-zoom-nav {
   display: flex;
   justify-content: space-between;
   gap: 10px;
 }
 
+/* 符號放大檢視上一張／下一張導覽按鈕 */
 .symbol-zoom-nav-btn {
   flex: 1;
   background: var(--bg-card);
@@ -1186,60 +1382,74 @@ button, input, select {
   transition: border-color 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
 }
 
+/* 符號放大導覽按鈕非停用懸停態 */
 .symbol-zoom-nav-btn:hover:not(:disabled) {
   border-color: var(--gold);
   background: rgba(217, 174, 95, 0.12);
 }
 
+/* 符號放大導覽按鈕停用態 */
 .symbol-zoom-nav-btn:disabled {
   opacity: 0.35;
   cursor: not-allowed;
 }
 
+/* 小型手機螢幕（≤ 480px）標題與排序列微調 */
 @media (max-width: 480px) {
+  /* 小螢幕縮減品牌主標題字級 */
   .brand-text h1 {
     font-size: 15.5px;
   }
 
+  /* 小螢幕允許排序與檢視控制項自動換行 */
   .sort-controls {
     flex-wrap: wrap;
   }
 }
 
-/* Responsive Breakpoints (Tablet & Desktop) */
+/* Responsive Breakpoints (Tablet & Desktop)：平板螢幕以上（≥ 640px）排版展開 */
 @media (min-width: 640px) {
+  /* 平板以上加寬頂部工具列內距 */
   .topbar-inner {
     padding: 14px max(20px, env(safe-area-inset-right, 0px)) 12px max(20px, env(safe-area-inset-left, 0px));
   }
 
+  /* 平板以上加寬主內容容器內距 */
   .container {
     padding: 16px max(20px, env(safe-area-inset-right, 0px)) calc(48px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
   }
 
+  /* 平板以上卡牌網格切換為雙欄 */
   .card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
 
+  /* 平板以上篩選膠囊列解除水平捲動限制 */
   .pill-row {
     flex-wrap: wrap;
     overflow-x: visible;
   }
 
+  /* 平板以上卡牌詳情規格表切換為三欄 */
   .spec-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  /* 平板以上符號速查網格切換為雙欄 */
   .symbol-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+/* 桌機中型螢幕以上（≥ 960px）三欄與雙欄詳情佈局 */
 @media (min-width: 960px) {
+  /* 桌機以上卡牌目錄網格切換為三欄 */
   .card-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  /* 桌機以上卡牌詳情彈窗改為左側 310px 卡圖＋右側說明雙欄 */
   .modal-body {
     grid-template-columns: 310px 1fr;
     align-items: start;
@@ -1247,19 +1457,22 @@ button, input, select {
     padding: 20px;
   }
 
+  /* 桌機詳情左側卡圖固定隨捲動貼齊頂部 */
   .detail-image-col {
     position: sticky;
     top: 0;
   }
 }
 
+/* 寬螢幕桌機（≥ 1280px）精簡清單模式三欄展開 */
 @media (min-width: 1280px) {
+  /* 寬螢幕精簡清單檢視改為三欄排列 */
   .card-grid.compact-view {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-/* Arkham Horror Inline Vector Icons */
+/* Arkham Horror Inline Vector Icons：行內向量圖示外層容器 */
 .ah-icon {
   display: inline-flex;
   align-items: center;
@@ -1270,95 +1483,150 @@ button, input, select {
   margin: 0 0.08em;
   flex-shrink: 0;
 }
+/* 行內向量圖示內部 SVG 撐滿容器 */
 .ah-icon svg {
   width: 100%;
   height: 100%;
   display: block;
 }
+/* 行動（Action）箭頭圖示 */
 .ah-icon-action { color: #f1f3f8; width: 1.42em; height: 1.08em; }
+/* 反應（Reaction）迴轉箭頭圖示 */
 .ah-icon-reaction { color: #e2e8f0; width: 1.52em; height: 1.06em; }
+/* 免費觸發（Free Trigger）閃電圖示 */
 .ah-icon-free { color: #fbbf24; width: 1.95em; height: 0.92em; }
+/* 消耗／橫置（Exhaust）圖示 */
 .ah-icon-exhaust { color: #cbd5e1; }
+/* 獨特卡（Unique）星芒圖示 */
 .ah-icon-unique { color: #f5c451; width: 0.95em; height: 0.95em; vertical-align: -0.1em; }
+/* 舊印（Elder Sign）標記圖示 */
 .ah-icon-elder-sign { color: #60a5fa; }
+/* 骷髏（Skull）標記圖示 */
 .ah-icon-skull { color: #fca5a5; }
+/* 異教徒（Cultist）標記圖示 */
 .ah-icon-cultist { color: #86efac; }
+/* 石碑（Tablet）標記圖示 */
 .ah-icon-tablet { color: #93c5fd; }
+/* 古神（Elder Thing）標記圖示 */
 .ah-icon-elder-thing { color: #d8b4fe; }
+/* 自動失敗（Auto-Fail）觸手標記圖示 */
 .ah-icon-autofail { color: #f87171; }
+/* 每位調查員（Per Investigator）人像圖示 */
 .ah-icon-per-inv { color: #e2e8f0; }
+/* 劇本法典（Codex）圖示 */
 .ah-icon-codex { color: #fcd34d; }
+/* 線索（Clue）標記圖示 */
 .ah-icon-clue { width: 1.18em; height: 1.18em; vertical-align: -0.21em; margin-right: 0.1em; }
+/* 毀滅（Doom）標記圖示 */
 .ah-icon-doom { width: 1.18em; height: 1.18em; vertical-align: -0.21em; margin-right: 0.1em; }
+/* 混亂袋（Chaos Bag）圖示 */
 .ah-icon-chaos-bag { width: 1.22em; height: 1.22em; vertical-align: -0.22em; margin-right: 0.12em; }
+/* 混亂標記（Chaos Token）通用圖示 */
 .ah-icon-chaos-token { width: 1.22em; height: 1.22em; vertical-align: -0.22em; margin-right: 0.1em; }
+/* 裝備槽位（Slot）圖示 */
 .ah-icon-slot { width: 1.22em; height: 1.22em; vertical-align: -0.22em; margin-right: 0.1em; }
+/* 守護者（Guardian）職業徽章圖示 */
 .ah-icon-guardian { color: #60a5fa; }
+/* 探求者（Seeker）職業徽章圖示 */
 .ah-icon-seeker { color: #fbbf24; }
+/* 流浪者（Rogue）職業徽章圖示 */
 .ah-icon-rogue { color: #34d399; }
+/* 潛修者（Mystic）職業徽章圖示 */
 .ah-icon-mystic { color: #c084fc; width: 1.48em; height: 1.04em; }
+/* 求生者（Survivor）職業徽章圖示 */
 .ah-icon-survivor { color: #f87171; width: 1.38em; height: 1.08em; }
+/* 列表圓點符號（Bullet）圖示 */
 .ah-icon-bullet { color: #d9ae5f; width: 0.85em; height: 0.85em; vertical-align: -0.08em; }
+/* 技能檢定屬性（Stat）通用圖示 */
 .ah-icon-stat { width: 1.05em; height: 1.05em; vertical-align: -0.16em; margin-right: 0.14em; }
+/* 意志（Willpower）屬性圖示 */
 .ah-icon-willpower { color: #93c5fd; }
+/* 智力（Intellect）屬性圖示 */
 .ah-icon-intellect { color: #fcd34d; }
+/* 戰力（Combat）屬性圖示 */
 .ah-icon-combat { color: #fca5a5; }
+/* 敏捷（Agility）屬性圖示 */
 .ah-icon-agility { color: #6ee7b7; }
+/* 萬用（Wild）問號屬性圖示 */
 .ah-icon-wild { color: #e2e8f0; }
+/* 傷害（Damage）心臟圖示 */
 .ah-icon-damage { color: #f87171; width: 1.12em; height: 1.12em; vertical-align: -0.2em; margin-right: 0.1em; }
+/* 恐懼（Horror）大腦圖示 */
 .ah-icon-horror { color: #60a5fa; width: 1.25em; height: 1.08em; vertical-align: -0.18em; margin-right: 0.1em; }
+/* 資源（Resource）硬幣圖示 */
 .ah-icon-resource { color: #eab308; width: 1.12em; height: 1.12em; vertical-align: -0.18em; margin-right: 0.1em; }
+/* 弱點（Weakness）圖示 */
 .ah-icon-weakness { color: #d1d5db; width: 1.14em; height: 1.14em; vertical-align: -0.2em; margin-right: 0.1em; }
+/* 遭遇卡（Encounter）圖示 */
 .ah-icon-encounter { color: #d9ae5f; width: 1.18em; height: 1.18em; vertical-align: -0.22em; margin-right: 0.12em; }
+/* 劇本圖示：烈火（Scenario Fire） */
 .ah-icon-scenario-fire { color: #fb923c; }
+/* 劇本圖示：濃煙（Scenario Smoke） */
 .ah-icon-scenario-smoke { color: #cbd5e1; }
+/* 劇本圖示：灰燼（Scenario Ash） */
 .ah-icon-scenario-ash { color: #f87171; }
+/* 遭遇組別名稱徽章 */
 .badge-encounter-set { background: rgba(217, 174, 95, 0.14); color: #e8c98a; border: 1px solid rgba(217, 174, 95, 0.35); }
+/* 篩選膠囊內嵌圖示間距調整 */
 .pill .ah-icon { vertical-align: -0.18em; margin-left: 0; margin-right: 0.22em; }
+/* 選中膠囊內嵌圖示繼承當前文字色 */
 .pill.active .ah-icon { color: currentColor; }
+/* 屬性徽章內嵌圖示間距調整 */
 .badge .ah-icon { vertical-align: -0.18em; margin-left: 0; margin-right: 0.2em; }
+/* 功能標籤內嵌圖示間距調整 */
 .func-tag .ah-icon { vertical-align: -0.18em; margin-left: 0; margin-right: 0.18em; }
+/* 羊皮紙原文區塊內之行動／反應／每位調查員圖示高對比暖白色 */
 .parchment .ah-icon-action,
 .parchment .ah-icon-reaction,
 .parchment .ah-icon-per-inv { color: #f5ebd6; }
+/* 符號速查卡片標題（水平置中對齊內嵌圖示） */
 .symbol-card h4 {
   display: flex;
   align-items: center;
   gap: 6px;
 }
+/* 符號速查卡片標題內嵌圖示放大尺寸 */
 .symbol-card h4 .ah-icon {
   width: 1.35em;
   height: 1.35em;
   vertical-align: middle;
 }
-/* Icon / Text Display Mode Toggles */
+/* Icon / Text Display Mode Toggles：純文字降級替代標籤（預設隱藏） */
 .ah-icon-fallback { display: none; }
+/* 隱藏圖示模式：隱藏所有 SVG 向量圖示 */
 body.hide-icons .ah-icon { display: none !important; }
+/* 隱藏圖示模式：改為顯示純文字替代標籤 */
 body.hide-icons .ah-icon-fallback { display: inline; }
+/* 隱藏圖示旁文字模式：隱藏輔助文字標籤僅留圖示 */
 body.hide-icon-text .ah-icon-label { display: none !important; }
+/* 隱藏圖示旁文字模式：移除膠囊、徽章與功能標籤內圖示右側間距 */
 body.hide-icon-text .pill .ah-icon,
 body.hide-icon-text .badge .ah-icon,
 body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
 
-/* Deck Builder Modal & Components */
+/* Deck Builder Modal & Components：組牌器彈窗層級設定 */
 #deckModal.modal-backdrop {
   z-index: 1200;
 }
+/* 組牌器內嵌於獨立頁面（DeckView）時重設 z-index 為預設自動 */
 #deckModal.deck-workspace {
   z-index: auto;
 }
+/* 組牌器滿版主體尺寸 */
 .deck-sheet {
   width: 100vw;
   max-width: 100vw;
   height: 100dvh;
   max-height: 100dvh;
 }
+/* 組牌器垂直流式內容區 */
 .deck-body {
   display: flex !important;
   flex-direction: column;
   gap: 16px;
   padding: 16px;
 }
+/* 已儲存牌組快速切換列 */
 .deck-saved-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1369,12 +1637,14 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   border: 1px solid var(--border);
   border-radius: 12px;
 }
+/* 已儲存牌組列前置標籤文字 */
 .deck-saved-label {
   font-size: 12px;
   font-weight: 700;
   color: var(--text-muted);
   margin-right: 2px;
 }
+/* 單一已儲存牌組膠囊標籤 */
 .deck-chip {
   display: inline-flex;
   align-items: center;
@@ -1389,19 +1659,23 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   cursor: pointer;
   transition: all 0.14s ease;
 }
+/* 已儲存牌組膠囊懸停態 */
 .deck-chip:hover {
   border-color: var(--gold);
   color: var(--text);
 }
+/* 目前編輯中牌組膠囊啟用態 */
 .deck-chip.active {
   background: var(--gold-dim);
   border-color: var(--gold);
   color: var(--gold);
 }
+/* 牌組膠囊內之張數統計文字 */
 .deck-chip-count {
   font-size: 11px;
   opacity: 0.85;
 }
+/* 牌組膠囊右側刪除小按鈕 */
 .deck-chip-del {
   border: none;
   background: transparent;
@@ -1412,10 +1686,12 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   font-size: 12px;
   line-height: 1;
 }
+/* 牌組刪除小按鈕懸停轉紅提示 */
 .deck-chip-del:hover {
   opacity: 1;
   color: #f87171;
 }
+/* 新增空白牌組虛線按鈕 */
 .deck-new-btn {
   padding: 5px 11px;
   border-radius: 999px;
@@ -1426,9 +1702,11 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   font-weight: 700;
   cursor: pointer;
 }
+/* 新增牌組按鈕懸停淡金底色 */
 .deck-new-btn:hover {
   background: var(--gold-dim);
 }
+/* 組牌器分區區塊卡片（調查員選擇、牌組清單、卡牌挑選區共用） */
 .deck-section {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -1438,6 +1716,7 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   flex-direction: column;
   gap: 12px;
 }
+/* 組牌器分區標頭列 */
 .deck-section-head {
   display: flex;
   flex-wrap: wrap;
@@ -1445,6 +1724,7 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   justify-content: space-between;
   gap: 8px;
 }
+/* 組牌器分區暖金標題 */
 .deck-section-title {
   margin: 0;
   font-size: 14.5px;
@@ -1454,12 +1734,14 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   align-items: center;
   gap: 7px;
 }
+/* 牌組名稱輸入與儲存按鈕排列列 */
 .deck-name-row {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
 }
+/* 牌組名稱文字輸入框 */
 .deck-name-input {
   flex: 1 1 240px;
   height: 40px;
@@ -1471,10 +1753,12 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   font-weight: 600;
   outline: none;
 }
+/* 牌組名稱輸入框聚焦態 */
 .deck-name-input:focus {
   border-color: var(--gold);
   box-shadow: 0 0 0 3px rgba(217, 174, 95, 0.16);
 }
+/* 儲存牌組主要按鈕 */
 .deck-save-btn {
   height: 40px;
   padding: 0 14px;
@@ -1487,27 +1771,34 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   cursor: pointer;
   white-space: nowrap;
 }
+/* 儲存牌組按鈕懸停提亮 */
 .deck-save-btn:hover {
   filter: brightness(1.07);
 }
+/* 牌組儲存成功即時回饋訊息（綠色提示） */
 .deck-save-status {
   font-size: 12px;
   color: #34d399;
   font-weight: 600;
   min-height: 18px;
 }
-/* Investigator Picker Grid (Single Select) */
+/* Investigator Picker Grid (Single Select)：調查員單選卡片網格 */
 .deck-inv-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 10px;
 }
+/* 平板寬度以上（≥ 600px）調查員網格切換為雙欄 */
 @media (min-width: 600px) {
+  /* 雙欄調查員選擇網格 */
   .deck-inv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* 桌機寬度以上（≥ 960px）調查員網格切換為三欄 */
 @media (min-width: 960px) {
+  /* 三欄調查員選擇網格 */
   .deck-inv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+/* 單張調查員選擇卡片 */
 .deck-inv-card {
   position: relative;
   display: flex;
@@ -1519,16 +1810,19 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   cursor: pointer;
   transition: border-color 0.15s, box-shadow 0.15s, background 0.15s, transform 0.12s;
 }
+/* 調查員卡片懸停態 */
 .deck-inv-card:hover {
   border-color: var(--border-strong);
   background: var(--bg-card-hover);
   transform: translateY(-1px);
 }
+/* 已選中調查員卡片高亮狀態（暖金外框與漸層底色） */
 .deck-inv-card.selected {
   border-color: var(--gold);
   background: linear-gradient(135deg, rgba(217, 174, 95, 0.16), rgba(29, 33, 45, 0.96));
   box-shadow: 0 0 0 2px rgba(217, 174, 95, 0.28), 0 8px 20px rgba(0, 0, 0, 0.35);
 }
+/* 調查員橫式縮圖 */
 .deck-inv-thumb {
   width: 68px;
   height: 50px;
@@ -1539,6 +1833,7 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   background: #0b0d12;
   align-self: center;
 }
+/* 調查員卡片右側文字資訊區 */
 .deck-inv-info {
   flex: 1;
   min-width: 0;
@@ -1546,6 +1841,7 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   flex-direction: column;
   gap: 4px;
 }
+/* 調查員名稱標題列（右側預留已選標籤空間） */
 .deck-inv-name {
   font-size: 14px;
   font-weight: 700;
@@ -1556,15 +1852,18 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   flex-wrap: wrap;
   padding-right: 48px;
 }
+/* 調查員組牌規則簡述文字 */
 .deck-inv-rule {
   font-size: 11.5px;
   color: var(--text-muted);
   line-height: 1.45;
 }
+/* 調查員基礎屬性數值摘要列 */
 .deck-inv-stats {
   font-size: 11.5px;
   color: var(--text-soft);
 }
+/* 卡片右上角「已選」暖金角標（預設隱藏） */
 .deck-selected-tag {
   position: absolute;
   top: 8px;
@@ -1577,12 +1876,14 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   font-weight: 800;
   display: none;
 }
+/* 調查員卡或挑選卡處於選中態時顯示右上角已選角標 */
 .deck-inv-card.selected .deck-selected-tag,
 .deck-pick-card.selected .deck-selected-tag {
   display: inline-flex;
   align-items: center;
   gap: 3px;
 }
+/* 卡片右下角「詳情」快速檢視按鈕 */
 .deck-inspect-btn {
   position: absolute;
   bottom: 10px;
@@ -1604,11 +1905,12 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   justify-content: center;
   cursor: pointer;
 }
+/* 詳情按鈕懸停暖金高亮 */
 .deck-inspect-btn:hover {
   border-color: var(--gold);
   color: var(--gold);
 }
-/* Deck Stats & Rule Banner */
+/* Deck Stats & Rule Banner：目前調查員組牌規則與進度橫幅 */
 .deck-rule-banner {
   display: flex;
   flex-wrap: wrap;
@@ -1621,12 +1923,14 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   border: 1px solid rgba(217, 174, 95, 0.3);
   font-size: 12.5px;
 }
+/* 組牌統計膠囊群組容器 */
 .deck-stats-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   align-items: center;
 }
+/* 單一組牌統計膠囊（如張數、總 XP） */
 .deck-stat-pill {
   padding: 3px 9px;
   border-radius: 999px;
@@ -1636,16 +1940,19 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   font-weight: 700;
   color: var(--text-soft);
 }
+/* 牌組張數剛好達標之綠色完成態 */
 .deck-stat-pill.complete {
   border-color: #10b981;
   color: #34d399;
   background: rgba(16, 185, 129, 0.14);
 }
+/* 牌組張數超過上限之琥珀色警告態 */
 .deck-stat-pill.over {
   border-color: #f59e0b;
   color: #fbbf24;
   background: rgba(245, 158, 11, 0.14);
 }
+/* 組牌器輔助小型操作按鈕 */
 .deck-mini-btn {
   padding: 4px 10px;
   border-radius: 8px;
@@ -1656,11 +1963,12 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   font-weight: 600;
   cursor: pointer;
 }
+/* 小型操作按鈕懸停暖金高亮 */
 .deck-mini-btn:hover {
   border-color: var(--gold);
   color: var(--gold);
 }
-/* Selected Cards Summary Chips */
+/* Selected Cards Summary Chips：已加入牌組之卡牌摘要框 */
 .deck-summary-box {
   padding: 10px 12px;
   border-radius: 10px;
@@ -1670,11 +1978,13 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   flex-direction: column;
   gap: 8px;
 }
+/* 已選卡牌摘要膠囊換行容器 */
 .deck-summary-groups {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
+/* 單張已選卡牌摘要膠囊（含卡名、張數與移除鈕） */
 .deck-chosen-pill {
   display: inline-flex;
   align-items: center;
@@ -1686,10 +1996,12 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   font-size: 12px;
   color: var(--text);
 }
+/* 已選卡牌膠囊內之張數高亮字樣（如 ×2） */
 .deck-chosen-qty {
   color: var(--gold);
   font-weight: 800;
 }
+/* 已選卡牌膠囊右側快速移除按鈕 */
 .deck-chosen-rm {
   border: none;
   background: transparent;
@@ -1698,26 +2010,33 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   padding: 0 2px;
   font-size: 12px;
 }
+/* 快速移除按鈕懸停轉紅提示 */
 .deck-chosen-rm:hover {
   color: #f87171;
 }
-/* Card Picker Toolbar & Grid (Multi Select) */
+/* Card Picker Toolbar & Grid (Multi Select)：可用卡牌篩選工具列 */
 .deck-filter-bar {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
+/* 可用卡牌多選網格（行動端單欄） */
 .deck-card-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 10px;
 }
+/* 平板寬度以上（≥ 600px）可用卡牌網格切換為雙欄 */
 @media (min-width: 600px) {
+  /* 雙欄可用卡牌網格 */
   .deck-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* 桌機寬度以上（≥ 960px）可用卡牌網格切換為三欄 */
 @media (min-width: 960px) {
+  /* 三欄可用卡牌網格 */
   .deck-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+/* 單張可用卡牌挑選卡片 */
 .deck-pick-card {
   position: relative;
   display: flex;
@@ -1729,16 +2048,19 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   cursor: pointer;
   transition: border-color 0.14s, box-shadow 0.14s, background 0.14s, transform 0.12s;
 }
+/* 可用卡牌挑選卡片懸停態 */
 .deck-pick-card:hover {
   border-color: var(--border-strong);
   background: var(--bg-card-hover);
   transform: translateY(-1px);
 }
+/* 已加入牌組之挑選卡片高亮狀態 */
 .deck-pick-card.selected {
   border-color: var(--gold);
   background: linear-gradient(135deg, rgba(217, 174, 95, 0.18), rgba(29, 33, 45, 0.96));
   box-shadow: 0 0 0 2px rgba(217, 174, 95, 0.25);
 }
+/* 挑選卡片左側直式縮圖 */
 .deck-pick-thumb {
   width: 58px;
   height: 82px;
@@ -1748,6 +2070,7 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   flex-shrink: 0;
   background: #0b0d12;
 }
+/* 挑選卡片右側資訊欄（底部預留數量控制列空間） */
 .deck-pick-info {
   flex: 1;
   min-width: 0;
@@ -1756,6 +2079,7 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   gap: 4px;
   padding-bottom: 22px;
 }
+/* 挑選卡片標題 */
 .deck-pick-title {
   font-size: 13.5px;
   font-weight: 700;
@@ -1763,6 +2087,7 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   padding-right: 46px;
   line-height: 1.3;
 }
+/* 挑選卡片兩行摘要文字 */
 .deck-pick-summary {
   margin: 0;
   font-size: 11.5px;
@@ -1772,6 +2097,7 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+/* 挑選卡片數量增減控制器（未選中時隱藏） */
 .deck-qty-ctrl {
   position: absolute;
   bottom: 8px;
@@ -1784,9 +2110,11 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   border-radius: 7px;
   padding: 1px 4px;
 }
+/* 卡片已選中時顯示數量增減控制器 */
 .deck-pick-card.selected .deck-qty-ctrl {
   display: inline-flex;
 }
+/* 數量增減「- / +」按鈕 */
 .deck-qty-btn {
   width: 20px;
   height: 20px;
@@ -1800,9 +2128,11 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   place-items: center;
   border-radius: 4px;
 }
+/* 數量增減按鈕懸停淡金底色 */
 .deck-qty-btn:hover {
   background: rgba(217, 174, 95, 0.2);
 }
+/* 目前已選張數數值顯示 */
 .deck-qty-val {
   font-size: 11.5px;
   font-weight: 800;
@@ -1810,6 +2140,7 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   min-width: 18px;
   text-align: center;
 }
+/* 組牌器查無符合卡牌之空狀態提示框 */
 .deck-empty-hint {
   text-align: center;
   padding: 28px 16px;
@@ -1819,7 +2150,7 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   border-radius: 10px;
 }
 
-/* UI/UX 非破壞性微調：鍵盤焦點提示與外部圖檔載入佔位穩定性 */
+/* UI/UX 非破壞性微調：全站互動元件鍵盤焦點（:focus-visible）暖金外框提示 */
 .icon-btn:focus-visible,
 .search-clear:focus-visible,
 .filter-toggle-btn:focus-visible,
@@ -1847,6 +2178,7 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   outline-offset: 2px;
 }
 
+/* 卡牌詳情圖檔載入前最小高度與深色底佔位，避免版面跳動（CLS） */
 .detail-img-frame img {
   background: #0a0c10;
   min-height: 180px;
@@ -1858,7 +2190,7 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
    Accent  強調色：深青綠色 (#145e5b / #0a3837)
    ========================================================================== */
 
-/* 1. 全站卡片底色：沉穩深青墨漸層＋復古內描邊 */
+/* 1. 全站卡片與面板底色：沉穩深青墨漸層＋復古高光內描邊與深邃陰影 */
 .card-item,
 .symbol-card,
 .symbol-zoom-card,
@@ -1878,6 +2210,7 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
     0 8px 20px rgba(0, 0, 0, 0.36);
 }
 
+/* 全站可互動卡片懸停態（提亮深青墨漸層並強化暖金描邊） */
 .card-item:hover,
 .symbol-card-clickable:hover,
 .deck-inv-card:hover,
@@ -1886,12 +2219,12 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   border-color: var(--primary-border);
 }
 
-/* 2. 左側職業主題色邊框（卡牌速查手冊、調查員組牌器）：
-      加寬至 12px，高度還原主標題銘牌邊框之仿舊木紋羊皮紙裂紋／水漬／雙層深黑描邊質感，並維持原本職業配色 */
+/* 2. 左側職業主題色邊框（卡牌速查手冊）：預留 22px 左內距容納加寬至 12px 之仿舊木紋邊條 */
 .card-item {
   padding-left: 22px;
 }
 
+/* 卡牌速查手冊左側 12px 職業邊條（疊加垂直陰影漸層、仿舊木紋貼圖與雙層深黑描邊） */
 .card-item::before {
   width: 12px;
   background-image:
@@ -1913,13 +2246,14 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
     inset 2.5px 0 0 rgba(255, 248, 226, 0.28);
 }
 
-/* 調查員組牌器卡片網格與樣式：全面對齊卡牌速查手冊 .card-grid / .card-item 尺寸、邊框與資訊排版 */
+/* 調查員組牌器卡片網格：自動填滿至少 350px 欄位，對齊卡牌速查手冊寬度與間距 */
 .deck-inv-grid,
 .deck-pick-grid {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
   gap: 14px;
 }
 
+/* 調查員卡與組牌挑選卡統一排版（對齊 .card-item 圓角、22px 左內距與資訊架構） */
 .deck-inv-card,
 .deck-pick-card {
   position: relative;
@@ -1934,29 +2268,35 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   box-sizing: border-box;
 }
 
+/* 組牌器卡片內部文字主體區彈性伸展與防溢位保護 */
 .deck-inv-card .card-body,
 .deck-pick-card .card-body {
   min-width: 0;
   flex: 1 1 auto;
 }
 
+/* 組牌器可點擊放大檢視之卡圖縮圖游標樣式 */
 .deck-thumb-clickable {
   cursor: zoom-in;
 }
 
+/* 調查員卡底部標籤列右側留白（避開右下角詳情按鈕） */
 .deck-card-foot-tags {
   padding-right: 54px;
 }
 
+/* 組牌挑選卡底部標籤列右側留白（避開右下角數量控制與詳情按鈕） */
 .deck-pick-card .deck-card-foot-tags {
   padding-right: 142px;
 }
 
+/* 組牌挑選卡數量增減控制器靠右下定位（置於詳情按鈕左側） */
 .deck-pick-card .deck-qty-ctrl {
   right: 62px;
   bottom: 10px;
 }
 
+/* 組牌器調查員卡與挑選卡左側 12px 仿舊木紋職業邊條（預設中立底色） */
 .deck-inv-card::before,
 .deck-pick-card::before {
   content: '';
@@ -1986,29 +2326,38 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   pointer-events: none;
 }
 
+/* 組牌器詳情按鈕禁止折行與壓縮 */
 .deck-inspect-btn {
   white-space: nowrap;
   flex-shrink: 0;
 }
 
+/* 組牌器卡片守護者職業左側邊條底色（必須使用 background-color 以保留木紋貼圖） */
 .deck-inv-card.faction-guardian::before,
 .deck-pick-card.faction-guardian::before { background-color: var(--guardian); }
+/* 組牌器卡片探求者職業左側邊條底色 */
 .deck-inv-card.faction-seeker::before,
 .deck-pick-card.faction-seeker::before { background-color: var(--seeker); }
+/* 組牌器卡片流浪者職業左側邊條底色 */
 .deck-inv-card.faction-rogue::before,
 .deck-pick-card.faction-rogue::before { background-color: var(--rogue); }
+/* 組牌器卡片潛修者職業左側邊條底色 */
 .deck-inv-card.faction-mystic::before,
 .deck-pick-card.faction-mystic::before { background-color: var(--mystic); }
+/* 組牌器卡片求生者職業左側邊條底色 */
 .deck-inv-card.faction-survivor::before,
 .deck-pick-card.faction-survivor::before { background-color: var(--survivor); }
+/* 組牌器卡片中立職業左側邊條底色 */
 .deck-inv-card.faction-neutral::before,
 .deck-pick-card.faction-neutral::before { background-color: var(--neutral); }
+/* 組牌器卡片弱點分類左側邊條底色 */
 .deck-inv-card.faction-weakness::before,
 .deck-pick-card.faction-weakness::before { background-color: var(--weakness); }
+/* 組牌器卡片遭遇分類左側邊條底色 */
 .deck-inv-card.faction-encounter::before,
 .deck-pick-card.faction-encounter::before { background-color: var(--encounter); }
 
-/* 3. 全站一般行動按鈕（參考 HeroScene CTA：依重要性配置 Primary 暖金 / Accent 深青綠） */
+/* 3. 全站一般行動按鈕（套用 Accent 深青綠漸層＋暖金字體與內陰影） */
 .modal-btn,
 .reset-btn,
 .symbol-zoom-nav-btn,
@@ -2026,6 +2375,7 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
     0 2px 6px rgba(0, 0, 0, 0.32);
 }
 
+/* 全站一般行動按鈕非停用懸停態（暖金描邊與提亮純白字） */
 .modal-btn:hover:not(:disabled),
 .reset-btn:hover:not(:disabled),
 .symbol-zoom-nav-btn:hover:not(:disabled),
@@ -2038,7 +2388,7 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   color: #fff8e7;
 }
 
-/* 主要行動按鈕（Primary 主題色：暖金羊皮紙漸層＋深青綠字體） */
+/* 主要行動按鈕（牌組儲存鈕：Primary 暖金羊皮紙漸層＋深青綠高對比字體） */
 .deck-save-btn {
   background-image: var(--btn-primary-bg);
   border: 1.5px solid var(--accent-light);
@@ -2051,13 +2401,13 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
     0 4px 12px rgba(0, 0, 0, 0.38);
 }
 
+/* 牌組儲存主要按鈕非停用懸停態 */
 .deck-save-btn:hover:not(:disabled) {
   color: #062b2a;
   filter: brightness(1.05);
 }
 
-/* 獨立 TAB / 篩選膠囊按鈕（卡牌速查手冊篩選列、已存牌組膠囊、頂部工具開關）：
-   未點擊時為 Primary 主題色，點擊選取後為 Accent 深青綠強調色 */
+/* 獨立 TAB / 篩選膠囊按鈕（未選取時為 Primary 暖金主題色＋深青綠字體） */
 .pill,
 .icon-btn,
 .deck-chip {
@@ -2071,16 +2421,19 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
     0 2px 6px rgba(0, 0, 0, 0.28);
 }
 
+/* 篩選膠囊與牌組膠囊內嵌圖示深色微陰影（提升暖金底上的辨識度） */
 .pill .ah-icon,
 .deck-chip .ah-icon {
   filter: drop-shadow(0 0 1px rgba(10, 18, 18, 0.75));
 }
 
+/* 未選取牌組膠囊內的張數與刪除鈕深青綠文字色 */
 .deck-chip .deck-chip-count,
 .deck-chip .deck-chip-del {
   color: #0b4a48;
 }
 
+/* 獨立膠囊按鈕未選取懸停態 */
 .pill:hover:not(:disabled):not(.active),
 .icon-btn:hover:not(:disabled):not(.active),
 .deck-chip:hover:not(.active) {
@@ -2089,6 +2442,7 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   filter: brightness(1.05);
 }
 
+/* 獨立膠囊按鈕選中啟用態（切換為 Accent 深青綠強調漸層＋暖金字體） */
 .pill.active,
 .icon-btn.active,
 .deck-chip.active {
@@ -2103,11 +2457,13 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
     0 4px 12px rgba(0, 0, 0, 0.42);
 }
 
+/* 選中牌組膠囊內的張數與刪除鈕暖金文字色 */
 .deck-chip.active .deck-chip-count,
 .deck-chip.active .deck-chip-del {
   color: var(--primary);
 }
 
+/* 獨立膠囊按鈕選中啟用懸停態 */
 .pill.active:hover:not(:disabled),
 .icon-btn.active:hover:not(:disabled),
 .deck-chip.active:hover {
@@ -2116,8 +2472,7 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   filter: brightness(1.1);
 }
 
-/* 全系統切換按鈕（Tab / Segmented Control：檢視切換、正背面切換）統一風格：
-   未選取為深黑色、選取為系統 Accent 深青綠強調色 */
+/* 全系統切換按鈕外框（Tab / Segmented Control：檢視切換、正背面切換深黑底＋深青綠框） */
 .view-toggle,
 .side-switch {
   border: 1px solid var(--accent-border);
@@ -2126,6 +2481,7 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   overflow: hidden;
 }
 
+/* 全系統切換按鈕未選取選項（深黑底＋柔化文字） */
 .view-btn,
 .side-btn {
   background: #0c1213;
@@ -2138,12 +2494,14 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   transition: background 0.14s ease, color 0.14s ease;
 }
 
+/* 全系統切換按鈕未選取懸停態 */
 .view-btn:hover:not(:disabled):not(.active),
 .side-btn:hover:not(:disabled):not(.active) {
   background: #131c1e;
   color: var(--text);
 }
 
+/* 全系統切換按鈕選中啟用態（Accent 深青綠漸層＋暖金文字） */
 .view-btn.active,
 .side-btn.active {
   background-image: var(--btn-accent-bg);
@@ -2153,17 +2511,20 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   box-shadow: inset 0 1px 0 rgba(235, 224, 198, 0.22);
 }
 
+/* 全系統切換按鈕選中懸停態 */
 .view-btn.active:hover:not(:disabled),
 .side-btn.active:hover:not(:disabled) {
   color: #fff8e7;
   filter: brightness(1.08);
 }
 
+/* 黏性頂部工具列克蘇魯深青墨半透明覆寫與深青綠底線 */
 .topbar {
   background: rgba(11, 17, 18, 0.92);
   border-bottom: 1px solid var(--accent-border);
 }
 
+/* 搜尋欄、排序選單與牌組名稱輸入框深黑底統一覆寫 */
 .search-input,
 .sort-select,
 .deck-name-input {
@@ -2174,6 +2535,7 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   color: var(--text);
 }
 
+/* 輸入框與下拉選單聚焦態暖金邊框覆寫 */
 .search-input:focus,
 .sort-select:focus,
 .deck-name-input:focus {
@@ -2195,7 +2557,7 @@ body.hide-icon-text .func-tag .ah-icon { margin-right: 0; }
   text-shadow: 0 2px 6px rgba(2, 10, 10, 0.78);
 }
 
-/* 5. 各頁面內次級區塊標題與彈窗／抽屜標題：統一 Primary 主題色與預設字距 */
+/* 5. 各頁面內次級區塊標題與彈窗／抽屜標題：統一 Primary 主題色與古典襯線字體 */
 .panel-title,
 .panel-heading,
 .odds-subtitle,

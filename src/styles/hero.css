@@ -3,49 +3,53 @@
    涵蓋跨元件字體渲染、神話光暈層次、捲動提示與動態減弱防護
    ========================================================================== */
 
-/* Hero 區域文字與合成層優化 */
+/* Hero 主視覺區塊（建立獨立堆疊上下文並最佳化字體抗鋸齒渲染） */
 .hero-section {
   isolation: isolate;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* 跨元件古典襯線標題與銘牌質感強化 */
+/* 跨元件古典襯線標題與銘牌文字（啟用比例字距、字偶距調整與易讀性最佳化） */
 .plaque-title,
 .hero-serif-heading {
   font-feature-settings: "palt" 1, "kern" 1;
   text-rendering: optimizeLegibility;
 }
 
+/* 銘牌外框硬體加速合成層（避免動效期間產生子像素閃爍） */
 .plaque-frame {
   transform: translateZ(0);
 }
 
-/* 神話光暈輔助層（供首頁卡片與銘牌維持深邃對比） */
+/* 神話光暈輔助層（為首頁卡片與銘牌提供深邃投影與淡金外發光） */
 .hero-glow-accent {
   box-shadow:
     0 12px 32px rgba(0, 0, 0, 0.5),
     0 0 28px rgba(217, 174, 95, 0.14);
 }
 
-/* 向下捲動導引提示按鈕補強 */
+/* 向下捲動導引提示按鈕（確保足夠點擊高度與左右留白） */
 .scroll-cue {
   min-height: 36px;
   padding-inline: 14px;
 }
 
+/* 向下捲動導引提示按鈕鍵盤焦點外框 */
 .scroll-cue:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
 
-/* 全域動態減弱支援（確保跨元件動畫與轉場於無障礙模式下靜止） */
+/* 全域動態減弱支援媒體查詢（確保跨元件動畫與轉場於無障礙模式下靜止） */
 @media (prefers-reduced-motion: reduce) {
+  /* 停用 Hero 與首頁內所有子元素的平滑捲動 */
   .hero-section *,
   .home-page * {
     scroll-behavior: auto !important;
   }
 
+  /* 停用捲動提示箭頭與銘牌偽元素的 CSS 動畫 */
   .scroll-cue-arrow,
   .plaque-frame::before,
   .plaque-frame::after {

@@ -176,6 +176,7 @@ export const CHAOS_DIFFICULTY_LABELS: Record<ChaosDifficulty, string> = {
 function makeTokenCounts(
   overrides: Partial<Record<ChaosTokenKey, number>>,
 ): Record<ChaosTokenKey, number> {
+  // 先將 16 種混亂標記全部初始化為 0，再以傳入的覆寫值展開覆蓋
   return {
     plus1: 0,
     zero: 0,
@@ -199,6 +200,7 @@ function makeTokenCounts(
 
 /** 建立空白計數映射（全部為 0） */
 export function createEmptyTokenCounts(): Record<ChaosTokenKey, number> {
+  // 呼叫 makeTokenCounts 並傳入空物件以取得全新全 0 映射表
   return makeTokenCounts({});
 }
 

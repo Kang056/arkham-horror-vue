@@ -29,15 +29,20 @@ const { isFav, toggleFav } = useFavorites();
 
 // 3. 全站單例彈窗與燈箱堆疊控制（含統一 Escape 鍵盤優先序）
 const {
+  // 卡牌詳情彈窗開關、當前顯示卡牌與正背面狀態
   cardModalOpen,
   activeCard,
   activeSide,
+  // 上一張／下一張導覽按鈕停用旗標
   isPrevDisabled,
   isNextDisabled,
+  // 符號速查彈窗開關狀態
   symbolModalOpen,
+  // 原圖放大燈箱開關、圖片網址與方向樣式
   lightboxOpen,
   lightboxImage,
   lightboxOrientClass,
+  // 各彈窗與燈箱之開啟、關閉、翻面與切換方法
   openCardModal,
   closeCardModalOnly,
   setActiveSide,
@@ -53,17 +58,19 @@ const {
   <!-- 全站共用漂浮餘燼微光粒子（24 顆，僅 transform / opacity） -->
   <GlobalEmbers />
 
-  <!-- 全站固定頂部導覽列與右側滑出抽屜選單 -->
+  <!-- 全站固定頂部導覽列 -->
   <SiteNavbar />
+
+  <!-- 右側滑出式行動端／快捷抽屜選單 -->
   <NavDrawer />
 
-  <!-- 各功能頁面路由視圖 -->
+  <!-- 各功能頁面路由視圖容器 -->
   <RouterView />
 
   <!-- 全站共用頁尾與非官方免責聲明 -->
   <SiteFooter />
 
-  <!-- 全域彈窗層：卡牌詳情、符號速查、資料備份、大圖燈箱 -->
+  <!-- 全域彈窗層 1：卡牌詳情檢視彈窗（支援正背面切換、上下張巡覽與收藏） -->
   <CardDetailModal
     :is-open="cardModalOpen"
     :card="activeCard"
@@ -80,13 +87,16 @@ const {
     @select-card="openCardModal"
   />
 
+  <!-- 全域彈窗層 2：常用遊戲符號與遭遇組說明彈窗 -->
   <SymbolGuideModal
     :is-open="symbolModalOpen"
     @close="closeSymbolModal"
   />
 
+  <!-- 全域彈窗層 3：全站資料匯出／AES-256-GCM 加密備份與還原彈窗 -->
   <BackupModal />
 
+  <!-- 全域彈窗層 4：高解析度原圖放大檢視燈箱 -->
   <ImageLightbox
     :is-open="lightboxOpen"
     :image-url="lightboxImage"

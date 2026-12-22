@@ -8,6 +8,7 @@ import { nextTick, onMounted, onUnmounted, type Ref } from 'vue';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
+// 註冊 GSAP 捲動觸發外掛
 gsap.registerPlugin(ScrollTrigger);
 
 /**
@@ -25,6 +26,7 @@ function prefersReducedMotion(): boolean {
  */
 function isMobileViewport(): boolean {
   if (typeof window === 'undefined') return false;
+  /** 是否為粗略觸控指標裝置 */
   const coarse =
     typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
   return window.innerWidth < 768 || coarse;
@@ -34,6 +36,7 @@ function isMobileViewport(): boolean {
  * 將純文字標題拆分為逐字 span（僅執行一次，保留 aria-label 供螢幕閱讀器朗讀）
  */
 function splitChars(el: HTMLElement): HTMLElement[] {
+  // 若已拆分過，直接回傳既有的逐字 span 節點
   if (el.dataset.splitDone === '1') {
     return Array.from(el.querySelectorAll<HTMLElement>('.motion-char'));
   }
@@ -42,8 +45,10 @@ function splitChars(el: HTMLElement): HTMLElement[] {
   const text = el.textContent ?? '';
   if (!text.trim()) return [];
 
+  // 保存完整原始文字至 aria-label 以維持無障礙朗讀體驗
   el.setAttribute('aria-label', text.trim());
   el.textContent = '';
+  /** 拆分後可供 GSAP 動畫的字元元素陣列 */
   const chars: HTMLElement[] = [];
   for (const ch of text.trim()) {
     const span = document.createElement('span');
@@ -63,12 +68,17 @@ function splitChars(el: HTMLElement): HTMLElement[] {
 
 /** 數字跳動計數：直接寫入既有文字節點，確保 Vue 之後的響應式更新仍可正常覆寫 */
 function countUp(el: HTMLElement): void {
+  /** 元素內第一個子節點（須為純文字節點） */
   const node = el.firstChild;
   if (!node || node.nodeType !== Node.TEXT_NODE) return;
+  /** 去除前後空白後的原始數字字串 */
   const raw = (node.nodeValue ?? '').trim();
+  // 僅處理純整數字串
   if (!/^\d+$/.test(raw)) return;
+  /** 目標終點數值 */
   const target = Number(raw);
   if (target <= 0) return;
+  /** 供 GSAP 插值驅動的代理物件 */
   const proxy = { v: 0 };
   node.nodeValue = '0';
   gsap.to(proxy, {
@@ -89,8 +99,11 @@ function countUp(el: HTMLElement): void {
  * 隨機自頁面 5 個方向抽取進場起點位移（左方、右方、左下方、右下方、下方）
  */
 function pickRandomFiveWayOffset(mobile: boolean): { x: number; y: number; rot: number } {
+  /** 水平位移基準距離（手機版縮減幅度） */
   const h = mobile ? 46 : 110;
+  /** 垂直位移基準距離（手機版縮減幅度） */
   const v = mobile ? 56 : 92;
+  /** 五種進場方向與初始旋轉角度定義 */
   const dirs: Array<{ x: number; y: number; rot: number }> = [
     { x: -h, y: 0, rot: -6 },         // 左方
     { x: h, y: 0, rot: 6 },           // 右方
@@ -98,7 +111,9 @@ function pickRandomFiveWayOffset(mobile: boolean): { x: number; y: number; rot: 
     { x: h * 0.82, y: v, rot: 8 },    // 右下方
     { x: 0, y: v, rot: 0 },           // 下方
   ];
+  /** 隨機抽取一組起點參數 */
   const picked = dirs[Math.floor(Math.random() * dirs.length)];
+  // 手機版額外降低旋轉傾角以維持柔和觀感
   return mobile ? { ...picked, rot: picked.rot * 0.35 } : picked;
 }
 
@@ -119,18 +134,24 @@ function pickRandomFiveWayOffset(mobile: boolean): { x: number; y: number; rot: 
  * - `data-countup`：數字自 0 跳動計數
  */
 export function useScrollMotion(containerRef: Ref<HTMLElement | null>) {
+  /** 目前頁面綁定的 GSAP Context（用於卸載或刷新時一鍵還原與銷毀） */
   let ctx: gsap.Context | null = null;
 
+  /** 掃描容器內所有 data-motion / data-parallax / data-scrub / data-countup 元素並註冊捲動動畫 */
   function setupAnimations(): void {
     const root = containerRef.value;
+    // 容器尚未掛載或使用者啟用減少動態效果偏好時直接略過
     if (!root || prefersReducedMotion()) return;
 
+    // 重新綁定前先完全還原舊的 GSAP Context
     if (ctx) {
       ctx.revert();
       ctx = null;
     }
 
+    /** 當前是否為手機或觸控裝置 */
     const mobile = isMobileViewport();
+    /** 簡寫工具：於容器內查詢符合選擇器的所有元素 */
     const q = <T extends HTMLElement = HTMLElement>(sel: string): T[] =>
       Array.from(root.querySelectorAll<T>(sel));
 
@@ -260,6 +281,7 @@ export function useScrollMotion(containerRef: Ref<HTMLElement | null>) {
 
       // 6. 面板立體浮現 ＋ 內部子元素依序上浮
       for (const panel of q('[data-motion="panel-rise"]')) {
+        /** 過濾出尚未各自宣告 data-motion 的直接子元素進行依序上浮 */
         const children = Array.from(panel.children).filter(
           (c): c is HTMLElement => c instanceof HTMLElement && !c.dataset.motion,
         );
@@ -282,6 +304,7 @@ export function useScrollMotion(containerRef: Ref<HTMLElement | null>) {
       }
 
       // 7. 單一區塊進場（fade-up / slide-left / slide-right / zoom-in）
+      /** 四種單一區塊進場預設起始參數 */
       const singlePresets: Record<string, gsap.TweenVars> = {
         'fade-up': { y: 30 },
         'slide-left': { x: mobile ? 0 : -60, y: mobile ? 24 : 0 },
@@ -310,12 +333,16 @@ export function useScrollMotion(containerRef: Ref<HTMLElement | null>) {
       // 8. 長列表分批浮入（首屏立即交錯、視窗外隨捲動分批，隨機自 5 方向飛入）
       const batchCards = q('[data-motion="card-batch"]');
       if (batchCards.length > 0) {
+        /** 首屏折線門檻高度（視窗高度的 96%） */
         const foldY = window.innerHeight * 0.96;
+        /** 已在首屏可視範圍內的卡片清單 */
         const inView: HTMLElement[] = [];
+        /** 位於折線下方、待捲動觸發的卡片清單 */
         const below: HTMLElement[] = [];
         for (const card of batchCards) {
           (card.getBoundingClientRect().top < foldY ? inView : below).push(card);
         }
+        /** 動態產生單張卡片的隨機 5 方向初始隱藏狀態 */
         const fromVars = (): gsap.TweenVars => {
           const dir = pickRandomFiveWayOffset(mobile);
           return {
@@ -326,6 +353,7 @@ export function useScrollMotion(containerRef: Ref<HTMLElement | null>) {
             opacity: 0,
           };
         };
+        /** 卡片浮入定位的共同目標參數 */
         const toVars: gsap.TweenVars = {
           x: 0,
           y: 0,
@@ -337,10 +365,12 @@ export function useScrollMotion(containerRef: Ref<HTMLElement | null>) {
           clearProps: 'transform,opacity',
         };
 
+        // 首屏內卡片立即以交錯動畫進場
         if (inView.length > 0) {
           inView.forEach((card) => gsap.set(card, fromVars()));
           gsap.to(inView, { ...toVars, stagger: 0.04 });
         }
+        // 首屏下方卡片交由 ScrollTrigger.batch 隨捲動分批進場
         if (below.length > 0) {
           below.forEach((card) => gsap.set(card, fromVars()));
           ScrollTrigger.batch(below, {
@@ -374,12 +404,14 @@ export function useScrollMotion(containerRef: Ref<HTMLElement | null>) {
         for (const el of q('[data-scrub]')) {
           const preset = el.dataset.scrub;
           const section = el.closest('section') ?? el;
+          /** Hero 區塊共用之 scrub 觸發區間設定 */
           const heroTrigger: ScrollTrigger.Vars = {
             trigger: section,
             start: 'top top',
             end: 'bottom top',
             scrub: 0.6,
           };
+          // 依 data-scrub 預設名稱綁定對應的連續捲動動畫
           if (preset === 'hero-rise') {
             gsap.to(el, { y: -140, scale: 0.9, opacity: 0, ease: 'none', scrollTrigger: heroTrigger });
           } else if (preset === 'hero-sink') {
@@ -412,6 +444,7 @@ export function useScrollMotion(containerRef: Ref<HTMLElement | null>) {
       }
     }, root);
 
+    // 重新計算頁面所有觸發點位置
     ScrollTrigger.refresh();
   }
 
@@ -421,12 +454,14 @@ export function useScrollMotion(containerRef: Ref<HTMLElement | null>) {
     setupAnimations();
   }
 
+  /** 元件掛載完成後等待 DOM 就緒即綁定捲動動效 */
   onMounted(() => {
     void nextTick().then(() => {
       setupAnimations();
     });
   });
 
+  /** 元件卸載時還原並清理 GSAP Context */
   onUnmounted(() => {
     if (ctx) {
       ctx.revert();

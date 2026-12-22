@@ -17,6 +17,7 @@ import {
 } from '../utils/iconRenderer';
 import CardUpgradeCompare from './CardUpgradeCompare.vue';
 
+/** 元件接收屬性：彈窗開關、目標卡牌資料、目前正背面、收藏與上下張停用狀態 */
 const props = defineProps<{
   isOpen: boolean;
   card: Card | null;
@@ -26,6 +27,7 @@ const props = defineProps<{
   isNextDisabled: boolean;
 }>();
 
+/** 元件對外事件：關閉彈窗、切換收藏、切換上下張、正背面切換、開啟燈箱與切換同名升級卡 */
 const emit = defineEmits<{
   close: [];
   toggleFav: [cardId: string];
@@ -36,23 +38,35 @@ const emit = defineEmits<{
   selectCard: [cardId: string];
 }>();
 
+/** 彈窗主體捲動容器 DOM 參考（切換卡牌時用於重置捲軸至頂部） */
 const modalBodyRef = ref<HTMLElement | null>(null);
 
-/** 手機左右滑動切卡門檻常數（px） */
+/** 手機左右滑動切卡的最小水平位移門檻（px） */
 const SWIPE_THRESHOLD_PX = 50;
+/** 判斷水平／垂直滑動軸向鎖定的最小位移門檻（px） */
 const AXIS_LOCK_THRESHOLD_PX = 10;
 
+/** Pointer Events 單指觸控追蹤之指標 ID */
 const activePointerId = ref<number | null>(null);
+/** Pointer 觸控起始 X 座標 */
 const swipeStartX = ref(0);
+/** Pointer 觸控起始 Y 座標 */
 const swipeStartY = ref(0);
+/** Pointer 觸控鎖定的移動軸向（水平 'x' 或垂直 'y'） */
 const swipeAxisLocked = ref<'x' | 'y' | null>(null);
 
 // 原生 Touch Events 追蹤狀態（確保手機全畫面於可捲動內文區也能穩定左右滑動切卡，不因 pointercancel 中斷）
+/** 是否正在追蹤原生單指 Touch 手勢 */
 const touchTracking = ref(false);
+/** 原生 Touch 起始 X 座標 */
 const touchStartX = ref(0);
+/** 原生 Touch 起始 Y 座標 */
 const touchStartY = ref(0);
+/** 原生 Touch 鎖定的移動軸向（水平 'x' 或垂直 'y'） */
 const touchAxisLocked = ref<'x' | 'y' | null>(null);
+/** 上一次觸發滑動切卡的時間戳記（用於 350ms 防重複節流） */
 let lastSwipeEmitAt = 0;
+/** 剛完成滑動切卡時暫時抑制後續卡圖點擊事件（避免誤開燈箱） */
 let suppressNextImageClick = false;
 
 /** 重設觸控滑動追蹤狀態 */
@@ -96,6 +110,7 @@ watch(
   },
 );
 
+/** 格式化卡牌編號徽章文字（優先使用完整產品卡號，否則補零顯示流水號） */
 const numBadge = computed(() => {
   if (!props.card) return '';
   return props.card.cardCode
@@ -103,6 +118,7 @@ const numBadge = computed(() => {
     : `#${String(props.card.number).padStart(2, '0')}`;
 });
 
+/** 依目前正背面狀態決定對應的卡圖相對路徑 */
 const activeImgRelPath = computed(() => {
   if (!props.card) return '';
   return props.activeSide === 'back' && props.card.imageBack
@@ -110,13 +126,16 @@ const activeImgRelPath = computed(() => {
     : props.card.image;
 });
 
+/** 解析相容 GitHub Pages BASE_URL 的完整卡圖網址 */
 const activeImgUrl = computed(() => resolveCardImageUrl(activeImgRelPath.value));
 
+/** 依目前正背面與圖檔計算圖片方向校正 CSS class（如橫向旋轉） */
 const activeOrientClass = computed(() => {
   if (!props.card) return '';
   return getImageOrientClass(props.card, props.activeSide, activeImgRelPath.value);
 });
 
+/** 正背面切換按鈕顯示標籤（預設為「正面（能力）」與「背面（組牌）」） */
 const sideLabels = computed<[string, string]>(() => {
   return props.card?.sideLabels || ['正面（能力）', '背面（組牌）'];
 });
@@ -277,6 +296,7 @@ function onImageClick(): void {
 </script>
 
 <template>
+  <!-- 卡牌詳情彈窗背景遮罩（點擊空白遮罩可關閉） -->
   <div
     class="modal-backdrop"
     :class="{ open: props.isOpen }"
@@ -286,6 +306,7 @@ function onImageClick(): void {
     aria-labelledby="modalCardTitle"
     @click="onBackdropClick"
   >
+    <!-- 彈窗主面板（綁定 Pointer 與 Touch 事件支援全畫面左右滑動切卡） -->
     <div
       class="modal-sheet detail-modal-sheet"
       @pointerdown="onSheetPointerDown"
@@ -297,7 +318,9 @@ function onImageClick(): void {
       @touchend.passive="onSheetTouchEnd"
       @touchcancel.passive="resetSwipeState"
     >
+      <!-- 彈窗頂部標頭列（左：卡名與徽章群組、右：收藏／上下張／關閉操作按鈕） -->
       <div class="modal-header">
+        <!-- 卡牌標題與陣營／遭遇組／等級／編號徽章群組 -->
         <div class="modal-title-group">
           <h2 class="modal-title" id="modalCardTitle">
             <template v-if="props.card">
@@ -321,6 +344,7 @@ function onImageClick(): void {
           </h2>
         </div>
 
+        <!-- 右側導覽按鈕群組（收藏、上一張、下一張、關閉） -->
         <div class="modal-nav">
           <button
             type="button"
@@ -364,9 +388,12 @@ function onImageClick(): void {
         </div>
       </div>
 
+      <!-- 彈窗可捲動內容主體（左欄卡圖預覽＋右欄規格與規則解析） -->
       <div ref="modalBodyRef" class="modal-body" id="modalBody">
         <template v-if="props.card">
+          <!-- 左欄：卡圖顯示與正背面切換區 -->
           <div class="detail-image-col">
+            <!-- 雙面卡專用之正背面切換按鈕組 -->
             <div
               v-if="props.card.imageBack"
               class="side-toggle"
@@ -393,6 +420,7 @@ function onImageClick(): void {
               </button>
             </div>
 
+            <!-- 可點擊放大至燈箱的高清卡圖框 -->
             <div
               class="detail-img-frame"
               id="detailImgFrame"
@@ -413,13 +441,17 @@ function onImageClick(): void {
             </span>
           </div>
 
+          <!-- 右欄：卡牌數值規格、原始文字、白話解析、步驟與升級對照 -->
           <div class="detail-info-col">
+            <!-- 基礎規格屬性網格 -->
             <div class="spec-grid">
+              <!-- 調查員專屬基礎屬性列（意志／智力／戰鬥／敏捷） -->
               <div v-if="props.card.stats" class="spec-box" style="grid-column: 1 / -1;">
                 <span class="spec-key">基礎屬性</span>
                 <span class="spec-val" v-html="renderStatIcons(props.card.stats)" />
               </div>
 
+              <!-- 費用、卡牌類型與經驗等級欄位 -->
               <div class="spec-box">
                 <span class="spec-key">
                   <span v-html="renderGameIcons('費用')" /> / 類型{{ props.card.xp > 0 ? ' / 等級' : '' }}
@@ -429,6 +461,7 @@ function onImageClick(): void {
                 </span>
               </div>
 
+              <!-- 裝備槽位與生命值／神智值欄位 -->
               <div class="spec-box">
                 <span class="spec-key">槽位 / 血腦</span>
                 <span class="spec-val">
@@ -436,16 +469,19 @@ function onImageClick(): void {
                 </span>
               </div>
 
+              <!-- 技能檢定投入圖示欄位 -->
               <div class="spec-box">
                 <span class="spec-key">投入圖示</span>
                 <span class="spec-val" v-html="renderStatIcons(props.card.icons)" />
               </div>
 
+              <!-- 卡牌屬性特徵（Trait）欄位 -->
               <div class="spec-box">
                 <span class="spec-key">屬性（Trait）</span>
                 <span class="spec-val" v-html="renderGameIcons(props.card.traits)" />
               </div>
 
+              <!-- 產品代碼、所屬職業與遭遇組歸屬欄位 -->
               <div class="spec-box">
                 <span class="spec-key">產品編號 / 歸屬</span>
                 <span class="spec-val">
@@ -453,12 +489,14 @@ function onImageClick(): void {
                 </span>
               </div>
 
+              <!-- 戰術功能分類標籤欄位 -->
               <div class="spec-box">
                 <span class="spec-key">功能分類</span>
                 <span class="spec-val" v-html="renderGameIcons(props.card.functions.join('、'))" />
               </div>
             </div>
 
+            <!-- 原始官方卡牌文字與背景風味語錄區塊 -->
             <div class="section-block parchment">
               <h3 class="section-heading">📜 原始卡牌文字</h3>
               <p class="original-text" v-html="renderOriginalIcons(props.card.originalText)" />
@@ -469,11 +507,13 @@ function onImageClick(): void {
               />
             </div>
 
+            <!-- 白話核心功能摘要區塊 -->
             <div class="section-block">
               <h3 class="section-heading">⚡ 白話核心功能</h3>
               <p class="core-summary" v-html="renderGameIcons(props.card.summary)" />
             </div>
 
+            <!-- 實際結算與操作執行步驟清單 -->
             <div class="section-block">
               <h3 class="section-heading">✅ 實際執行步驟</h3>
               <ol class="step-list">
@@ -484,12 +524,13 @@ function onImageClick(): void {
               </ol>
             </div>
 
+            <!-- 實戰使用小提醒區塊（有內容時顯示） -->
             <div v-if="props.card.tip" class="tip-box">
               <strong>💡 實戰小提醒：</strong>
               <span v-html="renderGameIcons(props.card.tip)" />
             </div>
 
-            <!-- R4：同名升級卡版本對照與快速切換 -->
+            <!-- R4：同名升級卡版本對照與快速切換元件 -->
             <CardUpgradeCompare
               :card="props.card"
               @select-card="emit('selectCard', $event)"
@@ -502,12 +543,14 @@ function onImageClick(): void {
 </template>
 
 <style scoped>
+/* 詳情彈窗與內容區：允許垂直捲動並限制過度捲動穿透，以利原生水平滑動切卡 */
 .detail-modal-sheet,
 .detail-modal-sheet .modal-body {
   touch-action: pan-y;
   overscroll-behavior: contain;
 }
 
+/* 手機端左右滑動切卡提示文字 */
 .swipe-mobile-hint {
   display: inline-block;
   font-size: 11px;
@@ -515,13 +558,15 @@ function onImageClick(): void {
   opacity: 0.85;
 }
 
-/* 手機版卡牌詳情彈窗滿版顯示（全畫面支援手勢左右滑動切卡） */
+/* 手機版卡牌詳情彈窗滿版顯示（全畫面支援手勢左右滑動切卡並相容安全區） */
 @media (max-width: 767px) {
+  /* 手機版取消外圍留白並滿版延伸 */
   #cardModal.modal-backdrop {
     padding: 0;
     align-items: stretch;
   }
 
+  /* 手機版彈窗面板滿版高度與去圓角無邊框設定 */
   .detail-modal-sheet {
     width: 100vw;
     max-width: 100vw;
@@ -534,6 +579,7 @@ function onImageClick(): void {
   }
 }
 
+/* 桌面寬度（>= 960px）隱藏手機端滑動提示文字 */
 @media (min-width: 960px) {
   .swipe-mobile-hint {
     display: none;

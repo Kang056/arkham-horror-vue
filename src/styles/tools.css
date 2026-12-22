@@ -3,18 +3,20 @@
    涵蓋工具頁容器版面、安全區域預留、互動卡片狀態與鍵盤焦點無障礙外框
    ========================================================================== */
 
-/* 錨點平滑捲動（動態減弱時自動降級） */
+/* 頁面根節點錨點平滑捲動設定 */
 html {
   scroll-behavior: smooth;
 }
 
+/* 無障礙動態減弱時將錨點捲動降級為即時跳轉 */
 @media (prefers-reduced-motion: reduce) {
+  /* 停用根節點平滑捲動 */
   html {
     scroll-behavior: auto;
   }
 }
 
-/* 全站通用工具頁面容器與背景（四大工具頁統一 Layout 骨架） */
+/* 全站通用工具頁面外層殼容器與背景（四大工具頁統一 Layout 骨架，預留導覽列與安全區域內距） */
 .tool-page-shell {
   min-height: 100vh;
   min-height: 100dvh;
@@ -26,6 +28,7 @@ html {
   background: radial-gradient(circle at 50% 0%, rgba(20, 94, 91, 0.22) 0%, var(--bg) 42%);
 }
 
+/* 工具頁面置中內容容器（統一最大寬度 1240px 與垂直區塊間距） */
 .tool-page-container {
   max-width: 1240px;
   margin: 0 auto;
@@ -34,7 +37,7 @@ html {
   gap: 16px;
 }
 
-/* 共通工具面板（四大工具頁統一深青墨質感與圓角陰影） */
+/* 共通工具表面面板（四大工具頁統一深青墨漸層質感、圓角與立體陰影） */
 .tool-surface-panel {
   background-color: var(--bg-elevated);
   background-image: var(--card-parchment-bg);
@@ -47,7 +50,7 @@ html {
     0 8px 20px rgba(0, 0, 0, 0.34);
 }
 
-/* 共通工具頁標頭排版（扁平化無外框，僅以底部細線分隔，減少頁面層數） */
+/* 共通工具頁標頭區塊（扁平化無外框，僅以底部細線分隔，減少頁面視覺層數） */
 .tool-page-header {
   display: flex;
   flex-direction: column;
@@ -61,6 +64,7 @@ html {
   box-shadow: none;
 }
 
+/* 工具頁標頭頂部列（左側標題資訊與右側操作群組彈性對齊） */
 .tool-page-head-row {
   display: flex;
   flex-wrap: wrap;
@@ -69,6 +73,7 @@ html {
   gap: 12px;
 }
 
+/* 工具頁眉標小字（暖金色大寫間距模組識別字） */
 .tool-page-eyebrow {
   display: block;
   font-size: 11px;
@@ -78,6 +83,7 @@ html {
   margin-bottom: 4px;
 }
 
+/* 工具頁主標題（響應式字級 clamp，高對比粗體） */
 .tool-page-title {
   margin: 0;
   font-size: clamp(22px, 3vw, 28px);
@@ -86,6 +92,7 @@ html {
   line-height: 1.2;
 }
 
+/* 工具頁副標題說明文字 */
 .tool-page-subtitle {
   margin: 4px 0 0;
   font-size: 13.5px;
@@ -93,7 +100,7 @@ html {
   line-height: 1.5;
 }
 
-/* 全站統一鍵盤焦點可及性（:focus-visible）外框 */
+/* 全站統一鍵盤焦點可及性（:focus-visible）暖金外框 */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -124,17 +131,19 @@ textarea:focus-visible,
   outline-offset: 2px;
 }
 
-/* 確保固定頂部導覽列跳轉錨點時不被遮蔽 */
+/* 全站含 id 錨點元素之頂部捲動邊距（避免跳轉時被固定導覽列遮蔽） */
 [id] {
   scroll-margin-top: calc(72px + env(safe-area-inset-top, 0px));
 }
 
-/* 圖片與排版行動裝置溢位保護 */
+/* 全站圖片最大寬度保護（防止行動裝置版面水平溢位） */
 img {
   max-width: 100%;
 }
 
+/* 平板以上螢幕（≥ 640px）工具頁左右安全留白加寬 */
 @media (min-width: 640px) {
+  /* 工具頁外層容器左右內距調整為至少 20px */
   .tool-page-shell {
     padding-left: max(20px, env(safe-area-inset-left, 0px));
     padding-right: max(20px, env(safe-area-inset-right, 0px));
@@ -147,7 +156,7 @@ img {
    - 手機版（< 768px）全面放大觸控熱區至 ≥ 44px–48px 提升操作便利性
    ========================================================================== */
 
-/* 1. 統一操作按鈕（Primary / Accent / Danger / 開啟滿版彈窗按鈕） */
+/* 1. 統一操作按鈕與開啟滿版彈窗觸發按鈕基底樣式 */
 .ui-btn,
 .ui-modal-trigger-btn {
   display: inline-flex;
@@ -172,6 +181,7 @@ img {
     background-color 0.14s ease;
 }
 
+/* 統一按鈕與彈窗觸發鈕停用態 */
 .ui-btn:disabled,
 .ui-modal-trigger-btn:disabled {
   opacity: 0.4;
@@ -179,13 +189,14 @@ img {
   transform: none;
 }
 
+/* 統一按鈕與彈窗觸發鈕非停用懸停微浮與提亮效果 */
 .ui-btn:hover:not(:disabled),
 .ui-modal-trigger-btn:hover:not(:disabled) {
   filter: brightness(1.07);
   transform: translateY(-1px);
 }
 
-/* Primary 主題按鈕（暖金羊皮紙） */
+/* Primary 主題按鈕（暖金羊皮紙漸層＋深青綠文字） */
 .ui-btn-primary {
   background-image: var(--btn-primary-bg);
   color: #093b39;
@@ -194,7 +205,7 @@ img {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
 }
 
-/* Accent 強調按鈕 & 統一滿版彈窗開啟按鈕（深青綠漸層＋暖金字） */
+/* Accent 強調按鈕與統一滿版彈窗開啟按鈕（深青綠漸層＋暖金字） */
 .ui-btn-accent,
 .ui-modal-trigger-btn {
   background-image: var(--btn-accent-bg);
@@ -206,7 +217,7 @@ img {
     inset 0 1px 0 rgba(229, 216, 184, 0.14);
 }
 
-/* 滿版彈窗開啟按鈕：具有啟用條件／提示狀態時加強暖金描邊 */
+/* 滿版彈窗開啟按鈕：具有啟用條件或計數徽章時強化暖金描邊與外光圈 */
 .ui-modal-trigger-btn.has-badge {
   border-color: var(--primary);
   box-shadow:
@@ -214,6 +225,7 @@ img {
     0 0 0 1px rgba(229, 216, 184, 0.32);
 }
 
+/* 彈窗開啟按鈕內的暖金計數膠囊徽章 */
 .ui-trigger-badge {
   display: inline-flex;
   align-items: center;
@@ -230,7 +242,7 @@ img {
   line-height: 1;
 }
 
-/* Danger 危險／清除按鈕 */
+/* Danger 危險／刪除／清除動作按鈕（暗紅漸層＋柔紅文字） */
 .ui-btn-danger {
   background: linear-gradient(180deg, rgba(127, 29, 29, 0.56) 0%, rgba(76, 15, 18, 0.72) 100%);
   border-color: rgba(248, 113, 113, 0.5);
@@ -238,12 +250,13 @@ img {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
 }
 
+/* Danger 按鈕非停用懸停態（強化亮紅邊框與純白文字） */
 .ui-btn-danger:hover:not(:disabled) {
   border-color: rgba(248, 113, 113, 0.8);
   color: #ffffff;
 }
 
-/* 2. 全站統一滿版彈窗（卡牌篩選／混亂袋設定・機率・標記管理共用） */
+/* 2. 全站統一滿版彈窗外層容器（卡牌篩選／混亂袋設定・機率・標記管理共用） */
 .ui-fullscreen-modal {
   position: fixed;
   inset: 0;
@@ -256,6 +269,7 @@ img {
   overflow: hidden;
 }
 
+/* 滿版彈窗固定頂部標頭列（含安全區域上方內距） */
 .ui-fs-header {
   flex-shrink: 0;
   display: flex;
@@ -268,6 +282,7 @@ img {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.36);
 }
 
+/* 滿版彈窗標頭標題垂直容器 */
 .ui-fs-title-wrap {
   min-width: 0;
   display: flex;
@@ -275,6 +290,7 @@ img {
   gap: 2px;
 }
 
+/* 滿版彈窗眉標小字 */
 .ui-fs-eyebrow {
   font-size: 11px;
   font-weight: 800;
@@ -282,6 +298,7 @@ img {
   color: var(--primary);
 }
 
+/* 滿版彈窗主標題（古典展示字體＋暖金色） */
 .ui-fs-title {
   margin: 0;
   font-family: var(--font-display);
@@ -291,12 +308,14 @@ img {
   line-height: 1.25;
 }
 
+/* 滿版彈窗副標題說明 */
 .ui-fs-subtitle {
   margin: 2px 0 0;
   font-size: 13px;
   color: var(--text-soft);
 }
 
+/* 滿版彈窗右上角關閉按鈕 */
 .ui-fs-close {
   flex-shrink: 0;
   width: 42px;
@@ -313,11 +332,13 @@ img {
   transition: transform 0.14s ease, filter 0.14s ease;
 }
 
+/* 滿版彈窗關閉按鈕懸停態（微放大並提亮） */
 .ui-fs-close:hover {
   filter: brightness(1.1);
   transform: scale(1.04);
 }
 
+/* 滿版彈窗可捲動主內容區 */
 .ui-fs-body {
   flex: 1 1 auto;
   overflow-y: auto;
@@ -325,6 +346,7 @@ img {
   padding: 18px max(18px, env(safe-area-inset-right, 0px)) 24px max(18px, env(safe-area-inset-left, 0px));
 }
 
+/* 滿版彈窗內容區置中容器（最大寬度 1120px） */
 .ui-fs-body-inner {
   max-width: 1120px;
   margin: 0 auto;
@@ -333,6 +355,7 @@ img {
   gap: 18px;
 }
 
+/* 滿版彈窗固定底部操作列（含安全區域底部內距） */
 .ui-fs-footer {
   flex-shrink: 0;
   display: flex;
@@ -346,15 +369,18 @@ img {
   box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.34);
 }
 
+/* 滿版彈窗底部左側狀態資訊文字 */
 .ui-fs-footer-meta {
   font-size: 13.5px;
   color: var(--text-soft);
 }
 
+/* 滿版彈窗底部狀態資訊內的強調數值 */
 .ui-fs-footer-meta strong {
   color: var(--primary);
 }
 
+/* 滿版彈窗底部右側按鈕群組容器 */
 .ui-fs-footer-actions {
   display: flex;
   flex-wrap: wrap;
@@ -363,7 +389,7 @@ img {
   margin-left: auto;
 }
 
-/* 3. 全站統一 TAB 按鈕（獨立膠囊：未點擊 Primary 暖金、已點擊 Accent 深青綠） */
+/* 3. 全站統一 TAB 膠囊按鈕（獨立膠囊：未點擊 Primary 暖金、已點擊 Accent 深青綠） */
 .pill,
 .chaos-pill,
 .icon-btn {
@@ -386,6 +412,7 @@ img {
   transition: transform 0.14s ease, filter 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
+/* 獨立 TAB 膠囊按鈕懸停態 */
 .pill:hover,
 .chaos-pill:hover,
 .icon-btn:hover {
@@ -393,6 +420,7 @@ img {
   transform: translateY(-1px);
 }
 
+/* 獨立 TAB 膠囊按鈕選中啟用態（切換為 Accent 深青綠背景與暖金文字） */
 .pill.active,
 .chaos-pill.active,
 .icon-btn.active {
@@ -406,7 +434,7 @@ img {
     0 0 0 1px rgba(229, 216, 184, 0.28);
 }
 
-/* 4. 全站統一分段式 TAB 切換鈕（未選取深黑底、已選取 Accent 深青綠） */
+/* 4. 全站統一分段式 TAB 切換鈕外框容器（深黑軌道＋深青綠邊框） */
 .view-toggle,
 .deck-mode-toggle,
 .workspace-tabs,
@@ -420,6 +448,7 @@ img {
   border: 1px solid var(--accent-border);
 }
 
+/* 分段式 TAB 切換鈕單一選項按鈕（未選取深黑底） */
 .view-btn,
 .deck-mode-btn,
 .workspace-tab-btn,
@@ -440,6 +469,7 @@ img {
   transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, filter 0.14s ease;
 }
 
+/* 分段式 TAB 切換鈕未選取項懸停態 */
 .view-btn:hover:not(.active),
 .deck-mode-btn:hover:not(.active),
 .workspace-tab-btn:hover:not(.active),
@@ -448,6 +478,7 @@ img {
   color: var(--text);
 }
 
+/* 分段式 TAB 切換鈕已選取項啟用態（Accent 深青綠漸層＋暖金字） */
 .view-btn.active,
 .deck-mode-btn.active,
 .workspace-tab-btn.active,
@@ -462,6 +493,7 @@ img {
 
 /* 5. 全站手機版操作便利性優化（< 768px 放大按鈕、TAB 按鈕與 TAB 切換鈕觸控熱區） */
 @media (max-width: 767px) {
+  /* 手機版各類行動按鈕放大至最小 46px 觸控高度 */
   .ui-btn,
   .ui-modal-trigger-btn,
   .chaos-btn,
@@ -493,18 +525,21 @@ img {
     font-size: 14.5px;
   }
 
+  /* 手機版組牌器分頁按鈕最小觸控高度 */
   .deck-tab {
     min-height: 44px;
     padding: 8px 14px;
     font-size: 14px;
   }
 
+  /* 手機版滿版彈窗關閉按鈕放大至 46×46px */
   .ui-fs-close {
     width: 46px;
     height: 46px;
     font-size: 20px;
   }
 
+  /* 手機版膠囊篩選按鈕放大至最小 44px 觸控高度 */
   .pill,
   .chaos-pill,
   .icon-btn {
@@ -513,6 +548,7 @@ img {
     font-size: 14px;
   }
 
+  /* 手機版分段式 TAB 切換列撐滿容器寬度 */
   .view-toggle,
   .deck-mode-toggle,
   .workspace-tabs,
@@ -520,6 +556,7 @@ img {
     width: 100%;
   }
 
+  /* 手機版分段式 TAB 單一按鈕等寬分布並放大高度至 46px */
   .view-btn,
   .deck-mode-btn,
   .workspace-tab-btn,
@@ -530,16 +567,19 @@ img {
     font-size: 14px;
   }
 
+  /* 手機版滿版彈窗底部操作列改為垂直堆疊 */
   .ui-fs-footer {
     flex-direction: column;
     align-items: stretch;
   }
 
+  /* 手機版滿版彈窗底部按鈕群組滿寬排列 */
   .ui-fs-footer-actions {
     width: 100%;
     margin-left: 0;
   }
 
+  /* 手機版滿版彈窗底部個別按鈕彈性均分寬度 */
   .ui-fs-footer-actions > button {
     flex: 1 1 auto;
   }
@@ -576,6 +616,7 @@ img {
     word-break: break-word;
   }
 
+  /* 手機版按鈕、膠囊與狀態徽章允許換行置中避免撐破橫向版面 */
   .ui-btn,
   .ui-modal-trigger-btn,
   .deck-mini-btn,
@@ -593,6 +634,7 @@ img {
     overflow-wrap: anywhere;
   }
 
+  /* 手機版各類卡片與面板標頭列允許換行折疊 */
   .card-head,
   .deck-section-head,
   .panel-head-row,
@@ -604,13 +646,14 @@ img {
   }
 }
 
-/* 彈窗開啟時嚴格防止捲動穿透至外層頁面 */
+/* 彈窗開啟時鎖定外層頁面捲動，嚴格防止捲動穿透 */
 html.modal-scroll-locked,
 body.modal-scroll-locked {
   overflow: hidden !important;
   overscroll-behavior: none !important;
 }
 
+/* 各類彈窗與可捲動主體之捲動邊界隔離（防止彈性捲動鏈結至底層頁面） */
 .ui-fullscreen-modal,
 .ui-fs-body,
 .modal-backdrop,

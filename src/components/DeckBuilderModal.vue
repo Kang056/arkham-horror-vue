@@ -48,6 +48,7 @@ function formatCardNum(card: Card): string {
 import DeckMulliganSim from './DeckMulliganSim.vue';
 import DeckStatsPanel from './DeckStatsPanel.vue';
 
+/** 元件接收屬性：彈窗／嵌入模式開關、調查員清單、牌組狀態、篩選條件、統計與合法卡牌池 */
 const props = withDefaults(
   defineProps<{
     isOpen: boolean;
@@ -76,6 +77,7 @@ const props = withDefaults(
   },
 );
 
+/** 元件對外事件：牌組管理、調查員選擇、構築模式切換、基準快照、選卡增減與詳情檢視 */
 const emit = defineEmits<{
   close: [];
   createNewDeck: [];
@@ -99,10 +101,12 @@ const emit = defineEmits<{
   inspectCard: [cardId: string];
 }>();
 
+/** 牌組名稱輸入框 DOM 參考（新增牌組時用於自動聚焦） */
 const deckNameInputRef = ref<HTMLInputElement | null>(null);
 
-/** 工作區四分頁籤：選擇調查員 / 選卡構築 / 牌組統計圖表 / 起手模擬 */
+/** 工作區四分頁籤型別：選擇調查員 / 選卡構築 / 牌組統計圖表 / 起手模擬 */
 type WorkspaceTab = 'investigator' | 'build' | 'stats' | 'mulligan';
+/** 目前作用中的工作區分頁（若已選調查員則預設進入選卡構築，否則停在選擇調查員） */
 const activeTab = ref<WorkspaceTab>(props.activeDeck.investigatorId ? 'build' : 'investigator');
 
 /** 選卡構築次頂部搜尋與篩選列展開／收合狀態 */
@@ -124,10 +128,12 @@ function isBlockedByMainCap(card: Card): boolean {
   return isMainDeckFull.value && isCardCountedInMain(card);
 }
 
-/** 複製回饋訊息與計時器 */
+/** 剪貼簿複製結果快顯訊息 */
 const copyFeedback = ref<string>('');
+/** 複製回饋自動隱藏計時器參考 */
 let copyFeedbackTimer: ReturnType<typeof setTimeout> | null = null;
 
+/** 顯示短暫複製回饋訊息並於 2.5 秒後自動清除 */
 function flashCopyFeedback(msg: string): void {
   copyFeedback.value = msg;
   if (copyFeedbackTimer) clearTimeout(copyFeedbackTimer);
@@ -136,6 +142,7 @@ function flashCopyFeedback(msg: string): void {
   }, 2500);
 }
 
+/** 元件卸載時清除尚未觸發的複製回饋計時器 */
 onUnmounted(() => {
   if (copyFeedbackTimer) clearTimeout(copyFeedbackTimer);
 });
@@ -205,6 +212,7 @@ const upgradeableCardIds = computed<Set<string>>(() => {
   return set;
 });
 
+/** 依主牌庫張數與上限比較回傳徽章狀態 class（達標 complete、超額 over） */
 const countBadgeClass = computed(() => {
   if (!props.activeInvestigatorRule) return '';
   const mainCount = props.activeDeckStats.mainCount;
@@ -214,6 +222,7 @@ const countBadgeClass = computed(() => {
   return '';
 });
 
+/** 目前有效的卡牌類型／陣營篩選值（若不在可用選項內則退回「全部」） */
 const effectiveCardFilter = computed(() => {
   return props.deckFilterOptions.some((o) => o.val === props.cardFilter)
     ? props.cardFilter
@@ -338,6 +347,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
 </script>
 
 <template>
+  <!-- 動態切換根容器：嵌入模式使用 <section>、彈窗模式使用 <div class="modal-backdrop"> -->
   <component
     :is="props.embedded ? 'section' : 'div'"
     :class="props.embedded ? 'deck-workspace' : ['modal-backdrop', { open: props.isOpen }]"
@@ -347,10 +357,13 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
     :aria-labelledby="props.embedded ? 'deckPageHeading' : 'deckModalTitle'"
     @click="onBackdropClick"
   >
+    <!-- 組牌器主面板外框 -->
     <div :class="props.embedded ? 'deck-workspace-sheet' : 'modal-sheet deck-sheet'">
+      <!-- 頂部標頭列（彈窗模式顯示標題與關閉鈕；兩模式皆提供複製牌表與分享連結工具） -->
       <div class="modal-header" :class="{ 'deck-workspace-header': props.embedded }">
         <h2 v-if="!props.embedded" class="modal-title" id="deckModalTitle">調查員組牌器</h2>
 
+        <!-- 頂部快捷分享與關閉操作按鈕組 -->
         <div class="deck-header-tools">
           <button
             type="button"
@@ -383,17 +396,20 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
         </div>
       </div>
 
+      <!-- 剪貼簿複製結果快顯提示條 -->
       <div v-if="copyFeedback" class="deck-copy-toast" id="deckCopyFeedback" role="status">
         {{ copyFeedback }}
       </div>
 
+      <!-- 組牌器主要內容捲動區 -->
       <div :class="props.embedded ? 'deck-body deck-workspace-body' : 'modal-body deck-body'">
-        <!-- 本地已存牌組切換列 -->
+        <!-- 本地已存牌組切換列（牌組膠囊、新增與清空全部牌組按鈕） -->
         <div class="deck-saved-bar" id="deckSavedBar">
           <span class="deck-saved-label">本地已存牌組：</span>
           <span v-if="props.decks.length === 0" class="deck-saved-empty" id="deckSavedEmptyHint">
             尚未儲存任何牌組（點擊「儲存牌組」才會記錄）
           </span>
+          <!-- 單副已存牌組切換膠囊（含主牌庫張數與刪除按鈕） -->
           <div
             v-for="(d, idx) in props.decks"
             :key="d.id"
@@ -421,6 +437,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
               ✕
             </button>
           </div>
+          <!-- 新增空白牌組按鈕 -->
           <button
             type="button"
             class="deck-new-btn"
@@ -429,6 +446,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
           >
             ＋ 新增牌組
           </button>
+          <!-- 移除全部本地已存牌組按鈕 -->
           <button
             v-if="props.decks.length > 0"
             type="button"
@@ -441,12 +459,14 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
           </button>
         </div>
 
-        <!-- 步驟 1：輸入牌組名稱與組牌模式切換 -->
+        <!-- 步驟 1：輸入牌組名稱與組牌模式切換區塊 -->
         <section class="deck-section" data-motion="panel-rise">
+          <!-- 區塊標頭（標題與儲存狀態提示） -->
           <div class="deck-section-head">
             <h3 class="deck-section-title">1. 牌組名稱與構築模式</h3>
             <span class="deck-save-status" id="deckSaveStatus">{{ props.saveStatus }}</span>
           </div>
+          <!-- 牌組名稱文字輸入列 -->
           <div class="deck-name-row">
             <input
               ref="deckNameInputRef"
@@ -463,6 +483,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
           <!-- R1：起始牌組模式（限 Lv.0） vs 劇本升級模式切換開關 -->
           <div class="deck-mode-row">
             <span class="deck-mode-label">構築規則模式：</span>
+            <!-- 模式雙選分段切換器 -->
             <div class="deck-mode-switch" role="group" aria-label="組牌規則模式">
               <button
                 type="button"
@@ -485,6 +506,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                 劇本升級模式（Lv.0–5）
               </button>
             </div>
+            <!-- 對應模式的簡短規則說明文字 -->
             <span class="deck-mode-hint">
               {{
                 resolvedMode === 'starter'
@@ -497,6 +519,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
 
         <!-- 頂部固定四分頁 TAB 切換列（選擇調查員 / 選卡構築 / 牌組統計圖表 / 起手模擬） -->
         <div class="deck-sticky-tabs-wrap">
+          <!-- 四等分工作區分頁按鈕列 -->
           <div class="deck-workspace-tabs deck-tabs-4col" role="tablist" aria-label="組牌器四大工作區分頁">
             <button
               type="button"
@@ -547,6 +570,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
 
         <!-- 分頁 1：選擇調查員（單選） -->
         <section v-if="activeTab === 'investigator'" class="deck-section">
+          <!-- 調查員選擇區塊標頭與當前已選規則摘要 -->
           <div class="deck-section-head">
             <h3 class="deck-section-title">選擇調查員（單選）</h3>
             <span class="deck-inv-rule" id="deckSelectedInvHint">
@@ -559,7 +583,9 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
             </span>
           </div>
 
+          <!-- 10 位調查員選擇網格 -->
           <div class="deck-inv-grid" id="deckInvGrid">
+            <!-- 單張調查員卡片（含陣營色條、縮圖、屬性、組牌規則與詳情鈕） -->
             <article
               v-for="inv in props.investigators"
               :key="inv.id"
@@ -575,7 +601,9 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
               @click="emit('selectInvestigator', inv.id)"
               @keydown="onInvestigatorKeydown($event, inv.id)"
             >
+              <!-- 已選中狀態角標 -->
               <span class="deck-selected-tag">✓ 已選擇</span>
+              <!-- 可點擊檢視詳情的調查員卡圖縮圖 -->
               <div
                 class="card-thumb-wrap deck-thumb-clickable"
                 title="點擊檢視卡牌詳情"
@@ -590,7 +618,9 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                 />
                 <span class="card-num">{{ formatCardNum(inv) }}</span>
               </div>
+              <!-- 調查員姓名、徽章、四維屬性、能力摘要與組牌規則資訊欄 -->
               <div class="card-body deck-inv-info">
+                <!-- 調查員名稱與副標題列 -->
                 <div class="card-head">
                   <h3 class="card-title">
                     <span v-if="inv.unique" v-html="`${iconHtml('unique')} `" />
@@ -598,6 +628,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                     <span v-if="inv.subtitle" class="card-subtitle">{{ inv.subtitle }}</span>
                   </h3>
                 </div>
+                <!-- 陣營、類型與血腦數值徽章列 -->
                 <div class="badge-row">
                   <span
                     class="badge"
@@ -611,9 +642,13 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                     v-html="renderGameIcons(inv.healthSanity)"
                   />
                 </div>
+                <!-- 調查員四維基礎屬性列 -->
                 <div class="deck-inv-stats" v-html="renderStatIcons(inv.stats)" />
+                <!-- 能力白話摘要 -->
                 <p class="card-summary" v-html="renderGameIcons(inv.summary)" />
+                <!-- 調查員構建規則摘要 -->
                 <div class="deck-inv-rule" v-html="renderGameIcons(getInvRuleSummary(inv))" />
+                <!-- 底部功能分類標籤列 -->
                 <div class="func-tags deck-card-foot-tags">
                   <span
                     v-for="fn in inv.functions"
@@ -623,6 +658,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                   />
                 </div>
               </div>
+              <!-- 調查員詳情按鈕 -->
               <button
                 type="button"
                 class="deck-inspect-btn"
@@ -637,8 +673,9 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
           </div>
         </section>
 
-        <!-- 分頁 2–4：選卡構築 / 牌組統計圖表 / 起手模擬 -->
+        <!-- 分頁 2–4 共用外框：選卡構築 / 牌組統計圖表 / 起手模擬 -->
         <section v-else class="deck-section">
+          <!-- 分頁標題與專屬鎖定／基準快照／清空非專屬卡工具列 -->
           <div class="deck-section-head">
             <h3 class="deck-section-title">
               {{
@@ -649,6 +686,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                     : '起手模擬 (Mulligan)'
               }}
             </h3>
+            <!-- 已選調查員時顯示之牌組操作工具群組 -->
             <div
               class="deck-stats-pills"
               id="deckActionBtns"
@@ -690,14 +728,17 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
             </div>
           </div>
 
+          <!-- 調查員構建規則與即時張數／經驗值統計橫幅 -->
           <div class="deck-rule-banner" id="deckRuleBanner">
             <template v-if="props.selectedInvestigator && props.activeInvestigatorRule">
+              <!-- 調查員構建規則文字摘要 -->
               <div>
                 <strong>{{ props.selectedInvestigator.name }}</strong> 構建規則：<span
                   v-html="renderGameIcons(props.activeInvestigatorRule.summary)"
                 />
                 ＋ 專屬卡 ＋ <span v-html="renderGameIcons('基礎弱點')" />
               </div>
+              <!-- 主牌庫、永久卡、專屬／弱點、總 XP 與升級差額統計膠囊列 -->
               <div class="deck-stats-pills">
                 <span class="deck-stat-pill" :class="countBadgeClass">
                   主牌庫 {{ props.activeDeckStats.mainCount }} / {{ props.activeInvestigatorRule.deckSize }} 張
@@ -718,23 +759,26 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                 </span>
               </div>
             </template>
+            <!-- 尚未選擇調查員時的引導文字 -->
             <span v-else>
               請先切至「選擇調查員」分頁選擇一位調查員，系統將自動篩選出符合其職業與等級規則的可用卡牌並鎖定專屬卡與弱點。
             </span>
           </div>
 
-          <!-- 起始模式 Lv.1+ 違規警告列 -->
+          <!-- 起始模式 Lv.1+ 違規警告列（提供一鍵移除高階卡按鈕） -->
           <div
             v-if="resolvedValidation.hasStarterViolation && resolvedViolationCards.length > 0"
             class="deck-violation-banner"
             id="deckStarterViolationBanner"
             role="alert"
           >
+            <!-- 違規高階卡名稱清單說明 -->
             <div class="violation-text">
               目前為「起始牌組模式（限 Lv.0）」，牌組內含有
               <strong>{{ resolvedViolationCards.length }}</strong> 種高階卡：
               <span>{{ resolvedViolationCards.map((c) => `${c.name}(Lv.${c.xp})`).join('、') }}</span>
             </div>
+            <!-- 一鍵移除所有 Lv.1+ 卡牌按鈕 -->
             <button
               type="button"
               class="violation-fix-btn"
@@ -745,19 +789,22 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
             </button>
           </div>
 
-          <!-- 分頁 2：選卡構築 -->
+          <!-- 分頁 2：選卡構築主內容 -->
           <template v-if="activeTab === 'build'">
+            <!-- 目前已投入牌組之卡牌膠囊清單盒 -->
             <div
               class="deck-summary-box"
               id="deckSummaryBox"
               v-show="Boolean(props.selectedInvestigator) && props.chosenEntries.length > 0"
             >
+              <!-- 清單標頭與種類／總張數統計 -->
               <div class="deck-section-head">
                 <span class="filter-label">目前牌組清單</span>
                 <span class="deck-inv-rule" id="deckSummaryHint">
                   共 {{ props.chosenEntries.length }} 種 / {{ props.activeDeckStats.totalCount }} 張（主牌庫 {{ props.activeDeckStats.mainCount }}/{{ resolvedValidation.deckSize }}，不計入 {{ props.activeDeckStats.extraCount }} 張）
                 </span>
               </div>
+              <!-- 已選卡牌膠囊群組（含卓越／永久／專屬鎖定標記與快速移除鈕） -->
               <div class="deck-summary-groups" id="deckSummaryList">
                 <span
                   v-for="{ card, qty } in props.chosenEntries"
@@ -790,12 +837,13 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
               </div>
             </div>
 
-            <!-- 次頂部固定可收合／開啟之模糊搜尋與過濾選項 -->
+            <!-- 次頂部固定可收合／開啟之模糊搜尋與過濾選項列 -->
             <div
               class="deck-filter-bar deck-sticky-filter"
               id="deckFilterBar"
               v-show="Boolean(props.selectedInvestigator)"
             >
+              <!-- 篩選摘要與展開／收合切換按鈕列 -->
               <div class="deck-filter-toggle-row">
                 <span class="deck-filter-status">
                   搜尋與過濾（{{ effectiveCardFilter }}<template v-if="props.cardSearch"> · 「{{ props.cardSearch }}」</template> · 共 {{ displayedLegalCards.length }} 張）
@@ -810,7 +858,9 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                   {{ filterBarExpanded ? '收合搜尋與過濾 ▲' : '開啟搜尋與過濾 ▼' }}
                 </button>
               </div>
+              <!-- 可收合之搜尋框與分類篩選膠囊列主體 -->
               <div v-show="filterBarExpanded" class="deck-filter-body">
+                <!-- 合法卡牌關鍵字搜尋框 -->
                 <div class="search-wrap">
                   <input
                     type="search"
@@ -822,6 +872,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                     @input="onCardSearchInput"
                   />
                 </div>
+                <!-- 職業／類型／等級篩選膠囊按鈕列 -->
                 <div class="pill-row" id="deckCardFilterPills">
                   <button
                     v-for="opt in props.deckFilterOptions"
@@ -837,7 +888,9 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
               </div>
             </div>
 
+            <!-- 合法卡牌池網格區 -->
             <div class="deck-card-grid" id="deckCardGrid">
+              <!-- 未選調查員空狀態提示 -->
               <div
                 v-if="!props.selectedInvestigator"
                 class="deck-empty-hint"
@@ -845,6 +898,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
               >
                 尚未選擇調查員
               </div>
+              <!-- 查無符合篩選條件卡牌提示 -->
               <div
                 v-else-if="displayedLegalCards.length === 0"
                 class="deck-empty-hint"
@@ -853,7 +907,9 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                 沒有符合目前篩選條件的合法卡牌
               </div>
 
+              <!-- 分批虛擬滾動呈現之合法卡牌列表 -->
               <template v-else>
+                <!-- 單張可選合法卡牌卡片 -->
                 <article
                   v-for="card in visibleLegalCards"
                   :key="card.id"
@@ -873,12 +929,14 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                   @click="onPickCardClick(card)"
                   @keydown="onPickCardKeydown($event, card)"
                 >
+                  <!-- 右上角已選張數或專屬鎖定角標 -->
                   <span class="deck-selected-tag">
                     <template v-if="isLockedSig(card)">專屬鎖定</template>
                     <template v-else>
                       ✓ {{ Number(props.activeDeck.cards[card.id] || 0) > 1 ? `×${Number(props.activeDeck.cards[card.id] || 0)}` : '已選' }}
                     </template>
                   </span>
+                  <!-- 可點擊開啟詳情彈窗的卡牌縮圖與卡號 -->
                   <div
                     class="card-thumb-wrap deck-thumb-clickable"
                     title="點擊檢視卡牌詳情"
@@ -893,7 +951,9 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                     />
                     <span class="card-num">{{ formatCardNum(card) }}</span>
                   </div>
+                  <!-- 卡牌主體資訊區（標題、屬性徽章、白話摘要與功能標籤） -->
                   <div class="card-body deck-pick-info">
+                    <!-- 卡名與副標題列 -->
                     <div class="card-head">
                       <h3 class="card-title">
                         <span v-if="card.unique" v-html="`${iconHtml('unique')} `" />
@@ -901,6 +961,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                         <span v-if="card.subtitle" class="card-subtitle">{{ card.subtitle }}</span>
                       </h3>
                     </div>
+                    <!-- 陣營、特殊關鍵字（專屬／卓越／永久）、類型、等級、費用、槽位、血腦與升級提示徽章列 -->
                     <div class="badge-row">
                       <span
                         class="badge"
@@ -938,7 +999,9 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                         有升級版
                       </span>
                     </div>
+                    <!-- 卡牌白話核心功能摘要 -->
                     <p class="card-summary" v-html="renderGameIcons(card.summary)" />
+                    <!-- 卡牌功能分類標籤列 -->
                     <div class="func-tags deck-card-foot-tags">
                       <span
                         v-for="fn in card.functions"
@@ -949,6 +1012,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                     </div>
                   </div>
 
+                  <!-- 單張卡牌投入張數增減控制組（受專屬鎖定、單卡上限與主牌庫上限約束） -->
                   <div class="deck-qty-ctrl" :data-qty-wrap="card.id" @click.stop>
                     <button
                       type="button"
@@ -989,6 +1053,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                     </button>
                   </div>
 
+                  <!-- 右下角卡牌詳情檢視按鈕 -->
                   <button
                     type="button"
                     class="deck-inspect-btn"
@@ -1000,6 +1065,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                     詳情
                   </button>
                 </article>
+                <!-- 虛擬分批滾動自動載入哨兵與手動載入更多按鈕 -->
                 <div
                   v-if="hasMoreLegalCards"
                   :ref="(el) => { legalCardsSentinelRef = el as HTMLElement | null; }"
@@ -1013,7 +1079,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
             </div>
           </template>
 
-          <!-- 分頁 3：牌組統計圖表 -->
+          <!-- 分頁 3：牌組統計圖表元件 -->
           <DeckStatsPanel
             v-else-if="activeTab === 'stats'"
             :stats="resolvedChartStats"
@@ -1021,7 +1087,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
             :deck-size="resolvedValidation.deckSize"
           />
 
-          <!-- 分頁 4：起手 5 張與重調模擬 -->
+          <!-- 分頁 4：起手 5 張與重調模擬元件 -->
           <DeckMulliganSim
             v-else-if="activeTab === 'mulligan'"
             :deck="props.activeDeck"
@@ -1032,7 +1098,9 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
 
       <!-- 底部常態固定儲存列（隨時一鍵儲存牌組與檢視主牌庫上限進度） -->
       <div class="deck-fixed-save-bar" role="region" aria-label="牌組快速儲存列">
+        <!-- 儲存列置中限寬容器 -->
         <div class="deck-fixed-save-inner">
+          <!-- 左側牌組名稱、主牌庫張數進度與儲存回饋訊息 -->
           <div class="deck-fixed-save-info">
             <span class="deck-fixed-save-name">
               {{ props.activeDeck.name?.trim() || '未命名牌組' }}
@@ -1046,6 +1114,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
             </span>
             <span v-if="props.saveStatus" class="deck-fixed-save-toast">{{ props.saveStatus }}</span>
           </div>
+          <!-- 右側一鍵儲存牌組主按鈕 -->
           <button
             type="button"
             class="ui-btn ui-btn-primary deck-fixed-save-btn"
@@ -1061,11 +1130,12 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
 </template>
 
 <style scoped>
-/* 嵌入式頁面工作區外觀（移除多餘外盒與內距，徹底扁平化並避免卡片過窄跑版） */
+/* 嵌入式頁面工作區外層滿寬容器 */
 .deck-workspace {
   width: 100%;
 }
 
+/* 嵌入式頁面工作區面板外觀（移除多餘外盒、陰影與邊框，徹底扁平化避免卡片過窄跑版） */
 .deck-workspace-sheet {
   background: transparent !important;
   background-image: none !important;
@@ -1075,6 +1145,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   overflow: visible;
 }
 
+/* 嵌入式模式頂部工具標頭列（右對齊快捷工具） */
 .deck-workspace-header {
   background: transparent;
   border: none;
@@ -1083,13 +1154,14 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   justify-content: flex-end;
 }
 
+/* 嵌入式模式主內容區（底部預留 92px 避免被常駐儲存列遮擋） */
 .deck-workspace-body {
   overflow: visible;
   padding: 0 0 92px !important;
   gap: 16px;
 }
 
-/* 頂部固定四分頁 TAB 列 */
+/* 頂部固定四分頁 TAB 吸頂外框（含毛玻璃背景） */
 .deck-sticky-tabs-wrap {
   position: sticky;
   top: 0;
@@ -1101,23 +1173,27 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   border-bottom: 1px solid var(--border);
 }
 
+/* 四等分工作區分頁網格 */
 .deck-tabs-4col {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+/* 手機版（<= 767px）調整吸頂分頁位置以避開行動導覽列並改為 2×2 網格 */
 @media (max-width: 767px) {
+  /* 預留 56px 行動導覽列與安全區域上方高度 */
   .deck-sticky-tabs-wrap {
     top: calc(56px + env(safe-area-inset-top, 0px));
   }
 
+  /* 手機版改為 2 欄排列避免標籤文字過窄換行 */
   .deck-tabs-4col {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* 次頂部固定可收合搜尋與過濾列 */
+/* 次頂部固定可收合搜尋與過濾列容器 */
 .deck-sticky-filter {
   position: sticky;
   top: 58px;
@@ -1134,12 +1210,14 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   gap: 10px;
 }
 
+/* 手機版（<= 767px）下移次頂部篩選列位置以承接 2×2 分頁列下方 */
 @media (max-width: 767px) {
   .deck-sticky-filter {
     top: calc(162px + env(safe-area-inset-top, 0px));
   }
 }
 
+/* 搜尋與過濾列頂部狀態摘要＋收合按鈕橫列 */
 .deck-filter-toggle-row {
   display: flex;
   flex-wrap: wrap;
@@ -1148,6 +1226,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   gap: 8px;
 }
 
+/* 目前篩選條件與張數摘要文字 */
 .deck-filter-status {
   font-size: 12.5px;
   font-weight: 700;
@@ -1156,29 +1235,32 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   overflow-wrap: anywhere;
 }
 
+/* 展開／收合搜尋與過濾按鈕尺寸設定 */
 .deck-filter-collapse-btn {
   min-height: 34px;
   padding: 0 12px;
   font-size: 12.5px;
 }
 
+/* 可收合之搜尋框與膠囊列主體容器 */
 .deck-filter-body {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
+/* 無左側放大鏡圖示之純文字搜尋框左內距校正 */
 .deck-search-input-plain {
   padding-left: 14px !important;
 }
 
-/* 主牌庫已滿額時未選計入主牌庫卡牌之視覺防呆 */
+/* 主牌庫已滿額時未選計入主牌庫卡牌之視覺防呆（半透明與禁止游標） */
 .deck-pick-card.is-cap-disabled {
   opacity: 0.48;
   cursor: not-allowed;
 }
 
-/* 底部常態固定儲存列 */
+/* 底部常態固定儲存列外層（相容 iOS 底部安全區） */
 .deck-fixed-save-bar {
   position: fixed;
   left: 0;
@@ -1193,6 +1275,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   -webkit-backdrop-filter: blur(10px);
 }
 
+/* 底部儲存列 1240px 置中對齊內容容器 */
 .deck-fixed-save-inner {
   max-width: 1240px;
   margin: 0 auto;
@@ -1203,6 +1286,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   gap: 10px 16px;
 }
 
+/* 底部儲存列左側牌組資訊與張數進度區 */
 .deck-fixed-save-info {
   display: flex;
   flex-wrap: wrap;
@@ -1214,46 +1298,55 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   color: var(--text-soft);
 }
 
+/* 底部儲存列牌組名稱文字 */
 .deck-fixed-save-name {
   font-weight: 800;
   color: var(--primary);
   overflow-wrap: anywhere;
 }
 
+/* 底部儲存列主牌庫張數強調文字（預設暖金色） */
 .deck-fixed-save-counts strong {
   color: var(--primary);
 }
 
+/* 主牌庫剛好滿額達標時顯示翡翠綠 */
 .deck-fixed-save-counts strong.complete {
   color: #6ee7b7;
 }
 
+/* 主牌庫超過規定張數上限時顯示警示紅 */
 .deck-fixed-save-counts strong.over {
   color: #fca5a5;
 }
 
+/* 底部儲存成功快顯狀態文字 */
 .deck-fixed-save-toast {
   color: #6ee7b7;
   font-weight: 700;
   font-size: 12.5px;
 }
 
+/* 底部儲存牌組按鈕最小寬度設定 */
 .deck-fixed-save-btn {
   flex-shrink: 0;
   min-width: 128px;
 }
 
+/* 手機版（<= 767px）底部儲存按鈕改為滿寬方便單手點擊 */
 @media (max-width: 767px) {
   .deck-fixed-save-btn {
     width: 100%;
   }
 }
 
+/* 尚未儲存任何牌組時的淡色提示文字 */
 .deck-saved-empty {
   font-size: 12.5px;
   color: var(--text-muted);
 }
 
+/* 移除全部本地已存牌組危險操作按鈕 */
 .deck-delete-all-btn {
   padding: 5px 11px;
   border-radius: 9px;
@@ -1266,12 +1359,14 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 
+/* 移除全部牌組按鈕懸停強化紅色警告 */
 .deck-delete-all-btn:hover {
   background: rgba(239, 68, 68, 0.28);
   border-color: #f87171;
   color: #ffffff;
 }
 
+/* 頂部標頭右側快捷工具按鈕群組 */
 .deck-header-tools {
   display: flex;
   flex-wrap: wrap;
@@ -1279,6 +1374,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   gap: 6px;
 }
 
+/* 剪貼簿複製結果頂部翡翠綠通知條 */
 .deck-copy-toast {
   padding: 7px 16px;
   background: rgba(16, 185, 129, 0.16);
@@ -1289,7 +1385,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   text-align: center;
 }
 
-/* R1：起始模式 vs 劇本升級模式 */
+/* R1：起始模式 vs 劇本升級模式整列容器 */
 .deck-mode-row {
   display: flex;
   flex-wrap: wrap;
@@ -1298,12 +1394,14 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   padding-top: 4px;
 }
 
+/* 構築規則模式前綴標籤 */
 .deck-mode-label {
   font-size: 12px;
   font-weight: 700;
   color: var(--text-muted);
 }
 
+/* 起始／劇本模式分段切換器外框 */
 .deck-mode-switch {
   display: inline-flex;
   flex-wrap: wrap;
@@ -1314,6 +1412,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   background: #0b1011;
 }
 
+/* 模式切換按鈕預設未選取外觀 */
 .deck-mode-btn {
   min-height: 36px;
   padding: 0 14px;
@@ -1327,11 +1426,13 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 
+/* 未選取模式按鈕滑鼠懸停回饋 */
 .deck-mode-btn:hover:not(.active) {
   color: var(--text);
   background: #131d1f;
 }
 
+/* 作用中模式按鈕（套用全站深青綠 Accent 漸層強調色） */
 .deck-mode-btn.active {
   background-image: var(--btn-accent-bg);
   background-color: var(--accent);
@@ -1341,11 +1442,14 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   box-shadow: inset 0 1px 0 rgba(235, 224, 198, 0.22);
 }
 
+/* 手機版（<= 767px）放大模式切換按鈕觸控熱區高度 */
 @media (max-width: 767px) {
+  /* 模式切換容器滿寬 */
   .deck-mode-toggle {
     width: 100%;
   }
 
+  /* 兩顆模式按鈕等寬填滿並提高點擊高度至 46px */
   .deck-mode-btn {
     flex: 1 1 0;
     min-height: 46px;
@@ -1354,11 +1458,13 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   }
 }
 
+/* 構築模式右側輔助說明文字 */
 .deck-mode-hint {
   font-size: 11.5px;
   color: var(--text-muted);
 }
 
+/* 專屬卡／弱點已自動鎖定金色膠囊提示 */
 .deck-sig-lock-badge {
   display: inline-flex;
   align-items: center;
@@ -1372,18 +1478,21 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   font-weight: 700;
 }
 
+/* 永久卡張數紫色統計膠囊 */
 .deck-stat-permanent {
   border-color: rgba(168, 85, 247, 0.45);
   color: #d8b4fe;
   background: rgba(168, 85, 247, 0.12);
 }
 
+/* 劇本升級 XP 差額藍色統計膠囊 */
 .deck-stat-delta {
   border-color: rgba(59, 130, 246, 0.45);
   color: #93c5fd;
   background: rgba(59, 130, 246, 0.12);
 }
 
+/* 起始模式含 Lv.1+ 高階卡違規紅調警示橫幅 */
 .deck-violation-banner {
   display: flex;
   flex-wrap: wrap;
@@ -1398,6 +1507,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   font-size: 12.5px;
 }
 
+/* 一鍵移除違規高階卡按鈕 */
 .violation-fix-btn {
   padding: 6px 12px;
   border-radius: 8px;
@@ -1409,11 +1519,12 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   cursor: pointer;
 }
 
+/* 一鍵移除違規卡按鈕懸停加深紅底 */
 .violation-fix-btn:hover {
   background: rgba(239, 68, 68, 0.4);
 }
 
-/* 工作區分頁籤（統一全站黑底未選取 + Accent 深青綠強調色選取） */
+/* 工作區分頁籤容器（統一全站黑底未選取 + Accent 深青綠強調色選取） */
 .deck-workspace-tabs {
   display: inline-flex;
   flex-wrap: wrap;
@@ -1425,6 +1536,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   align-self: flex-start;
 }
 
+/* 單一工作區分頁按鈕未選取外觀 */
 .workspace-tab-btn {
   min-height: 36px;
   padding: 0 14px;
@@ -1438,11 +1550,13 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 
+/* 未選取分頁按鈕懸停高亮 */
 .workspace-tab-btn:hover:not(.active) {
   background: #131d1f;
   color: var(--text);
 }
 
+/* 作用中分頁按鈕（深青綠漸層＋暖金文字與內高光） */
 .workspace-tab-btn.active {
   background-image: var(--btn-accent-bg);
   background-color: var(--accent);
@@ -1452,11 +1566,14 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   box-shadow: inset 0 1px 0 rgba(235, 224, 198, 0.22);
 }
 
+/* 手機版（<= 767px）工作區分頁列滿寬與放大點擊熱區 */
 @media (max-width: 767px) {
+  /* 分頁容器滿寬 */
   .deck-workspace-tabs {
     width: 100%;
   }
 
+  /* 分頁按鈕均分寬度並加高至 46px */
   .workspace-tab-btn {
     flex: 1 1 0;
     min-height: 46px;
@@ -1465,25 +1582,28 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   }
 }
 
-/* 特殊關鍵字與鎖定徽章 */
+/* 特殊關鍵字徽章：卓越（琥珀金色） */
 .badge-exceptional {
   background: rgba(245, 158, 11, 0.22);
   color: #fcd34d;
   border: 1px solid rgba(245, 158, 11, 0.48);
 }
 
+/* 特殊關鍵字徽章：永久（紫羅蘭色） */
 .badge-permanent {
   background: rgba(168, 85, 247, 0.2);
   color: #d8b4fe;
   border: 1px solid rgba(168, 85, 247, 0.45);
 }
 
+/* 特殊提示徽章：有升級版（天藍色） */
 .badge-upgrade-hint {
   background: rgba(59, 130, 246, 0.18);
   color: #93c5fd;
   border: 1px solid rgba(59, 130, 246, 0.35);
 }
 
+/* 已選牌組清單膠囊內的迷你狀態標籤基底樣式 */
 .pill-mini-tag {
   font-size: 10px;
   font-weight: 700;
@@ -1491,21 +1611,25 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
   border-radius: 4px;
 }
 
+/* 迷你標籤：卓越×2 */
 .pill-mini-tag.exceptional {
   background: rgba(245, 158, 11, 0.2);
   color: #fcd34d;
 }
 
+/* 迷你標籤：永久 */
 .pill-mini-tag.permanent {
   background: rgba(168, 85, 247, 0.2);
   color: #d8b4fe;
 }
 
+/* 迷你標籤：專屬鎖定 */
 .pill-mini-tag.locked {
   background: rgba(217, 174, 95, 0.18);
   color: var(--gold);
 }
 
+/* 專屬鎖定卡牌取消點擊指標游標 */
 .deck-pick-card.is-locked-card {
   cursor: default;
 }
