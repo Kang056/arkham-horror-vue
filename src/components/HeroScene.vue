@@ -10,6 +10,9 @@ const heroMuzzleSrc = `${baseUrl}img/hero/hero-muzzle-flash.webp`;
 const heroDanielaSrc = `${baseUrl}img/hero/hero-daniela.webp`;
 const heroAxeSrc = `${baseUrl}img/hero/hero-axe.webp`;
 const heroAxeGlintSrc = `${baseUrl}img/hero/hero-axe-glint.webp`;
+const heroStairsSrc = `${baseUrl}img/hero/hero-stairs.webp`;
+const heroJoeSrc = `${baseUrl}img/hero/hero-joe.webp`;
+const heroLowerCultistsSrc = `${baseUrl}img/hero/hero-lower-cultists.webp`;
 const heroFogSrc = `${baseUrl}img/hero/hero-fog.webp`;
 const heroMonsterSrc = `${baseUrl}img/hero/hero-monster.webp`;
 
@@ -118,18 +121,39 @@ const fgParallaxStyle = computed(() => {
   };
 });
 
-// 獨立去背角色層上下左右微移動視差（開槍火光跟隨伊莎貝拉、斧頭與刀光跟隨丹妮拉；手機端自動歸零避免跑版）
-const isabellaParallaxStyle = computed(() => {
-  if (prefersReducedMotion.value || !isFinePointer.value) return {};
-  return {
-    transform: `translate3d(${(parallaxX.value * 0.68).toFixed(2)}px, ${(parallaxY.value * 0.48).toFixed(2)}px, 0)`,
-  };
-});
-
+// 獨立去背多層景深上下左右微移動視差（由後到前遞增倍率：丹妮拉 < 伊莎貝拉 < 樓梯欄杆 < 喬·戴蒙德 < 下方邪教徒與怪物；手機端自動歸零確保零跑版）
 const danielaParallaxStyle = computed(() => {
   if (prefersReducedMotion.value || !isFinePointer.value) return {};
   return {
-    transform: `translate3d(${(parallaxX.value * 0.52).toFixed(2)}px, ${(parallaxY.value * 0.36).toFixed(2)}px, 0)`,
+    transform: `translate3d(${(parallaxX.value * 0.26).toFixed(2)}px, ${(parallaxY.value * 0.18).toFixed(2)}px, 0)`,
+  };
+});
+
+const isabellaParallaxStyle = computed(() => {
+  if (prefersReducedMotion.value || !isFinePointer.value) return {};
+  return {
+    transform: `translate3d(${(parallaxX.value * 0.32).toFixed(2)}px, ${(parallaxY.value * 0.22).toFixed(2)}px, 0)`,
+  };
+});
+
+const stairsParallaxStyle = computed(() => {
+  if (prefersReducedMotion.value || !isFinePointer.value) return {};
+  return {
+    transform: `translate3d(${(parallaxX.value * 0.42).toFixed(2)}px, ${(parallaxY.value * 0.30).toFixed(2)}px, 0)`,
+  };
+});
+
+const joeParallaxStyle = computed(() => {
+  if (prefersReducedMotion.value || !isFinePointer.value) return {};
+  return {
+    transform: `translate3d(${(parallaxX.value * 0.56).toFixed(2)}px, ${(parallaxY.value * 0.40).toFixed(2)}px, 0)`,
+  };
+});
+
+const lowerCultistsParallaxStyle = computed(() => {
+  if (prefersReducedMotion.value || !isFinePointer.value) return {};
+  return {
+    transform: `translate3d(${(parallaxX.value * 0.78).toFixed(2)}px, ${(parallaxY.value * 0.56).toFixed(2)}px, 0)`,
   };
 });
 
@@ -194,22 +218,7 @@ onUnmounted(() => {
           class="hero-art-img hero-moon-glow"
           decoding="async"
         />
-        <!-- 伊莎貝拉・巴恩斯獨立去背層＋槍口火光群組（滑鼠上下左右微移動時，開槍火光同步跟隨槍口） -->
-        <div class="hero-char-group hero-char-isabella" :style="isabellaParallaxStyle">
-          <img
-            :src="heroIsabellaSrc"
-            alt=""
-            class="hero-art-img hero-char-sprite"
-            decoding="async"
-          />
-          <img
-            :src="heroMuzzleSrc"
-            alt=""
-            class="hero-art-img hero-muzzle-flash"
-            decoding="async"
-          />
-        </div>
-        <!-- 丹妮拉・雷耶絲獨立去背層＋扳手斧與斧刃刀光群組（滑鼠上下左右微移動時，斧頭微晃與刀光同步跟隨） -->
+        <!-- 景深層 1（中後）：丹妮拉・雷耶絲獨立去背層＋扳手斧與斧刃刀光群組（位於樓梯與喬·戴蒙德後方） -->
         <div class="hero-char-group hero-char-daniela" :style="danielaParallaxStyle">
           <img
             :src="heroDanielaSrc"
@@ -231,6 +240,48 @@ onUnmounted(() => {
               decoding="async"
             />
           </div>
+        </div>
+        <!-- 景深層 2（中後）：伊莎貝拉・巴恩斯獨立去背層＋槍口火光群組（位於平台欄杆內側，開槍火光同步跟隨槍口） -->
+        <div class="hero-char-group hero-char-isabella" :style="isabellaParallaxStyle">
+          <img
+            :src="heroIsabellaSrc"
+            alt=""
+            class="hero-art-img hero-char-sprite"
+            decoding="async"
+          />
+          <img
+            :src="heroMuzzleSrc"
+            alt=""
+            class="hero-art-img hero-muzzle-flash"
+            decoding="async"
+          />
+        </div>
+        <!-- 景深層 3（中層）：逃生梯與金屬欄杆獨立去背層（疊於伊莎貝拉與丹妮拉前方，還原正確欄杆遮擋層次） -->
+        <div class="hero-char-group hero-char-stairs" :style="stairsParallaxStyle">
+          <img
+            :src="heroStairsSrc"
+            alt=""
+            class="hero-art-img hero-char-sprite"
+            decoding="async"
+          />
+        </div>
+        <!-- 景深層 4（中前）：喬·戴蒙德獨立去背層（疊於丹妮拉靴子與樓梯前方） -->
+        <div class="hero-char-group hero-char-joe" :style="joeParallaxStyle">
+          <img
+            :src="heroJoeSrc"
+            alt=""
+            class="hero-art-img hero-char-sprite"
+            decoding="async"
+          />
+        </div>
+        <!-- 景深層 5（最前）：畫面下方黑袍邪教徒與前景巨型觸手怪物獨立去背層 -->
+        <div class="hero-char-group hero-char-lower" :style="lowerCultistsParallaxStyle">
+          <img
+            :src="heroLowerCultistsSrc"
+            alt=""
+            class="hero-art-img hero-char-sprite"
+            decoding="async"
+          />
         </div>
       </div>
       <!-- 遠景與中景單張超寬捲曲霧氣：緩慢左右來回交錯翻湧，徹底消除中縫線（僅動畫 transform / opacity） -->
