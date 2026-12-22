@@ -256,3 +256,10 @@
 - **五向隨機進場動效（`useScrollMotion.ts`、`useInteractiveEffects.ts`）**：所有發牌進場、卡片進場與彈窗內容進場皆隨機自左方、右方、左下方、右下方、下方 5 個方向切入定位。
 - **首頁 HeroScene 獨立去背角色層（`HeroScene.vue`、`public/img/hero/hero-isabella.webp`、`hero-daniela.webp`）**：
   - 消除 `hero-bg.webp` 中的伊莎貝拉．巴恩斯與丹妮拉·雷耶絲並自然補繪背景；兩位角色獨立去背成 1920×1080 透明 WebP，分別與「槍口火光」及「扳手斧＋斧刃刀光」綁定為同群組，在 16:9 舞台內隨滑鼠上下左右同步微移動（手機端自動歸零確保零跑版）。
+
+
+## 設計規範統一與行動端流暢度優化（需求 26–29）
+- **Design System Tokens（`src/styles/design-tokens.css`）**：統一收斂品牌 Primary（`#e5d8b8`）／Accent（`#145e5b`）／Danger 配色、深青墨表層階層、圓角、間距、手機最小觸控熱區（44px）與全站 Z-Index 堆疊層級。
+- **零外部字型閃爍（FOUT）**：改由本地 `@fontsource/noto-serif-tc` 載入，離線與低速網路亦維持一致襯線排版。
+- **手機端 HeroScene 防閃爍與降溫**：保留開槍、斧頭微晃、斧刃閃光、濃霧蔓延與月光閃爍五大 CSS3 視覺亮點，停用手機端滾輪 `scrub` 視差並降低高斯模糊與餘燼粒子數量，避免滑動閃爍黑畫面與機身發燙。
+- **AES-256-GCM 加密備份介面（`BackupModal.vue`）**：提供下載 `.txt` 加密備份檔與一鍵複製 `AHC-ENC-V1.` 加密字串，匯入時即時非同步解密並顯示解析預覽或錯誤原因。

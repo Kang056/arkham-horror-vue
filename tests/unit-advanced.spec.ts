@@ -18,11 +18,18 @@ import type {
   DeckItem,
 } from '../src/types/card';
 import {
+  BACKUP_CRYPTO_PASSWORD,
+  ENCRYPTED_BACKUP_PREFIX,
   decodeDeckShareParam,
+  decryptAndValidateBackup,
+  decryptBackupString,
   encodeDeckShareParam,
+  encryptBackupString,
   exportBackupJson,
+  exportEncryptedBackup,
   formatDeckAsText,
   generateDeckShareUrl,
+  isEncryptedBackupString,
   parseAndValidateBackup,
 } from '../src/utils/backupCodec';
 import { diffCardCapabilities, getCardUpgradeFamily } from '../src/utils/cardUpgrades';
@@ -399,6 +406,70 @@ describe('R2 備份編解碼、純文字牌表與 URL 分享驗證（backupCodec
     expect(parsed.payload.decks[0].cards[charisma.id]).toBe(1);
     expect(parsed.payload.decks[0].cards[m1911.id]).toBe(2);
     expect(parsed.payload.decks[1].mode).toBe('starter');
+  });
+
+  it('AES-256-GCM 加密與解密備份字串完整往返（密碼 AHC100-AHC105、隨機鹽值與竄改防護）', async () => {
+    expect(BACKUP_CRYPTO_PASSWORD).toBe('AHC100-AHC105');
+
+    const daniela = getCardById('daniela-reyes');
+    const sigs = getSignatureCardsForInvestigator(daniela);
+    const m1911 = getCardById('m1911-pistol');
+    const input = {
+      favorites: ['daniela-reyes', 'm1911-pistol'],
+      decks: [
+        {
+          id: 'deck_aes_1',
+          name: 'AES加密測試牌組',
+          investigatorId: daniela.id,
+          cards: {
+            [sigs[0].id]: 1,
+            [sigs[1].id]: 1,
+            [m1911.id]: 2,
+          },
+          updatedAt: 1700000000999,
+          mode: 'campaign' as const,
+        },
+      ],
+      displayPreferences: { hideIcons: false, hideIconText: true },
+    };
+
+    const encryptedA = await exportEncryptedBackup(input, { download: false });
+    const encryptedB = await exportEncryptedBackup(input, { download: false });
+
+    // 必須是指定前綴的純字串、不包含明文、且因隨機 salt/iv 兩次加密密文不相同
+    expect(isEncryptedBackupString(encryptedA)).toBe(true);
+    expect(encryptedA.startsWith(ENCRYPTED_BACKUP_PREFIX)).toBe(true);
+    expect(encryptedA).not.toContain('AES加密測試牌組');
+    expect(encryptedA).not.toContain('daniela-reyes');
+    expect(encryptedA).not.toBe(encryptedB);
+
+    // 使用預設密碼 AHC100-AHC105 解密並驗證還原完整資料
+    const restored = await decryptAndValidateBackup(encryptedA);
+    expect(restored.ok).toBe(true);
+    if (!restored.ok) return;
+    expect(restored.payload.favorites).toEqual(['daniela-reyes', 'm1911-pistol']);
+    expect(restored.payload.decks).toHaveLength(1);
+    expect(restored.payload.decks[0].name).toBe('AES加密測試牌組');
+    expect(restored.payload.decks[0].cards[m1911.id]).toBe(2);
+    expect(restored.payload.displayPreferences).toEqual({
+      hideIcons: false,
+      hideIconText: true,
+    });
+
+    // 密碼錯誤、竄改密文或直接傳入明文 JSON 皆須拒絕
+    await expect(decryptBackupString(encryptedA, 'WRONG-PASS')).rejects.toThrow(/解密失敗/);
+    const tampered = `${encryptedA.slice(0, -4)}AAAA`;
+    const tamperedRes = await decryptAndValidateBackup(tampered);
+    expect(tamperedRes.ok).toBe(false);
+
+    const plainAttempt = await decryptAndValidateBackup(
+      exportBackupJson(input, { download: false }),
+    );
+    expect(plainAttempt.ok).toBe(false);
+
+    // 直接測試 encryptBackupString / decryptBackupString 明文往返
+    const rawCipher = await encryptBackupString('{"hello":"arkham"}');
+    expect(await decryptBackupString(rawCipher)).toBe('{"hello":"arkham"}');
   });
 
   it('parseAndValidateBackup 對損毀格式回傳明確錯誤，對髒欄位安全清洗並自動補齊專屬卡', () => {

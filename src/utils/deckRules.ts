@@ -1,3 +1,9 @@
+/**
+ * @file 調查員組牌規則校驗純邏輯引擎（Deck Rules Engine）
+ * 負責判定調查員合法職業／等級、卓越（Exceptional）上限 1 張與 XP×2、
+ * 永久（Permanent）不計入主牌庫上限、專屬卡／專屬弱點自動鎖定、
+ * 以及起始 Lv.0 與劇本升級 XP 差額精算。
+ */
 import { CARDS } from '../data/cards';
 import { INVESTIGATOR_RULES } from '../data/constants';
 import type {

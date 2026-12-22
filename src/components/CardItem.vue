@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 單張卡牌摘要卡片元件（CardItem）
+ * 呈現左側 12px 職業主題色仿舊木紋邊條、縮圖、陣營／類型／費用／槽位標籤、白話摘要與收藏切換。
+ */
 import { computed } from 'vue';
 import type { Card } from '../types/card';
 import { resolveCardImageUrl } from '../utils/assets';

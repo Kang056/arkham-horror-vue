@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 卡牌清單排序與檢視切換工具列（CatalogToolbar）
+ * 顯示目前篩選命中筆數，提供 5 種排序方式與「卡片／精簡」檢視切換鈕。
+ */
 import type { SortOption, ViewMode } from '../types/card';
 
 const props = defineProps<{

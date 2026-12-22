@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 常用符號與操作速查滿版彈窗（SymbolGuideModal）
+ * 展示 18 張規則符號與遭遇組說明卡，並支援點擊任一區塊放大與左右拖曳細節檢視。
+ */
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { SYMBOL_GUIDE_ITEMS } from '../data/symbolGuide';
 import { renderGameIcons } from '../utils/iconRenderer';

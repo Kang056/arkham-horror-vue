@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 牌組視覺化統計面板（DeckStatsPanel）
+ * 以條狀圖與比例條呈現當前牌組的資源費用曲線、卡牌類型比例（支援／事件／技能）與技能檢定圖示分佈。
+ */
 import { computed } from 'vue';
 import type { DeckChartStats } from '../types/card';
 import { iconHtml } from '../utils/iconRenderer';

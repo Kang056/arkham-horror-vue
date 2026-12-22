@@ -28,8 +28,13 @@
    - 點擊「抽取標記」自動先放回前次已抽標記（保留封印）再抽取，並保留「+ 再揭示一個（連續抽）」；每次抽取皆觸發 3D 翻轉彈出、自動失敗舞台震動與舊印光暈脈衝，且 F5 重新整理完整保留本地自訂與封印狀態。
 5. **桌面實戰計數器（`#/tracker`）**：
    - 精簡聚焦於「追蹤調查員（連動預設生命／神智上限與一鍵帶入組牌器調查員）」、「資源與線索（桌機雙欄對稱）」與「生命與神智追蹤（剩餘 `<= 2` 瀕危警示與受傷／受恐震動回饋）」。
-6. **全站 JSON 備份與穩定分享連結**：
-   - 透過全站漢堡抽屜底部「資料備份（匯出／匯入）」一鍵匯出／匯入所有牌組、收藏與顯示偏好；支援一鍵複製純文字牌表，以及採用穩定 `card.id` 編碼的 `v2.` Base64URL 分享連結（`#/deck?share=v2....`，並完整向下相容舊版 `v1.` 連結）。
+6. **AES-256-GCM 加密備份與穩定分享連結**：
+   - 透過全站漢堡抽屜底部「資料備份（匯出／匯入）」將所有牌組、收藏與顯示偏好以原生 Web Crypto API（**AES-256-GCM**，PBKDF2-SHA256 100,000 次疊代＋隨機鹽值與 IV，密碼 `AHC100-AHC105`）加密為 `AHC-ENC-V1.` 純字串匯出或下載 `.txt`；匯入時自動解密並驗證清洗。
+   - 支援一鍵複製純文字牌表，以及採用穩定 `card.id` 編碼的 `v2.` Base64URL 分享連結（`#/deck?share=v2....`，並完整向下相容舊版 `v1.` 連結）。
+7. **全離線零外部連線、Design Tokens 與行動端效能優化**：
+   - 全系統移除外部 CDN 連線（以 `@fontsource/noto-serif-tc` 本地打包 `woff2` 字型）。
+   - 建立 `src/styles/design-tokens.css` 統一全站色彩、表層、間距、觸控熱區與 Z-Index 規範。
+   - 卡牌速查手冊與調查員組牌器導入 `useVirtualBatch` 視窗分批滾動渲染（每批 24 張）與 `content-visibility: auto`；手機端停用高耗能 HeroScene GSAP 滾輪 `scrub` 並降低模糊濾鏡負載，100% 保留開槍、斧頭晃動、閃光、濃霧蔓延、月光閃爍五大 CSS3 特效且徹底防閃爍黑屏與發燙。
 
 ---
 
@@ -44,7 +49,7 @@
 | 動效引擎 | `gsap` | `^3.15.1` | ScrollTrigger 捲動進場、全站滑鼠互動與事件即時回饋動效 |
 | 建置工具 | `vite` / `@vitejs/plugin-vue` | `^8.4.3` / `^6.1.1` | 開發伺服器、分包建置與 GitHub Pages 子路徑支援 |
 | 型別系統 | `typescript` / `vue-tsc` / `@vue/tsconfig` | `^5.9.3` / `^3.4.1` / `^0.9.1` | TypeScript 與 Vue SFC 模板靜態型別檢查 |
-| 單元與資料比對 | `vitest` | `^5.1.2` | 比對 `baseline-v1:index.html` 資料／圖片雜湊與全功能邏輯測試（48 項） |
+| 單元與資料比對 | `vitest` | `^5.1.2` | 比對 `baseline-v1:index.html` 資料／圖片雜湊與全功能邏輯測試（49 項） |
 | 端到端測試 | `@playwright/test` | `^1.66.0` | Desktop & Mobile 瀏覽器 E2E 與實機畫面驗證 |
 | 執行環境 | Node.js | `24` | 本機開發與 GitHub Actions CI 環境 |
 
@@ -96,7 +101,7 @@ npm run dev
 # 執行 TypeScript 與 Vue 模板型別檢查（CI 必過）
 npm run typecheck
 
-# 執行 Vitest 單元與資料完整性比對測試（共 48 項，CI 必過）
+# 執行 Vitest 單元與資料完整性比對測試（共 49 項，CI 必過）
 npm run test:unit
 
 # 建置正式靜態產物（輸出至 dist/，CI 必過）

@@ -1,4 +1,9 @@
 <script setup lang="ts">
+/**
+ * @file 調查員組牌器頁面視圖（DeckView）
+ * 承載 URL 分享牌組（?share=v2...）唯讀預覽與匯入橫幅，並以內嵌模式掛載
+ * DeckBuilderModal 完整組牌工作區（選擇調查員、選卡構築、統計圖表、起手模擬）。
+ */
 import { computed, onMounted, ref } from 'vue';
 import DeckBuilderModal from '../components/DeckBuilderModal.vue';
 import { useDeckBuilder } from '../composables/useDeckBuilder';

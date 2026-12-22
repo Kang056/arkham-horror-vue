@@ -1,4 +1,9 @@
 <script setup lang="ts">
+/**
+ * @file 混亂袋模擬器頁面視圖（ChaosBagView）
+ * 提供技能檢定單抽／連續抽（每次皆觸發即時抽牌動效）、以及三個滿版彈窗：
+ * 「劇本與參考卡設定」、「即時抽出機率統計」與「16 種標記庫存管理與封印」。
+ */
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useChaosBag } from '../composables/useChaosBag';
 import { motionFx, useScrollMotion } from '../composables/useScrollMotion';

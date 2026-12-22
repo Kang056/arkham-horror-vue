@@ -1,4 +1,9 @@
 <script setup lang="ts">
+/**
+ * @file 全站根元件骨架（Root Shell）
+ * 集中管理全站常駐視覺與互動層（漂浮餘燼、頂部導覽列、滑出抽屜選單、路由主視圖、頁尾免責聲明）
+ * 以及單例全域彈窗層（卡牌詳情、符號速查、資料備份、原圖放大燈箱）。
+ */
 import { RouterView } from 'vue-router';
 import BackupModal from './components/BackupModal.vue';
 import CardDetailModal from './components/CardDetailModal.vue';

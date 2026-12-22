@@ -1,4 +1,9 @@
 <script setup lang="ts">
+/**
+ * @file 沉浸式首頁視圖（HomeView）
+ * 結合滿版 100dvh HeroScene（多層角色與環境 CSS3 動效）、主標題光亮銘牌、
+ * 洛夫克拉夫特經典引言與快速功能入口，往下捲動呈現四大核心工具與收錄擴充清單。
+ */
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { RouterLink } from 'vue-router';
 import HeroScene from '../components/HeroScene.vue';

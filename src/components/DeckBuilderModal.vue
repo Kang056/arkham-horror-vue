@@ -1,6 +1,12 @@
 <script setup lang="ts">
+/**
+ * @file 調查員組牌器核心工作區元件（DeckBuilderModal）
+ * 支援內嵌頁面模式，提供頂部 4 大 TAB 切換（選擇調查員、選卡構築、牌組統計圖表、起手模擬）、
+ * 次頂部可收合搜尋與篩選列、虛擬分批滾動合法卡牌池、規則張數上限鎖定與底部常駐儲存列。
+ */
 import { computed, onUnmounted, ref } from 'vue';
 import type { ChosenCardEntry, DeckFilterPillOption } from '../composables/useDeckBuilder';
+import { useVirtualBatch } from '../composables/useVirtualBatch';
 import { CARDS } from '../data/cards';
 import type {
   Card,
@@ -179,6 +185,14 @@ const displayedLegalCards = computed<Card[]>(() => {
     (card) => Number(card.xp || 0) === 0 || isLockedSignatureCard(card, props.selectedInvestigator),
   );
 });
+
+/** 選卡構築視窗分批滾動渲染（每批 24 張，避免手機一次掛載上百張合法卡牌造成延遲） */
+const {
+  visibleItems: visibleLegalCards,
+  hasMore: hasMoreLegalCards,
+  sentinelRef: legalCardsSentinelRef,
+  loadMore: loadMoreLegalCards,
+} = useVirtualBatch(displayedLegalCards, 24);
 
 /** 預先快取具跨等級升級家族之卡 ID 集合 */
 const upgradeableCardIds = computed<Set<string>>(() => {
@@ -841,7 +855,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
 
               <template v-else>
                 <article
-                  v-for="card in displayedLegalCards"
+                  v-for="card in visibleLegalCards"
                   :key="card.id"
                   class="deck-pick-card"
                   :class="[
@@ -986,6 +1000,15 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                     詳情
                   </button>
                 </article>
+                <div
+                  v-if="hasMoreLegalCards"
+                  :ref="(el) => { legalCardsSentinelRef = el as HTMLElement | null; }"
+                  style="grid-column: 1 / -1; display: flex; justify-content: center; padding: 10px 0;"
+                >
+                  <button type="button" class="ui-btn ui-btn-accent" @click="loadMoreLegalCards">
+                    載入更多合法卡牌（已顯示 {{ visibleLegalCards.length }} / {{ displayedLegalCards.length }} 張）
+                  </button>
+                </div>
               </template>
             </div>
           </template>

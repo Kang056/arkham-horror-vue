@@ -1,3 +1,9 @@
+/**
+ * @file 全站游標互動與畫面觸發特效控制器（GSAP + 事件委派）
+ * 負責桌面精細指標裝置的提燈游標餘燼追蹤（首頁 HeroScene 觸發深色強火力模式）、
+ * 磁吸按鈕、卡片 3D 傾斜光澤、點擊波紋與頂部捲動閱讀進度條；
+ * 在行動裝置或 prefers-reduced-motion 模式下自動停用高耗能互動。
+ */
 import { nextTick, onMounted, onUnmounted, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import gsap from 'gsap';

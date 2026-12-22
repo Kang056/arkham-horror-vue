@@ -1,3 +1,8 @@
+/**
+ * @file 調查員組牌器狀態管理與 LocalStorage 持久化（模組單例 Composable）
+ * 管理多副已存牌組、當前編輯中的草稿牌組（未按儲存不自動覆寫本地紀錄）、
+ * 調查員切換與專屬卡自動鎖定、起始／劇本升級雙模式、統計圖表與備份匯入合併。
+ */
 import { computed, getCurrentInstance, onUnmounted, ref, type ComputedRef, type Ref } from 'vue';
 import { CARDS } from '../data/cards';
 import { STORAGE_DECKS_KEY } from '../data/constants';

@@ -136,3 +136,13 @@
   - `vite.config.ts` 設定 `manualChunks` 拆分 `vendor-vue`（Vue / Vue Router）、`data-cards`（359 張卡牌）與 `data-icons`（79 個 SVG），主入口 `index-*.js` 由 ~1.25 MB 降至 ~87 KB。
   - `public/img/hero/` 9 張首頁與木紋圖檔全面轉換為 `.webp` 格式（總體積由 3.52 MB 降至 783 KB，節省 78.3%），同步更新 `tests/data-integrity.spec.ts` 白名單。
   - `index.html` 改為非阻塞載入 Google Fonts `Noto Serif TC`（`media="print" onload="this.media='all'"` + `<noscript>` fallback）。
+
+
+## 系統工程與安全強化（需求 26–30）
+- **零外部連線與字型本地化（需求 26）**：移除 `index.html` 外部 Google Fonts 連線，改安裝 `@fontsource/noto-serif-tc` 並於 `src/main.ts` 靜態匯入 `700.css` / `900.css`，由 Vite 打包為本地 `woff2` 資產。
+- **統一設計規範系統（需求 27）**：新增 `src/styles/design-tokens.css` 作為全站 Design System Tokens 單一真實來源（品牌 Primary/Accent/Danger、深青墨表層、字型、間距、圓角、行動端觸控熱區與 `--ds-z-*` 堆疊層級），於 `src/main.ts` 最優先載入。
+- **虛擬分批滾動與手機效能降溫（需求 28）**：
+  - 新增 `src/composables/useVirtualBatch.ts`（`IntersectionObserver` 視窗分批滾動，每批 24 張），串接至 `CardGrid.vue` 與 `DeckBuilderModal.vue`，並搭配 `.card-item` / `.deck-pick-card` 的 `content-visibility: auto`。
+  - `useScrollMotion.ts` 於行動／觸控裝置停用 `data-parallax` 與 `data-scrub`；`HeroScene.vue` 加上 `contain: layout paint; backface-visibility: hidden;` 與行動端輕量濾鏡（100% 保留開槍、斧頭晃動、閃光、濃霧蔓延、月光閃爍五大 CSS3 特效），`GlobalEmbers.vue` 手機端減半合成層粒子。
+- **AES-256-GCM 備份加解密（需求 29）**：於 `src/utils/backupCodec.ts` 以原生 Web Crypto API 實作 `encryptBackupString`、`decryptBackupString`、`exportEncryptedBackup`、`decryptAndValidateBackup`（PBKDF2-SHA256 100,000 次＋隨機 16B salt＋隨機 12B iv＋AES-256-GCM，固定密碼 `AHC100-AHC105`，前綴 `AHC-ENC-V1.`），並完整串接 `BackupModal.vue` 與新增 Vitest 單元測試。
+- **全系統程式碼導讀註解（需求 30）**：全面補齊 `src/` 全部 51 個 `.ts` / `.vue` 檔案之繁體中文模組檔頭、介面、變數與核心邏輯導讀註解。

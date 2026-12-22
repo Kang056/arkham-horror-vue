@@ -1,3 +1,8 @@
+/**
+ * @file 桌面實戰計數器狀態管理與 LocalStorage 持久化（模組單例 Composable）
+ * 追蹤選定調查員的生命／神智上限、已承受傷害與恐懼（含瀕危提醒）、
+ * 資源與線索計數、以及與組牌器連動的快速調查員切換功能。
+ */
 import { computed, ref, type ComputedRef, type Ref } from 'vue';
 import { CARDS } from '../data/cards';
 import { ROUND_PHASES } from '../data/chaosBagPresets';

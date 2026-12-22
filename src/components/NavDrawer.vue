@@ -1,4 +1,9 @@
 <script setup lang="ts">
+/**
+ * @file 全站滑出式導覽抽屜選單（NavDrawer）
+ * 收錄首頁、四大工具頁面入口（含即時已存牌組與收藏計數）以及底部快捷工具（常用符號速查、資料備份），
+ * 手機端採滿版呈現並鎖定後方滾動。
+ */
 import { computed, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useDeckBuilder } from '../composables/useDeckBuilder';

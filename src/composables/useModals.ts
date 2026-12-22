@@ -1,3 +1,8 @@
+/**
+ * @file 全站彈窗、側邊抽屜與大圖燈箱堆疊狀態管理（模組單例 Composable）
+ * 統一控管卡牌詳情、符號速查、資料備份、大圖燈箱與導覽抽屜的開關狀態，
+ * 連動 scrollLock 防止背景頁面滾動，並維護一致的 Escape 鍵盤關閉優先順序。
+ */
 import {
   computed,
   getCurrentInstance,
@@ -13,8 +18,11 @@ import type { Card, CardSide } from '../types/card';
 import { setScrollLock } from '../utils/scrollLock';
 import { useCardCatalog } from './useCardCatalog';
 
+/** useModals 選填初始化設定（可供特定頁面自訂可切換的卡牌清單） */
 export interface UseModalsOptions {
+  /** 目前篩選後的卡牌 ID 清單，用於上一張／下一張切換 */
   filteredIds?: Ref<string[]>;
+  /** 卡牌主資料庫來源（預設使用全站 CARDS） */
   cards?: Card[];
 }
 

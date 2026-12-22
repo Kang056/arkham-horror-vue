@@ -1,4 +1,8 @@
 <script setup lang="ts">
+/**
+ * @file 卡牌原圖全螢幕放大燈箱（ImageLightbox）
+ * 置於全站最高 z-index 層級（高於卡牌詳情彈窗），供點擊卡圖時全螢幕檢視直式／橫式高解析卡面。
+ */
 const props = defineProps<{
   isOpen: boolean;
   imageUrl: string;

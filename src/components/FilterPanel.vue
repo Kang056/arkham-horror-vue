@@ -1,4 +1,9 @@
 <script setup lang="ts">
+/**
+ * @file 卡牌速查手冊滿版多維度篩選彈窗（FilterPanel）
+ * 收錄 6 大維度篩選膠囊（產品編號、角色歸屬、職業陣營、卡牌類型、支援槽位、功能標籤）與一鍵重置，
+ * 開啟時連動 scrollLock 防止外層頁面滾動。
+ */
 import { onMounted, onUnmounted, watch } from 'vue';
 import { FACTIONS, FUNCTIONS, PRODUCTS, ROLES, SLOTS, TYPES } from '../data/constants';
 import { renderGameIcons, renderSlotFilterLabel } from '../utils/iconRenderer';

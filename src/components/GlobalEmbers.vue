@@ -87,6 +87,13 @@ const globalEmberParticles = [
   }
 }
 
+@media (max-width: 767px), (pointer: coarse) {
+  /* 手機／觸控裝置減半 GPU 合成層數量以降低發熱與耗電，仍保留漂浮餘燼氛圍 */
+  .global-ember-particle:nth-child(n + 13) {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .global-embers-layer {
     display: none;

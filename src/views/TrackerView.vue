@@ -1,4 +1,9 @@
 <script setup lang="ts">
+/**
+ * @file 桌面實戰計數器頁面視圖（TrackerView）
+ * 提供輕量化個人實戰面板，追蹤當前調查員的生命／神智（自動連動上限與瀕危警示）
+ * 以及資源與線索計數，支援快速加減與一鍵重設。
+ */
 import { computed, ref, watch } from 'vue';
 import { useGameTracker } from '../composables/useGameTracker';
 import { motionFx, useScrollMotion } from '../composables/useScrollMotion';

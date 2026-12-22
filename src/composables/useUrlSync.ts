@@ -1,3 +1,9 @@
+/**
+ * @file 全站 URL Query 狀態雙向同步與深層連結控制器（Composable）
+ * 負責在各頁面路由（/cards、/deck、/chaos-bag、/tracker）與網址列 Query 之間雙向同步：
+ * 包含篩選條件、開啟中的卡牌詳情與正背面、壓縮分享牌組（?share=v2...）、
+ * 混亂袋劇本難度（不覆蓋本地自訂封印狀態）與實戰計數器調查員選擇。
+ */
 import { ref, watch, type Ref } from 'vue';
 import { useRoute, useRouter, type LocationQuery, type LocationQueryRaw } from 'vue-router';
 import { CARDS } from '../data/cards';
