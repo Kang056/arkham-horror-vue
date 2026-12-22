@@ -1,6 +1,9 @@
+import '@fontsource/noto-serif-tc/700.css';
+import '@fontsource/noto-serif-tc/900.css';
 import { createApp } from 'vue';
 import App from './App.vue';
 import router from './router';
+import './styles/design-tokens.css';
 import './styles/main.css';
 import './styles/hero.css';
 import './styles/tools.css';
