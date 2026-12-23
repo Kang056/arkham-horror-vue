@@ -8,6 +8,7 @@ import { RouterView } from 'vue-router';
 import BackupModal from './components/BackupModal.vue';
 import CardDetailModal from './components/CardDetailModal.vue';
 import GlobalEmbers from './components/GlobalEmbers.vue';
+import GoTopButton from './components/GoTopButton.vue';
 import ImageLightbox from './components/ImageLightbox.vue';
 import NavDrawer from './components/NavDrawer.vue';
 import SiteFooter from './components/SiteFooter.vue';
@@ -69,6 +70,9 @@ const {
 
   <!-- 全站共用頁尾與非官方免責聲明 -->
   <SiteFooter />
+
+  <!-- 全站共用「回到頂部（Go Top）」浮動按鈕（所有頁面自動生效） -->
+  <GoTopButton />
 
   <!-- 全域彈窗層 1：卡牌詳情檢視彈窗（支援正背面切換、上下張巡覽與收藏） -->
   <CardDetailModal

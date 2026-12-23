@@ -248,8 +248,8 @@ onUnmounted(() => {
           ✕
         </button>
       </div>
-      <!-- 彈窗主體內容區（單欄網格排列） -->
-      <div class="modal-body" style="grid-template-columns: 1fr;">
+      <!-- 彈窗主體內容區（使用公共單欄網格類別） -->
+      <div class="modal-body ui-modal-body-single">
         <!-- 操作提示說明文字 -->
         <p class="symbol-guide-hint">點擊任意區塊可放大顯示，並支援左右拖曳切換查看</p>
         <!-- 18 張符號說明卡片網格清單 -->

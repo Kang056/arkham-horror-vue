@@ -129,6 +129,8 @@
   --ds-z-sticky-tabs: 40;
   /* 固定浮動工具列層級 */
   --ds-z-fixed-bar: 60;
+  /* 全站浮動回到頂部按鈕（GoTopButton）層級（高於固定底列、低於導覽列與抽屜） */
+  --ds-z-go-top: 85;
   /* 全站固定頂部導覽列（SiteNavbar）層級 */
   --ds-z-navbar: 90;
   /* 側邊導覽抽屜（NavDrawer）層級 */

@@ -446,7 +446,7 @@ function onImageClick(): void {
             <!-- 基礎規格屬性網格 -->
             <div class="spec-grid">
               <!-- 調查員專屬基礎屬性列（意志／智力／戰鬥／敏捷） -->
-              <div v-if="props.card.stats" class="spec-box" style="grid-column: 1 / -1;">
+              <div v-if="props.card.stats" class="spec-box ui-grid-span-full">
                 <span class="spec-key">基礎屬性</span>
                 <span class="spec-val" v-html="renderStatIcons(props.card.stats)" />
               </div>

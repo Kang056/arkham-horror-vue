@@ -277,3 +277,7 @@
   - 調查員組牌器「編輯牌組 / 查看牌組」開關同步作用於「選擇調查員」與「選卡構築」兩大分頁（查看模式僅顯示牌組所屬調查員與牌組內卡牌，點擊皆僅開啟詳情）。
   - 混亂袋「全部 16 種標記管理與封印」之 `−1` / `+1` / `封印` / `解封` 按鈕全面對齊 `.ui-btn`（Accent / Primary）共用樣式。
   - 「資料備份與牌組分享」（`BackupModal.vue`）改為置中滿版網格（桌機雙欄並排匯出／匯入區、下方 100% 滿寬分享區），所有按鈕全面改套用系統共用 `.ui-btn` 與 `.ui-fs-close` 規範。
+
+- **公共 CSS 變數／共用 Class 統一規格與全站 Go Top 按鈕（2026-12-23 第三輪）**：
+  - 全面移除元件 HTML 中的 9 處靜態內聯 `style="..."`，統一改採 `src/styles/tools.css` 公共工具類別（`.ui-grid-span-full`、`.ui-virtual-sentinel`、`.ui-clickable`、`.ui-modal-body-single`）並引用 `src/styles/design-tokens.css` 的 `--ds-*` 設計系統變數。
+  - 新增全站共用元件 `src/components/GoTopButton.vue` 並掛載於 `src/App.vue`（所有 5 大頁面自動生效），捲動超過 `280px` 浮現、點擊平滑捲回頂部（支援 `prefers-reduced-motion: reduce`），於組牌器頁面自動上移避開底部常駐儲存列，所有樣式集中管理於 `.ui-go-top-btn`。
