@@ -524,6 +524,11 @@ onUnmounted(() => {
     transition: none;
   }
 
+  /* 手機與觸控裝置改採固定 svh 計算舞台尺寸，徹底避免下滑收合網址列造成背景圖突然放大跳動 */
+  .hero-stage-16x9 {
+    width: max(100%, calc((100svh + 32px) * 16 / 9));
+  }
+
   /* 手機端降低滿月外擴光暈模糊半徑以節省 GPU */
   .hero-moon-halo {
     filter: blur(10px) brightness(1.5);

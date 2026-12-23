@@ -22,14 +22,15 @@ function prefersReducedMotion(): boolean {
 }
 
 /**
- * 判斷是否為窄螢幕手機或觸控裝置（停用高耗能 scrub 滾輪視差以防閃爍黑畫面與發燙）
+ * 判斷是否為手機、平板或觸控裝置（停用高耗能 scrub 滾輪視差與 hero-zoom 背景放大，僅電腦版觸發）
  */
 function isMobileViewport(): boolean {
   if (typeof window === 'undefined') return false;
-  /** 是否為粗略觸控指標裝置 */
+  /** 是否為粗略觸控指標或無 hover 能力之行動裝置 */
   const coarse =
-    typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
-  return window.innerWidth < 768 || coarse;
+    typeof window.matchMedia === 'function' &&
+    (window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(hover: none)').matches);
+  return window.innerWidth < 1024 || coarse;
 }
 
 /**
