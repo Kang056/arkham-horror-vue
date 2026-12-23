@@ -776,11 +776,11 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
                   <!-- 總池顆數手動調整列 -->
                   <div class="token-ctrl-row">
                     <span class="ctrl-label">袋中總數</span>
-                    <!-- 數量加減與數字輸入步進器 -->
+                    <!-- 數量加減與數字輸入步進器（套用系統共用 Accent 按鈕規範） -->
                     <div class="qty-stepper">
                       <button
                         type="button"
-                        class="stepper-btn"
+                        class="ui-btn ui-btn-accent stepper-btn"
                         :aria-label="`減少 ${CHAOS_TOKEN_META[key].label} 數量`"
                         :disabled="isDecreaseDisabled(key)"
                         @click="adjustTokenCount(key, -1)"
@@ -798,7 +798,7 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
                       />
                       <button
                         type="button"
-                        class="stepper-btn"
+                        class="ui-btn ui-btn-accent stepper-btn"
                         :aria-label="`增加 ${CHAOS_TOKEN_META[key].label} 數量`"
                         :disabled="state.poolCounts[key] >= 20"
                         @click="adjustTokenCount(key, 1)"
@@ -808,11 +808,11 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
                     </div>
                   </div>
 
-                  <!-- 封印／解封雙操作按鈕列 -->
+                  <!-- 封印／解封雙操作按鈕列（套用系統共用 Accent / Primary 按鈕規範） -->
                   <div class="token-seal-row">
                     <button
                       type="button"
-                      class="seal-btn seal-btn-lock"
+                      class="ui-btn ui-btn-accent seal-btn seal-btn-lock"
                       :disabled="remainingCounts[key] <= 0"
                       @click="sealToken(key)"
                     >
@@ -820,7 +820,7 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
                     </button>
                     <button
                       type="button"
-                      class="seal-btn seal-btn-unlock"
+                      class="ui-btn ui-btn-primary seal-btn seal-btn-unlock"
                       :disabled="state.sealedCounts[key] <= 0"
                       @click="unsealToken(key)"
                     >
@@ -1597,43 +1597,25 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
   gap: 4px;
 }
 
-/* 數量步進加減按鈕 */
+/* 數量步進加減按鈕尺寸微調（視覺風格完全沿用系統共用 .ui-btn 規範） */
 .stepper-btn {
-  height: 30px;
-  min-width: 34px;
-  padding: 0 8px;
-  border-radius: 8px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-elevated);
-  color: var(--text);
-  font-size: 12.5px;
-  font-weight: 800;
-  cursor: pointer;
+  min-height: 34px;
+  min-width: 38px;
+  padding: 0 10px;
+  font-size: 13px;
 }
 
-/* 數量步進按鈕懸停金色高亮 */
-.stepper-btn:hover:not(:disabled) {
-  border-color: var(--gold);
-  color: var(--gold);
-}
-
-/* 數量步進按鈕停用狀態 */
-.stepper-btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
-/* 標記總數數字輸入框（隱藏瀏覽器預設上下微調箭頭） */
+/* 標記總數數字輸入框（隱藏瀏覽器預設上下微調箭頭，高度對齊步進按鈕） */
 .stepper-input {
   width: 48px;
-  height: 30px;
+  height: 34px;
   text-align: center;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid var(--border);
   background: #0e1118;
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 700;
+  color: var(--primary);
+  font-size: 13.5px;
+  font-weight: 800;
   -moz-appearance: textfield;
 }
 
@@ -1648,19 +1630,15 @@ function handleTokenInputChange(key: ChaosTokenKey, event: Event): void {
 .token-seal-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  gap: 8px;
 }
 
-/* 封印／解封操作按鈕基底 */
+/* 封印／解封操作按鈕尺寸微調（視覺風格完全沿用系統共用 .ui-btn 規範） */
 .seal-btn {
-  height: 32px;
-  border-radius: 8px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-elevated);
-  color: var(--text-soft);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
+  min-height: 36px;
+  width: 100%;
+  padding: 0 12px;
+  font-size: 13px;
 }
 
 /* 封印按鈕懸停藍色鎖定回饋 */

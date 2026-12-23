@@ -114,12 +114,25 @@ type DeckViewMode = 'edit' | 'view';
 /** 目前牌組操作模式（預設為編輯牌組） */
 const deckViewMode = ref<DeckViewMode>('edit');
 
-/** 切換編輯牌組／查看牌組模式（切換至查看牌組時自動導向選卡構築檢視區） */
+/** 切換編輯牌組／查看牌組模式（「選擇調查員」與「選卡構築」兩頁同步切換顯示） */
 function setDeckViewMode(mode: DeckViewMode): void {
   deckViewMode.value = mode;
-  if (mode === 'view' && props.selectedInvestigator) {
-    activeTab.value = 'build';
+}
+
+/** 依編輯／查看模式決定顯示之調查員清單（編輯模式顯示全部 10 位；查看模式僅顯示目前牌組所屬調查員） */
+const displayedInvestigators = computed<Card[]>(() => {
+  if (deckViewMode.value === 'edit') return props.investigators;
+  if (!props.activeDeck.investigatorId) return [];
+  return props.investigators.filter((inv) => inv.id === props.activeDeck.investigatorId);
+});
+
+/** 調查員卡片點擊處理（編輯模式選取調查員；查看模式僅開啟卡牌詳情） */
+function onInvestigatorCardClick(invId: string): void {
+  if (deckViewMode.value === 'view') {
+    emit('inspectCard', invId);
+    return;
   }
+  emit('selectInvestigator', invId);
 }
 
 /** 選卡構築次頂部搜尋與篩選列展開／收合狀態 */
@@ -348,13 +361,13 @@ function onPickCardClick(card: Card): void {
   emit('toggleDeckCard', card.id);
 }
 
-/** 調查員卡片鍵盤選擇 */
+/** 調查員卡片鍵盤選擇（查看模式僅開啟詳情） */
 function onInvestigatorKeydown(e: KeyboardEvent, invId: string): void {
   if (e.key === 'Enter' || e.key === ' ') {
     const target = e.target as HTMLElement | null;
     if (target && target.closest('button')) return;
     e.preventDefault();
-    emit('selectInvestigator', invId);
+    onInvestigatorCardClick(invId);
   }
 }
 
@@ -616,37 +629,56 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
           </div>
         </div>
 
-        <!-- 分頁 1：選擇調查員（單選） -->
+        <!-- 分頁 1：選擇調查員（編輯模式顯示全部 10 位可切換；查看模式僅顯示牌組所屬調查員供檢視） -->
         <section v-if="activeTab === 'investigator'" class="deck-section">
           <!-- 調查員選擇區塊標頭與當前已選規則摘要 -->
           <div class="deck-section-head">
-            <h3 class="deck-section-title">選擇調查員（單選）</h3>
+            <h3 class="deck-section-title">
+              {{ deckViewMode === 'view' ? '牌組調查員（僅供查看）' : '選擇調查員（單選）' }}
+            </h3>
             <span class="deck-inv-rule" id="deckSelectedInvHint">
               <template v-if="props.selectedInvestigator && props.activeInvestigatorRule">
                 已選擇：<strong>{{ props.selectedInvestigator.name }}</strong>（<span
                   v-html="renderGameIcons(props.activeInvestigatorRule.summary)"
                 />）
               </template>
-              <template v-else>請點擊下方調查員卡牌進行選擇</template>
+              <template v-else>
+                {{
+                  deckViewMode === 'view'
+                    ? '目前牌組尚未選擇調查員（請切換至「編輯牌組」選擇）'
+                    : '請點擊下方調查員卡牌進行選擇'
+                }}
+              </template>
             </span>
           </div>
 
-          <!-- 10 位調查員選擇網格 -->
+          <!-- 調查員選擇／唯讀檢視網格 -->
           <div class="deck-inv-grid" id="deckInvGrid">
+            <!-- 查看模式下尚未選擇調查員之空狀態提示 -->
+            <div
+              v-if="displayedInvestigators.length === 0"
+              class="deck-empty-hint"
+              style="grid-column: 1 / -1;"
+            >
+              目前牌組尚未指定調查員（可切換至「編輯牌組」選擇一位調查員）
+            </div>
             <!-- 單張調查員卡片（含陣營色條、縮圖、屬性、組牌規則與詳情鈕） -->
             <article
-              v-for="inv in props.investigators"
+              v-for="inv in displayedInvestigators"
               :key="inv.id"
               class="deck-inv-card"
               :class="[
                 `faction-${inv.factionKey}`,
-                { selected: inv.id === props.activeDeck.investigatorId },
+                {
+                  selected: inv.id === props.activeDeck.investigatorId,
+                  'is-view-only-card': deckViewMode === 'view',
+                },
               ]"
               :data-inv-id="inv.id"
               role="button"
               tabindex="0"
               :aria-pressed="inv.id === props.activeDeck.investigatorId"
-              @click="emit('selectInvestigator', inv.id)"
+              @click="onInvestigatorCardClick(inv.id)"
               @keydown="onInvestigatorKeydown($event, inv.id)"
             >
               <!-- 已選中狀態角標 -->
