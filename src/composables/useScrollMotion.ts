@@ -331,57 +331,10 @@ export function useScrollMotion(containerRef: Ref<HTMLElement | null>) {
         }
       }
 
-      // 8. 長列表分批浮入（首屏立即交錯、視窗外隨捲動分批，隨機自 5 方向飛入）
-      const batchCards = q('[data-motion="card-batch"]');
-      if (batchCards.length > 0) {
-        /** 首屏折線門檻高度（視窗高度的 96%） */
-        const foldY = window.innerHeight * 0.96;
-        /** 已在首屏可視範圍內的卡片清單 */
-        const inView: HTMLElement[] = [];
-        /** 位於折線下方、待捲動觸發的卡片清單 */
-        const below: HTMLElement[] = [];
-        for (const card of batchCards) {
-          (card.getBoundingClientRect().top < foldY ? inView : below).push(card);
-        }
-        /** 動態產生單張卡片的隨機 5 方向初始隱藏狀態 */
-        const fromVars = (): gsap.TweenVars => {
-          const dir = pickRandomFiveWayOffset(mobile);
-          return {
-            x: dir.x * 0.65,
-            y: dir.y * 0.65,
-            rotation: dir.rot * 0.6,
-            scale: 0.93,
-            opacity: 0,
-          };
-        };
-        /** 卡片浮入定位的共同目標參數 */
-        const toVars: gsap.TweenVars = {
-          x: 0,
-          y: 0,
-          rotation: 0,
-          scale: 1,
-          opacity: 1,
-          duration: 0.56,
-          ease: 'back.out(1.25)',
-          clearProps: 'transform,opacity',
-        };
-
-        // 首屏內卡片立即以交錯動畫進場
-        if (inView.length > 0) {
-          inView.forEach((card) => gsap.set(card, fromVars()));
-          gsap.to(inView, { ...toVars, stagger: 0.04 });
-        }
-        // 首屏下方卡片交由 ScrollTrigger.batch 隨捲動分批進場
-        if (below.length > 0) {
-          below.forEach((card) => gsap.set(card, fromVars()));
-          ScrollTrigger.batch(below, {
-            start: 'top 96%',
-            once: true,
-            onEnter: (batch) => {
-              gsap.to(batch, { ...toVars, stagger: 0.05, overwrite: true });
-            },
-          });
-        }
+      // 8. 長列表分批浮入（僅電腦版觸發，手機版保持輕量靜態顯示；首屏立即交錯、視窗外隨捲動分批，隨機自 5 方向飛入）
+      if (!mobile) {
+        const batchCards = q('[data-motion="card-batch"]');
+        bindCardBatchElements(batchCards);
       }
 
       // 9. 速度差視差（隨捲動連續位移；手機／觸控裝置停用以避免掉幀與發燙）
@@ -449,9 +402,97 @@ export function useScrollMotion(containerRef: Ref<HTMLElement | null>) {
     ScrollTrigger.refresh();
   }
 
+  /**
+   * 為尚未執行動畫的 [data-motion="card-batch"] 卡片綁定 5 方向飛入動效
+   * （僅電腦版觸發；已綁定過的卡片標記 data-batch-animated="1"，避免後續分批載入時重複閃爍）
+   */
+  function bindCardBatchElements(cards: HTMLElement[]): void {
+    if (prefersReducedMotion() || isMobileViewport()) return;
+    /** 過濾出本次新掛載、尚未觸發過進場動畫的卡片節點 */
+    const freshCards = cards.filter((card) => card.dataset.batchAnimated !== '1');
+    if (freshCards.length === 0) return;
+
+    /** 首屏／可視區折線門檻高度（視窗高度的 96%） */
+    const foldY = window.innerHeight * 0.96;
+    /** 目前已在可視區內、可立即交錯進場的新卡片 */
+    const inView: HTMLElement[] = [];
+    /** 位於可視區下方、待捲動進入時觸發的新卡片 */
+    const below: HTMLElement[] = [];
+
+    for (const card of freshCards) {
+      card.dataset.batchAnimated = '1';
+      (card.getBoundingClientRect().top < foldY ? inView : below).push(card);
+    }
+
+    /** 動態產生單張卡片的隨機 5 方向初始隱藏狀態 */
+    const fromVars = (): gsap.TweenVars => {
+      const dir = pickRandomFiveWayOffset(false);
+      return {
+        x: dir.x * 0.65,
+        y: dir.y * 0.65,
+        rotation: dir.rot * 0.6,
+        scale: 0.93,
+        opacity: 0,
+      };
+    };
+
+    /** 卡片浮入定位的共同目標參數 */
+    const toVars: gsap.TweenVars = {
+      x: 0,
+      y: 0,
+      rotation: 0,
+      scale: 1,
+      opacity: 1,
+      duration: 0.56,
+      ease: 'back.out(1.25)',
+      clearProps: 'transform,opacity',
+    };
+
+    if (inView.length > 0) {
+      inView.forEach((card) => gsap.set(card, fromVars()));
+      gsap.to(inView, { ...toVars, stagger: 0.04 });
+    }
+    if (below.length > 0) {
+      below.forEach((card) => gsap.set(card, fromVars()));
+      ScrollTrigger.batch(below, {
+        start: 'top 96%',
+        once: true,
+        onEnter: (batch) => {
+          gsap.to(batch, { ...toVars, stagger: 0.05, overwrite: true });
+        },
+      });
+    }
+  }
+
+  /**
+   * 虛擬分批滾動追加新卡牌後呼叫：僅針對新掛載的卡片節點綁定 GSAP 進場動效（僅電腦版觸發，不影響已進場卡片）
+   */
+  async function animateNewCardBatch(): Promise<void> {
+    if (prefersReducedMotion() || isMobileViewport()) return;
+    await nextTick();
+    const root = containerRef.value;
+    if (!root) return;
+    const allBatchCards = Array.from(root.querySelectorAll<HTMLElement>('[data-motion="card-batch"]'));
+    if (ctx) {
+      ctx.add(() => {
+        bindCardBatchElements(allBatchCards);
+      });
+    } else {
+      bindCardBatchElements(allBatchCards);
+    }
+    ScrollTrigger.refresh();
+  }
+
   /** 動態列表（篩選／排序／分頁切換）後重新綁定捲動觸發器 */
   async function refreshMotion(): Promise<void> {
     await nextTick();
+    const root = containerRef.value;
+    if (root) {
+      // 重置既有的批次標記，使篩選後的新清單可完整重新觸發進場動畫
+      root.querySelectorAll<HTMLElement>('[data-motion="card-batch"]').forEach((el) => {
+        delete el.dataset.batchAnimated;
+      });
+    }
     setupAnimations();
   }
 
@@ -472,6 +513,7 @@ export function useScrollMotion(containerRef: Ref<HTMLElement | null>) {
 
   return {
     refreshMotion,
+    animateNewCardBatch,
   };
 }
 

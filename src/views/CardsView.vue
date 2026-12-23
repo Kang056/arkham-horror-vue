@@ -69,8 +69,8 @@ useCardsUrlSync();
 
 /** 供 GSAP 捲動進場動效掃描的根節點參考 */
 const cardsMotionRef = ref<HTMLElement | null>(null);
-/** 註冊捲動進場動效並取得重新整理函式 */
-const { refreshMotion } = useScrollMotion(cardsMotionRef);
+/** 註冊捲動進場動效並取得重新整理與分批追加動效函式 */
+const { refreshMotion, animateNewCardBatch } = useScrollMotion(cardsMotionRef);
 
 /** 監聽篩選結果列表與檢視模式變動，非同步重新整理捲動進場動效位置 */
 watch([filteredIds, view], () => {
@@ -135,13 +135,14 @@ watch([filteredIds, view], () => {
         @update:view="view = $event"
       />
 
-      <!-- 卡牌清單網格（支援分批虛擬捲動、詳細檢視彈窗與收藏切換） -->
+      <!-- 卡牌清單網格（支援分批虛擬捲動、電腦版分批 GSAP 進場動效、詳細檢視彈窗與收藏切換） -->
       <CardGrid
         :cards="filteredCards"
         :view="view"
         :favorites="favorites"
         @open-card="openCardModal"
         @toggle-fav="toggleFav"
+        @batch-loaded="animateNewCardBatch"
       />
     </main>
   </div>

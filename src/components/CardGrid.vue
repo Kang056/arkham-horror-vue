@@ -3,7 +3,7 @@
  * @file 卡牌清單網格容器（CardGrid）
  * 整合 useVirtualBatch 視窗分批滾動渲染（每批 24 張），支援卡片／精簡雙檢視模式與空狀態提示。
  */
-import { toRef } from 'vue';
+import { toRef, watch } from 'vue';
 import { useVirtualBatch } from '../composables/useVirtualBatch';
 import type { Card, ViewMode } from '../types/card';
 import CardItem from './CardItem.vue';
@@ -18,12 +18,14 @@ const props = defineProps<{
   favorites: Set<string>;
 }>();
 
-/** 元件觸發事件：開啟卡牌詳情彈窗或切換收藏狀態 */
+/** 元件觸發事件：開啟卡牌詳情彈窗、切換收藏狀態或虛擬分批載入新批次卡片 */
 const emit = defineEmits<{
   /** 點擊卡牌開啟詳情彈窗 */
   openCard: [cardId: string];
   /** 點擊星號切換收藏 */
   toggleFav: [cardId: string];
+  /** 虛擬分批滾動追加新卡片後通知父層補綁電腦版 GSAP 進場動效 */
+  batchLoaded: [];
 }>();
 
 /**
@@ -36,6 +38,16 @@ const emit = defineEmits<{
 const { visibleItems, hasMore, sentinelRef, loadMore } = useVirtualBatch(
   toRef(props, 'cards'),
   24,
+);
+
+/** 監聽可見卡牌數量增加（自動或手動載入下一批）時通知父層為新卡片觸發電腦版 GSAP 動態進場 */
+watch(
+  () => visibleItems.value.length,
+  (newLen, oldLen) => {
+    if (newLen > (oldLen ?? 0)) {
+      emit('batchLoaded');
+    }
+  },
 );
 </script>
 
