@@ -1,0 +1,276 @@
+/* ==========================================================================
+   全站詭鎮奇談主題滿版轉場特效樣式（transition.css）
+   - 嚴格遵守 GPU 合成層紅線：所有 @keyframes 與過渡僅動畫 transform 與 opacity
+   - 統一引用 design-tokens.css 品牌 Primary 暖金、Accent 深青綠與 Z-Index 變數
+   - 完整支援 prefers-reduced-motion: reduce 無障礙降級
+   ========================================================================== */
+
+/* 滿版轉場帷幕最外層容器（100vw × 100dvh 深青墨神話基底） */
+.eldritch-transition {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ds-z-transition);
+  width: 100vw;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background-color: #040c0c;
+  background-image:
+    radial-gradient(circle at 50% 46%, rgba(20, 94, 91, 0.42) 0%, rgba(7, 17, 17, 0.94) 56%, #030808 100%);
+  pointer-events: auto;
+  user-select: none;
+  opacity: 0;
+  will-change: opacity, transform;
+  contain: layout paint;
+}
+
+/* 進場拉幕態：快速覆蓋畫面並帶微幅收束感 */
+.eldritch-transition.phase-entering {
+  opacity: 1;
+  animation: eldritchFadeIn 0.21s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 停留態：完全不透明穩固承接頁面切換 */
+.eldritch-transition.phase-holding {
+  opacity: 1;
+}
+
+/* 離場掀幕態：平滑淡出並輕微放大散開，解除指標攔截讓新頁面立即可互動 */
+.eldritch-transition.phase-leaving {
+  pointer-events: none;
+  animation: eldritchFadeOut 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* 背景雙層詭譎墨霧光暈（僅動畫 transform 與 opacity） */
+.eldritch-mist {
+  position: absolute;
+  inset: -18%;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(30, 124, 119, 0.28) 0%,
+    rgba(229, 216, 184, 0.08) 34%,
+    transparent 68%
+  );
+  will-change: transform, opacity;
+  animation: eldritchMistPulse 2.4s ease-in-out infinite;
+}
+
+/* 第二層反向旋轉幽霧層 */
+.eldritch-mist-alt {
+  inset: -24%;
+  background: radial-gradient(
+    ellipse at 48% 52%,
+    rgba(229, 216, 184, 0.14) 0%,
+    rgba(14, 72, 70, 0.22) 38%,
+    transparent 70%
+  );
+  animation: eldritchMistReverse 3.2s ease-in-out infinite;
+}
+
+/* 中央遠古印記秘法陣與文字主舞台 */
+.eldritch-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ds-space-4);
+  padding: var(--ds-space-5);
+  text-align: center;
+  max-width: min(92vw, 520px);
+}
+
+/* 秘法陣向量圖形容器 */
+.eldritch-sigil-wrap {
+  position: relative;
+  width: clamp(132px, 24vw, 184px);
+  height: clamp(132px, 24vw, 184px);
+  display: grid;
+  place-items: center;
+}
+
+/* 秘法陣 SVG 元件共用滿版定位 */
+.eldritch-sigil-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 外圈幾何符文環（順時針緩慢旋轉，僅 transform） */
+.eldritch-ring-outer {
+  will-change: transform;
+  animation: eldritchSpinCW 14s linear infinite;
+}
+
+/* 內圈星芒法陣（逆時針旋轉，僅 transform） */
+.eldritch-ring-inner {
+  will-change: transform;
+  animation: eldritchSpinCCW 9s linear infinite;
+}
+
+/* 中央遠古印記核心（呼吸發光脈動，僅 transform 與 opacity） */
+.eldritch-elder-core {
+  will-change: transform, opacity;
+  animation: eldritchCorePulse 1.6s ease-in-out infinite;
+}
+
+/* 轉場目標頁面英文眉標 */
+.eldritch-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  color: rgba(229, 216, 184, 0.72);
+  text-transform: uppercase;
+}
+
+/* 轉場目標頁面主標題（古典襯線體＋Primary 暖金色） */
+.eldritch-title {
+  margin: 0;
+  font-family: var(--ds-font-serif);
+  font-size: clamp(22px, 4.2vw, 32px);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: var(--ds-primary);
+  text-shadow:
+    0 2px 14px rgba(0, 0, 0, 0.85),
+    0 0 24px rgba(30, 124, 119, 0.45);
+}
+
+/* 標題下方暖金秘紋進度軌道 */
+.eldritch-bar-track {
+  width: min(220px, 60vw);
+  height: 2px;
+  border-radius: var(--ds-radius-pill);
+  background: rgba(229, 216, 184, 0.16);
+  overflow: hidden;
+}
+
+/* 秘紋進度光條（嚴格以 transform: scaleX 展開） */
+.eldritch-bar-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  background: linear-gradient(90deg, transparent 0%, var(--ds-accent-light) 20%, var(--ds-primary) 50%, var(--ds-accent-light) 80%, transparent 100%);
+  will-change: transform, opacity;
+  animation: eldritchBarSweep 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 轉場拉幕淡入關鍵影格（嚴格限定 transform 與 opacity） */
+@keyframes eldritchFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 轉場掀幕淡出關鍵影格（嚴格限定 transform 與 opacity） */
+@keyframes eldritchFadeOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+/* 背景墨霧脈動關鍵影格 */
+@keyframes eldritchMistPulse {
+  0%, 100% {
+    opacity: 0.62;
+    transform: scale(0.96) rotate(0deg);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.06) rotate(12deg);
+  }
+}
+
+/* 背景墨霧反向旋轉關鍵影格 */
+@keyframes eldritchMistReverse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1.04) rotate(0deg);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(0.94) rotate(-14deg);
+  }
+}
+
+/* 秘法陣外圈順時針旋轉關鍵影格 */
+@keyframes eldritchSpinCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 秘法陣內圈逆時針旋轉關鍵影格 */
+@keyframes eldritchSpinCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+/* 遠古印記核心微光呼吸關鍵影格 */
+@keyframes eldritchCorePulse {
+  0%, 100% {
+    opacity: 0.84;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+/* 標題下方暖金秘紋光條展開關鍵影格 */
+@keyframes eldritchBarSweep {
+  0% {
+    opacity: 0.2;
+    transform: scaleX(0.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* 無障礙動態減弱：停用所有旋轉與縮放動畫，僅保留極簡瞬切 */
+@media (prefers-reduced-motion: reduce) {
+  .eldritch-transition,
+  .eldritch-mist,
+  .eldritch-mist-alt,
+  .eldritch-ring-outer,
+  .eldritch-ring-inner,
+  .eldritch-elder-core,
+  .eldritch-bar-fill {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .eldritch-transition.phase-entering,
+  .eldritch-transition.phase-holding {
+    opacity: 0.96;
+  }
+
+  .eldritch-transition.phase-leaving {
+    opacity: 0;
+  }
+}

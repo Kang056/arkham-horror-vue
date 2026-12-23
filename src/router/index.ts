@@ -3,6 +3,10 @@
  * 負責定義五大主頁面路由、舊版頂層 Query 參數相容轉址、捲動位置還原與動態網頁標題同步。
  */
 import { createRouter, createWebHashHistory, type RouteRecordRaw } from 'vue-router';
+import {
+  beginRouteTransition,
+  finishRouteTransition,
+} from '../composables/usePageTransition';
 
 /** 全站路由表定義（採用動態懶載入各 View 元件） */
 export const routes: RouteRecordRaw[] = [
@@ -122,8 +126,8 @@ const router = createRouter({
 /** 標記是否已執行過初次進入時的舊版頂層 search 轉址檢查（避免重複執行） */
 let legacyRedirectChecked = false;
 
-/** 全域前置導航守衛：初次載入若網址含有舊版頂層 search 參數則自動轉址至對應 Hash 路由 */
-router.beforeEach((to) => {
+/** 全域前置導航守衛：初次載入若網址含有舊版頂層 search 參數則自動轉址，跨頁切換時拉起詭鎮奇談滿版轉場帷幕 */
+router.beforeEach(async (to, from) => {
   if (!legacyRedirectChecked && typeof window !== 'undefined') {
     legacyRedirectChecked = true;
     // 僅在落地頁為首頁且存在頂層 search 字串時嘗試解析轉址
@@ -142,15 +146,27 @@ router.beforeEach((to) => {
       }
     }
   }
+
+  // 僅於跨不同頁面路徑切換時觸發滿版轉場特效（同頁 Query 篩選／開關詳情不觸發轉場）
+  if (from.matched.length > 0 && to.path !== from.path) {
+    await beginRouteTransition(to.name);
+  }
+
   // 其餘情況正常放行導航
   return true;
 });
 
-/** 全域後置鉤子：依路由 meta.title 即時同步瀏覽器分頁標題 */
+/** 全域後置鉤子：依路由 meta.title 即時同步瀏覽器分頁標題，並平滑掀開轉場帷幕 */
 router.afterEach((to) => {
   if (typeof document !== 'undefined' && typeof to.meta?.title === 'string') {
     document.title = to.meta.title;
   }
+  finishRouteTransition();
+});
+
+/** 路由異常保護：若懶載入發生錯誤亦立即掀開轉場帷幕避免畫面卡死 */
+router.onError(() => {
+  finishRouteTransition();
 });
 
 export default router;

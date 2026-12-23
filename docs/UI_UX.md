@@ -281,3 +281,7 @@
 - **公共 CSS 變數／共用 Class 統一規格與全站 Go Top 按鈕（2026-12-23 第三輪）**：
   - 全面移除元件 HTML 中的 9 處靜態內聯 `style="..."`，統一改採 `src/styles/tools.css` 公共工具類別（`.ui-grid-span-full`、`.ui-virtual-sentinel`、`.ui-clickable`、`.ui-modal-body-single`）並引用 `src/styles/design-tokens.css` 的 `--ds-*` 設計系統變數。
   - 新增全站共用元件 `src/components/GoTopButton.vue` 並掛載於 `src/App.vue`（所有 5 大頁面自動生效），捲動超過 `280px` 浮現、點擊平滑捲回頂部（支援 `prefers-reduced-motion: reduce`），於組牌器頁面自動上移避開底部常駐儲存列，所有樣式集中管理於 `.ui-go-top-btn`。
+
+- **詭鎮奇談主題全畫面滿版轉場特效（2026-12-23 第四輪）**：
+  - 建立 `src/composables/usePageTransition.ts`、`src/components/PageTransitionOverlay.vue` 與 `src/styles/transition.css`（`--ds-z-transition: 1420`），以純向量雙環秘法陣＋暖金「遠古印記（Elder Sign）」＋深青墨幽霧與目標頁面標題構成滿版轉場帷幕。
+  - 完整覆蓋三大場景：初次進站開場揭幕（`startInitialReveal`）、跨頁路由切換（`router.beforeEach` / `afterEach` / `onError`）與漢堡選單開啟全域功能畫面（常用符號速查、資料備份），內建 2.6 秒防卡死保護並嚴格僅使用 GPU `transform` / `opacity`（支援 `prefers-reduced-motion: reduce`）。

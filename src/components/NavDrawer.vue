@@ -8,6 +8,7 @@ import { computed, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useDeckBuilder } from '../composables/useDeckBuilder';
 import { useModals } from '../composables/useModals';
+import { runActionTransition } from '../composables/usePageTransition';
 
 /** 導覽抽屜內單一路由入口項目介面 */
 interface NavRouteItem {
@@ -88,16 +89,20 @@ function onBackdropClick(e: MouseEvent): void {
   }
 }
 
-/** 開啟常用符號速查彈窗並關閉抽屜 */
+/** 開啟常用符號速查彈窗（透過詭鎮奇談滿版轉場特效開啟並關閉抽屜） */
 function handleOpenSymbolGuide(): void {
   closeDrawer();
-  openSymbolModal();
+  runActionTransition('常用符號與操作速查', 'ARKHAM SYMBOLS & RULES GUIDE', () => {
+    openSymbolModal();
+  });
 }
 
-/** 開啟資料備份（匯出／匯入）彈窗並關閉抽屜 */
+/** 開啟資料備份（匯出／匯入）彈窗（透過詭鎮奇談滿版轉場特效開啟並關閉抽屜） */
 function handleOpenBackupModal(): void {
   closeDrawer();
-  openBackupModal();
+  runActionTransition('資料備份與牌組分享', 'ENCRYPTED ARCHIVE · AES-256-GCM', () => {
+    openBackupModal();
+  });
 }
 
 /** 監聽路由完整路徑變化：路由切換時確保抽屜自動關閉（背景捲動鎖定由 useModals + scrollLock 統一管理，避免重複鎖定覆寫） */
