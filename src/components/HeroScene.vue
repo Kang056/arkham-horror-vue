@@ -10,7 +10,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 /** 靜態資源基底路徑 */
 const baseUrl = import.meta.env.BASE_URL || '/';
 /** Hero 圖檔版本查詢參數（強制刷新快取用） */
-const HERO_ASSET_VER = '20261222e';
+const HERO_ASSET_VER = '20261223a';
 /** 底層暗夜城鎮背景圖路徑 */
 const heroBgSrc = `${baseUrl}img/hero/hero-bg.webp?v=${HERO_ASSET_VER}`;
 /** 去背滿月與月光光暈圖路徑 */
