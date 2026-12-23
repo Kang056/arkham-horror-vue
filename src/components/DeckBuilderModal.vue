@@ -109,6 +109,19 @@ type WorkspaceTab = 'investigator' | 'build' | 'stats' | 'mulligan';
 /** 目前作用中的工作區分頁（若已選調查員則預設進入選卡構築，否則停在選擇調查員） */
 const activeTab = ref<WorkspaceTab>(props.activeDeck.investigatorId ? 'build' : 'investigator');
 
+/** 牌組操作模式型別：編輯牌組（顯示全部合法卡可增減）或查看牌組（僅顯示已投入牌組內卡牌供唯讀檢視） */
+type DeckViewMode = 'edit' | 'view';
+/** 目前牌組操作模式（預設為編輯牌組） */
+const deckViewMode = ref<DeckViewMode>('edit');
+
+/** 切換編輯牌組／查看牌組模式（切換至查看牌組時自動導向選卡構築檢視區） */
+function setDeckViewMode(mode: DeckViewMode): void {
+  deckViewMode.value = mode;
+  if (mode === 'view' && props.selectedInvestigator) {
+    activeTab.value = 'build';
+  }
+}
+
 /** 選卡構築次頂部搜尋與篩選列展開／收合狀態 */
 const filterBarExpanded = ref<boolean>(true);
 
@@ -185,12 +198,18 @@ const signatureCount = computed<number>(() => {
   return getSignatureCardsForInvestigator(props.selectedInvestigator).length;
 });
 
-/** 起始模式下確保過濾高階卡（專屬卡除外） */
+/** 起始模式下確保過濾高階卡（專屬卡除外）；查看牌組模式下僅顯示目前牌組內已投入的卡牌 */
 const displayedLegalCards = computed<Card[]>(() => {
-  if (resolvedMode.value !== 'starter') return props.filteredLegalCards;
-  return props.filteredLegalCards.filter(
-    (card) => Number(card.xp || 0) === 0 || isLockedSignatureCard(card, props.selectedInvestigator),
-  );
+  let list = props.filteredLegalCards;
+  if (resolvedMode.value === 'starter') {
+    list = list.filter(
+      (card) => Number(card.xp || 0) === 0 || isLockedSignatureCard(card, props.selectedInvestigator),
+    );
+  }
+  if (deckViewMode.value === 'view') {
+    list = list.filter((card) => Number(props.activeDeck.cards[card.id] || 0) > 0);
+  }
+  return list;
 });
 
 /** 選卡構築視窗分批滾動渲染（每批 24 張，避免手機一次掛載上百張合法卡牌造成延遲） */
@@ -312,8 +331,12 @@ function onCardSearchInput(e: Event): void {
   emit('update:cardSearch', target.value);
 }
 
-/** 切換卡牌選取狀態（專屬卡／弱點鎖定不可取消；已達主牌庫張數上限時不可新增計入主牌庫之卡） */
+/** 切換卡牌選取狀態（查看牌組模式下僅開啟詳情；編輯模式下專屬卡／弱點鎖定不可取消，滿額不可新增計入主牌庫之卡） */
 function onPickCardClick(card: Card): void {
+  if (deckViewMode.value === 'view') {
+    emit('inspectCard', card.id);
+    return;
+  }
   const curQty = Number(props.activeDeck.cards[card.id] || 0);
   if (isLockedSig(card) && curQty > 0) {
     return;
@@ -363,26 +386,51 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
       <div class="modal-header" :class="{ 'deck-workspace-header': props.embedded }">
         <h2 v-if="!props.embedded" class="modal-title" id="deckModalTitle">調查員組牌器</h2>
 
-        <!-- 頂部快捷分享與關閉操作按鈕組 -->
+        <!-- 頂部快捷分享、編輯／查看模式切換與關閉操作按鈕組 -->
         <div class="deck-header-tools">
+          <!-- 複製純文字牌表（系統共用 Accent 按鈕） -->
           <button
             type="button"
-            class="deck-mini-btn"
+            class="ui-btn ui-btn-accent"
             id="deckCopyTextBtn"
             title="複製 Discord / Line 純文字牌表"
             @click="onCopyDeckText"
           >
             複製純文字牌表
           </button>
+          <!-- 複製分享連結（系統共用 Accent 按鈕） -->
           <button
             type="button"
-            class="deck-mini-btn"
+            class="ui-btn ui-btn-accent"
             id="deckCopyShareUrlBtn"
             title="複製單副牌組壓縮分享連結"
             @click="onCopyShareUrl"
           >
             複製分享連結
           </button>
+          <!-- 編輯牌組／查看牌組雙態分段切換開關（系統共用 2 態 TAB 切換鈕） -->
+          <div class="ui-seg-group deck-view-mode-switch" role="group" aria-label="牌組編輯或查看模式切換">
+            <button
+              type="button"
+              class="ui-seg-btn"
+              :class="{ active: deckViewMode === 'edit' }"
+              id="deckViewModeEditBtn"
+              :aria-pressed="deckViewMode === 'edit'"
+              @click="setDeckViewMode('edit')"
+            >
+              編輯牌組
+            </button>
+            <button
+              type="button"
+              class="ui-seg-btn"
+              :class="{ active: deckViewMode === 'view' }"
+              id="deckViewModeViewBtn"
+              :aria-pressed="deckViewMode === 'view'"
+              @click="setDeckViewMode('view')"
+            >
+              查看牌組
+            </button>
+          </div>
           <button
             v-if="!props.embedded"
             type="button"
@@ -437,20 +485,20 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
               ✕
             </button>
           </div>
-          <!-- 新增空白牌組按鈕 -->
+          <!-- 新增空白牌組按鈕（系統共用 Accent 按鈕） -->
           <button
             type="button"
-            class="deck-new-btn"
+            class="ui-btn ui-btn-accent"
             id="deckNewBtn"
             @click="onNewDeckClick"
           >
             ＋ 新增牌組
           </button>
-          <!-- 移除全部本地已存牌組按鈕 -->
+          <!-- 移除全部本地已存牌組按鈕（系統共用 Danger 按鈕） -->
           <button
             v-if="props.decks.length > 0"
             type="button"
-            class="deck-delete-all-btn"
+            class="ui-btn ui-btn-danger"
             id="deckDeleteAllBtn"
             title="移除全部本地已存牌組"
             @click="emit('deleteAllDecks')"
@@ -680,15 +728,17 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
             <h3 class="deck-section-title">
               {{
                 activeTab === 'build'
-                  ? '選卡構築'
+                  ? deckViewMode === 'view'
+                    ? '查看牌組（僅供查看）'
+                    : '選卡構築'
                   : activeTab === 'stats'
                     ? '牌組統計圖表'
                     : '起手模擬 (Mulligan)'
               }}
             </h3>
-            <!-- 已選調查員時顯示之牌組操作工具群組 -->
+            <!-- 已選調查員時顯示之牌組操作工具群組（統一系統共用按鈕高度與圓角） -->
             <div
-              class="deck-stats-pills"
+              class="deck-stats-pills deck-action-tools"
               id="deckActionBtns"
               v-show="Boolean(props.selectedInvestigator)"
             >
@@ -700,8 +750,9 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                 專屬卡／弱點已鎖定（{{ signatureCount }} 張）
               </span>
               <button
+                v-if="deckViewMode === 'edit'"
                 type="button"
-                class="deck-mini-btn"
+                class="ui-btn ui-btn-accent"
                 id="deckSnapshotBaselineBtn"
                 title="將目前牌組存為基準，以計算後續升級 XP 差額"
                 @click="emit('snapshotBaseline')"
@@ -709,17 +760,18 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                 儲存劇本基準快照
               </button>
               <button
-                v-if="resolvedHasBaseline"
+                v-if="deckViewMode === 'edit' && resolvedHasBaseline"
                 type="button"
-                class="deck-mini-btn"
+                class="ui-btn ui-btn-accent"
                 id="deckClearBaselineBtn"
                 @click="emit('clearBaseline')"
               >
                 清除基準
               </button>
               <button
+                v-if="deckViewMode === 'edit'"
                 type="button"
-                class="deck-mini-btn"
+                class="ui-btn ui-btn-danger"
                 id="deckClearCardsBtn"
                 @click="emit('clearDeckCards')"
               >
@@ -904,7 +956,11 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                 class="deck-empty-hint"
                 style="grid-column: 1 / -1;"
               >
-                沒有符合目前篩選條件的合法卡牌
+                {{
+                  deckViewMode === 'view'
+                    ? '目前牌組內尚無符合條件的卡牌（可切換至「編輯牌組」加入卡牌）'
+                    : '沒有符合目前篩選條件的合法卡牌'
+                }}
               </div>
 
               <!-- 分批虛擬滾動呈現之合法卡牌列表 -->
@@ -919,7 +975,11 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                     {
                       selected: Number(props.activeDeck.cards[card.id] || 0) > 0,
                       'is-locked-card': isLockedSig(card),
-                      'is-cap-disabled': Number(props.activeDeck.cards[card.id] || 0) === 0 && isBlockedByMainCap(card),
+                      'is-view-only-card': deckViewMode === 'view',
+                      'is-cap-disabled':
+                        deckViewMode === 'edit' &&
+                        Number(props.activeDeck.cards[card.id] || 0) === 0 &&
+                        isBlockedByMainCap(card),
                     },
                   ]"
                   :data-pick-id="card.id"
@@ -1012,8 +1072,8 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                     </div>
                   </div>
 
-                  <!-- 單張卡牌投入張數增減控制組（受專屬鎖定、單卡上限與主牌庫上限約束） -->
-                  <div class="deck-qty-ctrl" :data-qty-wrap="card.id" @click.stop>
+                  <!-- 單張卡牌投入張數增減控制組（僅編輯牌組模式顯示；查看牌組模式改以唯讀張數徽章呈現） -->
+                  <div v-if="deckViewMode === 'edit'" class="deck-qty-ctrl" :data-qty-wrap="card.id" @click.stop>
                     <button
                       type="button"
                       class="deck-qty-btn"
@@ -1053,7 +1113,10 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                     </button>
                   </div>
 
-                  <!-- 右下角卡牌詳情檢視按鈕 -->
+                  <!-- 右下角卡牌詳情檢視按鈕（查看模式同時顯示投入張數徽章） -->
+                  <span v-if="deckViewMode === 'view'" class="deck-readonly-qty-badge">
+                    ×{{ Number(props.activeDeck.cards[card.id] || 0) }}
+                  </span>
                   <button
                     type="button"
                     class="deck-inspect-btn"
@@ -1632,5 +1695,71 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
 /* 專屬鎖定卡牌取消點擊指標游標 */
 .deck-pick-card.is-locked-card {
   cursor: default;
+}
+
+/* 查看牌組模式下的唯讀卡牌改為檢視游標 */
+.deck-pick-card.is-view-only-card {
+  cursor: pointer;
+}
+
+/* 查看牌組模式左下／右下唯讀張數徽章（取代編輯用加減控制組） */
+.deck-readonly-qty-badge {
+  position: absolute;
+  right: 76px;
+  bottom: 10px;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--primary-border);
+  background: rgba(10, 32, 32, 0.9);
+  color: var(--primary);
+  font-size: 12.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* 頂部操作列與「編輯牌組 / 查看牌組」開關統一換行對齊 */
+.deck-header-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* 編輯牌組／查看牌組雙態開關對齊 40px 系統共用按鈕高度 */
+.deck-view-mode-switch {
+  min-height: 40px;
+}
+
+/* 選卡構築標題右側工具群組統一對齊高度與間距 */
+.deck-action-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 專屬卡／弱點已鎖定提示膠囊對齊系統共用 40px 高度與 10px 圓角 */
+.deck-sig-lock-badge {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* 本地已存牌組切換膠囊對齊右側「+ 新增牌組」與「移除全部牌組」系統共用 40px 高度與 10px 圓角 */
+.deck-saved-bar .deck-chip {
+  min-height: 40px;
+  padding: 0 12px 0 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 800;
 }
 </style>

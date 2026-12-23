@@ -179,11 +179,11 @@ const investigatorThumbUrl = computed<string>(() => {
               <span class="economy-title">資源（Resources）</span>
               <strong id="trackerResourcesVal" class="economy-val">{{ state.resources }}</strong>
             </div>
-            <!-- 資源快速加減按鈕列（-1 / +1 / +5） -->
+            <!-- 資源快速加減按鈕列（-1 / +1 / +5，套用系統共用 Accent 按鈕規範） -->
             <div class="economy-btns">
               <button
                 type="button"
-                class="trk-step-btn"
+                class="ui-btn ui-btn-accent trk-step-btn"
                 aria-label="減少 1 點資源"
                 :disabled="state.resources <= 0"
                 @click="adjustResources(-1)"
@@ -192,7 +192,7 @@ const investigatorThumbUrl = computed<string>(() => {
               </button>
               <button
                 type="button"
-                class="trk-step-btn"
+                class="ui-btn ui-btn-accent trk-step-btn"
                 aria-label="增加 1 點資源"
                 @click="adjustResources(1)"
               >
@@ -200,7 +200,7 @@ const investigatorThumbUrl = computed<string>(() => {
               </button>
               <button
                 type="button"
-                class="trk-step-btn"
+                class="ui-btn ui-btn-accent trk-step-btn"
                 aria-label="增加 5 點資源"
                 @click="adjustResources(5)"
               >
@@ -216,11 +216,11 @@ const investigatorThumbUrl = computed<string>(() => {
               <span class="economy-title">線索（Clues）</span>
               <strong id="trackerCluesVal" class="economy-val">{{ state.clues }}</strong>
             </div>
-            <!-- 線索快速加減按鈕列（-1 / +1 / +5） -->
+            <!-- 線索快速加減按鈕列（-1 / +1 / +5，套用系統共用 Accent 按鈕規範） -->
             <div class="economy-btns">
               <button
                 type="button"
-                class="trk-step-btn"
+                class="ui-btn ui-btn-accent trk-step-btn"
                 aria-label="減少 1 枚線索"
                 :disabled="state.clues <= 0"
                 @click="adjustClues(-1)"
@@ -229,7 +229,7 @@ const investigatorThumbUrl = computed<string>(() => {
               </button>
               <button
                 type="button"
-                class="trk-step-btn"
+                class="ui-btn ui-btn-accent trk-step-btn"
                 aria-label="增加 1 枚線索"
                 @click="adjustClues(1)"
               >
@@ -237,7 +237,7 @@ const investigatorThumbUrl = computed<string>(() => {
               </button>
               <button
                 type="button"
-                class="trk-step-btn"
+                class="ui-btn ui-btn-accent trk-step-btn"
                 aria-label="增加 5 枚線索"
                 @click="adjustClues(5)"
               >
@@ -292,11 +292,11 @@ const investigatorThumbUrl = computed<string>(() => {
             <!-- 承受傷害加減操作列（治療／受傷） -->
             <div class="vital-ctrl-row">
               <span class="vital-ctrl-label">承受傷害調整</span>
-              <!-- 治療與受傷按鈕群組 -->
+              <!-- 治療與受傷按鈕群組（套用系統共用 Accent / Danger 按鈕規範） -->
               <div class="vital-btns">
                 <button
                   type="button"
-                  class="trk-step-btn"
+                  class="ui-btn ui-btn-accent trk-step-btn"
                   aria-label="減少 1 點傷害（治療）"
                   :disabled="state.damage <= 0"
                   @click="adjustDamage(-1)"
@@ -305,7 +305,7 @@ const investigatorThumbUrl = computed<string>(() => {
                 </button>
                 <button
                   type="button"
-                  class="trk-step-btn trk-step-danger"
+                  class="ui-btn ui-btn-danger trk-step-btn"
                   aria-label="增加 1 點傷害"
                   @click="adjustDamage(1)"
                 >
@@ -321,7 +321,7 @@ const investigatorThumbUrl = computed<string>(() => {
               <div class="vital-max-ctrls">
                 <button
                   type="button"
-                  class="mini-step-btn"
+                  class="ui-btn ui-btn-accent mini-step-btn"
                   aria-label="減少生命上限"
                   :disabled="maxHealth <= 1"
                   @click="setCustomMaxHealth(Math.max(1, maxHealth - 1))"
@@ -331,7 +331,7 @@ const investigatorThumbUrl = computed<string>(() => {
                 <span class="max-val-pill">{{ maxHealth }}</span>
                 <button
                   type="button"
-                  class="mini-step-btn"
+                  class="ui-btn ui-btn-accent mini-step-btn"
                   aria-label="增加生命上限"
                   @click="setCustomMaxHealth(maxHealth + 1)"
                 >
@@ -340,7 +340,7 @@ const investigatorThumbUrl = computed<string>(() => {
                 <button
                   v-if="state.customMaxHealth !== null"
                   type="button"
-                  class="mini-reset-btn"
+                  class="ui-btn ui-btn-accent mini-reset-btn"
                   @click="setCustomMaxHealth(null)"
                 >
                   恢復預設
@@ -387,11 +387,11 @@ const investigatorThumbUrl = computed<string>(() => {
             <!-- 承受恐懼加減操作列（鎮定／恐懼） -->
             <div class="vital-ctrl-row">
               <span class="vital-ctrl-label">承受恐懼調整</span>
-              <!-- 鎮定與恐懼按鈕群組 -->
+              <!-- 鎮定與恐懼按鈕群組（套用系統共用 Accent / Danger 按鈕規範） -->
               <div class="vital-btns">
                 <button
                   type="button"
-                  class="trk-step-btn"
+                  class="ui-btn ui-btn-accent trk-step-btn"
                   aria-label="減少 1 點恐懼（鎮定）"
                   :disabled="state.horror <= 0"
                   @click="adjustHorror(-1)"
@@ -400,7 +400,7 @@ const investigatorThumbUrl = computed<string>(() => {
                 </button>
                 <button
                   type="button"
-                  class="trk-step-btn trk-step-sanity"
+                  class="ui-btn ui-btn-danger trk-step-btn"
                   aria-label="增加 1 點恐懼"
                   @click="adjustHorror(1)"
                 >
@@ -416,7 +416,7 @@ const investigatorThumbUrl = computed<string>(() => {
               <div class="vital-max-ctrls">
                 <button
                   type="button"
-                  class="mini-step-btn"
+                  class="ui-btn ui-btn-accent mini-step-btn"
                   aria-label="減少神智上限"
                   :disabled="maxSanity <= 1"
                   @click="setCustomMaxSanity(Math.max(1, maxSanity - 1))"
@@ -426,7 +426,7 @@ const investigatorThumbUrl = computed<string>(() => {
                 <span class="max-val-pill">{{ maxSanity }}</span>
                 <button
                   type="button"
-                  class="mini-step-btn"
+                  class="ui-btn ui-btn-accent mini-step-btn"
                   aria-label="增加神智上限"
                   @click="setCustomMaxSanity(maxSanity + 1)"
                 >
@@ -435,7 +435,7 @@ const investigatorThumbUrl = computed<string>(() => {
                 <button
                   v-if="state.customMaxSanity !== null"
                   type="button"
-                  class="mini-reset-btn"
+                  class="ui-btn ui-btn-accent mini-reset-btn"
                   @click="setCustomMaxSanity(null)"
                 >
                   恢復預設
@@ -921,49 +921,11 @@ const investigatorThumbUrl = computed<string>(() => {
   gap: 8px;
 }
 
-/* 步進加減按鈕基底樣式 */
+/* 步進加減按鈕彈性寬度覆寫（視覺配色與高度交由全域 .ui-btn 系統規範統一管理） */
 .trk-step-btn {
   flex: 1;
-  height: 36px;
-  padding: 0 10px;
-  border-radius: 9px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-elevated);
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-/* 步進加減按鈕懸停金色高亮 */
-.trk-step-btn:hover:not(:disabled) {
-  border-color: var(--gold);
-  color: var(--gold);
-}
-
-/* 步進加減按鈕停用狀態 */
-.trk-step-btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
-/* 次要柔和文字步進按鈕 */
-.trk-step-muted {
-  color: var(--text-muted);
-}
-
-/* 受傷按鈕懸停紅色警示回饋 */
-.trk-step-danger:hover:not(:disabled) {
-  border-color: #f87171;
-  color: #fca5a5;
-  background: rgba(214, 69, 80, 0.14);
-}
-
-/* 恐懼按鈕懸停藍色神智警示回饋 */
-.trk-step-sanity:hover:not(:disabled) {
-  border-color: #60a5fa;
-  color: #93c5fd;
-  background: rgba(59, 130, 246, 0.14);
+  min-width: 0;
+  padding: 0 12px;
 }
 
 /* 額外行動追蹤外盒 */
@@ -1195,51 +1157,29 @@ const investigatorThumbUrl = computed<string>(() => {
   gap: 6px;
 }
 
-/* 上限加減迷你按鈕 */
+/* 上限加減按鈕尺寸覆寫（正方形對稱尺寸，視覺風格沿用全域 .ui-btn 系統規範） */
 .mini-step-btn {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-elevated);
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-/* 上限加減迷你按鈕懸停金色高亮 */
-.mini-step-btn:hover:not(:disabled) {
-  border-color: var(--gold);
-  color: var(--gold);
-}
-
-/* 上限加減迷你按鈕停用狀態 */
-.mini-step-btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
+  width: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  font-size: 16px;
 }
 
 /* 目前上限數值顯示標籤 */
 .max-val-pill {
-  min-width: 28px;
+  min-width: 32px;
   text-align: center;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 800;
-  color: var(--text);
+  color: var(--primary);
 }
 
-/* 恢復預設上限按鈕 */
+/* 恢復預設上限按鈕尺寸覆寫（與上限加減鈕同高，沿用全域 .ui-btn 系統規範） */
 .mini-reset-btn {
-  height: 28px;
-  padding: 0 8px;
-  border-radius: 7px;
-  border: 1px solid var(--border-strong);
-  background: transparent;
-  color: var(--gold);
-  font-size: 11.5px;
-  font-weight: 700;
-  cursor: pointer;
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 12.5px;
 }
 
 /* 各類互動按鈕鍵盤焦點可視外框（無障礙規範） */

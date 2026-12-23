@@ -426,13 +426,13 @@ function inspectCard(card: Card): void {
   }
 }
 
-/* 單張手牌卡片容器（行動版預設左右橫向排列） */
+/* 單張手牌卡片容器（行動版預設左右橫向排列，底部預留詳情按鈕空間避免遮字） */
 .mulligan-hand-card {
   position: relative;
   display: flex;
   flex-direction: row;
   gap: 9px;
-  padding: 9px;
+  padding: 9px 9px 42px;
   border-radius: 11px;
   border: 2px solid var(--border);
   background: var(--bg-elevated);
@@ -535,26 +535,32 @@ function inspectCard(card: Card): void {
   color: var(--text-muted);
 }
 
-/* 卡片右下角獨立「詳情」快速按鈕 */
+/* 卡片右下角獨立「詳情」快速按鈕（不換行、符合系統 Accent 共用按鈕規範） */
 .mulligan-inspect-btn {
   position: absolute;
-  bottom: 6px;
-  right: 6px;
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  border: 1px solid var(--border-strong);
-  background: rgba(15, 17, 23, 0.8);
-  color: var(--text-soft);
-  font-size: 11px;
-  display: grid;
-  place-items: center;
+  bottom: 8px;
+  right: 8px;
+  min-height: 28px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--primary-border);
+  background-image: var(--btn-accent-bg);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  transition: filter 0.14s ease, transform 0.14s ease, border-color 0.14s ease;
 }
 
-/* 「詳情」按鈕滑鼠懸停金色高亮 */
+/* 「詳情」按鈕滑鼠懸停提亮與微浮效果 */
 .mulligan-inspect-btn:hover {
-  border-color: var(--gold);
-  color: var(--gold);
+  border-color: var(--primary);
+  filter: brightness(1.08);
+  transform: translateY(-1px);
 }
 </style>
