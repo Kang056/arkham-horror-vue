@@ -113,10 +113,32 @@
   animation: eldritchSpinCCW 9s linear infinite;
 }
 
-/* 中央遠古印記核心（呼吸發光脈動，僅 transform 與 opacity） */
-.eldritch-elder-core {
-  will-change: transform, opacity;
-  animation: eldritchCorePulse 1.6s ease-in-out infinite;
+/* 中央實體混亂標記垂直 3D 自轉容器（每輪 0.44s 剛好旋轉半圈 180° 並觸發切換下一種標記，僅動畫 transform） */
+.eldritch-token-spinner {
+  position: relative;
+  z-index: 2;
+  width: 56%;
+  height: 56%;
+  display: grid;
+  place-items: center;
+  will-change: transform;
+  transform-style: preserve-3d;
+  animation: eldritchTokenHalfTurn 0.44s linear infinite;
+}
+
+/* 混亂標記向量圖示滿版縮放容器（搭配立體深影突顯實體圓盤質感） */
+.eldritch-token-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.72));
+}
+
+/* 確保內嵌混亂標記 SVG 完整撐滿圓盤容器 */
+.eldritch-token-svg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 /* 轉場目標頁面英文眉標 */
@@ -228,15 +250,16 @@
   }
 }
 
-/* 遠古印記核心微光呼吸關鍵影格 */
-@keyframes eldritchCorePulse {
-  0%, 100% {
-    opacity: 0.84;
-    transform: scale(0.96);
+/* 實體混亂標記沿垂直軸自轉半圈關鍵影格（-90° → 0° → +90°，恰於側面 90° 瞬間無縫換圖，僅使用 transform） */
+@keyframes eldritchTokenHalfTurn {
+  0% {
+    transform: perspective(640px) rotateY(-90deg) scale(0.92);
   }
   50% {
-    opacity: 1;
-    transform: scale(1.06);
+    transform: perspective(640px) rotateY(0deg) scale(1.05);
+  }
+  100% {
+    transform: perspective(640px) rotateY(90deg) scale(0.92);
   }
 }
 
@@ -259,7 +282,7 @@
   .eldritch-mist-alt,
   .eldritch-ring-outer,
   .eldritch-ring-inner,
-  .eldritch-elder-core,
+  .eldritch-token-spinner,
   .eldritch-bar-fill {
     animation: none !important;
     transition: none !important;

@@ -2,17 +2,59 @@
 /**
  * @file 全站詭鎮奇談主題滿版轉場覆蓋元件（PageTransitionOverlay）
  * 掛載於 App.vue 頂層，監聽 usePageTransition 狀態並於頁面初次載入、路由切換或
- * 漢堡選單開啟各功能畫面時呈現滿版「遠古印記秘法陣」深青墨轉場動態特效；
+ * 漢堡選單開啟各功能畫面時呈現滿版轉場動態特效；
+ * 中央以 6 種特殊實體混亂標記（遠古印記、大失敗、骷髏、異教徒、碑匾、古老者）
+ * 沿垂直軸 3D 自轉，每轉滿半圈（側面 90° 瞬間）即無縫切換為下一種標記。
  * 所有視覺與動畫樣式集中管理於 src/styles/transition.css 公共樣式表。
  */
+import { computed, ref, watch } from 'vue';
 import { usePageTransition } from '../composables/usePageTransition';
+import { AH_ICONS } from '../data/icons';
+import { uniquifySvgIds } from '../utils/iconRenderer';
+
+/** 轉場中央輪播之 6 種特殊實體混亂標記定義（依指定順序：遠古印記、大失敗、骷髏、異教徒、碑匾、古老者） */
+const TRANSITION_CHAOS_TOKENS = [
+  { key: 'chaosTokenElderSign', label: '遠古印記' },
+  { key: 'chaosTokenAutofail', label: '大失敗' },
+  { key: 'chaosTokenSkull', label: '骷髏' },
+  { key: 'chaosTokenCultist', label: '異教徒' },
+  { key: 'chaosTokenTablet', label: '碑匾' },
+  { key: 'chaosTokenElderThing', label: '古老者' },
+] as const;
+
+/** 預先經 uniquifySvgIds 處理之 6 種實體混亂標記獨立 SVG 陣列（避免與其他頁面同名漸層 ID 衝突） */
+const TOKEN_SVG_LIST: readonly string[] = TRANSITION_CHAOS_TOKENS.map((item) => {
+  const rawSvg = AH_ICONS[item.key]?.svg || '';
+  return rawSvg ? uniquifySvgIds(rawSvg) : '';
+});
 
 /** 取得全站轉場狀態（目前階段、目標頁主標題、英文眉標與顯示旗標） */
 const { phase, label, eyebrow, isVisible } = usePageTransition();
+
+/** 目前顯示中的混亂標記索引（0–5 循環輪播） */
+const currentTokenIndex = ref<number>(0);
+
+/** 目前顯示中的混亂標記 SVG 字串 */
+const currentTokenSvg = computed<string>(() => TOKEN_SVG_LIST[currentTokenIndex.value] || '');
+
+/** 每次開始新轉場時推進初始標記索引，確保連續切換不同頁面亦呈現多元輪播 */
+watch(isVisible, (visible, prevVisible) => {
+  if (visible && !prevVisible) {
+    currentTokenIndex.value = (currentTokenIndex.value + 1) % TRANSITION_CHAOS_TOKENS.length;
+  }
+});
+
+/**
+ * 監聽混亂標記每轉滿半圈（eldritchTokenHalfTurn 單次週期結束、恰於 90° 側面瞬間）
+ * 即刻無縫切換為下一種實體混亂標記
+ */
+function handleHalfTurnComplete(): void {
+  currentTokenIndex.value = (currentTokenIndex.value + 1) % TRANSITION_CHAOS_TOKENS.length;
+}
 </script>
 
 <template>
-  <!-- 全站滿版詭鎮奇談遠古印記轉場帷幕（僅於轉場進行中掛載顯示） -->
+  <!-- 全站滿版詭鎮奇談混亂標記轉場帷幕（僅於轉場進行中掛載顯示） -->
   <div
     v-if="isVisible"
     id="eldritchPageTransition"
@@ -26,9 +68,9 @@ const { phase, label, eyebrow, isVisible } = usePageTransition();
     <div class="eldritch-mist" aria-hidden="true"></div>
     <div class="eldritch-mist eldritch-mist-alt" aria-hidden="true"></div>
 
-    <!-- 中央遠古印記秘法陣與目標頁面標題舞台 -->
+    <!-- 中央秘法陣外環、垂直自轉實體混亂標記與目標頁面標題舞台 -->
     <div class="eldritch-center">
-      <!-- 多層純向量遠古印記秘法陣（外符文環、內星芒陣、中央遠古印記） -->
+      <!-- 外圈秘法陣＋中央 6 種混亂標記垂直自轉舞台 -->
       <div class="eldritch-sigil-wrap" aria-hidden="true">
         <!-- 外圈幾何符文環（順時針旋轉） -->
         <svg class="eldritch-sigil-svg eldritch-ring-outer" viewBox="0 0 200 200" fill="none">
@@ -48,38 +90,20 @@ const { phase, label, eyebrow, isVisible } = usePageTransition();
           </g>
         </svg>
 
-        <!-- 內圈五芒星芒秘法陣（逆時針旋轉） -->
+        <!-- 內圈星芒秘法虛線環（逆時針旋轉） -->
         <svg class="eldritch-sigil-svg eldritch-ring-inner" viewBox="0 0 200 200" fill="none">
-          <polygon
-            points="100,24 123,164 28,74 172,74 77,164"
-            stroke="#e5d8b8"
-            stroke-opacity="0.52"
-            stroke-width="1.35"
-            stroke-linejoin="round"
-          />
-          <circle cx="100" cy="100" r="56" stroke="#1e7c77" stroke-opacity="0.65" stroke-width="1.2" stroke-dasharray="10 6" />
+          <circle cx="100" cy="100" r="64" stroke="#1e7c77" stroke-opacity="0.68" stroke-width="1.3" stroke-dasharray="10 6" />
+          <circle cx="100" cy="100" r="58" stroke="#e5d8b8" stroke-opacity="0.32" stroke-width="0.9" stroke-dasharray="3 5" />
         </svg>
 
-        <!-- 中央復古暖金「遠古印記（Elder Sign）」核心 -->
-        <svg class="eldritch-sigil-svg eldritch-elder-core" viewBox="0 0 200 200" fill="none">
-          <circle cx="100" cy="100" r="42" fill="rgba(10, 56, 55, 0.65)" stroke="#e5d8b8" stroke-opacity="0.65" stroke-width="1.5" />
-          <!-- 遠古印記五芒與中央秘柱 -->
-          <path
-            d="M100 62 L111 91 L141 91 L117 109 L126 138 L100 120 L74 138 L83 109 L59 91 L89 91 Z"
-            fill="rgba(229, 216, 184, 0.16)"
-            stroke="#e5d8b8"
-            stroke-width="2.2"
-            stroke-linejoin="round"
-          />
-          <!-- 遠古印記中央垂直雙叉秘紋 -->
-          <path
-            d="M100 74 L100 124 M91 88 L100 78 L109 88 M92 104 L108 104"
-            stroke="#e5d8b8"
-            stroke-width="2.4"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
+        <!-- 中央垂直自轉實體混亂標記（每轉半圈觸發 animationiteration 無縫切換下一個標記） -->
+        <div
+          class="eldritch-token-spinner"
+          @animationiteration="handleHalfTurnComplete"
+        >
+          <!-- eslint-disable-next-line vue/no-v-html -->
+          <span class="eldritch-token-svg" v-html="currentTokenSvg"></span>
+        </div>
       </div>
 
       <!-- 目標頁面英文眉標 -->
