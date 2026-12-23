@@ -216,9 +216,16 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
   >
     <!-- 彈窗滿版主面板 -->
     <div class="modal-sheet backup-sheet">
-      <!-- 彈窗頂部標頭列（標題與系統統一關閉按鈕） -->
-      <div class="modal-header ui-fs-header">
-        <h2 id="backupModalTitle" class="modal-title ui-fs-title">資料備份與牌組分享</h2>
+      <!-- 彈窗頂部標頭列（沿用全站統一滿版彈窗 ui-fs-header 規範） -->
+      <header class="ui-fs-header">
+        <!-- 標頭眉標、主標題與副標題群組 -->
+        <div class="ui-fs-title-wrap">
+          <span class="ui-fs-eyebrow">DATA BACKUP · AES-256-GCM</span>
+          <h2 id="backupModalTitle" class="ui-fs-title">資料備份與牌組分享</h2>
+          <p class="ui-fs-subtitle">
+            全站牌組與收藏加密備份（AES-256-GCM）、單副牌組純文字牌表與分享連結
+          </p>
+        </div>
         <button
           id="closeBackupModalBtn"
           type="button"
@@ -229,10 +236,10 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
         >
           ✕
         </button>
-      </div>
+      </header>
 
-      <!-- 彈窗可捲動內容主體（滿版置中並排網格，桌機雙欄並排匯出與匯入、下方滿寬分享區） -->
-      <div class="modal-body backup-body">
+      <!-- 彈窗可捲動內容主體（移除 .modal-body 避免套用到詳情彈窗 310px 雙欄 Grid） -->
+      <div class="backup-body">
         <div class="backup-grid">
         <!-- 區塊一：AES-256-GCM 加密完整備份匯出 -->
         <section class="backup-section">
@@ -510,29 +517,34 @@ async function copyToClipboard(text: string, label: string): Promise<void> {
   outline: none;
 }
 
-/* 彈窗可捲動內容主體（滿寬 100% 捲動區） */
+/* 彈窗可捲動內容主體（獨立滿版捲動容器，不受全域 .modal-body 310px 詳情雙欄 Grid 影響） */
 .backup-body {
+  display: block;
   flex: 1 1 auto;
+  min-height: 0;
   width: 100%;
   overflow-y: auto;
-  padding: 20px max(18px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px));
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 20px max(20px, env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
 }
 
 /* 滿版置中並排網格容器（行動版單欄滿寬 100%；桌機寬度雙欄並排匯出／匯入區，下方滿寬分享區） */
 .backup-grid {
   width: 100%;
-  max-width: 1240px;
+  max-width: 1360px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 18px;
 }
 
-/* 桌面寬度（>= 960px）切換為雙欄並排佈局 */
+/* 桌面寬度（>= 960px）切換為雙欄並排滿版佈局 */
 @media (min-width: 960px) {
-  /* 區塊一與區塊二左右並排，徹底消除右側留白 */
+  /* 區塊一與區塊二左右等寬並排 */
   .backup-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
   }
 
   /* 區塊三（單副牌組分享與純文字預覽）橫跨雙欄 100% 滿寬 */
