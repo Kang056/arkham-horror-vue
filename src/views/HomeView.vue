@@ -178,8 +178,8 @@ onUnmounted(() => {
   <div ref="homeMotionRef" class="home-page" :class="{ 'reduced-motion': prefersReducedMotion }">
     <!-- 1. 100dvh 沉浸式神話 Hero 舞台 -->
     <section class="hero-section" aria-label="首頁主視覺" data-cursor-embers>
-      <!-- 多層次角色與環境動效背景舞台元件 -->
-      <HeroScene data-scrub="hero-zoom" />
+      <!-- 多層次角色與環境動效背景舞台元件（僅電腦精細指標裝置掛載下滑放大 scrub 動效） -->
+      <HeroScene :data-scrub="isFinePointer ? 'hero-zoom' : undefined" />
 
       <!-- Hero 前景內容覆蓋層（上：銘牌標題、中：透空留白、下：引言與互動入口） -->
       <div class="hero-content">
@@ -1104,6 +1104,13 @@ onUnmounted(() => {
   /* 擴充清單改為三欄網格 */
   .expansions-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 手機與觸控裝置改採穩定 100svh 鎖定首頁 Hero 高度，避免滑動收合網址列觸發背景放大跳動 */
+@media (max-width: 1024px), (pointer: coarse) {
+  .hero-section {
+    min-height: 100svh;
   }
 }
 
