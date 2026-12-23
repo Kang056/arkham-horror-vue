@@ -389,32 +389,33 @@ onUnmounted(() => {
   gap: 18px;
 }
 
-/* Hero 上半部主標題區塊（支援滑鼠左右視差平順過渡） */
+/* Hero 上半部主標題區塊（全螢幕尺寸一律靠左中景排版，徹底避開右側伊莎貝拉與丹妮拉；支援滑鼠左右視差） */
 .hero-header {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  text-align: center;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
   width: 100%;
+  margin-top: clamp(110px, 23vh, 235px);
   will-change: transform;
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* 英文版本眉標文字 */
 .hero-edition-kicker {
-  font-size: 11px;
+  font-size: clamp(9.5px, 0.95vw, 11px);
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   color: rgba(235, 206, 148, 0.85);
   text-transform: uppercase;
 }
 
-/* FFG_AHC100_Logo 風格仿舊木紋羊皮紙銘牌主標題框架 */
+/* FFG_AHC100_Logo 風格仿舊木紋羊皮紙銘牌主標題框架（寬度嚴格收斂於左半區 43vw 以內，絕不遮擋右側角色） */
 .plaque-frame {
   position: relative;
-  max-width: 620px;
-  width: 100%;
+  width: min(43vw, 460px);
+  max-width: 100%;
   aspect-ratio: 1294 / 320;
   display: grid;
   place-items: center;
@@ -521,14 +522,15 @@ onUnmounted(() => {
   text-align: center;
 }
 
-/* 銘牌主標題（深青綠金屬漸層字體與浮雕陰影） */
+/* 銘牌主標題（深青綠金屬漸層字體與浮雕陰影，隨 43vw 銘牌等比縮放） */
 .plaque-title {
   margin: 0;
   font-family: "Noto Serif TC", "Source Han Serif TC", "PMingLiU", "MingLiU", Georgia, "Times New Roman", serif;
-  font-size: clamp(19px, 3.2vw, 35px);
+  font-size: clamp(16px, 2.3vw, 30px);
   font-weight: 900;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.06em;
   line-height: 1.15;
+  white-space: nowrap;
   background: linear-gradient(180deg, #1b7f7c 0%, #0d5a58 48%, #073837 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -537,13 +539,14 @@ onUnmounted(() => {
   filter: drop-shadow(0 1px 0 rgba(255, 250, 234, 0.78)) drop-shadow(0 2px 3px rgba(5, 24, 24, 0.42));
 }
 
-/* 銘牌副標題（深青綠襯線字體） */
+/* 銘牌副標題（深青綠襯線字體，隨銘牌等比縮放） */
 .plaque-subtitle {
   margin: 3px 0 0;
   font-family: "Noto Serif TC", "PMingLiU", Georgia, serif;
-  font-size: clamp(9px, 1.2vw, 12.5px);
+  font-size: clamp(8.5px, 0.95vw, 11.5px);
   font-weight: 800;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
   color: #0b4a48;
   text-shadow: 0 1px 0 rgba(255, 250, 236, 0.72);
 }
@@ -1091,29 +1094,11 @@ onUnmounted(() => {
   }
 }
 
-/* 桌面尺寸斷點（>= 980px）：銘牌靠左中景避開角色，擴充清單三欄排列 */
+/* 桌面尺寸斷點（>= 980px）：擴充清單改為三欄網格，並微調銘牌上邊距 */
 @media (min-width: 980px) {
-  /* 桌面版參照 FFG 官網構圖：銘牌精巧靠左中景，完全避開上方晃動怪物與右側全部三位調查員 */
+  /* 桌面版微調銘牌垂直位置，精準落於中景左側留白區 */
   .hero-header {
-    align-items: flex-start;
-    text-align: left;
     margin-top: clamp(165px, 27vh, 235px);
-    padding-left: 0;
-  }
-
-  /* 桌面版銘牌最大寬度收斂 */
-  .plaque-frame {
-    max-width: 470px;
-  }
-
-  /* 桌面版銘牌主標題字級微調 */
-  .plaque-title {
-    font-size: clamp(24px, 2.35vw, 30px);
-  }
-
-  /* 桌面版銘牌副標題字級微調 */
-  .plaque-subtitle {
-    font-size: 11px;
   }
 
   /* 擴充清單改為三欄網格 */
