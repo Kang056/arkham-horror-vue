@@ -13,6 +13,7 @@ import './styles/main.css';
 import './styles/hero.css';
 import './styles/tools.css';
 import './styles/motion.css';
+import './styles/transition.css';
 
 // 依 Vite BASE_URL 動態注入卡片左側職業邊條之仿舊木紋羊皮紙疊加貼圖路徑（WebP 壓縮版）
 if (typeof document !== 'undefined') {
