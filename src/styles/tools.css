@@ -435,6 +435,7 @@ img {
 }
 
 /* 4. 全站統一分段式 TAB 切換鈕外框容器（深黑軌道＋深青綠邊框） */
+.ui-seg-group,
 .view-toggle,
 .deck-mode-toggle,
 .workspace-tabs,
@@ -449,6 +450,7 @@ img {
 }
 
 /* 分段式 TAB 切換鈕單一選項按鈕（未選取深黑底） */
+.ui-seg-btn,
 .view-btn,
 .deck-mode-btn,
 .workspace-tab-btn,
@@ -466,10 +468,12 @@ img {
   align-items: center;
   justify-content: center;
   gap: 6px;
+  white-space: nowrap;
   transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, filter 0.14s ease;
 }
 
 /* 分段式 TAB 切換鈕未選取項懸停態 */
+.ui-seg-btn:hover:not(.active),
 .view-btn:hover:not(.active),
 .deck-mode-btn:hover:not(.active),
 .workspace-tab-btn:hover:not(.active),
@@ -479,6 +483,7 @@ img {
 }
 
 /* 分段式 TAB 切換鈕已選取項啟用態（Accent 深青綠漸層＋暖金字） */
+.ui-seg-btn.active,
 .view-btn.active,
 .deck-mode-btn.active,
 .workspace-tab-btn.active,
@@ -549,6 +554,7 @@ img {
   }
 
   /* 手機版分段式 TAB 切換列撐滿容器寬度 */
+  .ui-seg-group,
   .view-toggle,
   .deck-mode-toggle,
   .workspace-tabs,
@@ -557,6 +563,7 @@ img {
   }
 
   /* 手機版分段式 TAB 單一按鈕等寬分布並放大高度至 46px */
+  .ui-seg-btn,
   .view-btn,
   .deck-mode-btn,
   .workspace-tab-btn,
