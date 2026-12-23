@@ -50,8 +50,7 @@ const { visibleItems, hasMore, sentinelRef, loadMore } = useVirtualBatch(
     <!-- 空狀態提示區塊：篩選結果為 0 張時橫跨全欄顯示 -->
     <div
       v-if="props.cards.length === 0"
-      class="empty-state"
-      style="grid-column: 1 / -1;"
+      class="empty-state ui-grid-span-full"
     >
       <h3>找不到符合條件的卡牌</h3>
       <p>請嘗試更換關鍵字或重置篩選條件。</p>
@@ -72,8 +71,7 @@ const { visibleItems, hasMore, sentinelRef, loadMore } = useVirtualBatch(
     <div
       v-if="hasMore"
       :ref="(el) => { sentinelRef = el as HTMLElement | null; }"
-      class="virtual-batch-sentinel"
-      style="grid-column: 1 / -1;"
+      class="ui-virtual-sentinel"
     >
       <!-- 手動載入更多按鈕：顯示目前已載入與總數比例 -->
       <button type="button" class="ui-btn ui-btn-accent" @click="loadMore">
@@ -82,12 +80,3 @@ const { visibleItems, hasMore, sentinelRef, loadMore } = useVirtualBatch(
     </div>
   </section>
 </template>
-
-<style scoped>
-/* 底部虛擬分批載入哨兵置中容器 */
-.virtual-batch-sentinel {
-  display: flex;
-  justify-content: center;
-  padding: 12px 0 8px;
-}
-</style>

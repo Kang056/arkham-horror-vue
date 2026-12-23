@@ -156,16 +156,16 @@ img {
    - 手機版（< 768px）全面放大觸控熱區至 ≥ 44px–48px 提升操作便利性
    ========================================================================== */
 
-/* 1. 統一操作按鈕與開啟滿版彈窗觸發按鈕基底樣式 */
+/* 1. 統一操作按鈕與開啟滿版彈窗觸發按鈕基底樣式（引用 design-tokens.css 公共變數） */
 .ui-btn,
 .ui-modal-trigger-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  min-height: 40px;
-  padding: 0 16px;
-  border-radius: 10px;
+  min-height: var(--ds-btn-height);
+  padding: 0 var(--ds-space-4);
+  border-radius: var(--ds-radius-md);
   font-size: 13.5px;
   font-weight: 800;
   letter-spacing: 0.02em;
@@ -675,4 +675,106 @@ body.modal-scroll-locked {
 .deck-pick-card {
   content-visibility: auto;
   contain-intrinsic-size: 160px;
+}
+
+/* ==========================================================================
+   7. 全站公共排版工具 Class（取代元件內聯 style="..." 確保統一規格）
+   ========================================================================== */
+
+/* Grid 橫跨全欄（取代 style="grid-column: 1 / -1;"） */
+.ui-grid-span-full {
+  grid-column: 1 / -1;
+}
+
+/* 虛擬分批滾動底部自動載入哨兵列（CardGrid / DeckBuilderModal 共用） */
+.ui-virtual-sentinel {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  padding: var(--ds-space-3) 0 var(--ds-space-2);
+}
+
+/* 可點擊互動元素通用指標樣式（取代 style="cursor: pointer;"） */
+.ui-clickable {
+  cursor: pointer;
+}
+
+/* 單欄滿寬彈窗主體覆寫（避免套用卡牌詳情雙欄 Grid，取代 inline style） */
+.ui-modal-body-single {
+  grid-template-columns: 1fr !important;
+}
+
+/* ==========================================================================
+   8. 全站共用「回到頂部（Go Top）」浮動按鈕（所有頁面透過 App.vue 自動掛載）
+   ========================================================================== */
+
+/* Go Top 浮動按鈕基底（預設透明隱藏於右下角，引用全站 Accent 按鈕與 Z-Index 公共變數） */
+.ui-go-top-btn {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right, 0px));
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  z-index: var(--ds-z-go-top);
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: var(--ds-radius-md);
+  border: 1px solid var(--ds-primary-border);
+  background-image: var(--btn-accent-bg);
+  color: var(--ds-primary);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(229, 216, 184, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease,
+    filter 0.16s ease,
+    border-color 0.16s ease;
+}
+
+/* 頁面捲動超過門檻後顯示 Go Top 按鈕 */
+.ui-go-top-btn.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Go Top 按鈕懸停提亮與微浮效果 */
+.ui-go-top-btn.is-visible:hover {
+  filter: brightness(1.1);
+  border-color: var(--ds-primary);
+  transform: translate3d(0, -2px, 0);
+}
+
+/* Go Top 按鈕鍵盤焦點外框（無障礙可視化） */
+.ui-go-top-btn:focus-visible {
+  outline: 2px solid var(--ds-primary);
+  outline-offset: 2px;
+}
+
+/* 位於具底部固定儲存列之頁面（如調查員組牌器）時自動上移，避免遮擋底部操作鈕 */
+.ui-go-top-btn.has-bottom-bar {
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+}
+
+/* 手機版組牌器底部儲存列較高（按鈕滿寬換行），Go Top 進一步上移保留安全間距 */
+@media (max-width: 767px) {
+  /* 手機版具底部固定儲存列時的 Go Top 安全高度 */
+  .ui-go-top-btn.has-bottom-bar {
+    bottom: calc(136px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* 無障礙動態減弱：停用 Go Top 浮動按鈕過渡動畫 */
+@media (prefers-reduced-motion: reduce) {
+  /* 停用淡入與位移動畫 */
+  .ui-go-top-btn {
+    transition: none !important;
+  }
 }

@@ -657,8 +657,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
             <!-- 查看模式下尚未選擇調查員之空狀態提示 -->
             <div
               v-if="displayedInvestigators.length === 0"
-              class="deck-empty-hint"
-              style="grid-column: 1 / -1;"
+              class="deck-empty-hint ui-grid-span-full"
             >
               目前牌組尚未指定調查員（可切換至「編輯牌組」選擇一位調查員）
             </div>
@@ -897,7 +896,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                   :class="{ 'is-locked': isLockedSig(card) }"
                 >
                   <span
-                    style="cursor: pointer;"
+                    class="ui-clickable"
                     :data-inspect-id="card.id"
                     @click="emit('inspectCard', card.id)"
                   >
@@ -977,16 +976,14 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
               <!-- 未選調查員空狀態提示 -->
               <div
                 v-if="!props.selectedInvestigator"
-                class="deck-empty-hint"
-                style="grid-column: 1 / -1;"
+                class="deck-empty-hint ui-grid-span-full"
               >
                 尚未選擇調查員
               </div>
               <!-- 查無符合篩選條件卡牌提示 -->
               <div
                 v-else-if="displayedLegalCards.length === 0"
-                class="deck-empty-hint"
-                style="grid-column: 1 / -1;"
+                class="deck-empty-hint ui-grid-span-full"
               >
                 {{
                   deckViewMode === 'view'
@@ -1164,7 +1161,7 @@ function onPickCardKeydown(e: KeyboardEvent, card: Card): void {
                 <div
                   v-if="hasMoreLegalCards"
                   :ref="(el) => { legalCardsSentinelRef = el as HTMLElement | null; }"
-                  style="grid-column: 1 / -1; display: flex; justify-content: center; padding: 10px 0;"
+                  class="ui-virtual-sentinel"
                 >
                   <button type="button" class="ui-btn ui-btn-accent" @click="loadMoreLegalCards">
                     載入更多合法卡牌（已顯示 {{ visibleLegalCards.length }} / {{ displayedLegalCards.length }} 張）
